@@ -1,19 +1,23 @@
-# Intelligent Course & Media Platform
+# Coursebase prototype
 
-A desktop-only static page presenting the LMS idea and its product features, with a learning journey diagram, original SVG course illustrations, and three static UI concepts (student dashboard, PDF tutor, and teacher analytics). No JavaScript or external dependencies.
+An interactive React prototype for a community learning platform. Members can discover and enroll in courses, publish rich-text lessons with images, preview and edit their courses, view analytics, join enrollment-gated course chats, manage friends, and view public profiles.
 
-Edit `LMS_IDEA.md` for features, `scripts/visuals.html` for the UI concepts, and `styles.css` for presentation, then rebuild:
+The editable application source lives in `prototype/`. The production build is deployed at the repository root for GitHub Pages.
 
-```sh
-python3 scripts/render_spec.py
-```
-
-Preview locally:
+## Local development
 
 ```sh
-python3 -m http.server 8765
+cd prototype
+npm install
+npm run dev
 ```
 
-For GitHub Pages, publish the repository root. The page uses `index.html`, `styles.css`, `favicon.svg`, and the `assets/` directory with relative paths.
+Run verification and create the Pages build:
 
-The earlier technical specification is retained in `LMS_SPEC.md` for reference; it is not displayed on the page.
+```sh
+cd prototype
+npm test
+npm run build
+```
+
+The build uses relative asset paths so it works at `https://mohamednasih.github.io/ft_transcendence/`.
