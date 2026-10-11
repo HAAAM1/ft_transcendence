@@ -1,8 +1,9 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from sqlalchemy import create_engine , Column, Integer, String
-from sqlalchemy.orm import declarative_base , sessionmaker 
+from sqlalchemy.orm import declarative_base , sessionmaker , Session
 from passlib.context import CryptContext
-
+from pydantic import BaseModel
+from fastapi import HTTPException
 
 engine = create_engine("sqlite:///./users.db")
 Base = declarative_base()
@@ -24,11 +25,31 @@ def get_password_hash(password: str) -> str:
 
 app = FastAPI()
 
-@app.get("/")
-def home():
-    return {"message": "Auth server is running"}
+class UserRegister(BaseModel):
+    username: str
+    password: str
 
-@app.get("/test-hash")
-def test_hash():
-    hashed = get_password_hash("anas")
-    return {"original": "anas", "hashed": hashed}
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+   
+@app.post("/register")
+def register_user(user: UserRegister, db: Session = Depends(get_db)):
+    existing = db.query(User).filter(User.username == user.username).first()
+    if existing:
+        raise HTTPException(status_code=400, detail="Username already exists")
+
+    hashed_password = get_password_hash(user.password)
+    new_user = User(username=user.username, password_hash=hashed_password)
+    db.add(new_user)
+    db.commit()
+    db.refresh(new_user)
+    return {"message": "User registered successfully", "user_id": new_user.id , "username": new_user.username}
+    
+
+
+
+
