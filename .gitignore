@@ -1,2 +1,4 @@
 myauth/__pycache__
 users.db
+test.py
+myauth/.env
