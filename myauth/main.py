@@ -2,16 +2,18 @@ import os
 from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI
-from fastapi.security import OAuth2PasswordRequestForm
+from fastapi.security import OAuth2PasswordRequestForm , OAuth2PasswordBearer
 from sqlalchemy import create_engine , Column, Integer, String
 from sqlalchemy.orm import declarative_base , sessionmaker , Session
 from passlib.context import CryptContext
 from pydantic import BaseModel
 from fastapi import HTTPException
-from jose import jwt
+from jose import JWTError, jwt
 
 
 load_dotenv()
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
 SECRET_KEY = os.getenv("JWT_SECRET_KEY")
 ALGORITHM = os.getenv("ALGORITHM")
@@ -32,6 +34,13 @@ Base.metadata.create_all(bind=engine)
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
 def get_password_hash(password: str) -> str:
     return pwd_context.hash(password)
 
@@ -44,6 +53,24 @@ def create_access_token(data: dict) -> str:
     to_encode.update({"exp": expire})
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
 
+def get_current_user(Token :str = Depends(oauth2_scheme), db : Session = Depends(get_db)):
+    credentials_exception = HTTPException(
+        status_code=401,
+        detail="Could not validate credentials",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+    try:
+        payload = jwt.decode(Token, SECRET_KEY, algorithms=[ALGORITHM])
+        username: str = payload.get("sub")
+        if username is None:
+            raise credentials_exception
+    except JWTError:
+            raise credentials_exception
+    username = db.query(User).filter(User.username == username).first()
+    if username is None:
+        raise credentials_exception
+    return username
+        
 app = FastAPI()
 
 class UserRegister(BaseModel):
@@ -54,13 +81,6 @@ class Token(BaseModel):
     access_token: str
     token_type: str
 
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-   
 @app.post("/register")
 def register_user(user: UserRegister, db: Session = Depends(get_db)):
     existing = db.query(User).filter(User.username == user.username).first()
@@ -81,3 +101,7 @@ def login_user(login_user : OAuth2PasswordRequestForm = Depends() , db: Session 
         raise HTTPException(status_code=401, detail="Invalid username or password")
     token = create_access_token({"sub": user.username})
     return {"access_token": token, "token_type": "bearer"}
+
+@app.get("/user/me")
+def read_current_user(current_user: User = Depends(get_current_user)):
+    return  { "user_id": current_user.id , "username": current_user.username}
