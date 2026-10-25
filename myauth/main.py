@@ -1,15 +1,13 @@
 import os
 from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI ,HTTPException, Response
 from fastapi.security import OAuth2PasswordRequestForm , OAuth2PasswordBearer
-from sqlalchemy import create_engine , Column, Integer, String
+from sqlalchemy import ForeignKey, create_engine , Column, Integer, String , Datetime
 from sqlalchemy.orm import declarative_base , sessionmaker , Session
 from passlib.context import CryptContext
-from pydantic import BaseModel
-from fastapi import HTTPException
-from jose import JWTError, jwt
-
+from pydantic import BaseModel 
+import secrets
 
 load_dotenv()
 
@@ -21,7 +19,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES"))
 
 engine = create_engine("sqlite:///./users.db")
 Base = declarative_base()
-SessionLocal = sessionmaker(bind=engine)
+DBSession = sessionmaker(bind=engine)
 
 
 class User(Base):
@@ -30,12 +28,18 @@ class User(Base):
     username = Column(String, unique=True, index=True)
     password_hash = Column(String)
 
+class Session(Base):
+    __tablename__ = "sessions"
+    id = Column(String, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    expires_at = Column(Datetime)
+
 Base.metadata.create_all(bind=engine)
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def get_db():
-    db = SessionLocal()
+    db = DBSession()
     try:
         yield db
     finally:
@@ -47,29 +51,13 @@ def get_password_hash(password: str) -> str:
 def verify_password(real_password: str, hashed_password: str) -> bool:
     return pwd_context.verify(real_password, hashed_password)
 
-def create_access_token(data: dict) -> str:
-    to_encode = data.copy()
-    expire = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES) + datetime.now(timezone.utc)
-    to_encode.update({"exp": expire})
-    return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
-
-def get_current_user(Token :str = Depends(oauth2_scheme), db : Session = Depends(get_db)):
-    credentials_exception = HTTPException(
-        status_code=401,
-        detail="Could not validate credentials",
-        headers={"WWW-Authenticate": "Bearer"},
-    )
-    try:
-        payload = jwt.decode(Token, SECRET_KEY, algorithms=[ALGORITHM])
-        username: str = payload.get("sub")
-        if username is None:
-            raise credentials_exception
-    except JWTError:
-            raise credentials_exception
-    username = db.query(User).filter(User.username == username).first()
-    if username is None:
-        raise credentials_exception
-    return username
+def create_session(user_id: int, db: Session) -> str:
+    session_id = secrets.token_urlsafe(32)
+    expires_at = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    new_session = Session(id=session_id, user_id=user_id, expires_at=expires_at)
+    db.add(new_session)
+    db.commit()
+    return session_id
         
 app = FastAPI()
 
@@ -94,14 +82,11 @@ def register_user(user: UserRegister, db: Session = Depends(get_db)):
     db.refresh(new_user)
     return {"message": "User registered successfully", "user_id": new_user.id , "username": new_user.username}
 
-@app.post("/login", response_model=Token)
-def login_user(login_user : OAuth2PasswordRequestForm = Depends() , db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.username == login_user.username).first()
-    if not user or not verify_password(login_user.password, user.password_hash):
-        raise HTTPException(status_code=401, detail="Invalid username or password")
-    token = create_access_token({"sub": user.username})
-    return {"access_token": token, "token_type": "bearer"}
-
-@app.get("/user/me")
-def read_current_user(current_user: User = Depends(get_current_user)):
-    return  { "user_id": current_user.id , "username": current_user.username}
+@app.post("/login")
+def login(response: Response, form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.username == form_data.username).first()
+    if not user or not verify_password(form_data.password, user.password_hash):
+        raise HTTPException(status_code=401, detail="Incorrect username or password")
+    session_id = create_session(user.id, db)
+    response.set_cookie(key="session_id", value=session_id, httponly=True , max_age=ACCESS_TOKEN_EXPIRE_MINUTES * 60)
+    return {"message": "Login successful", "user_id": user.id , "username": user.username}
