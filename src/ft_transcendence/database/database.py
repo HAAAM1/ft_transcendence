@@ -1,7 +1,8 @@
+from sqlmodel import Session
 from sqlmodel import SQLModel, create_engine
-import ft_transcendence.models
 from sqlalchemy import URL
 from ft_transcendence.config import get_settings 
+from collections.abc import Generator
 
 url = URL.create(
     drivername=get_settings().db_drivername,
@@ -12,8 +13,16 @@ url = URL.create(
 )
 engine = create_engine(url)
 
+
 def create_tables():
+    import ft_transcendence.models
     SQLModel.metadata.create_all(engine)
+    print("hey")
+
+def get_session() -> Generator[Session, None, None]:
+    with Session(engine) as session:
+        yield session
+
 if __name__ == "__main__":
     print("creating tables ....")
     create_tables()
