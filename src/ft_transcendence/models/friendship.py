@@ -1,0 +1,25 @@
+from sqlalchemy import CheckConstraint
+from enum import StrEnum, auto
+from sqlalchemy import Text
+from datetime import datetime
+from ft_transcendence.utils import time_now
+from sqlmodel import SQLModel, Field, text
+
+class FrienshipStatus(StrEnum):
+    pending = auto()
+    accepted = auto()
+    rejected = auto()
+    blocked = auto()
+class Friendship(SQLModel, table=True):
+    __tablename__ = "comments"
+
+    __table_args__ = (
+        CheckConstraint(
+            "requester_id != addressee_id", 
+            name="check_teams_are_different"
+        ),
+    )
+    requester_id: str = Field(foreign_key="accounts.id", ondelete="CASCADE", primary_key=True)
+    addressee_id: str = Field(foreign_key="accounts.id", ondelete="CASCADE", primary_key=True)
+    status: FrienshipStatus | None = Field(default=FrienshipStatus.pending)
+    creation_date:datetime = Field(default_factory=time_now)
