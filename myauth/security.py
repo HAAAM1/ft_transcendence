@@ -6,7 +6,6 @@ from database import get_db
 from models import User, Session
 import secrets
 
-
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def hash_password_hash(password: str) -> str:
@@ -22,6 +21,15 @@ def create_session(user_id: int, db: Session) -> str:
     db.add(new_session)
     db.commit()
     return session_id
+
+def cleanup_expired_sessions(db: Session) -> int:
+    now = datetime.now(timezone.utc)
+    expired = db.query(Session).filter(Session.expires_at < now).all()
+    count = len(expired)
+    for exp in expired:
+        db.delete(exp)
+    db.commit()
+    return count
 
 def get_current_user(session_id: str | None = Cookie(default=None), db: Session = Depends(get_db)) -> User:
     if session_id is None:

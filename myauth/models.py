@@ -1,4 +1,5 @@
 from sqlalchemy import ForeignKey, Column, Integer, String , DateTime
+from datetime import datetime
 
 from database import Base
 
@@ -13,3 +14,4 @@ class Session(Base):
     id = Column(String, primary_key=True)
     user_id = Column(Integer, ForeignKey("users.id"))
     expires_at = Column(DateTime)
+    created_at = Column(DateTime, default=datetime.utcnow)
