@@ -12,4 +12,8 @@ url = URL.create(
 )
 engine = create_engine(url)
 
-SQLModel.metadata.create_all(engine)
+def create_tables():
+    SQLModel.metadata.create_all(engine)
+if __name__ == "__main__":
+    print("creating tables ....")
+    create_tables()
