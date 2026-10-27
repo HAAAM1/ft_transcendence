@@ -1,3 +1,4 @@
+from ft_transcendence.models.id import IdUuid
 from sqlalchemy import CheckConstraint
 from enum import StrEnum, auto
 from sqlalchemy import Text
@@ -10,8 +11,8 @@ class FrienshipStatus(StrEnum):
     accepted = auto()
     rejected = auto()
     blocked = auto()
-class Friendship(SQLModel, table=True):
-    __tablename__ = "comments"
+class Friendship(IdUuid, SQLModel, table=True):
+    __tablename__ = "friendships"
 
     __table_args__ = (
         CheckConstraint(

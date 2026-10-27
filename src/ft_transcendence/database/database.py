@@ -4,7 +4,7 @@ from sqlalchemy import URL
 from ft_transcendence.config import get_settings 
 
 url = URL.create(
-    drivername=get_settings().drivername,
+    drivername=get_settings().db_drivername,
     username=get_settings().db_user,
     password=get_settings().db_password,
     host=get_settings().db_host,

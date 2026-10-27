@@ -5,7 +5,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    drivername="postgresql+psycopg"
+    db_drivername:str="postgresql+psycopg"
     db_name:str
     db_user:str
     db_password:str
