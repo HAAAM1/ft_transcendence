@@ -6,6 +6,9 @@ from sqlmodel import Session
 from collections.abc import Generator
 
 def create_account():
+    """
+        a demo on how to create an account  
+    """
     gen : Generator[Session, None, None] = get_session()
     session:Session = next(gen)
 
