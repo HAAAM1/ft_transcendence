@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments (uv, venv, virtualenv)
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment Variables & Secrets
+.env
+.env.*
+*.env
+!.env.example
+!.env.template
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+database.db
+
+# Distribution / Packaging
+build/
+dist/
+*.egg-info/
+*.egg
+wheels/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+
+# Code Quality & Type Checking (Ruff, Mypy)
+.ruff_cache/
+.mypy_cache/
+.pyre/
+.pytype/
+
+# Logs
+*.log
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDEs & Code Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Frontend / Node (ft_transcendence web client)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.next/
+.nuxt/
