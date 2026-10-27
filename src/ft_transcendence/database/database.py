@@ -1,6 +1,15 @@
 from sqlmodel import SQLModel, create_engine
 import ft_transcendence.models
+from sqlalchemy import URL
+from ft_transcendence.config import get_settings 
 
-engine = create_engine("sqlite:///database.db")
+url = URL.create(
+    drivername=get_settings().drivername,
+    username=get_settings().db_user,
+    password=get_settings().db_password,
+    host=get_settings().db_host,
+    database=get_settings().db_name
+)
+engine = create_engine(url)
 
 SQLModel.metadata.create_all(engine)
