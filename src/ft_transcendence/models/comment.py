@@ -2,7 +2,7 @@ from ft_transcendence.models.id import IdUuid
 from sqlalchemy import Text
 from datetime import datetime
 from ft_transcendence.utils import time_now
-from sqlmodel import SQLModel, Field, text
+from sqlmodel import SQLModel, Field
 
 class Comment(IdUuid, SQLModel, table=True):
     __tablename__ = "comments"
