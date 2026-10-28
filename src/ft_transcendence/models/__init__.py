@@ -7,3 +7,5 @@ from . import notification
 from . import permission
 from . import role
 from . import role_permission
+from . import message
+from . import conversation

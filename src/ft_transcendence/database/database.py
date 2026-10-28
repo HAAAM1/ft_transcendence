@@ -11,7 +11,7 @@ url = URL.create(
     host=get_settings().db_host,
     database=get_settings().db_name
 )
-engine = create_engine(url)
+engine = create_engine(url, echo=True)
 
 
 def create_tables():
