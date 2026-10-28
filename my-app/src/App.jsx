@@ -1,8 +1,14 @@
+import Navbar from "./Navbar"
+
 function App() {
 
   return (
     <>
-	<div class="bg-blue-700 p-4 text-xl text-white">Hello World!</div>
+      <div className="flex justify-center dark:bg-black dark:text-white">
+        <div className="w-4/6">
+          <Navbar />
+        </div>
+      </div>
     </>
   )
 }
