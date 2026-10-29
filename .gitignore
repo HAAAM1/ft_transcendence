@@ -1,4 +1,5 @@
-myauth/__pycache__
+auth/__pycache__
+users/__pycache__
 users.db
 test.py
 myauth/.env

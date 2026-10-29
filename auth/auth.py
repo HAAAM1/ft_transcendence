@@ -1,10 +1,10 @@
 from fastapi import Cookie, Depends, FastAPI ,HTTPException, Response
 from fastapi.security import OAuth2PasswordRequestForm
-from database import Base, engine, get_db
-from models import User, Session
-from schemas import UserRegister
-from security import hash_password_hash, verify_password, create_session, get_current_user, cleanup_expired_sessions
-from config import ACCESS_SESSION_EXPIRE_MINUTES
+from .database import Base, engine, get_db
+from .models import User, Session
+from .schemas import UserRegister
+from .security import hash_password_hash, verify_password, create_session, get_current_user, cleanup_expired_sessions
+from .config import ACCESS_SESSION_EXPIRE_MINUTES
 
 Base.metadata.create_all(bind=engine)
 
@@ -60,7 +60,3 @@ def logout_everywhere(response: Response,current_user: User = Depends(get_curren
     db.commit()
     response.delete_cookie("session_id")
     return {"message": "Logged out from all devices"} 
-
-@app.get("/users/me")
-def read_users_me(current_user: User = Depends(get_current_user)):
-    return {"id": current_user.id, "username": current_user.username}

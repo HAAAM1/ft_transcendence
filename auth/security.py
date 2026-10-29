@@ -1,9 +1,9 @@
 from datetime import datetime, timedelta, timezone
 from fastapi import Cookie, Depends, HTTPException
 from passlib.context import CryptContext
-from config import ACCESS_SESSION_EXPIRE_MINUTES
-from database import get_db
-from models import User, Session
+from .config import ACCESS_SESSION_EXPIRE_MINUTES
+from .database import get_db
+from .models import User, Session
 import secrets
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
