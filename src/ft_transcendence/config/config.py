@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     db_port:int
     db_host:str
     pr_avatar_default_url:str
+    PR_MINIMUM_AGE:int
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8"
     )

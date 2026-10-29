@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from sqlmodel import Session
 from sqlmodel import SQLModel, create_engine
 from sqlalchemy import URL
@@ -17,8 +18,8 @@ engine = create_engine(url, echo=True)
 def create_tables():
     import ft_transcendence.models
     SQLModel.metadata.create_all(engine)
-    print("hey")
 
+@contextmanager
 def get_session() -> Generator[Session, None, None]:
     with Session(engine) as session:
         yield session

@@ -1,3 +1,5 @@
+from ft_transcendence.models.account import AccountCreate
+from ft_transcendence.models.profile import Profile
 from ft_transcendence.database import create_tables
 from datetime import datetime,timezone
 from ft_transcendence.models.account import Account
@@ -9,25 +11,27 @@ def create_account():
     """
         a demo on how to create an account  
     """
-    gen : Generator[Session, None, None] = get_session()
-    session:Session = next(gen)
+    with get_session() as session:
+        profile = Profile(
+        firstname="Johnathan",              # min_length=7
+        lastname="Smithson",                # min_length=7
+        )
+        validated_data = AccountCreate(
+            birthdate=datetime(2006, 8, 24),
+            username="johndoe123",
+            email="john.doe@example.com", 
+            password="supersecretpassword123"
+        )
 
-    user = Account(
-    username="johndoe123",              # min_length=7
-    email="john.doe@example.com", 
-    firstname="Johnathan",              # min_length=7
-    lastname="Smithson",                # min_length=7
-    birthdate=datetime(1995, 8, 24, tzinfo=timezone.utc),
-    password_hash="hashed_password_string"
-    )
-    session.add(user)
-    session.commit()
-    session.refresh(user)
-    print(user)
-    try :
-        next(gen)
-    except Exception as e:
-        pass
+        user = Account(
+            **validated_data.model_dump(exclude={"password"}),
+            password_hash="hashed_password_string",
+            profile=profile
+        )
+        session.add(user)
+        session.commit()
+        session.refresh(user)
+        print(user)
 
 def main():
     create_tables()

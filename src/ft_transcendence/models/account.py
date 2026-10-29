@@ -1,19 +1,20 @@
-from email_validator import validate_email
-from ft_transcendence.config.config import get_settings
+from sqlmodel import Relationship
+from ft_transcendence.models.profile import Profile
+from ft_transcendence.utils import time_now
 from datetime import datetime
+from datetime import date
+from datetime import date
 
 from pydantic import EmailStr
 from sqlmodel import Field, SQLModel
 from ft_transcendence.models.id import IdUuid
 
 
-from ft_transcendence.models.id import IdUuid
-
-
 class AccountBase(SQLModel):
-    username: str = Field(min_length=7, max_length=18)
-    email: EmailStr = Field(max_length=255)
-
+    username: str = Field(min_length=7, max_length=18, unique=True, index=True)
+    email: EmailStr = Field(
+        max_length=255, unique=True, index=True
+    )
 
 class AccountCreate(AccountBase):
     password: str = Field(min_length=12, max_length=128)
@@ -39,13 +40,14 @@ class AccountRoleUpdate(SQLModel):
     role_id: str
 
 
-class Account(IdUuid, SQLModel, table=True):
+class Account(IdUuid, AccountBase, table=True):
     __tablename__ = "accounts"
 
-    username: str = Field(min_length=7, max_length=18, unique=True, index=True)
-    email: EmailStr = Field(
-        max_length=255, unique=True, index=True
+    password_hash: str = Field(max_length=1255)
+    role_id: str | None = Field(default=None, foreign_key="role.id")
+    profile : Profile = Relationship()
+    created_at : datetime = Field(
+        default_factory=time_now
     )
-    password_hash: str | None = Field(default=None, max_length=255)
-    role_id: str | None = Field(default=None, foreign_key="role.id") 
+   
 
