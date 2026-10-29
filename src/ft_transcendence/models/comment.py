@@ -1,13 +1,29 @@
-from ft_transcendence.models.id import IdUuid
-from sqlalchemy import Text
 from datetime import datetime
-from ft_transcendence.utils import time_now
-from sqlmodel import SQLModel, Field
 
-class Comment(IdUuid, SQLModel, table=True):
+from sqlalchemy import Text
+from sqlmodel import Field, SQLModel
+
+from ft_transcendence.models.id import IdUuid
+from ft_transcendence.utils import time_now
+
+
+class CommentBase(SQLModel):
+    content: str = Field(sa_type=Text, max_length=255)
+
+
+class CommentCreate(CommentBase):
+    pass
+
+class CommentRead(CommentBase):
+    id: str
+    user_id: str
+    post_id: str
+    creation_date: datetime
+
+
+class Comment(IdUuid, CommentBase, table=True):
     __tablename__ = "comments"
 
     user_id: str = Field(foreign_key="accounts.id", ondelete="CASCADE")
     post_id: str = Field(foreign_key="posts.id", ondelete="CASCADE")
-    creation_date:datetime = Field(default_factory=time_now)
-    content:str = Field(sa_type=Text, max_length=255)
+    creation_date: datetime = Field(default_factory=time_now)
