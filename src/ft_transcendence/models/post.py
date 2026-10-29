@@ -1,12 +1,28 @@
-from ft_transcendence.models.id import IdUuid
-from sqlalchemy import Text
 from datetime import datetime
-from ft_transcendence.utils import time_now
-from sqlmodel import SQLModel, Field, text
 
-class Post(IdUuid, SQLModel, table=True):
+from sqlalchemy import Text
+from sqlmodel import Field, SQLModel
+
+from ft_transcendence.models.id import IdUuid
+from ft_transcendence.utils import time_now
+
+
+class PostBase(SQLModel):
+    content: str = Field(sa_type=Text, max_length=255)
+
+
+class PostCreate(PostBase):
+    pass
+
+
+class PostRead(PostBase):
+    id: str
+    user_id: str
+    created_at: datetime
+
+
+class Post(IdUuid, PostBase, table=True):
     __tablename__ = "posts"
 
     user_id: str = Field(foreign_key="accounts.id", ondelete="CASCADE")
-    creation_date:datetime = Field(default_factory=time_now)
-    content:str = Field(sa_type=Text, max_length=255)
+    created_at: datetime = Field(default_factory=time_now)
