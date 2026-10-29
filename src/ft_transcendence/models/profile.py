@@ -1,7 +1,5 @@
 from ft_transcendence.utils import time_now
-from datetime import datetime
 from ft_transcendence.config import get_settings
-from datetime import date
 
 from sqlmodel import Field, SQLModel
 
@@ -23,12 +21,13 @@ class ProfileUpdate(SQLModel):
     avatar_url: str | None = Field(default=None, max_length=255)
 
 class ProfileRead(ProfileBase):
-    pass
+    user_id : str
 
 class Profile(ProfileBase, table=True):
     __tablename__ = "profiles"
 
-    user_id: str = Field(
+    user_id: str | None = Field(
+        default=None,
         foreign_key="accounts.id",
         ondelete="CASCADE",
         primary_key=True,
