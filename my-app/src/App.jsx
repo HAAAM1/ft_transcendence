@@ -4,9 +4,15 @@ function App() {
 
   return (
     <>
-      <div className="flex justify-center dark:bg-black dark:text-white">
-        <div className="w-full 2xl:w-4/6">
+      <div className="dark:bg-black dark:text-white">
+        <div className="relative flex">
           <Navbar />
+			<div className="ml-14 xl:ml-0 lg:w-3/5">
+			<img src="../public/img.png" />
+			<img src="../public/img.png" />
+			<img src="../public/img.png" />
+			<img src="../public/img.png" />
+			</div>
         </div>
       </div>
     </>
