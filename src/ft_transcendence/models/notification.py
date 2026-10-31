@@ -4,7 +4,7 @@ from datetime import datetime
 from ft_transcendence.utils import time_now
 from sqlmodel import SQLModel, Field, text
 
-class Comment(IdUuid, SQLModel, table=True):
+class Notification(IdUuid, SQLModel, table=True):
     __tablename__ = "notifications"
 
     user_id: str = Field(foreign_key="accounts.id", ondelete="CASCADE")
