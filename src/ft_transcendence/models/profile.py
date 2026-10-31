@@ -7,10 +7,7 @@ from sqlmodel import Field, SQLModel
 class ProfileBase(SQLModel):
     firstname: str = Field(max_length=50)
     lastname: str = Field(max_length=50)
-    avatar_url: str = Field(
-        default_factory=lambda: get_settings().pr_avatar_default_url,
-        max_length=255
-    )
+    
 
 class ProfileCreate(ProfileBase):
     pass
@@ -22,6 +19,7 @@ class ProfileUpdate(SQLModel):
 
 class ProfileRead(ProfileBase):
     user_id : str
+    avatar_url: str
 
 class Profile(ProfileBase, table=True):
     __tablename__ = "profiles"
@@ -31,4 +29,8 @@ class Profile(ProfileBase, table=True):
         foreign_key="accounts.id",
         ondelete="CASCADE",
         primary_key=True,
+    )
+    avatar_url: str = Field(
+        default_factory=lambda: get_settings().pr_avatar_default_url,
+        max_length=255
     )
