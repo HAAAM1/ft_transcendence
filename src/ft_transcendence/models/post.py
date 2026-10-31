@@ -19,6 +19,7 @@ class PostRead(PostBase):
     id: str
     user_id: str
     created_at: datetime
+    like_count: int = 0
 
 
 class Post(IdUuid, PostBase, table=True):
