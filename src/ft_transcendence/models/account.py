@@ -2,8 +2,7 @@ from sqlmodel import Relationship
 from ft_transcendence.models.profile import Profile
 from ft_transcendence.utils import time_now
 from datetime import datetime
-from datetime import date
-from datetime import date
+
 
 from pydantic import EmailStr
 from sqlmodel import Field, SQLModel
@@ -21,7 +20,9 @@ class AccountCreate(AccountBase):
 
 
 class AccountRead(AccountBase):
-    pass
+    created_at: datetime
+    id: str
+
 
 
 class AccountUpdate(SQLModel):
@@ -34,10 +35,6 @@ class AccountUpdate(SQLModel):
 class PasswordChange(SQLModel):
     old_password: str
     new_password: str = Field(min_length=12, max_length=128)
-
-
-class AccountRoleUpdate(SQLModel):
-    role_id: str
 
 
 class Account(IdUuid, AccountBase, table=True):
