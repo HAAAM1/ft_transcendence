@@ -7,7 +7,7 @@ function BottomNavbar() {
 	const liStyle = "block w-full p-3 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer";
 
 	return (
-		<nav className="fixed bottom-0 w-full bg-dark-bg border-t-2 border-rule-dim sm:hidden">
+		<nav className="fixed bottom-0 w-full bg-white dark:bg-dark-bg border-t border-rule-light dark:border-rule-dim sm:hidden">
 			<ul className="flex justify-around">
 				{menuItems.map((item, index) => (
 					<li title={item.name} key={index}>
@@ -18,7 +18,7 @@ function BottomNavbar() {
 				))}
 			</ul>
 			<button title="Post" className="fixed bottom-18 right-5 fab">
-				<FontAwesomeIcon icon={faPenToSquare} size="xl" />
+				<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-white" />
 			</button>
 		</nav>
 	);
