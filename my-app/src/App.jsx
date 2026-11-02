@@ -10,7 +10,7 @@ function App() {
 				<div className="flex">
 					<SideNavbar />
 					<div className="sm:ml-20 lg:w-1/3 xl:ml-0">
-						{/* <TopHeader /> */}
+						<TopHeader />
 						<img src="img.png" />
 						<img src="img.png" />
 						<img src="img.png" />
