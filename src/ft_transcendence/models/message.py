@@ -21,6 +21,11 @@ class MessageRead(SQLModel):
     creation_date: datetime
 
 
+class PaginatedMessages(SQLModel):
+    messages: list[MessageRead]
+    cursor: str | None
+
+
 class Message(IdUuid, SQLModel, table=True):
     __tablename__ = "messages"
 

@@ -21,6 +21,11 @@ class CommentRead(CommentBase):
     creation_date: datetime
 
 
+class PaginatedComments(SQLModel):
+    comments: list[CommentRead]
+    cursor: str | None
+
+
 class Comment(IdUuid, CommentBase, table=True):
     __tablename__ = "comments"
 

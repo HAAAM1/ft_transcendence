@@ -1,6 +1,11 @@
 from fastapi import APIRouter
 
-from ft_transcendence.models.message import DirectMessageCreate, MessageCreate, MessageRead
+from ft_transcendence.models.message import (
+    DirectMessageCreate,
+    MessageCreate,
+    MessageRead,
+    PaginatedMessages,
+)
 
 
 # Direct message router — no conversation_id required.
@@ -18,40 +23,33 @@ def send_direct_message(message: DirectMessageCreate) -> MessageRead:
     pass
 
 
-router = APIRouter(
+message_router = APIRouter(
     prefix="/conversations/{conversation_id}/messages",
     tags=["messages"],
 )
 
 
-
-@router.post("", response_model=MessageRead, status_code=201)
+@message_router.post("", response_model=MessageRead, status_code=201)
 def create_message(conversation_id: str, message: MessageCreate) -> MessageRead:
     """Send a new message in a conversation."""
     pass
 
 
-@router.get("", response_model=list[MessageRead])
-def get_messages(
-    conversation_id: str, limit: int = 50, offset: int = 0
-) -> list[MessageRead]:
-    """Retrieve message history for a conversation."""
+@message_router.get("", response_model=PaginatedMessages)
+def get_messages(conversation_id: str, cursor: str | None = None) -> PaginatedMessages:
+    """Retrieve message history for a conversation after cursor."""
     pass
 
 
-@router.get("/{message_id}", response_model=MessageRead)
-def get_message(
-    conversation_id: str, message_id: str
-) -> MessageRead:
+@message_router.get("/{message_id}", response_model=MessageRead)
+def get_message(conversation_id: str, message_id: str) -> MessageRead:
     """Retrieve a single message."""
     pass
 
 
-@router.delete("/{message_id}", status_code=204)
+@message_router.delete("/{message_id}", status_code=204)
 def delete_message(conversation_id: str, message_id: str) -> None:
     """Delete a message."""
     pass
-
-
 
 

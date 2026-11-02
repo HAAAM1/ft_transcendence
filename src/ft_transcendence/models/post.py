@@ -22,6 +22,11 @@ class PostRead(PostBase):
     like_count: int = 0
 
 
+class PaginatedPosts(SQLModel):
+    posts: list[PostRead]
+    cursor: str | None
+
+
 class Post(IdUuid, PostBase, table=True):
     __tablename__ = "posts"
 

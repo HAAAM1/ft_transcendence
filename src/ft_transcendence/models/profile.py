@@ -7,19 +7,29 @@ from sqlmodel import Field, SQLModel
 class ProfileBase(SQLModel):
     firstname: str = Field(max_length=50)
     lastname: str = Field(max_length=50)
-    
+
 
 class ProfileCreate(ProfileBase):
     pass
+
 
 class ProfileUpdate(SQLModel):
     firstname: str | None = Field(default=None, max_length=50)
     lastname: str | None = Field(default=None, max_length=50)
     avatar_url: str | None = Field(default=None, max_length=255)
 
+
 class ProfileRead(ProfileBase):
-    user_id : str
+    user_id: str
     avatar_url: str
+
+
+class PaginatedProfiles(SQLModel):
+    profiles: list[ProfileRead]
+    total: int
+    offset: int
+    limit: int
+
 
 class Profile(ProfileBase, table=True):
     __tablename__ = "profiles"
@@ -32,5 +42,5 @@ class Profile(ProfileBase, table=True):
     )
     avatar_url: str = Field(
         default_factory=lambda: get_settings().pr_avatar_default_url,
-        max_length=255
+        max_length=255,
     )

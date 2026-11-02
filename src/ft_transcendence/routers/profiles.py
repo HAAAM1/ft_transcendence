@@ -1,24 +1,29 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 
-from ft_transcendence.models.profile import ProfileCreate, ProfileRead, ProfileUpdate
+from ft_transcendence.models.profile import (
+    ProfileCreate,
+    ProfileRead,
+    ProfileUpdate,
+    PaginatedProfiles,
+)
 
 
-router = APIRouter(prefix="/accounts/{account_id}/profile", tags=["profiles"])
+profile_router = APIRouter(prefix="/accounts/{account_id}/profile", tags=["profiles"])
 
 
-@router.post("", response_model=ProfileRead, status_code=201)
+@profile_router.post("", response_model=ProfileRead, status_code=201)
 def create_profile(account_id: str, profile: ProfileCreate) -> ProfileRead:
     """Create a profile for an account."""
     pass
 
 
-@router.get("", response_model=ProfileRead)
+@profile_router.get("", response_model=ProfileRead)
 def get_profile(account_id: str) -> ProfileRead:
     """Retrieve the profile for an account."""
     pass
 
 
-@router.patch("", response_model=ProfileRead)
+@profile_router.patch("", response_model=ProfileRead)
 def update_profile(account_id: str, profile: ProfileUpdate) -> ProfileRead:
     """Update the profile for an account."""
     pass
@@ -27,13 +32,13 @@ def update_profile(account_id: str, profile: ProfileUpdate) -> ProfileRead:
 search_router = APIRouter(prefix="/profiles", tags=["profiles"])
 
 
-@search_router.get("", response_model=list[ProfileRead])
+@search_router.get("", response_model=PaginatedProfiles)
 def search_profiles(
     q: str | None = None,
     firstname: str | None = None,
     lastname: str | None = None,
-    limit: int = 20,
-    offset: int = 0,
-) -> list[ProfileRead]:
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=1, le=100),
+) -> PaginatedProfiles:
     """Search profiles across all accounts."""
     pass
