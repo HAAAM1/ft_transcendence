@@ -27,6 +27,13 @@ class PaginatedPosts(SQLModel):
     cursor: str | None
 
 
+class PostSearchResult(SQLModel):
+    posts: list[PostRead]
+    total: int
+    offset: int
+    limit: int
+
+
 class Post(IdUuid, PostBase, table=True):
     __tablename__ = "posts"
 

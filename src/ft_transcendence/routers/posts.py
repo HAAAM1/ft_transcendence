@@ -1,9 +1,10 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 
 from ft_transcendence.models.post import (
     PostCreate,
     PostRead,
     PaginatedPosts,
+    PostSearchResult,
 )
 
 
@@ -31,4 +32,17 @@ def get_post(account_id: str, post_id: str) -> PostRead:
 @post_router.delete("/{post_id}", status_code=204)
 def delete_post(account_id: str, post_id: str) -> None:
     """Delete a post."""
+    pass
+
+
+post_search_router = APIRouter(prefix="/posts", tags=["posts"])
+
+
+@post_search_router.get("", response_model=PostSearchResult)
+def search_posts(
+    q: str | None = None,
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=1, le=100),
+) -> PostSearchResult:
+    """Search posts by content keyword across all accounts."""
     pass
