@@ -32,6 +32,11 @@ class AccountUpdate(SQLModel):
     email: EmailStr | None = Field(default=None, max_length=255)
 
 
+class PaginatedAccounts(SQLModel):
+    accounts: list[AccountRead]
+    cursor: str | None
+
+
 class PasswordChange(SQLModel):
     old_password: str
     new_password: str = Field(min_length=12, max_length=128)
