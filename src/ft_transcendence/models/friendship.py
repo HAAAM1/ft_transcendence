@@ -11,6 +11,18 @@ class FrienshipStatus(StrEnum):
     accepted = auto()
     rejected = auto()
     blocked = auto()
+
+
+class FriendshipCreate(SQLModel):
+    addressee_id: str
+
+
+class FriendshipRead(SQLModel):
+    requester_id: str
+    addressee_id: str
+    status: FrienshipStatus
+    creation_date: datetime
+
 class Friendship(IdUuid, SQLModel, table=True):
     __tablename__ = "friendships"
 
