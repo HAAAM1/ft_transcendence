@@ -6,7 +6,7 @@ function TopHeader() {
 			<nav>
 				<div className="flex justify-center p-3 sm:hidden">
 					<a href="#">
-						<img src={siteLogo} alt="twitter-logo" className="w-6 h-6" />
+						<img src={siteLogo} alt="twitter-logo" className="w-6" />
 					</a>
 				</div>
 				<ul className="flex text-center p-2">
