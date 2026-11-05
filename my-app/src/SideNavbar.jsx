@@ -16,8 +16,8 @@ function SideNavbar() {
 	const Style = "block p-3 rounded-full hover:bg-slate-200 focus:bg-slate-200 dark:hover:bg-slate-800 dark:focus:bg-slate-800 transition-colors";
 
 	return (
-		<div className="hidden sm:flex sm:justify-end xl:w-1/3">
-			<nav className="fixed bottom-0 left-0 w-full px-2 \
+		<div className="hidden sm:flex xl:justify-end xl:w-1/3">
+			<nav className="fixed bottom-0 w-full px-2 \
 							sm:flex sm:flex-col sm:justify-between sm:top-0 sm:w-20 xl:left-auto xl:w-65">
 				<div className="flex flex-col items-center w-full">
 					<div className="p-3 mb-3 xl:self-start">
