@@ -8,10 +8,10 @@ function App() {
 	return (
 		<>
 			<div className="min-h-screen dark:bg-dark-bg dark:text-white">
-				<div className="flex justify-center">
+				<div className="flex min-[1080px]:justify-center">
 					<SideNavbar />
-					<main className="flex w-full sm:ml-20 lg:mr-88 lg:w-2/3 xl:ml-0">
-						<div className="border-x border-rule-light dark:border-rule-dim">
+					<main className="flex w-full sm:ml-20 lg:w-2/3 xl:ml-0">
+						<div className="max-w-150 border-x border-rule-light dark:border-rule-dim">
 							<TopHeader />
 							<Post />
 							<Post />
