@@ -1,0 +1,19 @@
+import TopHeader from "./TopHeader"
+import Post from "./Post"
+import SearchBar from "./SearchBar"
+
+function Home() {
+    return (
+        <>
+            <div className="max-w-150 border-x border-rule-light dark:border-rule-dim">
+                <TopHeader />
+                <Post />
+                <Post />
+            </div>
+            <SearchBar />
+        </>
+
+    );
+}
+
+export default Home;
