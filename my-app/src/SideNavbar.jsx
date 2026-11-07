@@ -3,14 +3,15 @@ import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { faHouse, faBell, faCommentDots, faUser, faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import siteLogo from '../assets/logo.png'
 import defaultProfile from '../assets/default_profile.png'
+import { Link } from 'react-router-dom';
 
 function SideNavbar() {
 	const menuItems = [
-		{ name: "Home", icon: faHouse },
-		{ name: "Explore", icon: faMagnifyingGlass },
-		{ name: "Notification", icon: faBell },
-		{ name: "Chat", icon: faCommentDots },
-		{ name: "Profile", icon: faUser }
+		{ name: "Home", icon: faHouse, path: "/" },
+		{ name: "Explore", icon: faMagnifyingGlass, path: "/explore" },
+		{ name: "Notification", icon: faBell, path: "/notification" },
+		{ name: "Chat", icon: faCommentDots, path: "/chat" },
+		{ name: "Profile", icon: faUser, path: "/profile" }
 	];
 
 	const Style = "block p-3 rounded-full hover:bg-slate-200 focus:bg-slate-200 dark:hover:bg-slate-800 dark:focus:bg-slate-800 transition-colors";
@@ -28,10 +29,10 @@ function SideNavbar() {
 					<ul className="xl:w-full">
 						{menuItems.map((item, index) => (
 							<li title={item.name} key={index} className="mb-3">
-								<a className={Style} href='#'>
+								<Link className={Style} to={item.path} >
 									<FontAwesomeIcon icon={item.icon} size="xl" className="dark:text-white xl:mr-3" />
 									<span className="hidden xl:inline-block">{item.name}</span>
-								</a>
+								</Link>
 							</li>
 						))}
 					</ul>

@@ -2,10 +2,18 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { faHouse, faBell, faCommentDots, faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import defaultProfile from '../assets/default_profile.png'
+import { Link } from 'react-router-dom';
 
 
 function BottomNavbar() {
-	const menuItems = [faHouse, faMagnifyingGlass, faBell, faCommentDots, defaultProfile];
+	const menuItems = [
+		{ icon: faHouse, path: "/" },
+		{ icon: faMagnifyingGlass, path: "/explore" },
+		{ icon: faBell, path: "/notification" },
+		{ icon: faCommentDots, path: "/chat" },
+		{ icon: defaultProfile, path: "/profile" }
+	];
+
 	const liStyle = "block w-full p-3 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer";
 
 	return (
@@ -13,10 +21,10 @@ function BottomNavbar() {
 			<ul className="flex justify-around items-center">
 				{menuItems.map((item, index) => (
 					<li key={index}>
-						<a className={liStyle} href='#'>
-							{item !== defaultProfile ? <FontAwesomeIcon icon={item} size="xl" className="dark:text-white" />
+						<Link className={liStyle} to={item.path}>
+							{item.icon !== defaultProfile ? <FontAwesomeIcon icon={item.icon} size="xl" className="dark:text-white" />
 								: <img src={defaultProfile} className=" w-8 rounded-full" alt="default profile image" />}
-						</a>
+						</Link>
 					</li>
 				))}
 			</ul>
