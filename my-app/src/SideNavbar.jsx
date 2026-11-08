@@ -4,6 +4,7 @@ import { faHouse, faBell, faCommentDots, faUser, faPenToSquare } from "@fortawes
 import siteLogo from '../assets/logo.png'
 import defaultProfile from '../assets/default_profile.png'
 import { Link } from 'react-router-dom';
+import Logo from './Logo';
 
 function SideNavbar() {
 	const menuItems = [
@@ -22,15 +23,13 @@ function SideNavbar() {
 							sm:flex sm:flex-col sm:justify-between sm:top-0 sm:w-20 xl:left-auto xl:w-65">
 				<div className="flex flex-col items-center w-full">
 					<div className="p-3 mb-3 xl:self-start">
-						<a href="#">
-							<img src={siteLogo} alt="twitter-logo" className="w-10" />
-						</a>
+						<Logo />
 					</div>
 					<ul className="xl:w-full">
 						{menuItems.map((item, index) => (
 							<li title={item.name} key={index} className="mb-3">
 								<Link className={Style} to={item.path} >
-									<FontAwesomeIcon icon={item.icon} size="xl" className="dark:text-white xl:mr-3" />
+									<FontAwesomeIcon icon={item.icon} size="xl" className="xl:mr-3" />
 									<span className="hidden xl:inline-block">{item.name}</span>
 								</Link>
 							</li>
@@ -38,7 +37,7 @@ function SideNavbar() {
 					</ul>
 					<button className="hidden xl:block mt-3 btn w-full py-3">Tweet</button>
 					<button title="Post" className="fab xl:hidden">
-						<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-white" />
+						<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-ink-white" />
 					</button>
 				</div>
 				<button className={`${Style} flex items-center my-2 cursor-pointer`}>
