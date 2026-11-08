@@ -17,19 +17,19 @@ function BottomNavbar() {
 	const liStyle = "block w-full p-3 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer";
 
 	return (
-		<nav className="fixed bottom-0 w-full bg-white dark:bg-dark-bg border-t border-rule-light dark:border-rule-dim sm:hidden">
+		<nav className="fixed bottom-0 w-full bg-light-bg dark:bg-dark-bg border-t border-rule-light dark:border-rule-dim sm:hidden">
 			<ul className="flex justify-around items-center">
 				{menuItems.map((item, index) => (
 					<li key={index}>
 						<Link className={liStyle} to={item.path}>
-							{item.icon !== defaultProfile ? <FontAwesomeIcon icon={item.icon} size="xl" className="dark:text-white" />
+							{item.icon !== defaultProfile ? <FontAwesomeIcon icon={item.icon} size="xl" />
 								: <img src={defaultProfile} className=" w-8 rounded-full" alt="default profile image" />}
 						</Link>
 					</li>
 				))}
 			</ul>
 			<button className="fixed bottom-18 right-5 fab">
-				<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-white" />
+				<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-ink-white" />
 			</button>
 		</nav>
 	);

@@ -4,8 +4,9 @@
 
 @theme {
 	/* --- Light Theme (Default) --- */
+	--color-light-bg: #FFFFFF;
+	--color-ink-black: #000000;
 	--color-card-light: #F7F9F9;
-	--color-ink-dark: #0F1419;
 	--color-ink-gray: #536471;
 	--color-rule-light: #CFD9DE;
 
@@ -14,6 +15,7 @@
 
 	/* --- Dim Mode (Dark) --- */
 	--color-dark-bg: #15202B;
+	--color-ink-white: #FFFFFF;
 	--color-card-dim: #1E2732;
 	--color-ink-slate: #8B98A5;
 	--color-rule-dim: #384453;
