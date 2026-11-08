@@ -13,8 +13,8 @@ function Post() {
 
     return (
         <article tabIndex={0} className="flex p-2 border-y border-rule-light dark:border-rule-dim">
-            <div className="min-w-14 flex justify-center btn bg-inherit p-0">
-                <a className="rounded-full" tabIndex="-1">
+            <div className="min-w-14 flex justify-center">
+                <a className="rounded-full h-10" tabIndex="-1" href="#">
                     <img src={defaultProfile} className="size-10 rounded-full" alt="default profile image" />
                 </a>
             </div>
