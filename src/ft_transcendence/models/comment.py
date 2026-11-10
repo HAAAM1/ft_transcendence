@@ -14,11 +14,18 @@ class CommentBase(SQLModel):
 class CommentCreate(CommentBase):
     pass
 
+
+class CommentAuthorRead(SQLModel):
+    account_id: str
+    display_name: str
+    avatar_url: str
+
+
 class CommentRead(CommentBase):
     id: str
-    user_id: str
     post_id: str
     creation_date: datetime
+    author: CommentAuthorRead
 
 
 class PaginatedComments(SQLModel):
