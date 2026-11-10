@@ -5,8 +5,7 @@ from sqlmodel import Field, SQLModel
 
 
 class ProfileBase(SQLModel):
-    firstname: str = Field(max_length=50)
-    lastname: str = Field(max_length=50)
+    display_name: str = Field(min_length=1, max_length=50)
 
 
 class ProfileCreate(ProfileBase):
@@ -14,8 +13,7 @@ class ProfileCreate(ProfileBase):
 
 
 class ProfileUpdate(SQLModel):
-    firstname: str | None = Field(default=None, max_length=50)
-    lastname: str | None = Field(default=None, max_length=50)
+    display_name: str | None = Field(default=None, min_length=1, max_length=50)
 
 
 class ProfileRead(ProfileBase):

@@ -44,10 +44,8 @@ search_router = APIRouter(prefix="/profiles", tags=["profiles"])
 @search_router.get("", response_model=PaginatedProfiles)
 def search_profiles(
     q: str | None = None,
-    firstname: str | None = None,
-    lastname: str | None = None,
     offset: int = Query(default=0, ge=0),
     limit: int = Query(default=20, ge=1, le=100),
 ) -> PaginatedProfiles:
-    """Search profiles across all accounts."""
+    """Search profiles by display name across all accounts."""
     pass

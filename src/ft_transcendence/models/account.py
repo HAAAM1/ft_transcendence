@@ -10,7 +10,6 @@ from ft_transcendence.models.id import IdUuid
 
 
 class AccountBase(SQLModel):
-    username: str = Field(min_length=7, max_length=18, unique=True, index=True)
     email: EmailStr = Field(
         max_length=255, unique=True, index=True
     )
@@ -26,9 +25,6 @@ class AccountRead(AccountBase):
 
 
 class AccountUpdate(SQLModel):
-    username: str | None = Field(
-        default=None, min_length=7, max_length=18
-    )
     email: EmailStr | None = Field(default=None, max_length=255)
 
 
@@ -52,4 +48,3 @@ class Account(IdUuid, AccountBase, table=True):
         default_factory=time_now
     )
    
-
