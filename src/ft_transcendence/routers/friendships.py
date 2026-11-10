@@ -1,6 +1,10 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 
-from ft_transcendence.models.friendship import FriendshipCreate, FriendshipRead, FrienshipStatus
+from ft_transcendence.models.friendship import (
+    FriendshipCreate,
+    FriendshipRead,
+    PaginatedFriendships,
+)
 
 
 router = APIRouter(prefix="/friendships", tags=["friendships"])
@@ -15,26 +19,40 @@ def send_friend_request(friendship: FriendshipCreate) -> FriendshipRead:
     pass
 
 
-@router.get("", response_model=list[FriendshipRead])
+@router.get("", response_model=PaginatedFriendships)
 def get_friendships(
-    status: FrienshipStatus | None = None, limit: int = 50, offset: int = 0
-) -> list[FriendshipRead]:
-    """List friendships for the authenticated user.
-
-    Optionally filter by status (pending, accepted, rejected, blocked).
-    """
+    cursor: str | None = None,
+    limit: int = Query(default=50, ge=1, le=100),
+) -> PaginatedFriendships:
+    """List accepted friendships for the authenticated account."""
     pass
 
 
-@router.patch("/{addressee_id}", response_model=FriendshipRead)
-def update_friendship_status(
-    addressee_id: str, status: FrienshipStatus
-) -> FriendshipRead:
-    """Update the status of a friendship (accept, reject, block)."""
+@router.get("/requests/sent", response_model=PaginatedFriendships)
+def get_sent_friend_requests(
+    cursor: str | None = None,
+    limit: int = Query(default=50, ge=1, le=100),
+) -> PaginatedFriendships:
+    """List pending friend requests sent by the authenticated account."""
     pass
 
 
-@router.delete("/{addressee_id}", status_code=204)
-def delete_friendship(addressee_id: str) -> None:
-    """Remove a friendship or withdraw a pending request."""
+@router.get("/requests/received", response_model=PaginatedFriendships)
+def get_received_friend_requests(
+    cursor: str | None = None,
+    limit: int = Query(default=50, ge=1, le=100),
+) -> PaginatedFriendships:
+    """List pending friend requests sent to the authenticated account."""
+    pass
+
+
+@router.post("/{friendship_id}/accept", response_model=FriendshipRead)
+def accept_friend_request(friendship_id: str) -> FriendshipRead:
+    """Accept a pending friend request sent to the authenticated account."""
+    pass
+
+
+@router.delete("/{friendship_id}", status_code=204)
+def delete_friendship(friendship_id: str) -> None:
+    """Reject, withdraw, or remove a friendship."""
     pass

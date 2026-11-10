@@ -1,16 +1,16 @@
-from ft_transcendence.models.id import IdUuid
-from sqlalchemy import CheckConstraint
-from enum import StrEnum, auto
-from sqlalchemy import Text
 from datetime import datetime
-from ft_transcendence.utils import time_now
-from sqlmodel import SQLModel, Field, text
+from enum import StrEnum, auto
 
-class FrienshipStatus(StrEnum):
+from sqlalchemy import CheckConstraint, Index, func
+from sqlmodel import Field, SQLModel
+
+from ft_transcendence.models.id import IdUuid
+from ft_transcendence.utils import time_now
+
+
+class FriendshipStatus(StrEnum):
     pending = auto()
     accepted = auto()
-    rejected = auto()
-    blocked = auto()
 
 
 class FriendshipCreate(SQLModel):
@@ -18,21 +18,44 @@ class FriendshipCreate(SQLModel):
 
 
 class FriendshipRead(SQLModel):
+    id: str
     requester_id: str
     addressee_id: str
-    status: FrienshipStatus
-    creation_date: datetime
+    status: FriendshipStatus
+    created_at: datetime
+
+
+class PaginatedFriendships(SQLModel):
+    friendships: list[FriendshipRead]
+    next_cursor: str | None
+
 
 class Friendship(IdUuid, SQLModel, table=True):
     __tablename__ = "friendships"
 
     __table_args__ = (
         CheckConstraint(
-            "requester_id != addressee_id", 
-            name="check_teams_are_different"
+            "requester_id != addressee_id",
+            name="ck_friendships_different_accounts",
         ),
     )
-    requester_id: str = Field(foreign_key="accounts.id", ondelete="CASCADE", primary_key=True)
-    addressee_id: str = Field(foreign_key="accounts.id", ondelete="CASCADE", primary_key=True)
-    status: FrienshipStatus | None = Field(default=FrienshipStatus.pending)
-    creation_date:datetime = Field(default_factory=time_now)
+    requester_id: str = Field(
+        foreign_key="accounts.id",
+        ondelete="CASCADE",
+        index=True,
+    )
+    addressee_id: str = Field(
+        foreign_key="accounts.id",
+        ondelete="CASCADE",
+        index=True,
+    )
+    status: FriendshipStatus = Field(default=FriendshipStatus.pending)
+    created_at: datetime = Field(default_factory=time_now)
+
+
+Index(
+    "uq_friendships_account_pair",
+    func.least(Friendship.requester_id, Friendship.addressee_id),
+    func.greatest(Friendship.requester_id, Friendship.addressee_id),
+    unique=True,
+)
