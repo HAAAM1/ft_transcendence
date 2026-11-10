@@ -1,36 +1,45 @@
-from ft_transcendence.models.id import IdUuid
-from sqlalchemy import Text
 from datetime import datetime
-from ft_transcendence.utils import time_now
+
+from pydantic import field_validator
+from sqlalchemy import Text
 from sqlmodel import SQLModel, Field
 
-class MessageCreate(SQLModel):
-    content: str = Field(sa_type=Text, max_length=255)
+
+from ft_transcendence.models.id import IdUuid
+from ft_transcendence.utils import time_now
 
 
-class DirectMessageCreate(SQLModel):
+class MessageBase(SQLModel):
+    content: str = Field(sa_type=Text, min_length=1, max_length=255)
+
+    @field_validator("content")
+    @classmethod
+    def content_must_not_be_blank(cls, content: str) -> str:
+        content = content.strip()
+        if not content:
+            raise ValueError("content must not be blank")
+        return content
+
+
+class MessageCreate(MessageBase):
     recipient_id: str
-    content: str = Field(sa_type=Text, max_length=255)
 
 
-class MessageRead(SQLModel):
+class MessageRead(MessageBase):
     id: str
     conversation_id: str
     sender_id: str
-    content: str
-    creation_date: datetime
+    created_at: datetime
 
 
 class PaginatedMessages(SQLModel):
     messages: list[MessageRead]
-    cursor: str | None
+    next_cursor: str | None
 
 
-class Message(IdUuid, SQLModel, table=True):
+class Message(IdUuid, MessageBase, table=True):
     __tablename__ = "messages"
 
     conversation_id: str = Field(foreign_key="conversations.id", ondelete="CASCADE")
     sender_id: str = Field(foreign_key="accounts.id")
-    creation_date: datetime = Field(default_factory=time_now)
-    content: str = Field(sa_type=Text, max_length=255)
-
+    created_at: datetime = Field(default_factory=time_now)
