@@ -16,11 +16,10 @@ class ProfileCreate(ProfileBase):
 class ProfileUpdate(SQLModel):
     firstname: str | None = Field(default=None, max_length=50)
     lastname: str | None = Field(default=None, max_length=50)
-    avatar_url: str | None = Field(default=None, max_length=255)
 
 
 class ProfileRead(ProfileBase):
-    user_id: str
+    account_id: str
     avatar_url: str
 
 
@@ -34,7 +33,7 @@ class PaginatedProfiles(SQLModel):
 class Profile(ProfileBase, table=True):
     __tablename__ = "profiles"
 
-    user_id: str | None = Field(
+    account_id: str | None = Field(
         default=None,
         foreign_key="accounts.id",
         ondelete="CASCADE",

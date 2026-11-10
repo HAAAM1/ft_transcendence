@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, File, Query, UploadFile
 
 from ft_transcendence.models.profile import (
     ProfileCreate,
@@ -26,6 +26,15 @@ def get_profile(account_id: str) -> ProfileRead:
 @profile_router.patch("", response_model=ProfileRead)
 def update_profile(account_id: str, profile: ProfileUpdate) -> ProfileRead:
     """Update the profile for an account."""
+    pass
+
+
+@profile_router.put("/avatar", response_model=ProfileRead)
+def update_avatar(
+    account_id: str,
+    avatar: UploadFile = File(description="Profile image upload"),
+) -> ProfileRead:
+    """Replace the profile avatar for an account."""
     pass
 
 
