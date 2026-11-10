@@ -4,7 +4,7 @@ import TopHeader from "./TopHeader";
 function Explore() {
     return (
         <>
-            <div className="w-full sm:max-w-150 border-x border-rule-light dark:border-rule-dim ">
+            <div className="w-full sm:max-w-150 border-x border-rule-light dark:border-rule-dim">
                 <TopHeader />
                 <Post />
                 <Post />

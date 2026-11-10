@@ -3,6 +3,7 @@ import SideNavbar from "./SideNavbar"
 import Home from "./Home"
 import { Routes, Route } from 'react-router-dom';
 import Explore from "./Explore";
+import Notification from "./Notification";
 
 function App() {
 	return (
@@ -13,6 +14,7 @@ function App() {
 					<Routes>
 						<Route path="/" element={<Home />} />
 						<Route path="/explore" element={<Explore />} />
+						<Route path="/notifications" element={<Notification />} />
 					</Routes>
 				</main>
 				<BottomNavbar />
