@@ -9,16 +9,16 @@ function SideNavbar() {
 	const menuItems = [
 		{ name: "Home", icon: faHouse, path: "/" },
 		{ name: "Explore", icon: faMagnifyingGlass, path: "/explore" },
-		{ name: "Notification", icon: faBell, path: "/notification" },
+		{ name: "Notifications", icon: faBell, path: "/notifications" },
 		{ name: "Chat", icon: faCommentDots, path: "/chat" },
 		{ name: "Profile", icon: faUser, path: "/profile" }
 	];
 
-	const Style = "block p-3 rounded-full hover:bg-slate-200 focus:bg-slate-200 dark:hover:bg-slate-800 dark:focus:bg-slate-800 transition-colors";
+	const Style = "flex p-3 rounded-full hover:bg-slate-200 focus:bg-slate-200 dark:hover:bg-slate-800 dark:focus:bg-slate-800 transition-colors";
 
 	return (
 		<div className="sticky top-0 self-start min-h-screen hidden sm:flex">
-			<nav className="px-2 flex flex-col justify-between w-20 xl:w-65">
+			<nav className="px-2 flex flex-col justify-between w-20 xl:w-65 transition-[width]">
 				<div className="flex flex-col items-center w-full">
 					<div className="p-3 mb-3 xl:self-start">
 						<Logo />
@@ -28,7 +28,7 @@ function SideNavbar() {
 							<li title={item.name} key={index} className="mb-3">
 								<Link className={Style} to={item.path} >
 									<FontAwesomeIcon icon={item.icon} size="xl" className="xl:mr-3" />
-									<span className="hidden xl:inline-block">{item.name}</span>
+									<span className="hidden xl:inline">{item.name}</span>
 								</Link>
 							</li>
 						))}
@@ -38,7 +38,7 @@ function SideNavbar() {
 						<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-ink-white" />
 					</button>
 				</div>
-				<button className={`${Style} flex items-center my-2 cursor-pointer`}>
+				<button className={`${Style} justify-center items-center my-2 cursor-pointer`}>
 					<img src={defaultProfile} className="size-10 rounded-full xl:mr-3" alt="default profile image" />
 					<div className="hidden text-left xl:block w-full overflow-hidden">
 						<p className="font-bold truncate">Name</p>

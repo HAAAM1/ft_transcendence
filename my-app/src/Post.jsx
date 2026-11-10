@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import defaultProfile from '../assets/default_profile.png'
-import { faBookmark, faComment, faEye, faHeart, faPaperPlane, faShareFromSquare } from '@fortawesome/free-regular-svg-icons';
+import { faBookmark, faComment, faEye, faHeart, faPaperPlane } from '@fortawesome/free-regular-svg-icons';
 
 function Post() {
     const items = [
