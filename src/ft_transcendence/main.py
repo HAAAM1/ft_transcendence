@@ -14,6 +14,7 @@ from ft_transcendence.routers.messages import direct_router, message_router
 from ft_transcendence.routers.post_likes import post_like_router
 from ft_transcendence.routers.posts import account_post_router, post_router
 from ft_transcendence.routers.profiles import profile_router, search_router
+from ft_transcendence.routers.sessions import session_router
 
 
 app = FastAPI()
@@ -28,6 +29,7 @@ app.include_router(friendship_router)
 app.include_router(conversation_router)
 app.include_router(direct_router)
 app.include_router(message_router)
+app.include_router(session_router)
 
 
 def create_account():
