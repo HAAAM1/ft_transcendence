@@ -57,6 +57,20 @@ def get_friends_posts(
     pass
 
 
+@post_router.get("/liked", response_model=PaginatedPosts)
+def get_liked_posts(
+    cursor: str | None = None,
+    limit: int = Query(default=20, ge=1, le=100),
+) -> PaginatedPosts:
+    """List posts liked by the authenticated account.
+
+    Each returned post has ``liked_by_me`` set to true. Results are ordered by
+    the post creation date, newest first, and paginated using the returned
+    cursor. Posts the account has unliked are excluded.
+    """
+    pass
+
+
 @post_router.get("/{post_id}", response_model=PostRead)
 def get_post(post_id: str) -> PostRead:
     """Retrieve a single post by ID."""
