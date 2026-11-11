@@ -15,10 +15,10 @@ function Post() {
         <article tabIndex={0} className="flex p-2 border-y border-rule-light dark:border-rule-dim">
             <div className="min-w-14 flex justify-center">
                 <a className="rounded-full h-10" tabIndex="-1" href="#">
-                    <img src={defaultProfile} className="size-10 rounded-full" alt="default profile image" />
+                    <img src={defaultProfile} className="size-10 rounded-full" alt="profile image" />
                 </a>
             </div>
-            <div className="p-2">
+            <div className="w-full p-2">
                 <p>
                     <a href="#">Name</a>
                     <a href="#" tabIndex="-1">@username</a> . <a href="#">1h</a>

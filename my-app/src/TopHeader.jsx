@@ -5,22 +5,23 @@ import Logo from './Logo';
 function TopHeader() {
 	const liStyle = "block py-4 hover:bg-slate-200 focus:bg-slate-200 dark:hover:bg-slate-800 dark:focus:bg-slate-800 transition-colors";
 	const { pathname } = useLocation();
-	const divStyle = pathname === "/" ? "sm:hidden" : "";
+	const isHome =  pathname === "/";
+	const divStyle = isHome ? "sm:hidden justify-center" : "";
 
 	return (
 		<header className="bg-light-bg dark:bg-dark-bg sticky top-0 border-b border-rule-light dark:border-rule-dim">
 			<nav>
-				<div className={`flex justify-center p-3 ${divStyle}`}>
+				<div className={`flex p-4 ${divStyle}`}>
 					{pathname === "/explore" ?
 						<SearchBar />
 						:
-						pathname === "/" ?
+						isHome ?
 							<Logo />
 							:
-							<span>{pathname[1].toUpperCase() + pathname.slice(2)}</span>
+							<span className="font-bold text-xl">{pathname[1].toUpperCase() + pathname.slice(2)}</span>
 					}
 				</div>
-				<ul className={`flex text-center ${pathname === "/" ? "" : "hidden"}`}>
+				<ul className={`flex text-center ${isHome ? "" : "hidden"}`}>
 					<li className="w-1/2"><a href="#" className={liStyle}>For you</a></li>
 					<li className="w-1/2"><a href="#" className={liStyle}>Following</a></li>
 				</ul>

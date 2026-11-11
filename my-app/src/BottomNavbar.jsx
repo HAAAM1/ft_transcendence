@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
-import { faHouse, faBell, faCommentDots, faPenToSquare } from "@fortawesome/free-regular-svg-icons";
+import { faHouse, faBell, faComment, faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import defaultProfile from '../assets/default_profile.png'
 import { Link } from 'react-router-dom';
 
@@ -10,7 +10,7 @@ function BottomNavbar() {
 		{ icon: faHouse, path: "/" },
 		{ icon: faMagnifyingGlass, path: "/explore" },
 		{ icon: faBell, path: "/notification" },
-		{ icon: faCommentDots, path: "/chat" },
+		{ icon: faComment, path: "/chat" },
 		{ icon: defaultProfile, path: "/profile" }
 	];
 

@@ -10,7 +10,7 @@ function App() {
 		<>
 			<div className="flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white">
 				<SideNavbar />
-				<main className="flex w-full sm:w-fit">
+				<main className="flex w-full min-w-0 sm:w-fit">
 					<Routes>
 						<Route path="/" element={<Home />} />
 						<Route path="/explore" element={<Explore />} />
