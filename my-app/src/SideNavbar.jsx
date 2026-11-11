@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
-import { faHouse, faBell, faCommentDots, faUser, faPenToSquare } from "@fortawesome/free-regular-svg-icons";
+import { faHouse, faBell, faComment, faUser, faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import defaultProfile from '../assets/default_profile.png'
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
@@ -10,7 +10,7 @@ function SideNavbar() {
 		{ name: "Home", icon: faHouse, path: "/" },
 		{ name: "Explore", icon: faMagnifyingGlass, path: "/explore" },
 		{ name: "Notifications", icon: faBell, path: "/notifications" },
-		{ name: "Chat", icon: faCommentDots, path: "/chat" },
+		{ name: "Chat", icon: faComment, path: "/chat" },
 		{ name: "Profile", icon: faUser, path: "/profile" }
 	];
 
@@ -27,7 +27,7 @@ function SideNavbar() {
 						{menuItems.map((item, index) => (
 							<li title={item.name} key={index} className="mb-3">
 								<Link className={Style} to={item.path} >
-									<FontAwesomeIcon icon={item.icon} size="xl" className="xl:mr-3" />
+									<FontAwesomeIcon icon={item.icon} size="xl" className="xl:me-3" />
 									<span className="hidden xl:inline">{item.name}</span>
 								</Link>
 							</li>
@@ -39,10 +39,10 @@ function SideNavbar() {
 					</button>
 				</div>
 				<button className={`${Style} justify-center items-center my-2 cursor-pointer`}>
-					<img src={defaultProfile} className="size-10 rounded-full xl:mr-3" alt="default profile image" />
-					<div className="hidden text-left xl:block w-full overflow-hidden">
+					<img src={defaultProfile} className="size-10 rounded-full xl:me-3" alt="default profile image" />
+					<div className="hidden text-start xl:block w-full overflow-hidden">
 						<p className="font-bold truncate">Name</p>
-						<p className="text-ink-gray dark:text-ink-slate truncate">@username</p>
+						<p className="text-ink-gray dark:text-ink-slate truncate"><bdi>@username</bdi></p>
 					</div>
 				</button>
 			</nav>
