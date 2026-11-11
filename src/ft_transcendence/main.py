@@ -1,11 +1,14 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
-from ft_transcendence.models.account import AccountCreate
+
+from ft_transcendence.database import (
+    bootstrap_authorization,
+    create_tables,
+    get_session,
+)
+from ft_transcendence.models.account import Account, AccountCreate
 from ft_transcendence.models.profile import Profile
-from ft_transcendence.database import create_tables
-from ft_transcendence.models.account import Account
-from ft_transcendence.database import get_session
-from sqlmodel import Session
-from collections.abc import Generator
 from ft_transcendence.routers.accounts import account_router
 from ft_transcendence.routers.comments import comment_router
 from ft_transcendence.routers.conversations import conversation_router
@@ -17,7 +20,15 @@ from ft_transcendence.routers.profiles import profile_router, search_router
 from ft_transcendence.routers.sessions import session_router
 
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    create_tables()
+    with get_session() as session:
+        bootstrap_authorization(session)
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 app.include_router(account_router)
 app.include_router(profile_router)
 app.include_router(search_router)
