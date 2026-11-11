@@ -43,6 +43,20 @@ def search_posts(
     pass
 
 
+@post_router.get("/friends", response_model=PaginatedPosts)
+def get_friends_posts(
+    cursor: str | None = None,
+    limit: int = Query(default=20, ge=1, le=100),
+) -> PaginatedPosts:
+    """List posts created by accepted friends of the authenticated account.
+
+    Friendships are considered in either direction. Pending requests and posts
+    from unrelated accounts are excluded. Results are ordered newest first and
+    paginated using the returned cursor.
+    """
+    pass
+
+
 @post_router.get("/{post_id}", response_model=PostRead)
 def get_post(post_id: str) -> PostRead:
     """Retrieve a single post by ID."""
