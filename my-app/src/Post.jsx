@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import defaultProfile from '../assets/default_profile.png'
 import { faBookmark, faComment, faEye, faHeart, faPaperPlane } from '@fortawesome/free-regular-svg-icons';
+import Avatar from './Avatar';
 
 function Post() {
     const items = [
@@ -13,10 +13,8 @@ function Post() {
 
     return (
         <article tabIndex={0} className="flex p-2 border-y border-rule-light dark:border-rule-dim">
-            <div className="min-w-14 flex justify-center">
-                <a className="rounded-full h-10" tabIndex="-1" href="#">
-                    <img src={defaultProfile} className="size-10 rounded-full" alt="profile image" />
-                </a>
+            <div className="min-w-14 flex justify-center items-start">
+               <Avatar />
             </div>
             <div className="w-full p-2">
                 <p>

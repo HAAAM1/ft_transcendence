@@ -4,6 +4,7 @@ import Home from "./Home"
 import { Routes, Route } from 'react-router-dom';
 import Explore from "./Explore";
 import Notification from "./Notification";
+import Profile from "./Profile";
 
 function App() {
 	return (
@@ -15,6 +16,7 @@ function App() {
 						<Route path="/" element={<Home />} />
 						<Route path="/explore" element={<Explore />} />
 						<Route path="/notifications" element={<Notification />} />
+						<Route path="/profile" element={<Profile />} />
 					</Routes>
 				</main>
 				<BottomNavbar />
