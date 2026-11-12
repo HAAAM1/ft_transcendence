@@ -2,10 +2,10 @@ import { useLocation } from 'react-router-dom';
 import SearchBar from './SearchBar';
 import Logo from './Logo';
 
-function TopHeader() {
+function TopHeader({ user }) {
 	const liStyle = "block py-4 hover:bg-slate-200 focus:bg-slate-200 dark:hover:bg-slate-800 dark:focus:bg-slate-800 transition-colors";
 	const { pathname } = useLocation();
-	const isHome =  pathname === "/";
+	const isHome = pathname === "/";
 	const divStyle = isHome ? "sm:hidden justify-center" : "";
 
 	return (
@@ -18,7 +18,13 @@ function TopHeader() {
 						isHome ?
 							<Logo />
 							:
-							<span className="font-bold text-xl">{pathname[1].toUpperCase() + pathname.slice(2)}</span>
+							pathname === "/notifications" || pathname === "/chat" ?
+								<span className="font-bold text-xl">{pathname[1].toUpperCase() + pathname.slice(2)}</span>
+								:
+								<div>
+									<p className="font-bold text-xl">{user.name}</p>
+									<p className="text-sm text-ink-gray dark:text-ink-slate">{user.posts} posts</p>
+								</div>
 					}
 				</div>
 				<ul className={`flex text-center ${isHome ? "" : "hidden"}`}>
