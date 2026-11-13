@@ -22,11 +22,11 @@
 }
 
 @layer components {
-	.card {
+	/* .card {
 		background-color: var(--color-card-light);
 		border-radius: var(--radius-lg);
 		padding: --spacing(6);
-	}
+	} */
 
 	.btn {
 		background-color: var(--color-primary);
@@ -39,6 +39,23 @@
 		transition: background-color 0.2s ease, filter 0.2s ease;
 	}
 
+	.btn-outline {
+		outline: 2px solid var(--color-primary);
+		padding-inline: calc(var(--spacing) * 4);
+		padding-block: calc(var(--spacing) * 2);
+		border-radius: var(--radius-4xl);
+		color: var(--color-primary);
+		font-weight: var(--font-weight-bold);
+		cursor: pointer;
+		transition: background-color 0.2s ease-in-out;
+	}
+
+	.btn-outline:hover, .btn-outline:focus {
+		outline: none;
+		color: var(--color-white);
+		background-color: var(--color-primary);
+	}
+
 	/* Floating Action Button */
 	.fab {
 		background-color: var(--color-primary);
@@ -49,8 +66,9 @@
 		transition: background-color 0.2s ease, filter 0.2s ease;
 	}
 
-	.btn:hover,
-	.fab:hover {
+	.btn:hover,.btn:focus,
+	.fab:hover, .fab:focus {
 		filter: brightness(90%);
 	}
+
 }
