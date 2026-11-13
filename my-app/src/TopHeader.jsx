@@ -9,7 +9,7 @@ function TopHeader({ user }) {
 	const divStyle = isHome ? "sm:hidden justify-center" : "";
 
 	return (
-		<header className="bg-light-bg dark:bg-dark-bg sticky top-0 border-b border-rule-light dark:border-rule-dim">
+		<header className="bg-light-bg dark:bg-dark-bg sticky top-0 border-b border-rule-light dark:border-rule-dim z-10">
 			<nav>
 				<div className={`flex p-4 ${divStyle}`}>
 					{pathname === "/explore" ?
