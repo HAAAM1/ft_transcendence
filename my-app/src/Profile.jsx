@@ -11,7 +11,7 @@ function Profile({ user }) {
         <>
             <div tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim">
                 <TopHeader user={{ name: "Name", posts: 0 }} />
-                <div className="h-1/6 sm:h-1/5">
+                <div className="h-32 sm:h-48">
                     <div className={`${divStyle} h-full`}></div>
                 </div>
                 <div className="flex justify-between">
@@ -39,9 +39,10 @@ function Profile({ user }) {
                         <a className="ms-5 font-bold" href="#">0 <span className="font-normal text-ink-gray dark:text-ink-slate">Followers</span></a>
                     </div>
                 </div>
-                {/* <div className="">
+                <div>
                     <Post />
-                </div> */}
+                    <Post />
+                </div>
             </div>
             <div className="lg:min-w-88 hidden min-[940px]:block"></div>
         </>
