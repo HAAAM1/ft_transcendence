@@ -23,7 +23,7 @@ function BottomNavbar() {
 					<li key={index}>
 						<Link className={liStyle} to={item.path}>
 							{item.icon !== defaultProfile ? <FontAwesomeIcon icon={item.icon} size="xl" />
-								: <img src={defaultProfile} className=" w-8 rounded-full" alt="default profile image" />}
+								: <img src={defaultProfile} className=" w-8 rounded-full" alt="profile image" />}
 						</Link>
 					</li>
 				))}
