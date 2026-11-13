@@ -9,7 +9,7 @@ function BottomNavbar() {
 	const menuItems = [
 		{ icon: faHouse, path: "/" },
 		{ icon: faMagnifyingGlass, path: "/explore" },
-		{ icon: faBell, path: "/notification" },
+		{ icon: faBell, path: "/notifications" },
 		{ icon: faComment, path: "/chat" },
 		{ icon: defaultProfile, path: "/profile" }
 	];
