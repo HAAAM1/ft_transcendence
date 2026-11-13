@@ -12,11 +12,11 @@ function Post() {
     ];
 
     return (
-        <article tabIndex={0} className="flex p-2 border-y border-rule-light dark:border-rule-dim">
-            <div className="min-w-14 flex justify-center items-start">
+        <article tabIndex={0} className="flex p-3 pb-0 border-y border-rule-light dark:border-rule-dim">
+            <div className="min-w-12 flex items-start">
                <Avatar />
             </div>
-            <div className="w-full p-2">
+            <div className="w-full">
                 <p>
                     <a href="#">Name</a>
                     <a href="#" tabIndex="-1">@username</a> . <a href="#">1h</a>
@@ -27,8 +27,8 @@ function Post() {
                     quia molestias sint sed! Vero, culpa optio molestias reiciendis
                     alias deleniti labore vitae accusamus excepturi.
                 </p>
-                <img src="img.png" className="my-2 rounded-2xl" />
-                <div className="flex justify-between items-center py-2">
+                <img src="img.png" className="mt-2 rounded-2xl" />
+                <div className="flex justify-between items-center py-1">
                     {items.map((item, index) => (
                         <div key={index} title={item.name} className="p-2 rounded-full cursor-pointer hover:bg-slate-200 focus:bg-slate-200 \
                             dark:hover:bg-slate-800 dark:focus:bg-slate-800 transition-colors">
