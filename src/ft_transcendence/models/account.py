@@ -1,5 +1,5 @@
 from sqlmodel import Relationship
-from ft_transcendence.models.profile import Profile
+from ft_transcendence.models.profile import Profile, ProfileCreate
 from ft_transcendence.utils import time_now
 from datetime import datetime
 
@@ -14,7 +14,7 @@ class AccountBase(SQLModel):
         max_length=255, unique=True, index=True
     )
 
-class AccountCreate(AccountBase):
+class AccountCreate(AccountBase, ProfileCreate):
     password: str = Field(min_length=12, max_length=128)
 
 

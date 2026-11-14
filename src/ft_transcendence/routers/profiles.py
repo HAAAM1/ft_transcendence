@@ -11,12 +11,6 @@ from ft_transcendence.models.profile import (
 profile_router = APIRouter(prefix="/accounts/{account_id}/profile", tags=["profiles"])
 
 
-@profile_router.post("", response_model=ProfileRead, status_code=201)
-def create_profile(account_id: str, profile: ProfileCreate) -> ProfileRead:
-    """Create a profile for an account."""
-    pass
-
-
 @profile_router.get("", response_model=ProfileRead)
 def get_profile(account_id: str) -> ProfileRead:
     """Retrieve the profile for an account."""
