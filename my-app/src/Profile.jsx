@@ -15,7 +15,7 @@ function Profile({ user }) {
                     <div className={`${divStyle} h-full`}></div>
                 </div>
                 <div className="flex justify-between">
-                    <div className="w-1/4 translate-x-5 -translate-y-1/2 rounded-full border-4 border-ink-white dark:border-dark-bg">
+                    <div className="w-1/4 ms-5 -translate-y-1/2 rounded-full border-4 border-ink-white dark:border-dark-bg">
                         <Avatar size={30} />
                     </div>
                     <button className="btn-outline h-fit me-5 mt-3">Edit profile</button>
