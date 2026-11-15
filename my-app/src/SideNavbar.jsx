@@ -19,7 +19,6 @@ function SideNavbar() {
 		{ name: "Profile", icon: faUser, path: "/profile" }
 	];
 
-	const Style = "flex p-3 rounded-full hover:bg-slate-200 focus:bg-slate-200 dark:hover:bg-slate-800 dark:focus:bg-slate-800 transition-colors";
 
 	return (
 		<div className="sticky top-0 self-start min-h-screen hidden sm:flex">
@@ -31,7 +30,7 @@ function SideNavbar() {
 					<ul className={`${!isChat ? "xl:w-full" : ""}`}>
 						{menuItems.map((item, index) => (
 							<li title={item.name} key={index} className="mb-3">
-								<Link className={Style} to={item.path} >
+								<Link className="flex p-3 banner" to={item.path} >
 									<FontAwesomeIcon icon={item.icon} size="xl" className={`${!isChat ? "xl:me-3" : ""}`} />
 									<span className={`hidden ${!isChat ? "xl:inline" : ""} `}>{item.name}</span>
 								</Link>
@@ -43,7 +42,7 @@ function SideNavbar() {
 						<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-ink-white" />
 					</button>
 				</div>
-				<button className={`${Style} justify-center items-center my-2 cursor-pointer`}>
+				<button className="flex p-3 banner justify-center items-center my-2 cursor-pointer">
 					<img src={defaultProfile} className={`size-10 rounded-full ${!isChat ? "xl:me-3" : ""}`} alt="default profile image" />
 					<div className={`hidden text-start ${!isChat ? "xl:block" : ""} w-full overflow-hidden`}>
 						<p className="font-bold truncate">Name</p>

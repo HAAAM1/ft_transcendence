@@ -50,7 +50,8 @@
 		transition: background-color 0.2s ease-in-out;
 	}
 
-	.btn-outline:hover, .btn-outline:focus {
+	.btn-outline:hover,
+	.btn-outline:focus {
 		outline: none;
 		color: var(--color-white);
 		background-color: var(--color-primary);
@@ -66,9 +67,32 @@
 		transition: background-color 0.2s ease, filter 0.2s ease;
 	}
 
-	.btn:hover,.btn:focus,
-	.fab:hover, .fab:focus {
+	.btn:hover,
+	.btn:focus,
+	.fab:hover,
+	.fab:focus {
+		outline: 2px solid transparent;
+		outline-offset: 2px;
 		filter: brightness(90%);
 	}
 
+	.banner {
+		border-radius: calc(infinity * 1px);
+		transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
+	.banner:hover,
+	.banner:focus {
+		background-color: var(--color-slate-200);
+		outline: 2px solid transparent;
+		outline-offset: 2px;
+	}
+
+	@media (prefers-color-scheme: dark) {
+
+		.banner:hover,
+		.banner:focus {
+			background-color: var(--color-slate-800);
+		}
+	}
 }
