@@ -20,12 +20,12 @@ function Post() {
             <div className="w-full min-w-0">
                 <div className="flex justify-between">
                     <div className="flex self-center min-w-0">
-                        <a href="#" className="inline-block truncate max-w-fit">NameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameName</a>
+                        <a href="#" className="inline-block truncate max-w-4/5">Name</a>
                         <a href="#" className="text-ink-gray dark:text-ink-slate"> . 1h</a>
                     </div> 
                     <FontAwesomeIcon icon={faEllipsis} className="text-ink-gray dark:text-ink-slate p-2 cursor-pointer"/>
                 </div>
-                <p className="">
+                <p>
                     Lorem ipsum dolor sit amet consectetur adipisicing elit.
                     Facere reiciendis unde maxime, eligendi accusantium odit
                     quia molestias sint sed! Vero, culpa optio molestias reiciendis
