@@ -18,13 +18,19 @@ function TopHeader({ user }) {
 						isHome ?
 							<Logo />
 							:
-							pathname === "/notifications" || pathname === "/chat" ?
-								<span className="font-bold text-xl">{pathname[1].toUpperCase() + pathname.slice(2)}</span>
-								:
-								<div>
-									<p className="font-bold text-xl">{user.name}</p>
-									<p className="text-sm text-ink-gray dark:text-ink-slate">{user.posts} posts</p>
+							pathname === "/chat" ?
+								<div className="w-full">
+									<span className="font-bold text-xl">{pathname[1].toUpperCase() + pathname.slice(2)}</span>
+									<SearchBar />
 								</div>
+								:
+								pathname === "/notifications" ?
+									<span className="font-bold text-xl">{pathname[1].toUpperCase() + pathname.slice(2)}</span>
+									:
+									<div className="overflow-hidden">
+										<p className="font-bold text-xl truncate">{user.name}</p>
+										<p className="text-sm text-ink-gray dark:text-ink-slate">{user.posts} posts</p>
+									</div>
 					}
 				</div>
 				<ul className={`flex text-center ${isHome ? "" : "hidden"}`}>

@@ -5,8 +5,14 @@ import { Routes, Route } from 'react-router-dom';
 import Explore from "./Explore";
 import Notification from "./Notification";
 import Profile from "./Profile";
+import Chat from "./Chat";
+import SearchBar from "./SearchBar";
+import { useLocation } from 'react-router-dom';
+
 
 function App() {
+	const { pathname } = useLocation();
+
 	return (
 		<>
 			<div className="flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white">
@@ -16,8 +22,10 @@ function App() {
 						<Route path="/" element={<Home />} />
 						<Route path="/explore" element={<Explore />} />
 						<Route path="/notifications" element={<Notification />} />
+						<Route path="/chat" element={<Chat />} />
 						<Route path="/profile" element={<Profile />} />
 					</Routes>
+					{pathname !== "/explore" && pathname !== "/chat" && <SearchBar />}
 				</main>
 				<BottomNavbar />
 			</div>
