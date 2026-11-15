@@ -22,7 +22,7 @@ function Post() {
                     <div className="flex self-center min-w-0">
                         <a href="#" className="inline-block truncate max-w-4/5">Name</a>
                         <a href="#" className="text-ink-gray dark:text-ink-slate"> . 1h</a>
-                    </div> 
+                    </div>
                     <FontAwesomeIcon icon={faEllipsis} className="text-ink-gray dark:text-ink-slate p-2 cursor-pointer"/>
                 </div>
                 <p>
