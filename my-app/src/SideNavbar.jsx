@@ -44,10 +44,9 @@ function SideNavbar() {
 					</button>
 				</div>
 				<button className={`${Style} justify-center items-center my-2 cursor-pointer`}>
-					<img src={defaultProfile} className={`size-10 rounded-full ${!isChat ? "xl:me-3" : ""} `} alt="default profile image" />
-					<div className={`hidden text-start ${!isChat ? "xl:block" : ""} w-full overflow-hidden `}>
+					<img src={defaultProfile} className={`size-10 rounded-full ${!isChat ? "xl:me-3" : ""}`} alt="default profile image" />
+					<div className={`hidden text-start ${!isChat ? "xl:block" : ""} w-full overflow-hidden`}>
 						<p className="font-bold truncate">Name</p>
-						<p className="text-ink-gray dark:text-ink-slate truncate"><bdi>@username</bdi></p>
 					</div>
 				</button>
 			</nav>

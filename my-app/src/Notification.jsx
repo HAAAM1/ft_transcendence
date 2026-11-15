@@ -13,7 +13,10 @@ function Notification() {
                     <div className="pb-2">
                         <Avatar />
                     </div>
-                    <p>New post notifications for <a href="#" className="break-all">Account Name</a> <span className="text-ink-gray dark:text-ink-slate"> . 1h</span></p>
+                    <p>New post notifications for
+                        <a href="#" className=""> Account Name</a>
+                        <span className="text-ink-gray dark:text-ink-slate"> . 1h</span>
+                    </p>
                 </div>
             </article>
         </div>
