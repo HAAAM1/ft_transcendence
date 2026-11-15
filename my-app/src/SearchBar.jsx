@@ -5,11 +5,11 @@ import { useLocation } from 'react-router-dom';
 
 function SearchBar() {
     const { pathname } = useLocation();
-    const divStyle = pathname === "/explore" ? "w-full" : "lg:min-w-88 hidden min-[940px]:block";
+    const divStyle = pathname === "/explore" || pathname === "/chat" ? "w-full my-2" : "lg:min-w-88 hidden min-[940px]:block m-2";
 
     return (
         <div className={`${divStyle}`}>
-            <div className="sticky top-2 m-2">
+            <div className="sticky top-2">
                 <div className="p-2 border border-rule-light dark:border-rule-dim rounded-full \
                                 flex items-center focus-within:ring-2 focus-within:ring-primary focus-within:border-primary">
                     <FontAwesomeIcon icon={faMagnifyingGlass} className="text-ink-gray dark:text-ink-slate me-2" />
