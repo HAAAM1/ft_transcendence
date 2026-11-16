@@ -1,6 +1,6 @@
 import Avatar from "./Avatar";
 
-function ChatBanner() {
+function ChatItem() {
     return (
         <li className="flex px-2 py-2 m-2 overflow-hidden banner rounded-xl">
             <Avatar size={48} />
@@ -15,4 +15,4 @@ function ChatBanner() {
     );
 }
 
-export default ChatBanner;
+export default ChatItem;
