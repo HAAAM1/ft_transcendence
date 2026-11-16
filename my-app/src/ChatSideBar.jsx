@@ -3,7 +3,7 @@ import ChatItem from "./ChatItem";
 function ChatSideBar() {
     return (
         <ul className="p-2">
-            {Array.from({ length: 20 }, (_, index) => (
+            {Array.from({ length: 15 }, (_, index) => (
                 <ChatItem key={index} />
             ))}
         </ul>
