@@ -13,10 +13,10 @@ function Profile({ user }) {
                 <div className={`${divStyle} h-full`}></div>
             </div>
             <div className="flex justify-between">
-                <div className="w-1/4 ms-5 -translate-y-1/2 rounded-full border-4 border-ink-white dark:border-dark-bg">
+                <div className="w-1/4 ms-3 -translate-y-1/2 rounded-full border-4 border-ink-white dark:border-dark-bg">
                     <img src={defaultProfile} className="rounded-full hover:brightness-90 transition-[filter] ease-in-out" alt="profile image" />
                 </div>
-                <button className="btn-outline h-fit me-5 mt-3">Edit profile</button>
+                <button className="btn-outline h-fit me-3 mt-3">Edit profile</button>
                 {/* <button className="btn h-fit me-5 mt-3">Follow</button> */}
             </div>
             <div className="p-4 -mt-15 ">
