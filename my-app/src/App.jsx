@@ -15,7 +15,8 @@ function App() {
 	const style = pathname.startsWith("/chat") ? "lg:w-fit" : "sm:w-fit";
 
 	return (
-		<div className="flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white mb-14 sm:mb-0">
+		<div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white
+		${pathname.startsWith("/chat/conversation/") ? "" : "pb-14 sm:pb-0"}`} >
 			<SideNavbar />
 			<main className={`flex w-full min-w-0 ${style} break-all`}>
 				<Routes>
