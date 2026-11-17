@@ -15,10 +15,10 @@ function BottomNavbar() {
 		{ icon: defaultProfile, path: "/profile" }
 	];
 	const { pathname } = useLocation();
-	const style = pathname === "/chat"? "hidden" : "";
+	const style = pathname.startsWith("/chat/conversation/") ? "hidden" : "";
 
 	return (
-		<nav className="fixed bottom-0 w-full bg-light-bg dark:bg-dark-bg border-t border-rule-light dark:border-rule-dim sm:hidden">
+		<nav className={`fixed bottom-0 w-full bg-light-bg dark:bg-dark-bg border-t border-rule-light dark:border-rule-dim ${style} sm:hidden`}>
 			<ul className="flex justify-around items-center">
 				{menuItems.map((item, index) => (
 					<li key={index}>
@@ -29,7 +29,7 @@ function BottomNavbar() {
 					</li>
 				))}
 			</ul>
-			<button className={`fixed bottom-18 right-5 fab ${style}`}>
+			<button className={`fixed bottom-18 right-5 fab ${pathname.startsWith("/chat") ? "hidden" : ""}`}>
 				<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-ink-white" />
 			</button>
 		</nav>
