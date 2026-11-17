@@ -18,9 +18,9 @@ function TopHeader({ user }) {
 						isHome ?
 							<Logo />
 							:
-							pathname === "/chat/" || pathname === "/chat" ?
+							pathname.startsWith("/chat") ?
 								<div className="w-full">
-									<span className="font-bold text-xl">{pathname[1].toUpperCase() + pathname.slice(2)}</span>
+									<span className="font-bold text-xl">Chat</span>
 									<SearchBar />
 								</div>
 								:
