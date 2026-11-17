@@ -4,15 +4,15 @@ import MessageInput from "./MessageInput";
 
 function Conversation() {
     return (
-        <>
+        <div className="flex flex-col overflow-y-auto h-full border-e border-rule-light dark:border-rule-dim lg:w-xl xl:w-2xl">
             <ChatHeader />
             <div className="p-4 flex flex-col flex-1">
                 {Array.from({ length: 3 }, (_, index) => (
-                <Message key={index} />
-            ))}
+                    <Message key={index} />
+                ))}
             </div>
             <MessageInput />
-        </>
+        </div>
     );
 }
 
