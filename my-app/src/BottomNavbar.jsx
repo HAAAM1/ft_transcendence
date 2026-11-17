@@ -3,6 +3,7 @@ import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { faHouse, faBell, faComment, faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import defaultProfile from '../assets/default_profile.png'
 import { Link } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 
 function BottomNavbar() {
@@ -13,22 +14,22 @@ function BottomNavbar() {
 		{ icon: faComment, path: "/chat" },
 		{ icon: defaultProfile, path: "/profile" }
 	];
-
-	const liStyle = "block w-full p-3 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer";
+	const { pathname } = useLocation();
+	const style = pathname === "/chat"? "hidden" : "";
 
 	return (
 		<nav className="fixed bottom-0 w-full bg-light-bg dark:bg-dark-bg border-t border-rule-light dark:border-rule-dim sm:hidden">
 			<ul className="flex justify-around items-center">
 				{menuItems.map((item, index) => (
 					<li key={index}>
-						<Link className={liStyle} to={item.path}>
+						<Link className="block w-full p-3 pill" to={item.path}>
 							{item.icon !== defaultProfile ? <FontAwesomeIcon icon={item.icon} size="xl" />
 								: <img src={defaultProfile} className=" w-8 rounded-full" alt="profile image" />}
 						</Link>
 					</li>
 				))}
 			</ul>
-			<button className="fixed bottom-18 right-5 fab">
+			<button className={`fixed bottom-18 right-5 fab ${style}`}>
 				<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-ink-white" />
 			</button>
 		</nav>
