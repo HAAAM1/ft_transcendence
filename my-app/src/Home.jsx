@@ -1,6 +1,5 @@
 import TopHeader from "./TopHeader"
 import Post from "./Post"
-import SearchBar from "./SearchBar"
 
 function Home() {
     return (

@@ -18,7 +18,7 @@ function TopHeader({ user }) {
 						isHome ?
 							<Logo />
 							:
-							pathname === "/chat" ?
+							pathname === "/chat/" || pathname === "/chat" ?
 								<div className="w-full">
 									<span className="font-bold text-xl">{pathname[1].toUpperCase() + pathname.slice(2)}</span>
 									<SearchBar />
@@ -28,8 +28,8 @@ function TopHeader({ user }) {
 									<span className="font-bold text-xl">{pathname[1].toUpperCase() + pathname.slice(2)}</span>
 									:
 									<div className="overflow-hidden">
-										<p className="font-bold text-xl truncate">{user.name}</p>
-										<p className="text-sm text-ink-gray dark:text-ink-slate">{user.posts} posts</p>
+										<p className="font-bold text-xl truncate">{user && user.name}</p>
+										<p className="text-sm text-ink-gray dark:text-ink-slate">{user && user.posts} posts</p>
 									</div>
 					}
 				</div>

@@ -12,7 +12,7 @@ import { useLocation } from 'react-router-dom';
 
 function App() {
 	const { pathname } = useLocation();
-	const style = pathname === "/chat" ? "lg:w-fit" : "sm:w-fit";
+	const style = pathname.startsWith("/chat") ? "lg:w-fit" : "sm:w-fit";
 
 	return (
 		<div className="flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white mb-14 sm:mb-0">
@@ -22,10 +22,10 @@ function App() {
 					<Route path="/" element={<Home />} />
 					<Route path="/explore" element={<Explore />} />
 					<Route path="/notifications" element={<Notification />} />
-					<Route path="/chat" element={<Chat />} />
+					<Route path="/chat/*" element={<Chat />} />
 					<Route path="/profile" element={<Profile />} />
 				</Routes>
-				{pathname !== "/explore" && pathname !== "/chat" && <SearchBar />}
+				{pathname !== "/explore" && !pathname.startsWith("/chat") && <SearchBar />}
 			</main>
 			<BottomNavbar />
 		</div>
