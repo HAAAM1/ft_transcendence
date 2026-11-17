@@ -1,4 +1,5 @@
 from datetime import datetime
+from sqlalchemy import DateTime
 
 from pydantic import EmailStr
 from sqlmodel import Field, SQLModel
@@ -32,5 +33,11 @@ class AuthSession(IdUuid, SQLModel, table=True):
     token_hash: str = Field(max_length=128, unique=True, index=True)
     ip_address: str | None = Field(default=None, max_length=45)
     user_agent: str | None = Field(default=None, max_length=512)
-    created_at: datetime = Field(default_factory=time_now)
-    expires_at: datetime = Field(index=True)
+    created_at: datetime = Field(
+    default_factory=time_now,
+    sa_type=DateTime(timezone=True),
+    )
+    expires_at: datetime = Field(
+    index=True,
+    sa_type=DateTime(timezone=True),
+    )

@@ -1,6 +1,7 @@
 from ft_transcendence.models.session import AuthSession
+from ft_transcendence.models.account import Account
 from ft_transcendence.config import get_settings
-from ft_transcendence.database import get_session
+from ft_transcendence.database import get_db
 from ft_transcendence.utils import time_now
 from fastapi import Cookie, HTTPException
 from pwdlib import PasswordHash
@@ -8,7 +9,6 @@ from datetime import timedelta
 from sqlmodel import Session
 from sqlmodel import select
 from fastapi import Depends
-from fastapi import Cookie
 import secrets
 import hashlib
 
@@ -58,7 +58,7 @@ def create_session(
 
 def get_current_session(
     session_token: str | None = Cookie(default=None, alias="session_id"),
-    db: Session = Depends(get_session),
+    db: Session = Depends(get_db),
 ) -> AuthSession:
     
     if session_token is None:
@@ -85,3 +85,17 @@ def get_current_session(
             detail="Session expired",
         )
     return auth_session
+
+def get_current_account(
+    auth_session: AuthSession = Depends(get_current_session),
+    db: Session = Depends(get_db),
+) -> Account:
+    account = db.get(Account, auth_session.account_id)
+
+    if account is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Account not found",
+        )
+
+    return account

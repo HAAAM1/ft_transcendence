@@ -6,7 +6,8 @@ from .bootstrap import (
     USER_ROLE_NAME,
     bootstrap_authorization,
 )
-from .database import create_tables, get_session
+
+from .database import create_tables, get_session , get_db
 
 __all__ = (
     "ADMIN_PERMISSIONS",
