@@ -12,6 +12,7 @@
 
 	/* --- Main color --- */
 	--color-primary: #1D9BF0;
+	--color-primary-text: #0F7AD1;
 
 	/* --- Dim Mode (Dark) --- */
 	--color-dark-bg: #15202B;
@@ -88,25 +89,11 @@
 		outline-offset: 2px;
 	}
 
-	@media (prefers-color-scheme: dark) {
-
-		.pill:hover,
-		.pill:focus {
-			background-color: var(--color-slate-800);
-		}
-	}
-
 	h1 {
 		font-size: var(--text-3xl);
 		font-weight: var(--font-weight-bold);
 		line-height: var(--leading-tight);
 		color: var(--color-ink-black)
-	}
-
-	@media (prefers-color-scheme: dark) {
-		h1 {
-			color: var(--color-ink-white);
-		}
 	}
 
 	.label {
@@ -122,5 +109,35 @@
 
 	.input:focus {
 		outline: 2px solid var(--color-primary);
+	}
+
+	.err-msg {
+		color: var(--color-primary-text);
+		font-size: var(--text-xs);
+		font-weight: var(--font-weight-semibold);
+		padding-block: calc(var(--spacing) * 2);
+		line-height: var(--tw-leading, var(--text-sm--line-height));
+	}
+
+	.link {
+		color: var(--color-primary-text);
+		text-decoration-line: underline;
+		font-weight: var(--font-weight-semibold);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		h1 {
+			color: var(--color-ink-white);
+		}
+
+		.err-msg,
+		.link {
+			color: var(--color-primary);
+		}
+
+		.pill:hover,
+		.pill:focus {
+			background-color: var(--color-slate-800);
+		}
 	}
 }

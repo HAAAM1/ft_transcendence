@@ -8,6 +8,7 @@ import Profile from "./Profile";
 import Chat from "./Chat";
 import { useLocation } from 'react-router-dom';
 import LogIn from "./LogIn";
+import SignUp from "./Signup";
 
 
 function App() {
@@ -16,10 +17,11 @@ function App() {
 
 	return (
 		<div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white`} >
-			{pathname === "/login" ?
+			{pathname === "/login" || pathname === "/signup" ?
 				<main className="flex w-100 items-center">
 					<Routes>
 						<Route path="/login" element={<LogIn />} />
+						<Route path="/signup" element={<SignUp />} />
 					</Routes>
 				</main>
 				:
