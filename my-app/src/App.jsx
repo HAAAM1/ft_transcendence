@@ -6,8 +6,8 @@ import Explore from "./Explore";
 import Notification from "./Notification";
 import Profile from "./Profile";
 import Chat from "./Chat";
-import SearchBar from "./SearchBar";
 import { useLocation } from 'react-router-dom';
+import LogIn from "./LogIn";
 
 
 function App() {
@@ -15,20 +15,28 @@ function App() {
 	const style = pathname.startsWith("/chat") ? "lg:w-fit" : "sm:w-fit";
 
 	return (
-		<div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white
-		${pathname.startsWith("/chat/conversation/") ? "" : "pb-14 sm:pb-0"}`} >
-			<SideNavbar />
-			<main className={`flex w-full min-w-0 ${style} break-all`}>
-				<Routes>
-					<Route path="/" element={<Home />} />
-					<Route path="/explore" element={<Explore />} />
-					<Route path="/notifications" element={<Notification />} />
-					<Route path="/chat/*" element={<Chat />} />
-					<Route path="/profile" element={<Profile />} />
-				</Routes>
-				{pathname !== "/explore" && !pathname.startsWith("/chat") && <SearchBar />}
-			</main>
-			<BottomNavbar />
+		<div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white`} >
+			{pathname === "/login" ?
+				<main className="flex w-100 items-center">
+					<Routes>
+						<Route path="/login" element={<LogIn />} />
+					</Routes>
+				</main>
+				:
+				<>
+					<SideNavbar />
+					<main className={`flex w-full min-w-0 ${style} break-all ${pathname.startsWith("/chat/conversation/") ? "" : "pb-14 sm:pb-0"}`}>
+						<Routes>
+							<Route path="/" element={<Home />} />
+							<Route path="/explore" element={<Explore />} />
+							<Route path="/notifications" element={<Notification />} />
+							<Route path="/chat/*" element={<Chat />} />
+							<Route path="/profile" element={<Profile />} />
+						</Routes>
+					</main>
+					<BottomNavbar />
+				</>
+			}
 		</div>
 	)
 }
