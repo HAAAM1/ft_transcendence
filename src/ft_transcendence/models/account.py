@@ -43,7 +43,10 @@ class Account(IdUuid, AccountBase, table=True):
 
     password_hash: str = Field(max_length=1255)
     role_id: str | None = Field(default=None, foreign_key="role.id")
-    profile : Profile = Relationship()
+    profile: Profile | None = Relationship(
+    back_populates="account",
+    cascade_delete=True,
+    )
     created_at : datetime = Field(
         default_factory=time_now
     )
