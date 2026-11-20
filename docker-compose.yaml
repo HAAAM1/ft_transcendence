@@ -2,9 +2,11 @@ services:
   database:
     image: postgres:16
     container_name: postgres
+    env_file:
+      - .env.example
     environment:
-      - POSTGRES_PASSWORD=${DB_PASSWORD}
-      - POSTGRES_USER=${DB_USER}
-      - POSTGRES_DB=${DB_NAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-your_password_here}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_DB: ${DB_NAME:-ft_transcendence}
     ports:
-      - ${DB_PORT}:5432
+      - ${DB_PORT:-5432}:5432

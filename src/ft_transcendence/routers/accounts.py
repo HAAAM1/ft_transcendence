@@ -1,6 +1,8 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, select
 
+from ft_transcendence.utils.security import hash_password
+from ft_transcendence.models.profile import Profile
 from ft_transcendence.database import get_db
 from ft_transcendence.models.account import (
     Account,
