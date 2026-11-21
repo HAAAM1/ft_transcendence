@@ -9,6 +9,8 @@
 	--color-card-light: #F7F9F9;
 	--color-ink-gray: #536471;
 	--color-rule-light: #CFD9DE;
+	--color-light-green: #008236;
+	--color-light-green-bg: #7bf1a8;
 
 	/* --- Main color --- */
 	--color-primary: #1D9BF0;
@@ -20,6 +22,11 @@
 	--color-card-dim: #1E2732;
 	--color-ink-slate: #8B98A5;
 	--color-rule-dim: #384453;
+	--color-dim-green: #0d542b;
+	--color-dim-green-bg: #05df72;
+
+	/* --- Custom text-size --- */
+	--text-2xs: 0.625rem; /* 10px */
 }
 
 @layer components {
@@ -74,7 +81,7 @@
 	.fab:focus {
 		outline: 2px solid transparent;
 		outline-offset: 2px;
-		filter: brightness(97%);
+		filter: brightness(90%);
 	}
 
 	.pill {

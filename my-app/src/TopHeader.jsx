@@ -1,9 +1,9 @@
 import { useLocation } from 'react-router-dom';
 import SearchBar from './SearchBar';
 import Logo from './Logo';
+import NavMenu from './NavMenu';
 
-function TopHeader({ user }) {
-	const liStyle = "block py-4 hover:bg-slate-200 focus:bg-slate-200 dark:hover:bg-slate-800 dark:focus:bg-slate-800 transition-colors";
+function TopHeader({ user, menuItems }) {
 	const { pathname } = useLocation();
 	const isHome = pathname === "/";
 	const divStyle = isHome ? "sm:hidden justify-center" : "";
@@ -24,19 +24,17 @@ function TopHeader({ user }) {
 									<SearchBar />
 								</div>
 								:
-								pathname === "/notifications" ?
-									<span className="font-bold text-xl">{pathname[1].toUpperCase() + pathname.slice(2)}</span>
-									:
+								pathname.startsWith("/profile") ?
 									<div className="overflow-hidden">
 										<p className="font-bold text-xl truncate">{user && user.name}</p>
 										<p className="text-sm text-ink-gray dark:text-ink-slate">{user && user.posts} posts</p>
 									</div>
+									:
+									<span className="font-bold text-xl">{pathname[1].toUpperCase() + pathname.slice(2)}</span>
+
 					}
 				</div>
-				<ul className={`flex text-center ${isHome ? "" : "hidden"}`}>
-					<li className="w-1/2"><a href="#" className={liStyle}>For you</a></li>
-					<li className="w-1/2"><a href="#" className={liStyle}>Following</a></li>
-				</ul>
+				{menuItems && <NavMenu items={menuItems} />}
 			</nav>
 		</header>
 	);

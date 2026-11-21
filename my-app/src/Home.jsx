@@ -6,7 +6,7 @@ function Home() {
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim">
-                <TopHeader />
+                <TopHeader menuItems={["For you", "Following"]} />
                 <Post />
                 <Post />
             </div>
