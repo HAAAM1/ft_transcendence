@@ -9,13 +9,12 @@
 	--color-card-light: #F7F9F9;
 	--color-ink-gray: #536471;
 	--color-rule-light: #CFD9DE;
-	--color-light-green: #008236;
-	--color-light-green-bg: #7bf1a8;
 
 	/* --- Main color --- */
 	--color-primary: #1D9BF0;
 	--color-primary-text: #0F7AD1;
 	--color-ink-red: #fb2c36;
+	--color-ink-green: #00a63e;
 
 	/* --- Dim Mode (Dark) --- */
 	--color-dark-bg: #15202B;
@@ -23,8 +22,6 @@
 	--color-card-dim: #1E2732;
 	--color-ink-slate: #8B98A5;
 	--color-rule-dim: #384453;
-	--color-dim-green: #0d542b;
-	--color-dim-green-bg: #05df72;
 
 	/* --- Custom text-size --- */
 	--text-2xs: 0.625rem; /* 10px */
@@ -53,7 +50,7 @@
 		padding-inline: calc(var(--spacing) * 4);
 		padding-block: calc(var(--spacing) * 2);
 		border-radius: var(--radius-4xl);
-		color: var(--color-primary);
+		color: var(--color-primary-text);
 		font-weight: var(--font-weight-bold);
 		cursor: pointer;
 		transition: background-color 0.2s ease-in-out;
@@ -148,6 +145,10 @@
 		.pill:hover,
 		.pill:focus {
 			background-color: var(--color-slate-800);
+		}
+
+		.btn-outline {
+			color: var(--color-primary);
 		}
 	}
 }
