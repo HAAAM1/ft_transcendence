@@ -22,13 +22,26 @@ from ft_transcendence.utils.security import (
 
 
 def decode_cursor(cursor: str) -> tuple[datetime, str]:
-    decoded = base64.urlsafe_b64decode(cursor.encode()).decode()
+    try:
+        decoded = base64.b64decode(
+            cursor,
+            altchars=b"-_",
+            validate=True,
+        ).decode()
 
-    created_at_str, account_id = decoded.split("|")
+        created_at_str, account_id = decoded.split("|")
 
-    cursor_created_at = datetime.fromisoformat(created_at_str)
+        cursor_created_at = datetime.fromisoformat(created_at_str)
 
-    return cursor_created_at, account_id
+        if not account_id:
+            raise ValueError
+
+        return cursor_created_at, account_id
+    except (ValueError):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid cursor",
+        )
 
 
 def encode_cursor(created_at: datetime, account_id: str) -> str:
