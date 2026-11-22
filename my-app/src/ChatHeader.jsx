@@ -13,7 +13,10 @@ function ChatHeader() {
                 </div>
                 <Avatar />
                 <div className="ms-3 flex justify-between items-center w-full min-w-0">
-                    <a href="#" className="inline-block truncate max-w-4/5">Name</a>
+                    <div className="flex w-full flex-col min-w-0">
+                        <span className="truncate max-w-4/5">Name</span>
+                        <span className="text-xs truncate max-w-4/5 text-ink-gray dark:text-ink-slate">Online</span>
+                    </div>
                     <FontAwesomeIcon icon={faEllipsis} className="text-ink-gray dark:text-ink-slate p-2 cursor-pointer" />
                 </div>
             </div>
