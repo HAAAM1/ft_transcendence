@@ -4,6 +4,7 @@ import { faHouse, faBell, faComment, faPenToSquare } from "@fortawesome/free-reg
 import defaultProfile from '../assets/default_profile.png'
 import { Link } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
+import { HiOutlineSearch } from "react-icons/hi";
 
 
 function BottomNavbar() {
@@ -23,8 +24,14 @@ function BottomNavbar() {
 				{menuItems.map((item, index) => (
 					<li key={index}>
 						<Link className="block w-full p-3 pill" to={item.path}>
-							{item.icon !== defaultProfile ? <FontAwesomeIcon icon={item.icon} size="xl" />
-								: <img src={defaultProfile} className=" w-8 rounded-full" alt="profile image" />}
+							{item.icon === defaultProfile ?
+								<img src={defaultProfile} className=" w-8 rounded-full" alt="profile image" />
+								:
+								item.path === "/explore" ?
+									<HiOutlineSearch size={30} />
+									:
+									<FontAwesomeIcon icon={item.icon} size="xl" />
+							}
 						</Link>
 					</li>
 				))}

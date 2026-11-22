@@ -1,11 +1,11 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { faHouse, faBell, faComment, faUser, faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import defaultProfile from '../assets/default_profile.png'
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
 import { useLocation } from 'react-router-dom';
-
+import { HiOutlineSearch } from "react-icons/hi";
+import { LuUsers } from "react-icons/lu";
 
 function SideNavbar() {
 	const { pathname } = useLocation();
@@ -13,8 +13,9 @@ function SideNavbar() {
 
 	const menuItems = [
 		{ name: "Home", icon: faHouse, path: "/" },
-		{ name: "Explore", icon: faMagnifyingGlass, path: "/explore" },
+		{ name: "Explore", icon: HiOutlineSearch, path: "/explore" },
 		{ name: "Notifications", icon: faBell, path: "/notifications" },
+		{ name: "Friends", icon: LuUsers, path: "/friends" },
 		{ name: "Chat", icon: faComment, path: "/chat" },
 		{ name: "Profile", icon: faUser, path: "/profile" }
 	];
@@ -30,8 +31,15 @@ function SideNavbar() {
 					<ul className={`${!isChat ? "xl:w-full" : ""}`}>
 						{menuItems.map((item, index) => (
 							<li title={item.name} key={index} className="mb-3">
-								<Link className="flex p-3 pill" to={item.path} >
-									<FontAwesomeIcon icon={item.icon} size="xl" className={`${!isChat ? "xl:me-3" : ""}`} />
+								<Link className="flex items-center p-3 pill" to={item.path} >
+									{item.name === "Explore" ?
+										<HiOutlineSearch size={30} className={`${!isChat ? "xl:me-3" : ""}`} />
+										:
+										item.name === "Friends" ?
+										<LuUsers size={30} className={`${!isChat ? "xl:me-3" : ""}`}  />
+										:
+										<FontAwesomeIcon icon={item.icon} size="xl" className={`${!isChat ? "xl:me-3" : ""}`} />
+									}
 									<span className={`hidden ${!isChat ? "xl:inline" : ""} `}>{item.name}</span>
 								</Link>
 							</li>
