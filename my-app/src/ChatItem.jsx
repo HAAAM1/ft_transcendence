@@ -8,7 +8,7 @@ function ChatItem() {
                 <Avatar size={48} />
                 <div className="w-full ms-4 min-w-0">
                     <div className="flex justify-between">
-                        <span className="truncate max-w-9/10">Name</span>
+                        <span className="truncate max-w-9/10 font-bold">Name</span>
                         <span className="text-ink-gray dark:text-ink-slate">now</span>
                     </div>
                     <p className="text-ink-gray dark:text-ink-slate truncate max-w-9/10">sender: last message</p>

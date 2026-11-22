@@ -9,6 +9,7 @@ import Chat from "./Chat";
 import { useLocation } from 'react-router-dom';
 import LogIn from "./LogIn";
 import SignUp from "./Signup";
+import Friends from "./Friends";
 
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
 							<Route path="/" element={<Home />} />
 							<Route path="/explore" element={<Explore />} />
 							<Route path="/notifications" element={<Notification />} />
+							<Route path="/friends" element={<Friends />} />
 							<Route path="/chat/*" element={<Chat />} />
 							<Route path="/profile" element={<Profile />} />
 						</Routes>
