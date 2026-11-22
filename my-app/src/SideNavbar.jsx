@@ -37,7 +37,10 @@ function SideNavbar() {
 							</li>
 						))}
 					</ul>
-					<button className={`hidden ${!isChat ? "xl:block" : ""} mt-3 btn w-full`}>Tweet</button>
+					<button className={`hidden ${!isChat ? "xl:block" : ""} mt-3 btn w-full`}>
+						<FontAwesomeIcon icon={faPenToSquare} size="lg" className="text-ink-white me-1" />
+						<span>Create post</span>
+					</button>
 					<button title="Post" className={`fab ${!isChat ? "xl:hidden" : ""}`}>
 						<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-ink-white" />
 					</button>
