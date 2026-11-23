@@ -20,17 +20,17 @@ function TopHeader({ user, menuItems }) {
 							:
 							pathname.startsWith("/chat") ?
 								<div className="w-full">
-									<span className="font-bold text-xl">Chat</span>
+									<h3 className="h3">Chat</h3>
 									<SearchBar />
 								</div>
 								:
 								pathname.startsWith("/profile") ?
 									<div className="overflow-hidden">
-										<p className="font-bold text-xl truncate">{user && user.name}</p>
+										<h3 className="h3 truncate">{user && user.name}</h3>
 										<p className="text-sm text-ink-gray dark:text-ink-slate">{user && user.posts} posts</p>
 									</div>
 									:
-									<span className="font-bold text-xl">{pathname[1].toUpperCase() + pathname.slice(2)}</span>
+									<h3 className="h3">{pathname[1].toUpperCase() + pathname.slice(2)}</h3>
 
 					}
 				</div>
