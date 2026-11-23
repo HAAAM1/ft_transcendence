@@ -23,7 +23,7 @@ function SideNavbar() {
 
 	return (
 		<div className="sticky top-0 self-start min-h-screen hidden sm:flex">
-			<nav className={`px-2 flex flex-col justify-between w-20 ${!isChat ? "xl:w-65" : ""} transition-[width]`}>
+			<nav className={`px-2 flex flex-col justify-between w-20 ${!isChat ? "xl:w-65" : ""} transition-[width] duration-300`}>
 				<div className="flex flex-col items-center w-full">
 					<div className={`p-3 mb-3 ${!isChat ? "xl:self-start" : ""}`}>
 						<Logo />

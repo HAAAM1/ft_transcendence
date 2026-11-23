@@ -96,10 +96,24 @@
 		outline-offset: 2px;
 	}
 
-	h1 {
+	.h1 {
 		font-size: var(--text-3xl);
 		font-weight: var(--font-weight-bold);
 		line-height: var(--leading-tight);
+		color: var(--color-ink-black)
+	}
+
+	.h3 {
+		font-size: var(--text-xl);
+		font-weight: var(--font-weight-bold);
+		line-height: var(--leading-tight);
+		color: var(--color-ink-black)
+	}
+
+	.text-bold {
+		font-size: var(--text-base);
+		font-weight: var(--font-weight-bold);
+		line-height: var(--leading-tight);	
 		color: var(--color-ink-black)
 	}
 
@@ -133,7 +147,7 @@
 	}
 
 	@media (prefers-color-scheme: dark) {
-		h1 {
+		.h1, .h3, .text-bold {
 			color: var(--color-ink-white);
 		}
 
