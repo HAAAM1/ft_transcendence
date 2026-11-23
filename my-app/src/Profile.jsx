@@ -11,7 +11,7 @@ function Profile({ user }) {
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim overflow-hidden">
-                <TopHeader user={{ name: "NameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameName", posts: 0 }} />
+                <TopHeader user={{ name: "Name", posts: 0 }} />
                 <div className="p-4 flex flex-col text-sm border-inherit" >
                     <div className="flex items-center mb-4 sm:mb-0">
                         <Avatar size={100} />
