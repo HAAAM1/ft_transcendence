@@ -11,7 +11,7 @@ function Profile({ user }) {
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim overflow-hidden">
-                <TopHeader user={{ name: "Name", posts: 0 }} />
+                <TopHeader user={{ name: "NameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameNameName", posts: 0 }} />
                 <div className="p-4 flex flex-col text-sm border-inherit" >
                     <div className="flex items-center mb-4 sm:mb-0">
                         <Avatar size={100} />
@@ -29,13 +29,13 @@ function Profile({ user }) {
                             <span className="ms-1 font-bold">Message</span>
                         </button>
                         {/* <button className="flex-1 sm:flex-none btn py-2">
-                            <FontAwesomeIcon icon={faUserPlus} />
+                            <FontAwesomeIcon icon={faUserPlus} className="me-1" />
                             <span>Add friend</span>
                         </button> */}
                         {/* <button className="flex-1 sm:flex-none btn-outline border-inherit text-ink-gray dark:text-ink-slate \
                         bg-inherit">Requested</button> */}
                         {/* <button className="flex-1 sm:flex-none btn bg-ink-red me-1 py-2">
-                            <FontAwesomeIcon icon={faUserXmark} />
+                            <FontAwesomeIcon icon={faUserXmark} className="me-1" />
                             <span>Remove Friend</span>
                         </button> */}
                         <button className="flex-1 sm:flex-none btn-outline">Edit profile</button>

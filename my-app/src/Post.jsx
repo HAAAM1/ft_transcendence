@@ -21,7 +21,7 @@ function Post() {
                 <div className="flex justify-between">
                     <div className="flex w-full self-center min-w-0">
                         <a href="#" className="inline-block truncate max-w-4/5">Name</a>
-                        <span className="text-ink-gray dark:text-ink-slate whitespace-pre-wrap"> . 1h</span>
+                        <span className="text-ink-gray dark:text-ink-slate whitespace-pre"> . 1h</span>
                     </div>
                     <FontAwesomeIcon icon={faEllipsis} className="text-ink-gray dark:text-ink-slate p-2 cursor-pointer"/>
                 </div>
