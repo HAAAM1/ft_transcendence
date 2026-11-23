@@ -8,7 +8,7 @@ function Friend() {
             <div className="flex w-6/7">
                 <Avatar size={48} />
                 <div className="flex flex-col justify-center ms-3 min-w-0">
-                    <span className="text-bold truncate">John DoeJohn DoeJohn DoeJohn DoeJohn DoeDoeJohn DoeJohn DoeDoeJohn DoeJohn Doe</span>
+                    <span className="text-bold truncate">John Doe</span>
                     <span className="text-sm text-ink-gray dark:text-ink-slate">status</span>
                 </div>
             </div>
