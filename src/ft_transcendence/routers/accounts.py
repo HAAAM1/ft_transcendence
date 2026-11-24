@@ -32,12 +32,14 @@ def decode_cursor(cursor: str) -> tuple[datetime, str]:
         created_at_str, account_id = decoded.split("|")
 
         cursor_created_at = datetime.fromisoformat(created_at_str)
+        if cursor_created_at.tzinfo is None:
+            raise ValueError
 
         if not account_id:
             raise ValueError
 
         return cursor_created_at, account_id
-    except (ValueError):
+    except ValueError:
         raise HTTPException(
             status_code=400,
             detail="Invalid cursor",
@@ -96,7 +98,6 @@ def get_accounts(
         Account.created_at,
         Account.id,
     )
-
     if cursor is not None:
         cursor_created_at, cursor_id = decode_cursor(cursor)
 
