@@ -103,6 +103,13 @@
 		color: var(--color-ink-black)
 	}
 
+	.h2 {
+		font-size: var(--text-2xl);
+		font-weight: var(--font-weight-bold);
+		line-height: var(--leading-tight);
+		color: var(--color-ink-black)
+	}
+
 	.h3 {
 		font-size: var(--text-xl);
 		font-weight: var(--font-weight-bold);
@@ -147,7 +154,7 @@
 	}
 
 	@media (prefers-color-scheme: dark) {
-		.h1, .h3, .text-bold {
+		.h1, .h2, .h3, .text-bold {
 			color: var(--color-ink-white);
 		}
 

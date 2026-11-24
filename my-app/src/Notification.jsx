@@ -15,7 +15,7 @@ function Notification() {
                         <div className="pb-2">
                             <Avatar />
                         </div>
-                        <div className="flex ">
+                        <div className="flex">
                             <span className="shrink-0 whitespace-pre">New post notifications for </span>
                             <div className="flex min-w-0">
                                 <a href="#" className="truncate max-w-4/5">Account Name</a>
