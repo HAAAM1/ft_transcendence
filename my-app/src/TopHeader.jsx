@@ -27,7 +27,7 @@ function TopHeader({ user, menuItems }) {
 								pathname.startsWith("/profile") ?
 									<div className="overflow-hidden">
 										<h3 className="h3 truncate">{user && user.name}</h3>
-										<p className="text-sm text-ink-gray dark:text-ink-slate">{user && user.posts} posts</p>
+										<span className="text-sm text-ink-gray dark:text-ink-slate">{user && user.posts} posts</span>
 									</div>
 									:
 									<h3 className="h3">{pathname[1].toUpperCase() + pathname.slice(2)}</h3>

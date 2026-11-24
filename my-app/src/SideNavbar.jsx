@@ -56,7 +56,7 @@ function SideNavbar() {
 				<button className="flex p-3 pill justify-center items-center my-2 cursor-pointer">
 					<img src={defaultProfile} className={`size-10 rounded-full ${!isChat ? "xl:me-3" : ""}`} alt="default profile image" />
 					<div className={`hidden text-start ${!isChat ? "xl:block" : ""} w-full overflow-hidden`}>
-						<p className="font-bold truncate">Name</p>
+						<span className="font-bold truncate">Name</span>
 					</div>
 				</button>
 			</nav>

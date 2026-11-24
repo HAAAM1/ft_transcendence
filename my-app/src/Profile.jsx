@@ -16,8 +16,8 @@ function Profile({ user }) {
                     <div className="flex items-center mb-4 sm:mb-0">
                         <Avatar size={100} />
                         <div className="flex flex-col ms-4">
-                            <span className="font-bold text-2xl mb-1">John Doe</span>
-                            <span className="font-bold text-xs text-ink-gray dark:text-ink-slate">
+                            <h1 className="h1 mb-1">John Doe</h1>
+                            <span className="font-bold text-sm text-ink-gray dark:text-ink-slate">
                                 <FontAwesomeIcon icon={faLocationDot} className="me-1" />
                                 Location
                             </span>
