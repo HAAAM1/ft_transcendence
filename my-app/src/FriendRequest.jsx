@@ -16,16 +16,16 @@ function FriendRequest() {
                                 <span className="text-sm text-ink-gray dark:text-ink-slate">status</span>
                             </div>
                         </div>
-                        <div className="flex w-full sm:w-fit items-center border-inherit">
-                            <button className="pill flex-1 sm:flex-none shrink-0 py-1  border border-inherit me-2">
+                        <div className="flex w-full sm:w-fit items-center border-inherit text-sm font-bold">
+                            <button className="pill flex-1 sm:flex-none shrink-0 py-1 border border-inherit me-2">
                                 <FontAwesomeIcon icon={faUserXmark} size="sm" className="me-1" />
-                                <span className="text-sm font-bold">Decline</span>
+                                Decline
                             </button>
                             <button className="btn flex-1 sm:flex-none shrink-0 py-1">
                                 <FontAwesomeIcon icon={faUserCheck} size="sm" className="me-1" />
-                                <span className="text-sm">Accept</span>
+                                Accept
                             </button>
-                            {/* <button className="pill text-sm font-bold border border-inherit">Cancel</button> */}
+                            {/* <button className="pill border border-inherit">Cancel</button> */}
                         </div>
                     </div>
                 ))}
