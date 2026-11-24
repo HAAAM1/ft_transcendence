@@ -2,6 +2,7 @@ import Friend from "./Friend";
 import SearchBar from "./SearchBar";
 import TopHeader from "./TopHeader";
 import FriendRequest from "./FriendRequest"
+import SentRequests from "./SentRequests";
 
 function Friends() {
     return (
@@ -15,7 +16,6 @@ function Friends() {
                             <Friend key={index} />
                         ))}
                     </div>
-                    {/* <FriendRequest /> */}
                 </div>
             </div>
             <SearchBar />
