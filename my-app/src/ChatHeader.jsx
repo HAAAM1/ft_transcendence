@@ -11,14 +11,16 @@ function ChatHeader() {
                 <div className="me-2 lg:hidden">
                     <BackButton path="/chat" />
                 </div>
-                <Avatar />
-                <div className="ms-3 flex justify-between items-center w-full min-w-0">
-                    <div className="flex w-full flex-col min-w-0">
-                        <span className="truncate max-w-4/5 font-bold">Name</span>
-                        <span className="text-xs truncate max-w-4/5 text-ink-gray dark:text-ink-slate">Online</span>
+                <div tabIndex={0} className="flex items-center w-full min-w-0">
+                    <Avatar />
+                    <div className="flex max-w-4/5 flex-col min-w-0 ms-3">
+                        <span className="truncate font-bold">Name</span>
+                        <span className="text-xs truncate text-ink-gray dark:text-ink-slate">Online</span>
                     </div>
-                    <FontAwesomeIcon icon={faEllipsis} className="text-ink-gray dark:text-ink-slate p-2 cursor-pointer" />
                 </div>
+                <button className="p-2 py-1 text-ink-gray dark:text-ink-slate cursor-pointer">
+                    <FontAwesomeIcon icon={faEllipsis} />
+                </button>
             </div>
         </div>
     );
