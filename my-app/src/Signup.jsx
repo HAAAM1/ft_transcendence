@@ -39,9 +39,7 @@ function SignUp() {
     return (
         <div className="w-full flex flex-col items-center p-10">
             <FormHeader text="Sign up" />
-            <FormSwitch text={"Already have an account?"} link="/login" name="Log in" />
-            <GoogleSignIn />
-            <SeparatorLine />
+           
             <form className="flex flex-col w-full" onSubmit={handleSubmit(onSubmit)}>
                 <label htmlFor="name" className="label">Name</label>
                 <input className="input mb-0"  {...register("name")} type="text" id="name" autoFocus />
@@ -54,6 +52,9 @@ function SignUp() {
                 <p className="err-msg">{errors.password?.message}</p>
                 <button className="btn mt-2" type="submit">Sign up</button>
             </form>
+             <FormSwitch text={"Already have an account?"} link="/login" name="Log in" />
+            <SeparatorLine />
+            <GoogleSignIn />
         </div>
     );
 }
