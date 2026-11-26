@@ -23,14 +23,14 @@ function SideNavbar() {
 
 	return (
 		<div className="sticky top-0 self-start min-h-screen hidden sm:flex">
-			<nav className={`px-2 flex flex-col justify-between w-20 ${!isChat ? "xl:w-65" : ""} transition-[width] duration-300`}>
+			<nav className={`px-2 flex flex-col justify-between w-20 ${!isChat ? "xl:w-65" : ""} transition-[width] duration-250`}>
 				<div className="flex flex-col items-center w-full">
 					<div className={`p-3 mb-3 ${!isChat ? "xl:self-start" : ""}`}>
 						<Logo />
 					</div>
 					<ul className={`${!isChat ? "xl:w-full" : ""}`}>
 						{menuItems.map((item, index) => (
-							<li title={item.name} key={index} className="mb-3">
+							<li title={item.name} key={index} className="mb-1">
 								<Link className="flex items-center p-3 pill" to={item.path} >
 									{item.name === "Explore" ?
 										<HiOutlineSearch size={30} className={`${!isChat ? "xl:me-3" : ""}`} />
@@ -40,12 +40,12 @@ function SideNavbar() {
 										:
 										<FontAwesomeIcon icon={item.icon} size="xl" className={`${!isChat ? "xl:me-3" : ""}`} />
 									}
-									<span className={`hidden ${!isChat ? "xl:inline" : ""} `}>{item.name}</span>
+									<span className={`hidden overflow-hidden whitespace-nowrap ${!isChat ? "xl:inline" : ""} `}>{item.name}</span>
 								</Link>
 							</li>
 						))}
 					</ul>
-					<button className={`hidden ${!isChat ? "xl:block" : ""} mt-3 btn w-full`}>
+					<button className={`hidden ${!isChat ? "xl:block" : ""} mt-3 btn w-full overflow-hidden whitespace-nowrap`}>
 						<FontAwesomeIcon icon={faPenToSquare} size="lg" className="text-ink-white me-1" />
 						<span>Create post</span>
 					</button>
@@ -53,7 +53,7 @@ function SideNavbar() {
 						<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-ink-white" />
 					</button>
 				</div>
-				<button className="flex p-3 pill justify-center items-center my-2 cursor-pointer">
+				<button className="flex p-3 py-2 pill justify-center items-center my-2 cursor-pointer">
 					<img src={defaultProfile} className={`size-10 rounded-full ${!isChat ? "xl:me-3" : ""}`} alt="default profile image" />
 					<div className={`hidden text-start ${!isChat ? "xl:block" : ""} w-full overflow-hidden`}>
 						<span className="font-bold truncate">Name</span>

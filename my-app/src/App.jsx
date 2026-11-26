@@ -10,6 +10,7 @@ import { useLocation } from 'react-router-dom';
 import LogIn from "./LogIn";
 import SignUp from "./Signup";
 import Friends from "./Friends";
+import CreatePost from "./CreatePost";
 
 
 function App() {
@@ -17,7 +18,7 @@ function App() {
 	const style = pathname.startsWith("/chat") ? "lg:w-fit" : "sm:w-fit";
 
 	return (
-		<div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white`} >
+		<div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all`} >
 			{pathname === "/login" || pathname === "/signup" ?
 				<main className="flex w-100 items-center">
 					<Routes>
@@ -28,7 +29,7 @@ function App() {
 				:
 				<>
 					<SideNavbar />
-					<main className={`flex w-full min-w-0 ${style} break-all ${pathname.startsWith("/chat/conversation/") ? "" : "pb-14 sm:pb-0"}`}>
+					<main className={`flex w-full min-w-0 ${style} ${pathname.startsWith("/chat/conversation/") ? "" : "pb-14 sm:pb-0"}`}>
 						<Routes>
 							<Route path="/" element={<Home />} />
 							<Route path="/explore" element={<Explore />} />
