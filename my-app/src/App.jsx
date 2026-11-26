@@ -40,6 +40,7 @@ function App() {
 						</Routes>
 					</main>
 					<BottomNavbar />
+					<CreatePost />
 				</>
 			}
 		</div>
