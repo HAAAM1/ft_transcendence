@@ -20,7 +20,6 @@ function SideNavbar() {
 		{ name: "Profile", icon: faUser, path: "/profile" }
 	];
 
-
 	return (
 		<div className="sticky top-0 self-start min-h-screen hidden sm:flex">
 			<nav className={`px-2 flex flex-col justify-between w-20 ${!isChat ? "xl:w-65" : ""} transition-[width] duration-250`}>
