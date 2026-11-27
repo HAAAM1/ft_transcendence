@@ -1,9 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import or_
+from sqlalchemy import and_, or_
 from sqlmodel import Session, select
 
 from ft_transcendence.database import get_db
-from ft_transcendence.models.account import Account
+from ft_transcendence.routers.accounts import decode_cursor , encode_cursor
+from ft_transcendence.models.account import Account 
 from ft_transcendence.models.friendship import (
     Friendship,
     FriendshipCreate,
@@ -48,26 +49,71 @@ def send_friend_request(
     )
     existing_friendship = db.exec(statement).first()
     if existing_friendship is not None:
-            raise HTTPException(
-                status_code=409,
-                detail="Friendship request already exists",
-            )
+        raise HTTPException(
+            status_code=409,
+            detail="Friendship request already exists",
+        )
     new_friendship = Friendship(
-    requester_id=current_account.id,
-    addressee_id=friendship.addressee_id,
+        requester_id=current_account.id,
+        addressee_id=friendship.addressee_id,
     )
     db.add(new_friendship)
     db.commit()
     db.refresh(new_friendship)
     return new_friendship
-    
+
 
 @router.get("", response_model=PaginatedFriendships)
 def get_friendships(
     cursor: str | None = None,
     limit: int = Query(default=50, ge=1, le=100),
+    current_account: Account = Depends(get_current_account),
+    db: Session = Depends(get_db),
 ) -> PaginatedFriendships:
-    """List accepted friendships for the authenticated account."""
+
+    if cursor is not None:
+        cursor_created_at, cursor_id = decode_cursor(cursor)
+
+    statement = select(Friendship).where(
+        and_(
+            or_(
+                Friendship.requester_id == current_account.id,
+                Friendship.addressee_id == current_account.id,
+            ),
+            Friendship.status == FriendshipStatus.accepted,
+        )
+    )
+    if cursor is not None:
+        statement = statement.where(
+            or_(
+                Friendship.created_at > cursor_created_at,
+                and_(
+                    Friendship.created_at == cursor_created_at,
+                    Friendship.id > cursor_id,
+                ),
+            )
+        )
+    statement = statement.order_by(
+        Friendship.created_at,
+        Friendship.id,
+    )
+    friendships = db.exec(statement.limit(limit + 1)).all()
+    has_next = len(friendships) > limit
+    friendships = friendships[:limit]
+
+    next_cursor = None
+    if has_next:
+        last_friendship = friendships[-1]
+
+        next_cursor = encode_cursor(
+            last_friendship.created_at,
+            last_friendship.id,
+        )
+
+    return PaginatedFriendships(
+        friendships=friendships,
+        next_cursor=next_cursor,
+    )
 
 
 @router.get("/requests/sent", response_model=PaginatedFriendships)
