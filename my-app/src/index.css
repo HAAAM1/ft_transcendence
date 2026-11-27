@@ -36,23 +36,6 @@
 	--color-pill-hover-dark: var(--color-slate-800);
 }
 
-@utility b-outline {
-	border: 2px solid var(--color-primary);
-	padding-inline: calc(var(--spacing) * 4);
-	padding-block: calc(var(--spacing) * 2);
-	border-radius: var(--radius-4xl);
-	color: var(--color-primary-text);
-	font-weight: var(--font-weight-bold);
-	font-size: var(--text-sm);
-	cursor: pointer;
-	transition: background-color 0.2s ease-in-out;
-}
-
-@utility b-outline-hover {
-	outline: none;
-	background-color: var(--color-pill-hover);
-}
-
 @layer components {
 	/* .card {
 		background-color: var(--color-card-light);

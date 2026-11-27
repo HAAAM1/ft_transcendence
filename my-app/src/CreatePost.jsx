@@ -1,4 +1,4 @@
-import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faXmark, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -24,7 +24,7 @@ const schema = z
 
         text: z
             .string()
-            .max(MAX_CHARS, `text cannot exceed ${MAX_CHARS} characters.`)
+            .max(MAX_CHARS)
             .optional(),
     })
     .refine(
@@ -32,10 +32,6 @@ const schema = z
             const hasFile = data.document && data.document.length > 0;
             const hasText = data.text && data.text.trim().length > 0;
             return hasFile || hasText;
-        },
-        {
-            message: "Please provide either a file or a text.",
-            path: ["text"], // Attaches the error to errors.text
         }
     );
 
@@ -54,8 +50,6 @@ function CreatePost() {
     const textValue = watch("text") || "";
     const watchedFiles = watch("document");
     const hasFile = Boolean(watchedFiles && watchedFiles.length > 0);
-
-
     const selectedFile = watchedFiles?.[0];
 
     const handleRemove = () => {
@@ -71,40 +65,38 @@ function CreatePost() {
 
     return (
         <div className="flex w-full h-screen justify-center absolute left-0 z-11 bg-black/30">
-            <div className="flex flex-col p-5 w-150 absolute top-20 bg-light-bg dark:bg-dark-bg rounded-3xl">
+            <div className="flex flex-col p-5 h-full sm:h-fit w-full sm:w-150 absolute top-0 sm:top-20 bg-light-bg dark:bg-dark-bg sm:rounded-3xl">
                 <button className="self-end pill p-2 px-3">
                     <FontAwesomeIcon icon={faXmark} size="sm" />
                 </button>
                 <form onSubmit={handleSubmit(onSubmit)}>
-                    <div className="p-4 pt-2">
+                    <div className=" pt-2">
                         <textarea
                             {...register("text")}
                             placeholder="What's happening?" className="field-sizing-content
                         resize-none max-h-60 w-full focus:outline-none placeholder-ink-gray placeholder:text-lg dark:placeholder-ink-slate" ></textarea>
                         <div className="font-bold text-end">
-                            <span className={`${textValue.length > MAX_CHARS ? "text-red-600 dark:text-red-500" : ""}`}>{textValue.length}</span>
+                            <span className={`${textValue.length > MAX_CHARS ? "text-ink-red" : ""}`}>{textValue.length}</span>
                             <span> / {MAX_CHARS}</span>
                         </div>
                     </div>
                     <div className="flex justify-between items-center pt-2 text-sm">
                         <div>
-                            <label class="block">
-                                <span class="sr-only">Choose file</span>
-                                <input
-                                    type="file"
-                                    {...register("document")}
-                                    className="file:b-outline file:hover:b-outline-hover dark:file:hover:bg-pill-hover-dark file:me-4 dark:file:text-primary" />
+                            <label htmlFor="document" className="btn-outline" >
+                                <FontAwesomeIcon icon={faPlus} className="me-1" />
+                                <span>Add media</span>
+                                <input type="file" id="document" {...register("document")} className="sr-only" />
                             </label>
-                            {errors.document && <p className="err-msg text-red-600 dark:text-red-500">{errors.document.message}</p>}
                         </div>
-                        <button className={`btn py-2 ${!errors.text && (textValue.length > 0 || hasFile) ? "opacity-100" : "opacity-50"}`} type="submit">Post</button>
+                        <button className={`btn py-2 ${!errors.text && !errors.document && (textValue.length > 0 || hasFile) ? "opacity-100" : "opacity-50"}`} type="submit">Post</button>
                     </div>
+                    {errors.document && <p className="err-msg text-ink-red">{errors.document.message}</p>}
                     {selectedFile && (
-                        <div>
-                            <span>{selectedFile.name}</span>
-                            <button type="button" onClick={handleRemove}>
-                                Remove
+                        <div className="mt-1">
+                            <button type="button" onClick={handleRemove} className="pill p-1 px-2 me-1">
+                                <FontAwesomeIcon icon={faXmark} size="sm" />
                             </button>
+                            <span>{selectedFile.name}</span>
                         </div>
                     )}
                 </form>
