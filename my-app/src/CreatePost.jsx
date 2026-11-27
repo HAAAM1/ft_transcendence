@@ -35,7 +35,7 @@ const schema = z
         }
     );
 
-function CreatePost() {
+function CreatePost({ closePopup }) {
     const {
         register,
         handleSubmit,
@@ -66,11 +66,11 @@ function CreatePost() {
     return (
         <div className="flex w-full h-screen justify-center absolute left-0 z-11 bg-black/30">
             <div className="flex flex-col p-5 h-full sm:h-fit w-full sm:w-150 absolute top-0 sm:top-20 bg-light-bg dark:bg-dark-bg sm:rounded-3xl">
-                <button className="self-end pill p-2 px-3">
+                <button onClick={closePopup} className="self-end pill p-2 px-3">
                     <FontAwesomeIcon icon={faXmark} size="sm" />
                 </button>
                 <form onSubmit={handleSubmit(onSubmit)}>
-                    <div className=" pt-2">
+                    <div className="pt-2">
                         <textarea
                             {...register("text")}
                             placeholder="What's happening?" className="field-sizing-content

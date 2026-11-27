@@ -11,11 +11,47 @@ import LogIn from "./LogIn";
 import SignUp from "./Signup";
 import Friends from "./Friends";
 import CreatePost from "./CreatePost";
+import { useState, useEffect } from 'react';
 
 
 function App() {
 	const { pathname } = useLocation();
+	const [isOpen, setIsOpen] = useState(false);
 	const style = pathname.startsWith("/chat") ? "lg:w-fit" : "sm:w-fit";
+
+	const openPopUp = () => {
+		window.history.pushState({ popupOpen: true }, '');
+		setIsOpen(true);
+	};
+
+	const closePopup = () => {
+		if (window.history.state?.popupOpen) {
+			window.history.back();
+		} else {
+			setIsOpen(false);
+		}
+	};
+
+	useEffect(() => {
+		const handlePopState = () => {
+			setIsOpen(false);
+		};
+
+		window.addEventListener('popstate', handlePopState);
+		return () => window.removeEventListener('popstate', handlePopState);
+	}, []);
+
+	useEffect(() => {
+		if (isOpen) {
+			document.body.style.overflow = "hidden";
+		} else {
+			document.body.style.overflow = "";
+		}
+
+		return () => {
+			document.body.style.overflow = "";
+		};
+	}, [isOpen]);
 
 	return (
 		<div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all`} >
@@ -28,7 +64,7 @@ function App() {
 				</main>
 				:
 				<>
-					<SideNavbar />
+					<SideNavbar openPopUp={openPopUp} />
 					<main className={`flex w-full min-w-0 ${style} ${pathname.startsWith("/chat/conversation/") ? "" : "pb-14 sm:pb-0"}`}>
 						<Routes>
 							<Route path="/" element={<Home />} />
@@ -39,8 +75,8 @@ function App() {
 							<Route path="/profile" element={<Profile />} />
 						</Routes>
 					</main>
-					<BottomNavbar />
-					{/* <CreatePost /> */}
+					<BottomNavbar openPopUp={openPopUp} />
+					{isOpen && <CreatePost closePopup={closePopup} />}
 				</>
 			}
 		</div>
