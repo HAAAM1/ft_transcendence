@@ -4,7 +4,7 @@ import MessageInput from "./MessageInput";
 
 function Conversation() {
     return (
-        <div className="flex flex-col overflow-y-auto h-full border-x border-rule-light dark:border-rule-dim lg:w-xl xl:w-2xl">
+        <div className="flex flex-col overflow-y-auto h-full border-x border-rule-light dark:border-rule-dim max-w-full sm:w-150 lg:w-lg xl:w-2xl">
             <ChatHeader />
             <div className="p-4 flex flex-col flex-1">
                 {Array.from({ length: 3 }, (_, index) => (
