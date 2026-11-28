@@ -17,7 +17,7 @@ import { useState, useEffect } from 'react';
 function App() {
 	const { pathname } = useLocation();
 	const [isOpen, setIsOpen] = useState(false);
-	const style = pathname.startsWith("/chat") ? "lg:w-fit" : "sm:w-fit";
+	const style = pathname.startsWith("/chat/conversation/") ? "" : "pb-14 sm:pb-0";
 
 	const openPopUp = () => {
 		window.history.pushState({ popupOpen: true }, '');
@@ -38,18 +38,27 @@ function App() {
 		};
 
 		window.addEventListener('popstate', handlePopState);
+
 		return () => window.removeEventListener('popstate', handlePopState);
 	}, []);
 
 	useEffect(() => {
+		const handleEscapeKey = (event) => {
+			if (event.key === 'Escape' && isOpen) {
+				setIsOpen(false);
+			}
+		}
+
 		if (isOpen) {
 			document.body.style.overflow = "hidden";
+			document.addEventListener('keydown', handleEscapeKey);
 		} else {
 			document.body.style.overflow = "";
 		}
 
 		return () => {
 			document.body.style.overflow = "";
+			return () => document.removeEventListener('keydown', handleEscapeKey);
 		};
 	}, [isOpen]);
 
@@ -65,7 +74,7 @@ function App() {
 				:
 				<>
 					<SideNavbar openPopUp={openPopUp} />
-					<main className={`flex w-full min-w-0 ${style} ${pathname.startsWith("/chat/conversation/") ? "" : "pb-14 sm:pb-0"}`}>
+					<main className={`flex w-full min-w-0 sm:w-fit ${style}`}>
 						<Routes>
 							<Route path="/" element={<Home />} />
 							<Route path="/explore" element={<Explore />} />

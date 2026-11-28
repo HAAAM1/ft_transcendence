@@ -24,7 +24,7 @@ function Profile({ user }) {
                         </div>
                     </div>
                     <div className="flex justify-end w-full border-inherit">
-                        <button className="flex-1 sm:flex-none pill border border-inherit me-2">
+                        <button className="flex-1 sm:flex-none pill border-2 border-inherit me-2">
                             <FontAwesomeIcon icon={faComment} size="lg" />
                             <span className="ms-1 font-bold">Message</span>
                         </button>
@@ -38,7 +38,7 @@ function Profile({ user }) {
                             <FontAwesomeIcon icon={faUserXmark} className="me-1" />
                             <span>Remove Friend</span>
                         </button> */}
-                        <button className="flex-1 sm:flex-none btn-outline">Edit profile</button>
+                        <button className="flex-1 sm:flex-none btn py-1">Edit profile</button>
                     </div>
                 </div>
                 <div className="p-4">
