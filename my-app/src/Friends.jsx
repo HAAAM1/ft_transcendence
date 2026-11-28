@@ -1,22 +1,24 @@
-import Friend from "./Friend";
+import Friend from "./AllFriends";
 import SearchBar from "./SearchBar";
 import TopHeader from "./TopHeader";
-import FriendRequest from "./FriendRequest"
+import FriendRequest from "./FriendRequests"
 import SentRequests from "./SentRequests";
+import { useState } from 'react';
 
 function Friends() {
+    const [id, setId] = useState(0);
+
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim">
-                <TopHeader menuItems={["Friends", "Requests", "Sent"]} />
-                <div className="p-4 border-inherit">
-                    <h3 className="h3">All friends</h3>
-                    <div className="grid sm:grid-cols-2 border-inherit gap-2 py-4">
-                        {Array.from({ length: 25 }, (_, index) => (
-                            <Friend key={index} />
-                        ))}
-                    </div>
-                </div>
+                <TopHeader menuItems={["Friends", "Requests", "Sent"]} onSetId={setId} id={id} />
+                {id === 0 ?
+                    <Friend />
+                    : id === 1 ?
+                        <FriendRequest />
+                        :
+                        <SentRequests />
+                }
             </div>
             <SearchBar />
         </>
@@ -24,3 +26,8 @@ function Friends() {
 }
 
 export default Friends;
+// id 
+// setId(newId)
+// prevId saved
+// prevId hidden
+// newId visible

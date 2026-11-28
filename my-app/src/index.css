@@ -100,10 +100,14 @@
 		transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
 	}
 
-	.pill:hover,
-	.pill:focus {
+	.pill:hover{
 		background-color: var(--color-pill-hover);
 		outline: 2px solid transparent;
+		outline-offset: 2px;
+	}
+
+	.pill:focus-visible {
+		outline: 2px solid var(--color-pill-hover);
 		outline-offset: 2px;
 	}
 

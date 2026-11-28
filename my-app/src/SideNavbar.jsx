@@ -8,7 +8,7 @@ import { HiOutlineSearch } from "react-icons/hi";
 import { LuUsers } from "react-icons/lu";
 
 
-function SideNavbar({ openPopUp }) {
+function SideNavbar({ onOpenPopup }) {
 	const { pathname } = useLocation();
 	const isChat = pathname.startsWith("/chat");
 	const menuItems = [
@@ -45,7 +45,7 @@ function SideNavbar({ openPopUp }) {
 								</li>
 							))}
 						</ul>
-						<button onClick={openPopUp} title="Post" className={`fab ${!isChat ? "xl:w-full xl:py-3" : ""}  font-bold mt-3 xl:overflow-hidden xl:whitespace-nowrap`}>
+						<button onClick={onOpenPopup} title="Post" className={`fab ${!isChat ? "xl:w-full xl:py-3" : ""}  font-bold mt-3 xl:overflow-hidden xl:whitespace-nowrap`}>
 							<FontAwesomeIcon icon={faPenToSquare} size="xl" className={`${!isChat ? "xl:me-1" : ""}`} />
 							<span className={`hidden ${!isChat ? "xl:inline-block" : ""}`}>Post</span>
 						</button>
