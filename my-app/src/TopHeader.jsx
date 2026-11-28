@@ -3,7 +3,7 @@ import SearchBar from './SearchBar';
 import Logo from './Logo';
 import NavMenu from './NavMenu';
 
-function TopHeader({ user, menuItems }) {
+function TopHeader({ user, menuItems, onSetId, id }) {
 	const { pathname } = useLocation();
 	const isHome = pathname === "/";
 	const divStyle = isHome ? "sm:hidden justify-center" : "";
@@ -34,7 +34,7 @@ function TopHeader({ user, menuItems }) {
 
 					}
 				</div>
-				{menuItems && <NavMenu items={menuItems} />}
+				{menuItems && <NavMenu items={menuItems} onSetId={onSetId} id={id} />}
 			</nav>
 		</header>
 	);
