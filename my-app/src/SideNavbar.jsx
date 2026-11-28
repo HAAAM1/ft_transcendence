@@ -45,12 +45,9 @@ function SideNavbar({ openPopUp }) {
 								</li>
 							))}
 						</ul>
-						<button onClick={openPopUp} className={`hidden ${!isChat ? "xl:block" : ""} mt-3 btn w-full overflow-hidden whitespace-nowrap`}>
-							<FontAwesomeIcon icon={faPenToSquare} size="lg" className="text-ink-white me-1" />
-							<span>Create post</span>
-						</button>
-						<button onClick={openPopUp} title="Post" className={`fab ${!isChat ? "xl:hidden" : ""}`}>
-							<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-ink-white" />
+						<button onClick={openPopUp} title="Post" className={`fab ${!isChat ? "xl:w-full xl:py-3" : ""}  font-bold mt-3 xl:overflow-hidden xl:whitespace-nowrap`}>
+							<FontAwesomeIcon icon={faPenToSquare} size="xl" className={`${!isChat ? "xl:me-1" : ""}`} />
+							<span className={`hidden ${!isChat ? "xl:inline-block" : ""}`}>Post</span>
 						</button>
 					</div>
 					<button className="flex p-3 py-2 pill justify-center items-center my-2 cursor-pointer">
