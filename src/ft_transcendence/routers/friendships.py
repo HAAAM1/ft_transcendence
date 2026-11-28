@@ -116,14 +116,51 @@ def get_friendships(
         next_cursor=next_cursor,
     )
 
-
 @router.get("/requests/sent", response_model=PaginatedFriendships)
 def get_sent_friend_requests(
     cursor: str | None = None,
     limit: int = Query(default=50, ge=1, le=100),
+    current_account: Account = Depends(get_current_account),
+    db: Session = Depends(get_db)
 ) -> PaginatedFriendships:
-    """List pending friend requests sent by the authenticated account."""
 
+    statement = select(Friendship).where(
+        and_(
+            Friendship.requester_id == current_account.id,
+            Friendship.status == FriendshipStatus.pending
+        )
+    )
+    if cursor is not None:
+        cursor_created_at , cursor_id = decode_cursor(cursor)
+        statement  = statement.where(
+            or_(
+                Friendship.created_at > cursor_created_at,
+               and_(
+                   Friendship.created_at == cursor_created_at,
+                   Friendship.id > cursor_id
+                ) 
+            )
+        )
+    statement = statement.order_by(
+        Friendship.created_at,
+        Friendship.id
+    )
+    friendships = db.exec(statement.limit(limit + 1)).all()
+    has_next = len(friendships) > limit
+    friendships = friendships[:limit]
+    next_cursor = None
+
+    if has_next:
+        last_friendship = friendships[-1]
+        next_cursor = encode_cursor(
+            last_friendship.created_at,
+            last_friendship.id
+        )
+
+    return PaginatedFriendships(
+        friendships=friendships,
+        next_cursor=next_cursor
+    )
 
 @router.get("/requests/received", response_model=PaginatedFriendships)
 def get_received_requests(
@@ -168,7 +205,6 @@ def get_received_requests(
         friendships=friendships, 
         next_cursor=next_cursor
     )
-
 
 @router.post("/{friendship_id}/accept", response_model=FriendshipRead)
 def accept_friend_request(friendship_id: str) -> FriendshipRead:
