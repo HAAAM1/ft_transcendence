@@ -35,7 +35,7 @@ const schema = z
         }
     );
 
-function CreatePost({ closePopup }) {
+function CreatePost({ onClosePopUp }) {
     const {
         register,
         handleSubmit,
@@ -66,7 +66,7 @@ function CreatePost({ closePopup }) {
     return (
         <div className="flex w-full h-screen justify-center fixed left-0 z-11 bg-black/30">
             <div className="flex flex-col p-5 h-full sm:h-fit w-full sm:w-150 fixed top-0 sm:top-20 bg-light-bg dark:bg-dark-bg sm:rounded-3xl">
-                <button onClick={closePopup} className="self-end pill p-2 px-3">
+                <button onClick={onClosePopUp} className="self-end pill p-2 px-3">
                     <FontAwesomeIcon icon={faXmark} size="sm" />
                 </button>
                 <form onSubmit={handleSubmit(onSubmit)}>

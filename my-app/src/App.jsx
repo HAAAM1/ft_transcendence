@@ -19,12 +19,12 @@ function App() {
 	const [isOpen, setIsOpen] = useState(false);
 	const style = pathname.startsWith("/chat/conversation/") ? "" : "pb-14 sm:pb-0";
 
-	const openPopUp = () => {
+	const handleOpenPopUp = () => {
 		window.history.pushState({ popupOpen: true }, '');
 		setIsOpen(true);
 	};
 
-	const closePopup = () => {
+	const handleClosePopup = () => {
 		if (window.history.state?.popupOpen) {
 			window.history.back();
 		} else {
@@ -73,7 +73,7 @@ function App() {
 				</main>
 				:
 				<>
-					<SideNavbar openPopUp={openPopUp} />
+					<SideNavbar onOpenPopup={handleOpenPopUp} />
 					<main className={`flex w-full min-w-0 sm:w-fit ${style}`}>
 						<Routes>
 							<Route path="/" element={<Home />} />
@@ -84,8 +84,8 @@ function App() {
 							<Route path="/profile" element={<Profile />} />
 						</Routes>
 					</main>
-					<BottomNavbar openPopUp={openPopUp} />
-					{isOpen && <CreatePost closePopup={closePopup} />}
+					<BottomNavbar onOpenPopup={handleOpenPopUp} />
+					{isOpen && <CreatePost onClosePopUp={handleClosePopup} />}
 				</>
 			}
 		</div>

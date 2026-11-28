@@ -7,7 +7,7 @@ import { useLocation } from 'react-router-dom';
 import { HiOutlineSearch } from "react-icons/hi";
 
 
-function BottomNavbar({ openPopUp }) {
+function BottomNavbar({ onOpenPopup }) {
 	const menuItems = [
 		{ icon: faHouse, path: "/" },
 		{ icon: faMagnifyingGlass, path: "/explore" },
@@ -36,7 +36,7 @@ function BottomNavbar({ openPopUp }) {
 					</li>
 				))}
 			</ul>
-			<button onClick={openPopUp} className={`fixed bottom-18 right-5 fab ${pathname.startsWith("/chat") ? "hidden" : ""}`}>
+			<button onClick={onOpenPopup} className={`fixed bottom-18 right-5 fab ${pathname.startsWith("/chat") ? "hidden" : ""}`}>
 				<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-ink-white" />
 			</button>
 		</nav>
