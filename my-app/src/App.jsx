@@ -12,6 +12,7 @@ import SignUp from "./Signup";
 import Friends from "./Friends";
 import CreatePost from "./CreatePost";
 import { useState, useEffect } from 'react';
+import Settings from "./Settings";
 
 
 function App() {
@@ -82,6 +83,7 @@ function App() {
 							<Route path="/friends" element={<Friends />} />
 							<Route path="/chat/*" element={<Chat />} />
 							<Route path="/profile" element={<Profile />} />
+							<Route path="/settings" element={<Settings />} />
 						</Routes>
 					</main>
 					<BottomNavbar onOpenPopup={handleOpenPopUp} />
