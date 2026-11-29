@@ -32,21 +32,14 @@ def decode_cursor(cursor: str) -> tuple[datetime, str]:
         created_at_str, account_id = decoded.split("|")
 
         cursor_created_at = datetime.fromisoformat(created_at_str)
-<<<<<<< HEAD
-=======
         if cursor_created_at.tzinfo is None:
             raise ValueError
->>>>>>> integration/backend-router
 
         if not account_id:
             raise ValueError
 
         return cursor_created_at, account_id
-<<<<<<< HEAD
-    except (ValueError):
-=======
     except ValueError:
->>>>>>> integration/backend-router
         raise HTTPException(
             status_code=400,
             detail="Invalid cursor",
@@ -105,10 +98,6 @@ def get_accounts(
         Account.created_at,
         Account.id,
     )
-<<<<<<< HEAD
-
-=======
->>>>>>> integration/backend-router
     if cursor is not None:
         cursor_created_at, cursor_id = decode_cursor(cursor)
 
@@ -129,19 +118,12 @@ def get_accounts(
             last_account.created_at,
             last_account.id,
         )
-<<<<<<< HEAD
-=======
 
->>>>>>> integration/backend-router
     return PaginatedAccounts(
         accounts=accounts,
         cursor=next_cursor,
     )
 
-<<<<<<< HEAD
-
-=======
->>>>>>> integration/backend-router
 @account_router.get("/{account_id}", response_model=AccountRead)
 def get_account(account_id: str, db: Session = Depends(get_db)) -> AccountRead:
     account = db.get(Account, account_id)
@@ -153,10 +135,6 @@ def get_account(account_id: str, db: Session = Depends(get_db)) -> AccountRead:
         )
     return account
 
-<<<<<<< HEAD
-
-=======
->>>>>>> integration/backend-router
 @account_router.patch("/{account_id}", response_model=AccountRead)
 def update_account(
     account_id: str,
@@ -189,10 +167,6 @@ def update_account(
 
     return current_account
 
-<<<<<<< HEAD
-
-=======
->>>>>>> integration/backend-router
 @account_router.delete("/{account_id}", status_code=204)
 def delete_account(
     account_id: str,
@@ -209,10 +183,6 @@ def delete_account(
     db.delete(current_account)
     db.commit()
 
-<<<<<<< HEAD
-
-=======
->>>>>>> integration/backend-router
 @account_router.patch("/{account_id}/password", status_code=204)
 def change_password(
     account_id: str,

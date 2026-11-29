@@ -1,13 +1,3 @@
-<<<<<<< HEAD
-from fastapi import APIRouter, Query
-
-from ft_transcendence.models.friendship import (
-    FriendshipCreate,
-    FriendshipRead,
-    PaginatedFriendships,
-)
-
-=======
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import and_, or_
 from sqlmodel import Session, select
@@ -23,20 +13,11 @@ from ft_transcendence.models.friendship import (
 )
 from ft_transcendence.routers.accounts import decode_cursor, encode_cursor
 from ft_transcendence.utils.security import get_current_account
->>>>>>> integration/backend-router
 
 router = APIRouter(prefix="/friendships", tags=["friendships"])
 
 
 @router.post("", response_model=FriendshipRead, status_code=201)
-<<<<<<< HEAD
-def send_friend_request(friendship: FriendshipCreate) -> FriendshipRead:
-    """Send a friend request to another user.
-
-    The authenticated user becomes the requester; status defaults to pending.
-    """
-    pass
-=======
 def send_friend_request(
     friendship: FriendshipCreate,
     current_account: Account = Depends(get_current_account),
@@ -81,19 +62,12 @@ def send_friend_request(
     db.commit()
     db.refresh(new_friendship)
     return new_friendship
->>>>>>> integration/backend-router
 
 
 @router.get("", response_model=PaginatedFriendships)
 def get_friendships(
     cursor: str | None = None,
     limit: int = Query(default=50, ge=1, le=100),
-<<<<<<< HEAD
-) -> PaginatedFriendships:
-    """List accepted friendships for the authenticated account."""
-    pass
-
-=======
     current_account: Account = Depends(get_current_account),
     db: Session = Depends(get_db),
 ) -> PaginatedFriendships:
@@ -141,38 +115,11 @@ def get_friendships(
         friendships=friendships,
         next_cursor=next_cursor,
     )
->>>>>>> integration/backend-router
 
 @router.get("/requests/sent", response_model=PaginatedFriendships)
 def get_sent_friend_requests(
     cursor: str | None = None,
     limit: int = Query(default=50, ge=1, le=100),
-<<<<<<< HEAD
-) -> PaginatedFriendships:
-    """List pending friend requests sent by the authenticated account."""
-    pass
-
-
-@router.get("/requests/received", response_model=PaginatedFriendships)
-def get_received_friend_requests(
-    cursor: str | None = None,
-    limit: int = Query(default=50, ge=1, le=100),
-) -> PaginatedFriendships:
-    """List pending friend requests sent to the authenticated account."""
-    pass
-
-
-@router.post("/{friendship_id}/accept", response_model=FriendshipRead)
-def accept_friend_request(friendship_id: str) -> FriendshipRead:
-    """Accept a pending friend request sent to the authenticated account."""
-    pass
-
-
-@router.delete("/{friendship_id}", status_code=204)
-def delete_friendship(friendship_id: str) -> None:
-    """Reject, withdraw, or remove a friendship."""
-    pass
-=======
     current_account: Account = Depends(get_current_account),
     db: Session = Depends(get_db)
 ) -> PaginatedFriendships:
@@ -308,4 +255,3 @@ def delete_friendship(
         )
     db.delete(friendship)
     db.commit()
->>>>>>> integration/backend-router
