@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom';
 
 function SearchBar() {
     const { pathname } = useLocation();
-    const divStyle = pathname === "/explore" || pathname.startsWith("/chat") ? "w-full my-2" : "lg:min-w-70 hidden min-[940px]:block mx-3";
+    const divStyle = pathname === "/explore" || pathname.startsWith("/chat") ? "w-full my-2" : "hidden 2md:block min-w-70 mx-3";
 
     return (
         <div className={`${divStyle}`}>
