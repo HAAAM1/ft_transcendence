@@ -5,7 +5,7 @@ import { Routes, Route } from 'react-router-dom';
 function Chat() {
     return (
         <div className="h-screen w-full">
-            <div className="hidden lg:flex h-full">
+            <div className="hidden 2md:flex h-full">
                 <ChatSideBar />
                 <Conversation />
             </div>
