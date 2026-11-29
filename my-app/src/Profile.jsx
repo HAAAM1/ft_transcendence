@@ -3,9 +3,10 @@ import TopHeader from "./TopHeader";
 import SearchBar from "./SearchBar";
 import NavMenu from "./NavMenu";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUserPlus, faLocationDot, faUserXmark } from '@fortawesome/free-solid-svg-icons';
+import { faUserPlus, faUserXmark } from '@fortawesome/free-solid-svg-icons';
 import { faComment } from "@fortawesome/free-regular-svg-icons";
 import Avatar from "./Avatar";
+import { MapPin } from "lucide-react";
 
 function Profile({ user }) {
     return (
@@ -17,10 +18,10 @@ function Profile({ user }) {
                         <Avatar size={100} />
                         <div className="flex flex-col ms-4">
                             <h1 className="h1 mb-1">John Doe</h1>
-                            <span className="font-bold text-sm text-ink-gray dark:text-ink-slate">
-                                <FontAwesomeIcon icon={faLocationDot} className="me-1" />
-                                Location
-                            </span>
+                            <p className="flex font-bold text-sm text-ink-gray dark:text-ink-slate">
+                                <MapPin size={18} className="me-1" />
+                                <span className="text-sm">Location</span>
+                            </p>
                         </div>
                     </div>
                     <div className="flex justify-end w-full border-inherit">
