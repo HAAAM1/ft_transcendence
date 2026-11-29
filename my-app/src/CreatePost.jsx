@@ -86,12 +86,12 @@ function CreatePost({ onClosePopUp }) {
                                 <label htmlFor="document" className="btn-outline" >
                                     <FontAwesomeIcon icon={faPlus} className="me-1" />
                                     <span>Add media</span>
-                                    <input type="file" id="document" {...register("document")} className="sr-only" />
+                                    <input type="file" accept="image/png, image/jpeg" id="document" {...register("document")} className="sr-only" />
                                 </label>
                             </div>
                             <button className={`btn py-2 ${!errors.text && !errors.document && (textValue.length > 0 || hasFile) ? "opacity-100" : "opacity-50"}`} type="submit">Post</button>
                         </div>
-                        {errors.document && <p className="err-msg text-ink-red">{errors.document.message}</p>}
+                        {(errors.document && <p className="err-msg">{errors.document.message}</p>) || <p className="info">JPG or PNG, up to 5 MB.</p>}
                         {selectedFile && (
                             <div className="mt-1">
                                 <button type="button" onClick={handleRemove} className="pill p-1 px-2 me-1">

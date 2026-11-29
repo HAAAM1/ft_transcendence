@@ -1,6 +1,5 @@
-import { faBell } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import TopHeader from "./TopHeader";
+import { Bell } from "lucide-react";
 import Avatar from "./Avatar";
 import SearchBar from "./SearchBar";
 
@@ -10,8 +9,10 @@ function Notification() {
             <div tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim overflow-hidden">
                 <TopHeader />
                 <article tabIndex={0} className="flex py-2 px-5 bg-card-light dark:bg-card-dim border-b border-inherit dark:border-inherit">
-                    <FontAwesomeIcon icon={faBell} size="xl" className="text-primary pt-2 pe-2" />
-                    <div className="flex flex-col overflow-hidden">
+                    <div className="bg-primary self-center rounded-full p-2 -translate-y-1/4">
+                        <Bell size={20} className="text-ink-white" />
+                    </div>
+                    <div className="flex flex-col overflow-hidden ms-5">
                         <div className="pb-2">
                             <Avatar />
                         </div>

@@ -1,19 +1,20 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
-import { faHouse, faBell, faComment, faPenToSquare } from "@fortawesome/free-regular-svg-icons";
+import { faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import defaultProfile from '../assets/default_profile.png'
 import { Link } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
-import { HiOutlineSearch } from "react-icons/hi";
+import { Home, Search, Bell, Users, MessageCircle, Settings } from "lucide-react";
 
 
 function BottomNavbar({ onOpenPopup }) {
 	const menuItems = [
-		{ icon: faHouse, path: "/" },
-		{ icon: faMagnifyingGlass, path: "/explore" },
-		{ icon: faBell, path: "/notifications" },
-		{ icon: faComment, path: "/chat" },
-		{ icon: defaultProfile, path: "/profile" }
+		{ icon: Home, path: "/" },
+		{ icon: Search, path: "/explore" },
+		// { icon: Bell, path: "/notifications" },
+		{ icon: Users, path: "/friends" },
+		{ icon: MessageCircle, path: "/chat" },
+		{ icon: defaultProfile, path: "/profile" },
+		// { icon: Settings, path: "/settings" }
 	];
 	const { pathname } = useLocation();
 	const style = pathname.startsWith("/chat/conversation/") ? "hidden" : "";
@@ -24,13 +25,10 @@ function BottomNavbar({ onOpenPopup }) {
 				{menuItems.map((item, index) => (
 					<li key={index}>
 						<Link className="block w-full p-3 pill" to={item.path}>
-							{item.icon === defaultProfile ?
+							{item.path === "/profile" ?
 								<img src={defaultProfile} className=" w-8 rounded-full" alt="profile image" />
 								:
-								item.path === "/explore" ?
-									<HiOutlineSearch size={30} />
-									:
-									<FontAwesomeIcon icon={item.icon} size="xl" />
+								<item.icon size={25} />
 							}
 						</Link>
 					</li>

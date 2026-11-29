@@ -4,20 +4,20 @@ import defaultProfile from '../assets/default_profile.png'
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
 import { useLocation } from 'react-router-dom';
-import { HiOutlineSearch } from "react-icons/hi";
-import { LuUsers } from "react-icons/lu";
-
+import { Home, Search, Bell, Users, MessageCircle, User, Settings } from "lucide-react";
 
 function SideNavbar({ onOpenPopup }) {
 	const { pathname } = useLocation();
 	const isChat = pathname.startsWith("/chat");
+	const style = !isChat ? "xl:me-3" : "";
 	const menuItems = [
-		{ name: "Home", icon: faHouse, path: "/" },
-		{ name: "Explore", icon: HiOutlineSearch, path: "/explore" },
-		{ name: "Notifications", icon: faBell, path: "/notifications" },
-		{ name: "Friends", icon: LuUsers, path: "/friends" },
-		{ name: "Chat", icon: faComment, path: "/chat" },
-		{ name: "Profile", icon: faUser, path: "/profile" }
+		{ name: "Home", icon: Home, path: "/" },
+		{ name: "Explore", icon: Search, path: "/explore" },
+		{ name: "Notifications", icon: Bell, path: "/notifications" },
+		{ name: "Friends", icon: Users, path: "/friends" },
+		{ name: "Chat", icon: MessageCircle, path: "/chat" },
+		{ name: "Profile", icon: User, path: "/profile" },
+		{ name: "Settings", icon: Settings, path: "/settings" }
 	];
 
 	return (
@@ -32,14 +32,7 @@ function SideNavbar({ onOpenPopup }) {
 							{menuItems.map((item, index) => (
 								<li title={item.name} key={index} className="mb-1">
 									<Link className="flex items-center p-3 pill" to={item.path} >
-										{item.name === "Explore" ?
-											<HiOutlineSearch size={30} className={`${!isChat ? "xl:me-3" : ""}`} />
-											:
-											item.name === "Friends" ?
-												<LuUsers size={30} className={`${!isChat ? "xl:me-3" : ""}`} />
-												:
-												<FontAwesomeIcon icon={item.icon} size="xl" className={`${!isChat ? "xl:me-3" : ""}`} />
-										}
+										<item.icon size={30} className={style} />
 										<span className={`hidden overflow-hidden whitespace-nowrap ${!isChat ? "xl:inline" : ""} `}>{item.name}</span>
 									</Link>
 								</li>
@@ -51,7 +44,7 @@ function SideNavbar({ onOpenPopup }) {
 						</button>
 					</div>
 					<button className="flex p-3 py-2 pill justify-center items-center my-2 cursor-pointer">
-						<img src={defaultProfile} className={`size-10 rounded-full ${!isChat ? "xl:me-3" : ""}`} alt="default profile image" />
+						<img src={defaultProfile} className={`size-10 rounded-full ${style}`} alt="default profile image" />
 						<div className={`hidden text-start ${!isChat ? "xl:block" : ""} w-full overflow-hidden`}>
 							<span className="font-bold truncate">Name</span>
 						</div>
