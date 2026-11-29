@@ -118,11 +118,11 @@ def get_accounts(
             last_account.created_at,
             last_account.id,
         )
+
     return PaginatedAccounts(
         accounts=accounts,
         cursor=next_cursor,
     )
-
 
 @account_router.get("/{account_id}", response_model=AccountRead)
 def get_account(account_id: str, db: Session = Depends(get_db)) -> AccountRead:
@@ -134,7 +134,6 @@ def get_account(account_id: str, db: Session = Depends(get_db)) -> AccountRead:
             detail="Account not found",
         )
     return account
-
 
 @account_router.patch("/{account_id}", response_model=AccountRead)
 def update_account(
@@ -168,7 +167,6 @@ def update_account(
 
     return current_account
 
-
 @account_router.delete("/{account_id}", status_code=204)
 def delete_account(
     account_id: str,
@@ -184,7 +182,6 @@ def delete_account(
 
     db.delete(current_account)
     db.commit()
-
 
 @account_router.patch("/{account_id}/password", status_code=204)
 def change_password(

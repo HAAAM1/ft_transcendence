@@ -207,10 +207,51 @@ def get_received_requests(
     )
 
 @router.post("/{friendship_id}/accept", response_model=FriendshipRead)
-def accept_friend_request(friendship_id: str) -> FriendshipRead:
-    """Accept a pending friend request sent to the authenticated account."""
+def accept_friend_request(
+    friendship_id: str,
+    current_account = Depends(get_current_account),
+    db : Session = Depends(get_db)
+) -> FriendshipRead:
 
+    statement = select(Friendship).where(
+        and_(
+            Friendship.id == friendship_id,
+            Friendship.addressee_id == current_account.id,
+            Friendship.status == FriendshipStatus.pending
+        )
+    )
+    friendship = db.exec(statement).first()
+    if friendship is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Friend request not found"
+        )
+    friendship.status = FriendshipStatus.accepted
+    db.commit()
+    db.refresh(friendship)
+
+    return friendship
 
 @router.delete("/{friendship_id}", status_code=204)
-def delete_friendship(friendship_id: str) -> None:
-    """Reject, withdraw, or remove a friendship."""
+def delete_friendship(
+    friendship_id: str,
+    current_account: Account = Depends(get_current_account),
+    db: Session  = Depends(get_db) 
+) -> None:
+    statement = select(Friendship).where(
+        and_(
+            Friendship.id == friendship_id,
+            or_(
+                Friendship.requester_id == current_account.id,
+                Friendship.addressee_id == current_account.id,
+            )
+        )
+    )
+    friendship = db.exec(statement).first()
+    if friendship is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Friend request not found"
+        )
+    db.delete(friendship)
+    db.commit()
