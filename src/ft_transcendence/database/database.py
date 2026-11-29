@@ -12,7 +12,6 @@ url = URL.create(
     password=get_settings().db_password,
     host=get_settings().db_host,
     port=get_settings().db_port,
-    database=get_settings().db_name,
 )
 engine = create_engine(url, echo=True)
 
