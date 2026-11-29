@@ -64,43 +64,46 @@ function CreatePost({ onClosePopUp }) {
     };
 
     return (
-        <div className="flex w-full h-screen justify-center fixed left-0 z-11 bg-black/30">
-            <div className="flex flex-col p-5 h-full sm:h-fit w-full sm:w-150 fixed top-0 sm:top-20 bg-light-bg dark:bg-dark-bg sm:rounded-3xl">
-                <button onClick={onClosePopUp} className="self-end pill p-2 px-3">
-                    <FontAwesomeIcon icon={faXmark} size="sm" />
-                </button>
-                <form onSubmit={handleSubmit(onSubmit)}>
-                    <div className="pt-2">
-                        <textarea
-                            {...register("text")}
-                            placeholder="What's happening?" className="field-sizing-content
+        <div className="flex w-full h-screen justify-center fixed top-0 left-0 z-11 bg-black/30">
+            <div className="flex w-full h-full fixed sm:top-20 justify-center sm:px-5">
+                <div className="flex flex-col p-5 h-full max-w-150 sm:h-fit w-full top-0 bg-light-bg dark:bg-dark-bg sm:rounded-3xl">
+                    <button onClick={onClosePopUp} className="self-end pill p-2 px-3">
+                        <FontAwesomeIcon icon={faXmark} size="sm" />
+                    </button>
+                    <form onSubmit={handleSubmit(onSubmit)}>
+                        <div className="pt-2">
+                            <textarea
+                                {...register("text")}
+                                placeholder="What's happening?" className="field-sizing-content
                         resize-none max-h-60 w-full focus:outline-none placeholder-ink-gray placeholder:text-lg dark:placeholder-ink-slate" ></textarea>
-                        <div className="font-bold text-end">
-                            <span className={`${textValue.length > MAX_CHARS ? "text-ink-red" : ""}`}>{textValue.length}</span>
-                            <span> / {MAX_CHARS}</span>
+                            <div className="font-bold text-end">
+                                <span className={`${textValue.length > MAX_CHARS ? "text-ink-red" : ""}`}>{textValue.length}</span>
+                                <span> / {MAX_CHARS}</span>
+                            </div>
                         </div>
-                    </div>
-                    <div className="flex justify-between items-center pt-2 text-sm">
-                        <div>
-                            <label htmlFor="document" className="btn-outline" >
-                                <FontAwesomeIcon icon={faPlus} className="me-1" />
-                                <span>Add media</span>
-                                <input type="file" id="document" {...register("document")} className="sr-only" />
-                            </label>
+                        <div className="flex justify-between items-center pt-2 text-sm">
+                            <div>
+                                <label htmlFor="document" className="btn-outline" >
+                                    <FontAwesomeIcon icon={faPlus} className="me-1" />
+                                    <span>Add media</span>
+                                    <input type="file" id="document" {...register("document")} className="sr-only" />
+                                </label>
+                            </div>
+                            <button className={`btn py-2 ${!errors.text && !errors.document && (textValue.length > 0 || hasFile) ? "opacity-100" : "opacity-50"}`} type="submit">Post</button>
                         </div>
-                        <button className={`btn py-2 ${!errors.text && !errors.document && (textValue.length > 0 || hasFile) ? "opacity-100" : "opacity-50"}`} type="submit">Post</button>
-                    </div>
-                    {errors.document && <p className="err-msg text-ink-red">{errors.document.message}</p>}
-                    {selectedFile && (
-                        <div className="mt-1">
-                            <button type="button" onClick={handleRemove} className="pill p-1 px-2 me-1">
-                                <FontAwesomeIcon icon={faXmark} size="sm" />
-                            </button>
-                            <span>{selectedFile.name}</span>
-                        </div>
-                    )}
-                </form>
+                        {errors.document && <p className="err-msg text-ink-red">{errors.document.message}</p>}
+                        {selectedFile && (
+                            <div className="mt-1">
+                                <button type="button" onClick={handleRemove} className="pill p-1 px-2 me-1">
+                                    <FontAwesomeIcon icon={faXmark} size="sm" />
+                                </button>
+                                <span>{selectedFile.name}</span>
+                            </div>
+                        )}
+                    </form>
+                </div>
             </div>
+
         </div>
     );
 }

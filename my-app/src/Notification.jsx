@@ -19,7 +19,7 @@ function Notification() {
                             <span className="shrink-0 whitespace-pre">New post notifications for </span>
                             <div className="flex min-w-0">
                                 <a href="#" className="truncate max-w-4/5">Account Name</a>
-                                <span className="text-ink-gray dark:text-ink-slate"> . 1h</span>
+                                <span className="text-ink-gray dark:text-ink-slate whitespace-nowrap"> . 1h</span>
                             </div>
                         </div>
                     </div>
