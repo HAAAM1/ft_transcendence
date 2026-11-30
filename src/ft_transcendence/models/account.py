@@ -7,7 +7,7 @@ from datetime import datetime
 from pydantic import EmailStr
 from sqlmodel import Field, SQLModel
 from ft_transcendence.models.id import IdUuid
-
+import uuid
 
 class AccountBase(SQLModel):
     email: EmailStr = Field(
@@ -42,7 +42,7 @@ class Account(IdUuid, AccountBase, table=True):
     __tablename__ = "accounts"
 
     password_hash: str = Field(max_length=1255)
-    role_id: str | None = Field(default=None, foreign_key="role.id")
+    role_id: uuid.UUID | None = Field(default=None, foreign_key="role.id")
     profile: Profile | None = Relationship(
     back_populates="account",
     cascade_delete=True,
