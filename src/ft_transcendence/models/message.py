@@ -7,7 +7,7 @@ from sqlmodel import SQLModel, Field
 
 from ft_transcendence.models.id import IdUuid
 from ft_transcendence.utils import time_now
-
+import uuid
 
 class MessageBase(SQLModel):
     content: str = Field(sa_type=Text, min_length=1, max_length=255)
@@ -40,6 +40,6 @@ class PaginatedMessages(SQLModel):
 class Message(IdUuid, MessageBase, table=True):
     __tablename__ = "messages"
 
-    conversation_id: str = Field(foreign_key="conversations.id", ondelete="CASCADE")
-    sender_id: str = Field(foreign_key="accounts.id")
+    conversation_id: uuid.UUID = Field(foreign_key="conversations.id", ondelete="CASCADE")
+    sender_id: uuid.UUID = Field(foreign_key="accounts.id")
     created_at: datetime = Field(default_factory=time_now)

@@ -4,7 +4,7 @@ from ft_transcendence.models.id import IdUuid
 from datetime import datetime
 from ft_transcendence.utils import time_now
 from sqlmodel import SQLModel, Field
-
+import uuid
 
 class ConversationRead(SQLModel):
     id: str
@@ -22,8 +22,8 @@ class PaginatedConversations(SQLModel):
 class Conversation(IdUuid, SQLModel, table=True):
     __tablename__ = "conversations"
 
-    user1_id: str = Field(foreign_key="accounts.id", ondelete="CASCADE")
-    user2_id: str = Field(foreign_key="accounts.id", ondelete="CASCADE")
+    user1_id: uuid.UUID = Field(foreign_key="accounts.id", ondelete="CASCADE")
+    user2_id: uuid.UUID = Field(foreign_key="accounts.id", ondelete="CASCADE")
     creation_date: datetime = Field(default_factory=time_now)
     updated_at: datetime = Field(default_factory=time_now)
     __table_args__ = (
