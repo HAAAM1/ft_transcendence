@@ -14,14 +14,13 @@ const schema = z
             .instanceof(FileList)
             .optional()
             .refine(
-                (files) => !files || files.length === 0 || files[0]?.size <= MAX_FILE_SIZE,
-                "Max file size is 5MB."
-            )
-            .refine(
                 (files) => !files || files.length === 0 || ACCEPTED_TYPES.includes(files[0]?.type),
                 "Only .jpg and .png files are allowed."
+            )
+            .refine(
+                (files) => !files || files.length === 0 || files[0]?.size <= MAX_FILE_SIZE,
+                "Max file size is 5MB."
             ),
-
         text: z
             .string()
             .max(MAX_CHARS)
@@ -86,10 +85,10 @@ function CreatePost({ onClosePopUp }) {
                                 <label htmlFor="document" className="btn-outline" >
                                     <FontAwesomeIcon icon={faPlus} className="me-1" />
                                     <span>Add media</span>
-                                    <input type="file" accept="image/png, image/jpeg" id="document" {...register("document")} className="sr-only" />
+                                    <input type="file"  id="document" {...register("document")} className="sr-only" />
                                 </label>
                             </div>
-                            <button className={`btn py-2 ${!errors.text && !errors.document && (textValue.length > 0 || hasFile) ? "opacity-100" : "opacity-50"}`} type="submit">Post</button>
+                            <button type="submit" disabled={errors.text || errors.document || (textValue.length === 0 && !hasFile)} className={"btn py-2 disabled:opacity-50"}>Post</button>
                         </div>
                         {(errors.document && <p className="err-msg">{errors.document.message}</p>) || <p className="info">JPG or PNG, up to 5 MB.</p>}
                         {selectedFile && (

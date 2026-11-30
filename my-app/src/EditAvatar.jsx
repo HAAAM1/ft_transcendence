@@ -1,29 +1,70 @@
 import Avatar from "./Avatar";
-import { MapPin } from "lucide-react";
 import TopHeader from "./TopHeader";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
+const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+const ACCEPTED_TYPES = ["image/jpeg", "image/png"];
+
+const schema = z
+    .object({
+        file: z
+            .instanceof(FileList)
+            .refine(
+                (files) => files && files.length > 0,
+                "Please select an image to upload"
+            )
+            .refine(
+                (files) => ACCEPTED_TYPES.includes(files[0]?.type),
+                "Only .jpg and .png files are allowed."
+            )
+            .refine(
+                (files) => files[0]?.size <= MAX_FILE_SIZE,
+                "Max file size is 5MB."
+            )
+    });
 
 function EditAvatar() {
+    const {
+        register,
+        handleSubmit,
+        watch,
+        formState: { errors },
+    } = useForm({
+        resolver: zodResolver(schema),
+        mode: "onChange",
+    });
+
+    const onSubmit = (data) => {
+        console.log("Submitted:", {
+            file: data.file?.[0] || null,
+            text: data.text || "",
+        });
+    };
+
+    const watchedFiles = watch("file");
+    const hasFile = Boolean(watchedFiles && watchedFiles.length > 0);
+
     return (
         <>
             <TopHeader title={"Edit Avatar"} />
-            <div className="p-4 flex flex-col text-sm border-b border-inherit" >
+            <form className="p-4 flex flex-col text-sm border-b border-inherit" onSubmit={handleSubmit(onSubmit)}>
                 <div className="flex items-center mb-4 sm:mb-0">
                     <Avatar size={100} />
-                    <div className="flex flex-col ms-4">
-                        <label htmlFor="document" className="btn-outline w-fit" >
+                    <div className="flex flex-col items-start ms-4">
+                        <label htmlFor="file" className="btn-outline" >
                             <span>Choose file</span>
-                            <input type="file" accept="image/png, image/jpeg" id="document" className="sr-only" />
+                            <input type="file" accept="image/png, image/jpeg" {...register("file")} id="file" className="sr-only" />
                         </label>
-                        <span className="info text-ink-gray dark:text-ink-slate">JPG, PNG or WebP, up to 5 MB.</span>
+                        {(errors.file && <p className="err-msg mb-0">{errors.file.message}</p>) || <p className="info text-ink-gray dark:text-ink-slate">JPG or PNG, up to 5 MB.</p>}
                     </div>
                 </div>
-                <div className="flex justify-end w-full border-inherit">
-                    <button className="flex-1 sm:flex-none pill border-2 border-inherit me-2">
-                        <span className="ms-1 font-bold">Cancel</span>
-                    </button>
-                    <button className="flex-1 sm:flex-none btn py-1">Save avatar</button>
+                <div className="flex items-center justify-end w-full border-inherit">
+                    <button type="button" className="flex-1 sm:flex-none pill border-2 border-inherit font-bold me-2">Cancel</button>
+                    <button type="submit" disabled={!hasFile || errors.file} className="flex-1 sm:flex-none btn py-2 disabled:opacity-50">Save avatar</button>
                 </div>
-            </div>
+            </form>
         </>
     );
 }
