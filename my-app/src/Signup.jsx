@@ -43,13 +43,13 @@ function SignUp() {
             <form className="flex flex-col w-full" onSubmit={handleSubmit(onSubmit)}>
                 <label htmlFor="name" className="label">Name</label>
                 <input className="input mb-0"  {...register("name")} type="text" id="name" autoFocus />
-                <p className="err-msg">{errors.name?.message}</p>
+                <p className="form-err-msg">{errors.name?.message}</p>
                 <label htmlFor="email" className="label">Email</label>
                 <input className="input mb-0" {...register("email")} id="email" />
-                <p className="err-msg">{errors.email?.message}</p>
+                <p className="form-err-msg">{errors.email?.message}</p>
                 <label htmlFor="password" className="label">Password</label>
                 <input className="input mb-0"  {...register("password")} type="password" id="password" />
-                <p className="err-msg">{errors.password?.message}</p>
+                <p className="form-err-msg">{errors.password?.message}</p>
                 <button className="btn mt-2" type="submit">Sign up</button>
             </form>
              <FormSwitch text={"Already have an account?"} link="/login" name="Log in" />
