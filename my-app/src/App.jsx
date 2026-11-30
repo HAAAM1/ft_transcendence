@@ -46,6 +46,9 @@ function App() {
 	useEffect(() => {
 		const handleEscapeKey = (event) => {
 			if (event.key === 'Escape' && isOpen) {
+				if (window.history.state?.popupOpen) {
+					window.history.back();
+				}
 				setIsOpen(false);
 			}
 		}
@@ -83,7 +86,7 @@ function App() {
 							<Route path="/friends" element={<Friends />} />
 							<Route path="/chat/*" element={<Chat />} />
 							<Route path="/profile" element={<Profile />} />
-							<Route path="/settings" element={<Settings />} />
+							<Route path="/settings/*" element={<Settings />} />
 						</Routes>
 					</main>
 					<BottomNavbar onOpenPopup={handleOpenPopUp} />

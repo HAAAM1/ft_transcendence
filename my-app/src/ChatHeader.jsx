@@ -9,7 +9,7 @@ function ChatHeader() {
         <div className="sticky top-0 p-3 border-b border-rule-light dark:border-rule-dim bg-light-bg dark:bg-dark-bg">
             <div className="flex items-center min-w-0 w-full">
                 <div className="me-2 2md:hidden">
-                    <BackButton path="/chat" />
+                    <BackButton />
                 </div>
                 <div tabIndex={0} className="flex items-center w-full min-w-0">
                     <Avatar />
