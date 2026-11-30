@@ -7,18 +7,14 @@ import { useState } from 'react';
 
 function Friends() {
     const [id, setId] = useState(0);
+    const SECTIONS = [Friend, FriendRequest, SentRequests];
+    const ActiveSection = SECTIONS[id];
 
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim">
                 <TopHeader menuItems={["Friends", "Requests", "Sent"]} onSetId={setId} id={id} />
-                {id === 0 ?
-                    <Friend />
-                    : id === 1 ?
-                        <FriendRequest />
-                        :
-                        <SentRequests />
-                }
+                {<ActiveSection />}
             </div>
             <SearchBar />
         </>
@@ -26,8 +22,3 @@ function Friends() {
 }
 
 export default Friends;
-// id 
-// setId(newId)
-// prevId saved
-// prevId hidden
-// newId visible
