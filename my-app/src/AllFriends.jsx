@@ -9,7 +9,7 @@ function AllFriends() {
             <div className="grid sm:grid-cols-2 border-inherit gap-2 py-4">
                 {Array.from({ length: 25 }, (_, index) => (
                     <a key={index} href="#" className="flex justify-between items-center p-3 pill rounded-xl border border-inherit overflow-hidden">
-                        <div className="flex w-6/7">
+                        <div className="flex w-[90%]">
                             <Avatar size={48} />
                             <div className="flex flex-col justify-center ms-3 min-w-0">
                                 <span className="text-bold truncate">John Doe</span>
