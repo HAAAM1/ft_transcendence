@@ -5,18 +5,18 @@ import { Link } from 'react-router-dom';
 
 function ProfileSection() {
     return (
-        <li className="border-inherit">
-            <Link to={"profile"} className="flex justify-between items-center p-5 pill rounded-none border-b border-inherit overflow-hidden">
-                <div className="flex w-[90%]">
+        <section className="border-inherit w-full">
+            <Link to={"profile"} className="block p-5 pill rounded-none border-b border-inherit">
+                <div className="flex w-full items-center gap-4">
                     <Avatar size={48} />
-                    <div className="flex flex-col justify-center ms-3 min-w-0">
-                        <span className="text-bold">Update profile</span>
-                        <span className="text-sm text-ink-gray dark:text-ink-slate truncate">John Doe</span>
+                    <div className="min-w-0 flex-1">
+                        <h3 className="h3">Update profile</h3>
+                        <h6 className="h6 mt-1 text-ink-gray dark:text-ink-slate truncate">John Doe</h6>
                     </div>
+                    <FontAwesomeIcon icon={faAngleRight} size="xs" className="rtl:rotate-180" />
                 </div>
-                <FontAwesomeIcon icon={faAngleRight} size="xs" className="rtl:rotate-180" />
             </Link>
-        </li>
+        </section>
     );
 }
 

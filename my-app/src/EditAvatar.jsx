@@ -48,23 +48,25 @@ function EditAvatar() {
 
     return (
         <>
-            <TopHeader title={"Edit Avatar"} />
-            <form className="p-4 flex flex-col text-sm border-b border-inherit" onSubmit={handleSubmit(onSubmit)}>
-                <div className="flex items-center mb-4 sm:mb-0">
-                    <Avatar size={100} />
-                    <div className="flex flex-col items-start ms-4">
-                        <label htmlFor="file" className="btn-outline" >
-                            <span>Choose file</span>
-                            <input type="file" accept="image/png, image/jpeg" {...register("file")} id="file" className="sr-only" />
-                        </label>
-                        {(errors.file && <p className="err-msg mb-0">{errors.file.message}</p>) || <p className="info text-ink-gray dark:text-ink-slate">JPG or PNG, up to 5 MB.</p>}
+            <TopHeader title={"Edit avatar"} />
+            <section className="p-4 flex flex-col text-sm border-b border-inherit">
+                <form onSubmit={handleSubmit(onSubmit)} className="border-inherit">
+                    <div className="flex items-center mb-4 sm:mb-0">
+                        <Avatar size={100} />
+                        <div className="flex flex-col items-start ms-4">
+                            <label htmlFor="file" className="btn-outline" >
+                                <span>Choose file</span>
+                                <input type="file" accept="image/png, image/jpeg" {...register("file")} id="file" className="sr-only" />
+                            </label>
+                            {(errors.file && <p className="err-msg mb-0">{errors.file.message}</p>) || <p className="info text-ink-gray dark:text-ink-slate">JPG or PNG, up to 5 MB.</p>}
+                        </div>
                     </div>
-                </div>
-                <div className="flex items-center justify-end w-full border-inherit">
-                    <button type="button" className="flex-1 sm:flex-none pill border-2 border-inherit font-bold me-2">Cancel</button>
-                    <button type="submit" disabled={!hasFile || errors.file} className="flex-1 sm:flex-none btn py-2 disabled:opacity-50">Save avatar</button>
-                </div>
-            </form>
+                    <div className="flex items-center justify-end w-full border-inherit">
+                        <button type="button" className="flex-1 sm:flex-none pill border-2 border-inherit font-bold me-2">Cancel</button>
+                        <button type="submit" disabled={!hasFile || errors.file} className="flex-1 sm:flex-none btn py-2 disabled:opacity-50">Save avatar</button>
+                    </div>
+                </form>
+            </section>
         </>
     );
 }
