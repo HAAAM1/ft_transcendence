@@ -11,13 +11,11 @@ function Settings() {
 
     return (
         <>
-            <div tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim">
+            <section tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
                 {pathname === "/settings" ?
                     <>
                         <TopHeader />
-                        <ul className="border-inherit">
-                            <ProfileSection />
-                        </ul>
+                        <ProfileSection />
                     </>
                     :
                     <Routes>
@@ -25,7 +23,7 @@ function Settings() {
                         <Route path="profile/avatar" element={<EditAvatar />} />
                     </Routes>
                 }
-            </div>
+            </section>
             <SearchBar />
         </>
     );

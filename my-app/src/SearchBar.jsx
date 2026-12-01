@@ -8,7 +8,7 @@ function SearchBar() {
     const divStyle = pathname === "/explore" || pathname.startsWith("/chat") ? "w-full my-2" : "hidden 2md:block min-w-70 mx-3";
 
     return (
-        <div className={`${divStyle}`}>
+        <aside className={`${divStyle}`}>
             <div className="sticky top-2">
                 <div className="p-2 border border-rule-light dark:border-rule-dim rounded-full \
                                 flex items-center focus-within:ring-2 focus-within:ring-primary focus-within:border-primary">
@@ -17,7 +17,7 @@ function SearchBar() {
                 placeholder-ink-gray dark:placeholder-ink-slate" name="search" id="search" />
                 </div>
             </div>
-        </div>
+        </aside>
 
     );
 }

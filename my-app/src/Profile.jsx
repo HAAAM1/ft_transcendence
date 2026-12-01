@@ -53,10 +53,10 @@ function Profile({ user }) {
                     </div>
                 </div>
                 <NavMenu items={["Posts", "Replies", "Likes"]} />
-                <div>
+                <section>
                     <Post />
                     <Post />
-                </div>
+                </section>
             </div>
             <SearchBar />
         </>

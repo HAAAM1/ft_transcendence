@@ -9,7 +9,7 @@ function Explore() {
                 <Post />
                 <Post />
             </div>
-            <div className="min-w-70 hidden 2md:block mx-3"></div>
+            <aside className="min-w-70 hidden 2md:block mx-3"></aside>
         </>
     );
 }
