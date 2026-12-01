@@ -1,21 +1,21 @@
-import Friend from "./AllFriends";
+import Friend from "./Friend";
 import SearchBar from "./SearchBar";
 import TopHeader from "./TopHeader";
-import FriendRequest from "./FriendRequests"
-import SentRequests from "./SentRequests";
+import FriendRequest from "./FriendRequest"
+import SentRequest from "./SentRequest";
 import { useState } from 'react';
 
 function Friends() {
     const [id, setId] = useState(0);
-    const SECTIONS = [Friend, FriendRequest, SentRequests];
+    const SECTIONS = [Friend, FriendRequest, SentRequest];
     const ActiveSection = SECTIONS[id];
 
     return (
         <>
-            <div tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim">
+            <section tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim">
                 <TopHeader menuItems={["Friends", "Requests", "Sent"]} onSetId={setId} id={id} />
                 {<ActiveSection />}
-            </div>
+            </section>
             <SearchBar />
         </>
     );

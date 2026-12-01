@@ -3,7 +3,7 @@ function NavMenu({ items, onSetId, id }) {
 
     return (
         <nav>
-            <ul className="flex ">
+            <ul className="flex">
                 {items && items.map((item, index) => (
                     <li onClick={() => onSetId(index)} key={index} className="flex justify-center flex-1 pill p-0 rounded-none">
                         <button type="button" onClick={() => onSetId(index)} className="w-full">

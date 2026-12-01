@@ -138,6 +138,27 @@
 		color: var(--color-ink-black)
 	}
 
+	.h4 {
+		font-size: var(--text-lg);
+		font-weight: var(--font-weight-bold);
+		line-height: var(--leading-tight);
+		color: var(--color-ink-black);
+	}
+
+	.h5 {
+		font-size: var(--text-base);
+		font-weight: var(--font-weight-bold);
+		line-height: var(--leading-tight);
+		color: var(--color-ink-black);
+	}
+
+	.h6 {
+		font-size: var(--text-sm);
+		font-weight: var(--font-weight-bold);
+		line-height: var(--leading-tight);
+		color: var(--color-ink-black);
+	}
+
 	.text-bold {
 		font-size: var(--text-base);
 		font-weight: var(--font-weight-bold);
@@ -193,7 +214,9 @@
 		.h1,
 		.h2,
 		.h3,
-		.text-bold {
+		.h4,
+		.h5,
+		.h6 {
 			color: var(--color-ink-white);
 		}
 
