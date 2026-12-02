@@ -1,11 +1,13 @@
 import Avatar from "./Avatar";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUserXmark, faUserCheck } from '@fortawesome/free-solid-svg-icons';
+import { useTranslation } from "react-i18next";
 
 function FriendRequest() {
+    const {t} = useTranslation('friend_request')
     return (
         <section className="p-4 border-inherit">
-            <h3 className="h3">Friend requests</h3>
+            <h3 className="h3">{t("title")}</h3>
             <ul className="flex flex-col border-inherit py-4">
                 {Array.from({ length: 25 }, (_, index) => (
                     <li key={index} className="flex flex-col gap-3 sm:items-center p-3 rounded-xl border border-inherit mb-2 sm:flex-row">
@@ -19,11 +21,11 @@ function FriendRequest() {
                         <div className="flex w-full sm:w-fit items-center border-inherit text-sm font-bold gap-2">
                             <button className="pill flex-1 sm:flex-none border border-inherit">
                                 <FontAwesomeIcon icon={faUserXmark} className="me-1" />
-                                Decline
+                                {t("decline")}
                             </button>
                             <button className="btn flex-1 sm:flex-none py-2">
                                 <FontAwesomeIcon icon={faUserCheck} className="me-1" />
-                                Accept
+                                {t("accept")}
                             </button>
                         </div>
                     </li>

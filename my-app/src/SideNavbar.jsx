@@ -5,19 +5,21 @@ import { Link } from 'react-router-dom';
 import Logo from './Logo';
 import { useLocation } from 'react-router-dom';
 import { Home, Search, Bell, Users, MessageCircle, User, Settings } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 function SideNavbar({ onOpenPopup }) {
 	const { pathname } = useLocation();
 	const isChat = pathname.startsWith("/chat");
 	const style = !isChat ? "xl:me-3" : "";
+	const {t} = useTranslation("sidenavbar")
 	const menuItems = [
-		{ name: "Home", icon: Home, path: "/" },
-		{ name: "Explore", icon: Search, path: "/explore" },
-		{ name: "Notifications", icon: Bell, path: "/notifications" },
-		{ name: "Friends", icon: Users, path: "/friends" },
-		{ name: "Chat", icon: MessageCircle, path: "/chat" },
-		{ name: "Profile", icon: User, path: "/profile" },
-		{ name: "Settings", icon: Settings, path: "/settings" }
+		{ name: t("home"), icon: Home, path: "/" },
+		{ name: t("explore"), icon: Search, path: "/explore" },
+		{ name: t("notifications"), icon: Bell, path: "/notifications" },
+		{ name: t("friends"), icon: Users, path: "/friends" },
+		{ name: t("chat"), icon: MessageCircle, path: "/chat" },
+		{ name: t("profile"), icon: User, path: "/profile" },
+		{ name: t("settings"), icon: Settings, path: "/settings" }
 	];
 
 	return (

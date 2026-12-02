@@ -7,8 +7,10 @@ import { faUserPlus, faUserXmark } from '@fortawesome/free-solid-svg-icons';
 import { faComment } from "@fortawesome/free-regular-svg-icons";
 import Avatar from "./Avatar";
 import { MapPin } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 function Profile({ user }) {
+    const {t} = useTranslation("profile")
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim overflow-hidden">
@@ -27,19 +29,19 @@ function Profile({ user }) {
                     <div className="flex justify-end w-full border-inherit">
                         <button className="flex-1 sm:flex-none pill border-2 border-inherit me-2">
                             <FontAwesomeIcon icon={faComment} size="lg" />
-                            <span className="ms-1 font-bold">Message</span>
+                            <span className="ms-1 font-bold"></span>
                         </button>
                         {/* <button className="flex-1 sm:flex-none btn py-2">
                             <FontAwesomeIcon icon={faUserPlus} className="me-1" />
-                            <span>Add friend</span>
+                            <span>{t("add_friend")}</span>
                         </button> */}
                         {/* <button className="flex-1 sm:flex-none btn-outline border-inherit text-ink-gray dark:text-ink-slate \
-                        bg-inherit">Requested</button> */}
+                        bg-inherit">{t("requested")}</button> */}
                         {/* <button className="flex-1 sm:flex-none btn bg-ink-red me-1 py-2">
                             <FontAwesomeIcon icon={faUserXmark} className="me-1" />
-                            <span>Remove Friend</span>
+                            <span>{t("remove_friend")}</span>
                         </button> */}
-                        <button className="flex-1 sm:flex-none btn py-1">Edit profile</button>
+                        <button className="flex-1 sm:flex-none btn py-1">{t("edit_profile")}</button>
                     </div>
                 </div>
                 <div className="p-4">
@@ -52,7 +54,7 @@ function Profile({ user }) {
                         <a className="font-bold" href="#">0 <span className="font-normal text-ink-gray dark:text-ink-slate">Friends</span></a>
                     </div>
                 </div>
-                <NavMenu items={["Posts", "Replies", "Likes"]} />
+                <NavMenu items={[t("posts"), t("comments"), t("likes")]} />
                 <section>
                     <Post />
                     <Post />
