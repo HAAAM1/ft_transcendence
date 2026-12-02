@@ -1,0 +1,8 @@
+{
+    "avatar_not_selected" : "Please select an image to upload 1",
+    "type_file_avatar_error" : "Only .jpg and .png files are allowed. 1",
+    "size_error" : "Max file size is 5MB.",
+    "choose_file" : "Choose file1",
+    "cancel" : "Cancel1",
+    "save" : "Save1"
+}

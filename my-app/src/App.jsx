@@ -13,7 +13,7 @@ import Friends from "./Friends";
 import CreatePost from "./CreatePost";
 import { useState, useEffect } from 'react';
 import Settings from "./Settings";
-
+import './i18n.js'
 
 function App() {
 	const { pathname } = useLocation();

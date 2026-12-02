@@ -1,11 +1,13 @@
 import Avatar from "./Avatar";
 import { faAngleRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useTranslation } from "react-i18next";
 
 function Friend() {
+    const {t} = useTranslation('friend')
     return (
         <section className="p-4 border-inherit">
-            <h3 className="h3">All friends</h3>
+            <h3 className="h3">{t('title')}</h3>
             <ul className="grid sm:grid-cols-2 border-inherit gap-2 py-4">
                 {Array.from({ length: 25 }, (_, index) => (
                     <li key={index} className="border-inherit min-w-0">
