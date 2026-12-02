@@ -8,14 +8,12 @@ function Friend() {
             <h3 className="h3">All friends</h3>
             <ul className="grid sm:grid-cols-2 border-inherit gap-2 py-4">
                 {Array.from({ length: 25 }, (_, index) => (
-                    <li key={index} className="border-inherit">
-                        <a href="#" className="flex justify-between items-center p-3 pill rounded-xl border border-inherit overflow-hidden">
-                            <div className="flex w-[90%]">
-                                <Avatar size={48} />
-                                <div className="flex flex-col justify-center ms-3 min-w-0">
-                                    <h4 className="h4 truncate">John Doe</h4>
-                                    <h6 className="h6 text-ink-gray dark:text-ink-slate">Status</h6>
-                                </div>
+                    <li key={index} className="border-inherit min-w-0">
+                        <a href="#" className="flex items-center gap-3 p-3 pill rounded-xl border border-inherit">
+                            <Avatar size={48} />
+                            <div className="flex flex-col min-w-0 flex-1">
+                                <h4 className="h4 truncate">John Doe</h4>
+                                <h6 className="h6 text-ink-gray dark:text-ink-slate">Status</h6>
                             </div>
                             <FontAwesomeIcon icon={faAngleRight} size="xs" className="rtl:rotate-180" />
                         </a>

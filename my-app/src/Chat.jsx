@@ -1,20 +1,41 @@
 import ChatSideBar from "./ChatSideBar";
 import Conversation from "./Conversation";
 import { Routes, Route } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+
+function useMediaQuery(query) {
+    const [matches, setMatches] = useState(
+        () => window.matchMedia(query).matches
+    );
+
+    useEffect(() => {
+        const media = window.matchMedia(query);
+        const listener = (e) => setMatches(e.matches);
+        media.addEventListener('change', listener);
+        return () => media.removeEventListener('change', listener);
+    }, []);
+
+    return matches;
+}
 
 function Chat() {
+    const isLargeScreen = useMediaQuery('(min-width: 976px)');
+
     return (
         <div className="h-screen w-full">
-            <div className="hidden 2md:flex h-full">
-                <ChatSideBar />
-                <Conversation />
-            </div>
-            <div className="lg:hidden h-full">
-                <Routes>
-                    <Route path="/" element={<ChatSideBar />} />
-                    <Route path="conversation/:id?" element={<Conversation />} />
-                </Routes>
-            </div>
+            {isLargeScreen ?
+                <div className="flex h-full">
+                    <ChatSideBar />
+                    <Conversation />
+                </div>
+                :
+                <div className="h-full">
+                    <Routes>
+                        <Route path="/" element={<ChatSideBar />} />
+                        <Route path="conversation/:id?" element={<Conversation />} />
+                    </Routes>
+                </div>
+            }
         </div>
     );
 }

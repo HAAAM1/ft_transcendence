@@ -5,9 +5,9 @@ import { Link } from 'react-router-dom';
 
 function ProfileSection() {
     return (
-        <section className="border-inherit w-full">
+        <section className="border-inherit">
             <Link to={"profile"} className="block p-5 pill rounded-none border-b border-inherit">
-                <div className="flex w-full items-center gap-4">
+                <div className="flex w-full items-center gap-3">
                     <Avatar size={48} />
                     <div className="min-w-0 flex-1">
                         <h3 className="h3">Update profile</h3>
