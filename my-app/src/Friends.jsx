@@ -12,9 +12,9 @@ function Friends() {
 
     return (
         <>
-            <section tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim">
+            <section tabIndex={0} className="w-full sm:w-150 max-w-full  border-x border-rule-light dark:border-rule-dim">
                 <TopHeader menuItems={["Friends", "Requests", "Sent"]} onSetId={setId} id={id} />
-                {<ActiveSection />}
+                <ActiveSection />
             </section>
             <SearchBar />
         </>

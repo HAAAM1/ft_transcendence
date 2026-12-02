@@ -13,14 +13,14 @@ function Post() {
     ];
 
     return (
-        <article tabIndex={0} className="flex p-3 pb-0 border-y border-rule-light dark:border-rule-dim">
-            <div className="min-w-12 flex items-start">
+        <article tabIndex={0} className="flex gap-3 p-3 pb-0 border-y border-rule-light dark:border-rule-dim">
+            <div className="flex items-start">
                 <Avatar />
             </div>
             <div className="w-full min-w-0">
-                <div className="flex justify-between">
-                    <div className="flex w-full self-center min-w-0">
-                        <a href="#" className="inline-block truncate max-w-4/5">Name</a>
+                <div className="flex items-center">
+                    <div className="flex min-w-0 flex-1">
+                        <a href="#" className="truncate">Name</a>
                         <span className="text-ink-gray dark:text-ink-slate whitespace-pre"> . 1h</span>
                     </div>
                     <FontAwesomeIcon icon={faEllipsis} className="text-ink-gray dark:text-ink-slate p-2 cursor-pointer"/>
