@@ -1,6 +1,10 @@
 import Post from "./Post";
 import TopHeader from "./TopHeader";
 
+/*
+mnasih comment
+why not add search bar directyly here instaed fo if else in TopHeader
+*/
 function Explore() {
     return (
         <>

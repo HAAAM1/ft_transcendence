@@ -1,0 +1,14 @@
+{
+    "message": "Message",
+    "edit_profile": "Edit Profile1",
+    "posts": "Posts1",
+    "comments": "comments 1",
+    "likes": "Likes1",
+    "posts_zero": "No posts1",
+    "posts_one": "{{count}} post 1",
+    "posts_other": "{{count}} posts 1",
+    "friends": "friends 1",
+    "add_friend" : "Add Friend 1",
+    "remove_friend" : "Remove Friend 1",
+    "requested" : "Requested 1"
+}

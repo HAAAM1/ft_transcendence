@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useTranslation } from "react-i18next";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_TYPES = ["image/jpeg", "image/png"];
@@ -35,6 +36,7 @@ const schema = z
     );
 
 function CreatePost({ onClosePopUp }) {
+    const {t} = useTranslation("create_post")
     const {
         register,
         handleSubmit,
@@ -73,7 +75,7 @@ function CreatePost({ onClosePopUp }) {
                         <div className="pt-2">
                             <textarea
                                 {...register("text")}
-                                placeholder="What's happening?" className="field-sizing-content
+                                placeholder={t("placeholder")} className="field-sizing-content
                         resize-none max-h-60 w-full focus:outline-none placeholder-ink-gray placeholder:text-lg dark:placeholder-ink-slate" ></textarea>
                             <div className="font-bold text-end">
                                 <span className={`${textValue.length > MAX_CHARS ? "text-ink-red" : ""}`}>{textValue.length}</span>
@@ -84,11 +86,11 @@ function CreatePost({ onClosePopUp }) {
                             <div>
                                 <label htmlFor="document" className="btn-outline" >
                                     <FontAwesomeIcon icon={faPlus} className="me-1" />
-                                    <span>Add media</span>
+                                    <span>{t("add_media")}</span>
                                     <input type="file"  id="document" {...register("document")} className="sr-only" />
                                 </label>
                             </div>
-                            <button type="submit" disabled={errors.text || errors.document || (textValue.length === 0 && !hasFile)} className={"btn py-2 disabled:opacity-50"}>Post</button>
+                            <button type="submit" disabled={errors.text || errors.document || (textValue.length === 0 && !hasFile)} className={"btn py-2 disabled:opacity-50"}>{t("post_action")}</button>
                         </div>
                         {(errors.document && <p className="err-msg">{errors.document.message}</p>) || <p className="info">JPG or PNG, up to 5 MB.</p>}
                         {selectedFile && (
