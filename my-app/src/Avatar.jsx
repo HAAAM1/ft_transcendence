@@ -7,7 +7,7 @@ function Avatar({ user, size = 40 }) {
 
     return (
         <div className="relative shrink-0">
-            <img src={imgURL} width={size} className="rounded-full hover:brightness-90 transition-[filter] ease-in-out" alt="avatar" />
+            <img src={imgURL} width={size} className="rounded-full hover:brightness-90 transition-[filter] ease-in-out" alt="" />
             {(pathname.startsWith("/chat") || pathname === "/friends") &&
                 (
                     size > 48 ?

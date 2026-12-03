@@ -13,13 +13,13 @@ function SideNavbar({ onOpenPopup }) {
 	const style = !isChat ? "xl:me-3" : "";
 	const {t} = useTranslation("sidenavbar")
 	const menuItems = [
-		{ name: t("home"), icon: Home, path: "/" },
-		{ name: t("explore"), icon: Search, path: "/explore" },
-		{ name: t("notifications"), icon: Bell, path: "/notifications" },
-		{ name: t("friends"), icon: Users, path: "/friends" },
-		{ name: t("chat"), icon: MessageCircle, path: "/chat" },
-		{ name: t("profile"), icon: User, path: "/profile" },
-		{ name: t("settings"), icon: Settings, path: "/settings" }
+		{ name: t("Home"), icon: Home, path: "/" },
+		{ name: t("Explore"), icon: Search, path: "/explore" },
+		{ name: t("Notifications"), icon: Bell, path: "/notifications" },
+		{ name: t("Friends"), icon: Users, path: "/friends" },
+		{ name: t("Chat"), icon: MessageCircle, path: "/chat" },
+		{ name: t("Profile"), icon: User, path: "/profile" },
+		{ name: t("Settings"), icon: Settings, path: "/settings" }
 	];
 
 	return (
@@ -32,7 +32,7 @@ function SideNavbar({ onOpenPopup }) {
 						</div>
 						<ul className={`${!isChat ? "xl:w-full" : ""}`}>
 							{menuItems.map((item, index) => (
-								<li title={item.name} key={index} className="mb-1">
+								<li key={index} className="mb-1">
 									<Link className="flex items-center p-3 pill" to={item.path} >
 										<item.icon size={30} className={style} />
 										<span className={`hidden overflow-hidden whitespace-nowrap ${!isChat ? "xl:inline" : ""} `}>{item.name}</span>
@@ -40,22 +40,20 @@ function SideNavbar({ onOpenPopup }) {
 								</li>
 							))}
 						</ul>
-						<button onClick={onOpenPopup} title="Post" className={`fab ${!isChat ? "xl:w-full xl:py-3" : ""}  font-bold mt-3 xl:overflow-hidden xl:whitespace-nowrap`}>
+						<button onClick={onOpenPopup} className={`fab ${!isChat ? "xl:w-full xl:py-3" : ""}  font-bold mt-3 xl:overflow-hidden xl:whitespace-nowrap`}>
 							<FontAwesomeIcon icon={faPenToSquare} size="xl" className={`${!isChat ? "xl:me-1" : ""}`} />
-							<span className={`hidden ${!isChat ? "xl:inline-block" : ""}`}>Post</span>
+							<span className={`hidden ${!isChat ? "xl:inline-block" : ""}`}>{t("Post")}</span>
 						</button>
 					</div>
-					<button className="flex p-3 py-2 pill justify-center items-center my-2 cursor-pointer">
+					<button className="flex pill p-2 justify-center items-center my-2 cursor-pointer">
 						<img src={defaultProfile} className={`size-10 rounded-full ${style}`} alt="default profile image" />
-						<div className={`hidden text-start ${!isChat ? "xl:block" : ""} w-full overflow-hidden`}>
-							<span className="font-bold truncate">Name</span>
+						<div className={`hidden text-start ${!isChat ? "xl:block" : ""} min-w-0 flex-1`}>
+							<span className="h5 truncate">Name</span>
 						</div>
 					</button>
 				</nav>
 			</div>
 		</>
-
-
 	);
 }
 

@@ -1,15 +1,19 @@
+import BackButton from "./BackButton";
 import Post from "./Post";
+import SearchBar from "./SearchBar";
 import TopHeader from "./TopHeader";
 
-/*
-mnasih comment
-why not add search bar directyly here instaed fo if else in TopHeader
-*/
 function Explore() {
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim">
-                <TopHeader />
+                <header className="sticky top-0 bg-light-bg dark:bg-dark-bg p-4 pb-1 border-b border-inherit z-10">
+                    <div className="flex items-center">
+                        <BackButton />
+                        <h2 className="h2 ">Explore</h2>
+                    </div>
+                    <SearchBar />
+                </header>
                 <Post />
                 <Post />
             </div>

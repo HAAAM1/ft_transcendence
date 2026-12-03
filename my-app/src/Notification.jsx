@@ -7,11 +7,11 @@ function Notification() {
     return (
         <>
             <section tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
-                <TopHeader />
+                <TopHeader title={"Notification"}/>
                 <ul className="border-inherit">
-                    <li tabIndex={0} className="flex gap-5 py-2 px-5 bg-card-light dark:bg-card-dim border-b border-inherit dark:border-inherit">
+                    <li tabIndex={0} className="flex gap-5 card py-2 px-5 rounded-none border-b border-inherit dark:border-inherit">
                         <div className="bg-primary self-center rounded-full p-2 -translate-y-[25%]">
-                            <Bell size={20} className="text-ink-white" />
+                            <Bell aria-hidden="true" size={20} className="text-ink-white" />
                         </div>
                         <div className="flex flex-col w-full min-w-0">
                             <div className="mb-2">

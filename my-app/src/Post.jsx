@@ -23,7 +23,9 @@ function Post() {
                         <a href="#" className="truncate">Name</a>
                         <span className="text-ink-gray dark:text-ink-slate whitespace-pre"> . 1h</span>
                     </div>
-                    <FontAwesomeIcon icon={faEllipsis} className="text-ink-gray dark:text-ink-slate p-2 cursor-pointer"/>
+                    <button type="button" aria-label="More options">
+                        <FontAwesomeIcon icon={faEllipsis} className="text-ink-gray dark:text-ink-slate p-2 cursor-pointer" />
+                    </button>
                 </div>
                 <p>
                     Lorem ipsum dolor sit amet consectetur adipisicing elit.
