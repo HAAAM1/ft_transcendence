@@ -87,7 +87,7 @@ function CreatePost({ onClosePopUp }) {
                                 <label htmlFor="document" className="btn-outline" >
                                     <FontAwesomeIcon icon={faPlus} className="me-1" />
                                     <span>{t("add_media")}</span>
-                                    <input type="file"  id="document" {...register("document")} className="sr-only" />
+                                    <input type="file" id="document" {...register("document")} className="sr-only" />
                                 </label>
                             </div>
                             <button type="submit" disabled={errors.text || errors.document || (textValue.length === 0 && !hasFile)} className={"btn py-2 disabled:opacity-50"}>{t("post_action")}</button>

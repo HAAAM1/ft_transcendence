@@ -8,8 +8,10 @@ function ChatItem() {
                 <div className="flex w-full items-center gap-3">
                     <Avatar size={48} />
                     <div className="min-w-0 flex-1">
-                        <h5 className="truncate h5">Name</h5>
-                        <h6 className="h6 mt-1 font-semibold text-ink-gray dark:text-ink-slate truncate">Sender: last message</h6>
+                        <p className="truncate h5">Name</p>
+                        <p className="h6 mt-1 text-ink-gray dark:text-ink-slate truncate">
+                            <span>Sender:</span> last message
+                        </p>
                     </div>
                     <span className="text-ink-gray dark:text-ink-slate self-start">now</span>
                 </div>

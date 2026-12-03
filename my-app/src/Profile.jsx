@@ -8,13 +8,20 @@ import { faComment } from "@fortawesome/free-regular-svg-icons";
 import Avatar from "./Avatar";
 import { MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import BackButton from "./BackButton";
 
 function Profile({ user }) {
-    const {t} = useTranslation("profile")
+    const { t } = useTranslation("profile")
     return (
         <>
-            <div tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim overflow-hidden">
-                <TopHeader user={{ name: "Name", posts: 0 }} />
+            <div tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
+                <header className="flex items-center sticky top-0 bg-light-bg dark:bg-dark-bg border-b border-inherit p-4 py-2 z-10">
+                    <BackButton />
+                    <div className="min-w-0">
+                        <h2 className="h2 truncate">Name</h2>
+                        <span className="h6 text-ink-gray dark:text-ink-slate">0 posts</span>
+                    </div>
+                </header>
                 <div className="p-4 flex flex-col text-sm border-inherit" >
                     <div className="flex items-center mb-4 sm:mb-0">
                         <Avatar size={100} />
@@ -28,17 +35,17 @@ function Profile({ user }) {
                     </div>
                     <div className="flex justify-end w-full border-inherit">
                         <button className="flex-1 sm:flex-none pill border-2 border-inherit me-2">
-                            <FontAwesomeIcon icon={faComment} size="lg" />
-                            <span className="ms-1 font-bold"></span>
+                            <FontAwesomeIcon aria-hidden="true" icon={faComment} size="lg" />
+                            <span className="ms-1 font-bold">{t("message")}</span>
                         </button>
                         {/* <button className="flex-1 sm:flex-none btn py-2">
-                            <FontAwesomeIcon icon={faUserPlus} className="me-1" />
+                            <FontAwesomeIcon aria-hidden="true" icon={faUserPlus} className="me-1" />
                             <span>{t("add_friend")}</span>
                         </button> */}
                         {/* <button className="flex-1 sm:flex-none btn-outline border-inherit text-ink-gray dark:text-ink-slate \
                         bg-inherit">{t("requested")}</button> */}
                         {/* <button className="flex-1 sm:flex-none btn bg-ink-red me-1 py-2">
-                            <FontAwesomeIcon icon={faUserXmark} className="me-1" />
+                            <FontAwesomeIcon aria-hidden="true" icon={faUserXmark} className="me-1" />
                             <span>{t("remove_friend")}</span>
                         </button> */}
                         <button className="flex-1 sm:flex-none btn py-1">{t("edit_profile")}</button>
@@ -62,7 +69,6 @@ function Profile({ user }) {
             </div>
             <SearchBar />
         </>
-
     );
 }
 

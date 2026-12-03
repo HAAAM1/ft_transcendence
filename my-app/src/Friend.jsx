@@ -15,9 +15,9 @@ function Friend() {
                             <Avatar size={48} />
                             <div className="flex flex-col min-w-0 flex-1">
                                 <h4 className="h4 truncate">John Doe</h4>
-                                <h6 className="h6 text-ink-gray dark:text-ink-slate">Status</h6>
+                                <span className="h6 text-ink-gray dark:text-ink-slate">Status</span>
                             </div>
-                            <FontAwesomeIcon icon={faAngleRight} size="xs" className="rtl:rotate-180" />
+                            <FontAwesomeIcon aria-hidden="true" icon={faAngleRight} size="xs" className="rtl:rotate-180" />
                         </a>
                     </li>
                 ))}

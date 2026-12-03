@@ -18,7 +18,7 @@ function UpdateProfile() {
                     <div className="min-w-0 flex-1">
                         <h3 className="h3">{t("edit_avatar")}</h3>
                     </div>
-                    <FontAwesomeIcon icon={faAngleRight} size="xs" className="rtl:rotate-180" />
+                    <FontAwesomeIcon aria-hidden="true" icon={faAngleRight} size="xs" className="rtl:rotate-180" />
                 </div>
                 </Link>
                 <div>

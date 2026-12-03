@@ -13,9 +13,9 @@ function ProfileSection() {
                     <Avatar size={48} />
                     <div className="min-w-0 flex-1">
                         <h3 className="h3">{t("update_profile")}</h3>
-                        <h6 className="h6 mt-1 text-ink-gray dark:text-ink-slate truncate">John Doe</h6>
+                        <span className="h6 mt-1 text-ink-gray dark:text-ink-slate truncate">John Doe</span>
                     </div>
-                    <FontAwesomeIcon icon={faAngleRight} size="xs" className="rtl:rotate-180" />
+                    <FontAwesomeIcon aria-hidden="true" icon={faAngleRight} size="xs" className="rtl:rotate-180" />
                 </div>
             </Link>
         </section>
