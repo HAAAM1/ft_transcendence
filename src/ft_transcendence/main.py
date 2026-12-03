@@ -7,6 +7,8 @@ from ft_transcendence.database import (
     create_tables,
     get_session,
 )
+
+from ft_transcendence.routers.permissions import permission_router
 from ft_transcendence.models.account import Account, AccountCreate
 from ft_transcendence.models.profile import Profile
 from ft_transcendence.routers.accounts import account_router
@@ -32,6 +34,7 @@ app = FastAPI(lifespan=lifespan)
 app.include_router(account_router)
 app.include_router(profile_router)
 app.include_router(session_router)
+app.include_router(permission_router)
 # app.include_router(search_router)
 # app.include_router(account_post_router)
 # app.include_router(post_router)

@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import and_, or_
 from sqlmodel import Session, select
 
+from ft_transcendence.utils.permissions import require_permission
 from ft_transcendence.database import get_db
 from ft_transcendence.models.account import Account
 from ft_transcendence.models.friendship import (
@@ -22,6 +23,7 @@ def send_friend_request(
     friendship: FriendshipCreate,
     current_account: Account = Depends(get_current_account),
     db: Session = Depends(get_db),
+    _: None = Depends(require_permission("friendships.create"))
 ) -> FriendshipRead:
 
     addressee = db.get(Account, friendship.addressee_id)
