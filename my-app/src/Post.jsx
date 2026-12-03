@@ -1,15 +1,13 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBookmark, faComment, faEye, faHeart, faPaperPlane } from '@fortawesome/free-regular-svg-icons';
-import { faEllipsis } from '@fortawesome/free-solid-svg-icons';
 import Avatar from './Avatar';
+import { ChatCircle, DotsThree, Heart, Eye, BookmarkSimple, PaperPlaneTilt } from "@phosphor-icons/react";
 
 function Post() {
     const items = [
-        { name: "Reply", icon: faComment },
-        { name: "Like", icon: faHeart },
-        { name: "View", icon: faEye },
-        { name: "Bookmark", icon: faBookmark },
-        { name: "Share", icon: faPaperPlane }
+        { name: "Reply", icon: ChatCircle },
+        { name: "Like", icon: Heart },
+        { name: "View", icon: Eye },
+        { name: "Bookmark", icon: BookmarkSimple },
+        { name: "Share", icon: PaperPlaneTilt }
     ];
 
     return (
@@ -23,8 +21,8 @@ function Post() {
                         <a href="#" className="truncate">Name</a>
                         <span className="text-ink-gray dark:text-ink-slate whitespace-pre"> . 1h</span>
                     </div>
-                    <button type="button" aria-label="More options">
-                        <FontAwesomeIcon icon={faEllipsis} className="text-ink-gray dark:text-ink-slate p-2 cursor-pointer" />
+                    <button type="button" aria-label="More options" className="pill p-2 group">
+                        <DotsThree size={20} weight="bold" className="text-ink-gray dark:text-ink-slate cursor-pointer group-hover:text-ink-white" />
                     </button>
                 </div>
                 <p>
@@ -36,10 +34,10 @@ function Post() {
                 <img src="img.png" className="mt-2 rounded-2xl" />
                 <div className="flex justify-between items-center py-1 text-ink-gray dark:text-ink-slate">
                     {items.map((item, index) => (
-                        <div key={index} title={item.name} className="p-2 rounded-full cursor-pointer hover:bg-slate-200 focus:bg-slate-200 \
+                        <div key={index} title={item.name} className="flex items-center p-2 rounded-full cursor-pointer hover:bg-slate-200 focus:bg-slate-200 \
                             dark:hover:bg-slate-800 dark:focus:bg-slate-800 transition-colors">
-                            <FontAwesomeIcon icon={item.icon} className="cursor-pointer" />
-                            {item.icon !== faBookmark && item.icon !== faPaperPlane && <span> 0</span>}
+                            <item.icon size={20} className="cursor-pointer" />
+                            {item.icon !== BookmarkSimple && item.icon !== PaperPlaneTilt && <span className="ms-1"> 0</span>}
                         </div>
                     ))}
                 </div>

@@ -1,7 +1,6 @@
 import Avatar from "./Avatar";
-import { faAngleRight } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useTranslation } from "react-i18next";
+import { CaretRight } from "@phosphor-icons/react";
 
 function Friend() {
     const {t} = useTranslation('friend')
@@ -17,7 +16,7 @@ function Friend() {
                                 <h4 className="h4 truncate">John Doe</h4>
                                 <span className="h6 text-ink-gray dark:text-ink-slate">Status</span>
                             </div>
-                            <FontAwesomeIcon aria-hidden="true" icon={faAngleRight} size="xs" className="rtl:rotate-180" />
+                            <CaretRight aria-hidden="true" weight="bold" size={12} className="rtl:rotate-180" />
                         </a>
                     </li>
                 ))}

@@ -1,14 +1,10 @@
 import Post from "./Post";
-import TopHeader from "./TopHeader";
 import SearchBar from "./SearchBar";
 import NavMenu from "./NavMenu";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUserPlus, faUserXmark } from '@fortawesome/free-solid-svg-icons';
-import { faComment } from "@fortawesome/free-regular-svg-icons";
 import Avatar from "./Avatar";
-import { MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import BackButton from "./BackButton";
+import { ChatCircle, UserPlus, UserMinus } from "@phosphor-icons/react";
 
 function Profile({ user }) {
     const { t } = useTranslation("profile")
@@ -28,24 +24,23 @@ function Profile({ user }) {
                         <div className="flex flex-col ms-4">
                             <h1 className="h1 mb-1">John Doe</h1>
                             <p className="flex font-bold text-sm text-ink-gray dark:text-ink-slate">
-                                <MapPin size={18} className="me-1" />
                                 <span className="text-sm">Location</span>
                             </p>
                         </div>
                     </div>
-                    <div className="flex justify-end w-full border-inherit">
-                        <button className="flex-1 sm:flex-none pill border-2 border-inherit me-2">
-                            <FontAwesomeIcon aria-hidden="true" icon={faComment} size="lg" />
+                    <div className="flex gap-2 justify-end w-full border-inherit">
+                        <button className="flex justify-center  items-center flex-1 sm:flex-none pill border-2 border-inherit">
+                            <ChatCircle aria-hidden="true" size={25} />
                             <span className="ms-1 font-bold">{t("message")}</span>
                         </button>
-                        {/* <button className="flex-1 sm:flex-none btn py-2">
-                            <FontAwesomeIcon aria-hidden="true" icon={faUserPlus} className="me-1" />
+                        {/* <button className="flex justify-center items-center  flex-1 sm:flex-none btn py-2">
+                            <UserPlus aria-hidden="true" size={25} weight="bold" className="me-1" />
                             <span>{t("add_friend")}</span>
                         </button> */}
                         {/* <button className="flex-1 sm:flex-none btn-outline border-inherit text-ink-gray dark:text-ink-slate \
                         bg-inherit">{t("requested")}</button> */}
-                        {/* <button className="flex-1 sm:flex-none btn bg-ink-red me-1 py-2">
-                            <FontAwesomeIcon aria-hidden="true" icon={faUserXmark} className="me-1" />
+                        {/* <button className="flex items-center flex-1 sm:flex-none btn bg-ink-red me-1 py-2">
+                            <UserMinus aria-hidden="true" size={25} weight="bold" className="me-1" />
                             <span>{t("remove_friend")}</span>
                         </button> */}
                         <button className="flex-1 sm:flex-none btn py-1">{t("edit_profile")}</button>

@@ -1,8 +1,7 @@
 import Avatar from "./Avatar";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEllipsis } from '@fortawesome/free-solid-svg-icons';
 import BackButton from "./BackButton";
 import { useTranslation } from "react-i18next";
+import { DotsThree } from "@phosphor-icons/react";
 
 
 function ChatHeader() {
@@ -20,8 +19,8 @@ function ChatHeader() {
                         <span className="text-xs font-bold mt-0.5 truncate text-ink-gray dark:text-ink-slate">{t("online")}</span>
                     </div>
                 </div>
-                <button className="p-2 py-1 text-ink-gray dark:text-ink-slate cursor-pointer">
-                    <FontAwesomeIcon icon={faEllipsis} />
+                <button className="pill p-2">
+                    <DotsThree size={20} weight="bold" />
                 </button>
             </div>
         </header>

@@ -1,9 +1,9 @@
-import { faXmark, faPlus } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
+import { Plus, X } from "@phosphor-icons/react";
+
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_TYPES = ["image/jpeg", "image/png"];
@@ -68,8 +68,8 @@ function CreatePost({ onClosePopUp }) {
         <div className="flex w-full h-screen justify-center fixed top-0 left-0 z-11 bg-black/30">
             <div className="flex w-full h-full fixed sm:top-20 justify-center sm:px-5">
                 <div className="flex flex-col p-5 h-full max-w-150 sm:h-fit w-full top-0 bg-light-bg dark:bg-dark-bg sm:rounded-3xl">
-                    <button onClick={onClosePopUp} className="self-end pill p-2 px-3">
-                        <FontAwesomeIcon icon={faXmark} size="sm" />
+                    <button onClick={onClosePopUp} className="self-end pill p-3">
+                        <X size={15} weight="bold" />
                     </button>
                     <form onSubmit={handleSubmit(onSubmit)}>
                         <div className="pt-2">
@@ -84,8 +84,8 @@ function CreatePost({ onClosePopUp }) {
                         </div>
                         <div className="flex justify-between items-center pt-2 text-sm">
                             <div>
-                                <label htmlFor="document" className="btn-outline" >
-                                    <FontAwesomeIcon icon={faPlus} className="me-1" />
+                                <label htmlFor="document" className="btn-outline flex items-center" >
+                                    <Plus size={15} weight="bold" className="me-1" />
                                     <span>{t("add_media")}</span>
                                     <input type="file" id="document" {...register("document")} className="sr-only" />
                                 </label>
@@ -94,9 +94,9 @@ function CreatePost({ onClosePopUp }) {
                         </div>
                         {(errors.document && <p className="err-msg">{errors.document.message}</p>) || <p className="info">JPG or PNG, up to 5 MB.</p>}
                         {selectedFile && (
-                            <div className="mt-1">
+                            <div className="flex mt-1">
                                 <button type="button" onClick={handleRemove} className="pill p-1 px-2 me-1">
-                                    <FontAwesomeIcon icon={faXmark} size="sm" />
+                                    <X size={15} weight="bold" />
                                 </button>
                                 <span>{selectedFile.name}</span>
                             </div>
@@ -104,7 +104,6 @@ function CreatePost({ onClosePopUp }) {
                     </form>
                 </div>
             </div>
-
         </div>
     );
 }
