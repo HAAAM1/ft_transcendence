@@ -1,21 +1,22 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import defaultProfile from '../assets/default_profile.png'
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
-import { Home, Search, Bell, Users, MessageCircle, Settings } from "lucide-react";
+import { House, MagnifyingGlass, Bell, Users, ChatCircle, User, Gear } from "@phosphor-icons/react";
 
 
 function BottomNavbar({ onOpenPopup }) {
 	const menuItems = [
-		{ icon: Home, path: "/" },
-		{ icon: Search, path: "/explore" },
+		{ icon: House, path: "/" },
+		{ icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
 		// { icon: Bell, path: "/notifications" },
 		{ icon: Users, path: "/friends" },
-		{ icon: MessageCircle, path: "/chat" },
-		{ icon: defaultProfile, path: "/profile" },
-		// { icon: Settings, path: "/settings" }
+		{ icon: ChatCircle, path: "/chat" },
+		{ icon: User, path: "/profile" },
+		// { icon: Gear, path: "/settings" },
 	];
+
 	const { pathname } = useLocation();
 	const style = pathname.startsWith("/chat/conversation/") ? "hidden" : "";
 
@@ -24,13 +25,17 @@ function BottomNavbar({ onOpenPopup }) {
 			<ul className="flex justify-around items-center">
 				{menuItems.map((item, index) => (
 					<li key={index}>
-						<Link className="block w-full p-3 pill" to={item.path}>
-							{item.path === "/profile" ?
-								<img src={defaultProfile} className=" w-8 rounded-full" alt="profile image" />
-								:
-								<item.icon size={25} />
-							}
-						</Link>
+						<NavLink key={item.path} to={item.path} end={item.path === "/"}>
+							{({ isActive }) => (
+								<div className={`p-3 pill ${isActive ? "text-primary" : ""}`}>
+									{item.path === "/profile" ?
+										<img src={defaultProfile} className=" w-8 rounded-full" alt="profile image" />
+										:
+										<item.icon size={30} weight={isActive ? (item.activeWeight ?? "fill") : "regular"} />
+									}
+								</div>
+							)}
+						</NavLink>
 					</li>
 				))}
 			</ul>

@@ -1,8 +1,8 @@
 import Avatar from "./Avatar";
-import { faAngleRight } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useTranslation } from "react-i18next";
 import { Link } from 'react-router-dom';
+import { CaretRight } from "@phosphor-icons/react";
+
 
 function ProfileSection() {
     const {t} = useTranslation("profile_section")
@@ -15,7 +15,7 @@ function ProfileSection() {
                         <h3 className="h3">{t("update_profile")}</h3>
                         <span className="h6 mt-1 text-ink-gray dark:text-ink-slate truncate">John Doe</span>
                     </div>
-                    <FontAwesomeIcon aria-hidden="true" icon={faAngleRight} size="xs" className="rtl:rotate-180" />
+                    <CaretRight aria-hidden="true" weight="bold" size={12} className="rtl:rotate-180" />
                 </div>
             </Link>
         </section>

@@ -1,7 +1,6 @@
 import BackButton from "./BackButton";
 import Post from "./Post";
 import SearchBar from "./SearchBar";
-import TopHeader from "./TopHeader";
 
 function Explore() {
     return (

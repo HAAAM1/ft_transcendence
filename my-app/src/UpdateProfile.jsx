@@ -1,9 +1,8 @@
 import Avatar from "./Avatar";
 import TopHeader from "./TopHeader";
 import { Link } from 'react-router-dom';
-import { faAngleRight } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useTranslation } from "react-i18next";
+import { CaretRight } from "@phosphor-icons/react";
 
 function UpdateProfile() {
 
@@ -18,7 +17,7 @@ function UpdateProfile() {
                     <div className="min-w-0 flex-1">
                         <h3 className="h3">{t("edit_avatar")}</h3>
                     </div>
-                    <FontAwesomeIcon aria-hidden="true" icon={faAngleRight} size="xs" className="rtl:rotate-180" />
+                    <CaretRight aria-hidden="true" weight="bold" size={12} className="rtl:rotate-180" />
                 </div>
                 </Link>
                 <div>
