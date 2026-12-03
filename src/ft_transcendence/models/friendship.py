@@ -6,7 +6,7 @@ from sqlmodel import Field, SQLModel
 
 from ft_transcendence.models.id import IdUuid
 from ft_transcendence.utils import time_now
-
+import uuid
 
 class FriendshipStatus(StrEnum):
     pending = auto()
@@ -39,12 +39,12 @@ class Friendship(IdUuid, SQLModel, table=True):
             name="ck_friendships_different_accounts",
         ),
     )
-    requester_id: str = Field(
+    requester_id: uuid.UUID = Field(
         foreign_key="accounts.id",
         ondelete="CASCADE",
         index=True,
     )
-    addressee_id: str = Field(
+    addressee_id: uuid.UUID = Field(
         foreign_key="accounts.id",
         ondelete="CASCADE",
         index=True,

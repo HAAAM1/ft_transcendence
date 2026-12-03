@@ -6,7 +6,7 @@ from sqlmodel import Field, SQLModel
 
 from ft_transcendence.models.id import IdUuid
 from ft_transcendence.utils import time_now
-
+import uuid
 
 class SessionCreate(SQLModel):
     email: EmailStr
@@ -25,7 +25,7 @@ class SessionRead(SQLModel):
 class AuthSession(IdUuid, SQLModel, table=True):
     __tablename__ = "sessions"
 
-    account_id: str = Field(
+    account_id: uuid.UUID = Field(
         foreign_key="accounts.id",
         ondelete="CASCADE",
         index=True,

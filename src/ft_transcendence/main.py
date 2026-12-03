@@ -72,6 +72,6 @@ def create_account():
 
 def main():
     create_tables()
-    create_account()
+
 if __name__ == "__main__":
     main()
