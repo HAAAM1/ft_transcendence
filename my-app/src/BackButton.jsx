@@ -1,5 +1,4 @@
-import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { ArrowLeft } from "@phosphor-icons/react";
 import { useNavigate } from 'react-router-dom';
 
 function BackButton({ fallbackPath = "/" }) {
@@ -20,7 +19,7 @@ function BackButton({ fallbackPath = "/" }) {
             aria-label="Go back"
             className="p-2 rounded-full pill me-2 cursor-pointer"
         >
-            <FontAwesomeIcon icon={faArrowLeft} className="text-ink-black dark:text-ink-white" />
+            <ArrowLeft weight="bold" size={20} className="text-ink-black dark:text-ink-white" />
         </button>
     );
 }

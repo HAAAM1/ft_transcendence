@@ -1,26 +1,28 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faHouse, faBell, faComment, faUser, faPenToSquare } from "@fortawesome/free-regular-svg-icons";
+import { faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import defaultProfile from '../assets/default_profile.png'
-import { Link } from 'react-router-dom';
+import { NavLink } from "react-router-dom";
 import Logo from './Logo';
 import { useLocation } from 'react-router-dom';
-import { Home, Search, Bell, Users, MessageCircle, User, Settings } from "lucide-react";
 import { useTranslation } from 'react-i18next';
+import { House, MagnifyingGlass, Bell, Users, ChatCircle, User, Gear } from "@phosphor-icons/react";
+
 
 function SideNavbar({ onOpenPopup }) {
 	const { pathname } = useLocation();
 	const isChat = pathname.startsWith("/chat");
 	const style = !isChat ? "xl:me-3" : "";
-	const {t} = useTranslation("sidenavbar")
+	const { t } = useTranslation("sidenavbar")
 	const menuItems = [
-		{ name: t("Home"), icon: Home, path: "/" },
-		{ name: t("Explore"), icon: Search, path: "/explore" },
+		{ name: t("Home"), icon: House, path: "/" },
+		{ name: t("Explore"), icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
 		{ name: t("Notifications"), icon: Bell, path: "/notifications" },
 		{ name: t("Friends"), icon: Users, path: "/friends" },
-		{ name: t("Chat"), icon: MessageCircle, path: "/chat" },
+		{ name: t("Chat"), icon: ChatCircle, path: "/chat" },
 		{ name: t("Profile"), icon: User, path: "/profile" },
-		{ name: t("Settings"), icon: Settings, path: "/settings" }
+		{ name: t("Settings"), icon: Gear, path: "/settings" },
 	];
+
 
 	return (
 		<>
@@ -33,10 +35,14 @@ function SideNavbar({ onOpenPopup }) {
 						<ul className={`${!isChat ? "xl:w-full" : ""}`}>
 							{menuItems.map((item, index) => (
 								<li key={index} className="mb-1">
-									<Link className="flex items-center p-3 pill" to={item.path} >
-										<item.icon size={30} className={style} />
-										<span className={`hidden overflow-hidden whitespace-nowrap ${!isChat ? "xl:inline" : ""} `}>{item.name}</span>
-									</Link>
+									<NavLink key={item.path} to={item.path} end={item.path === "/"}>
+										{({ isActive }) => (
+											<div className={`flex items-center p-3 pill ${isActive ? "text-primary" : ""}`}>
+												<item.icon size={30} weight={isActive ? (item.activeWeight ?? "fill") : "regular"} className={style} />
+												<span className={`hidden overflow-hidden whitespace-nowrap font-bold ${!isChat ? "xl:inline" : ""} `}>{item.name}</span>
+											</div>
+										)}
+									</NavLink>
 								</li>
 							))}
 						</ul>
