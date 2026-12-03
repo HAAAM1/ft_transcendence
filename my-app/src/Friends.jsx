@@ -14,7 +14,7 @@ function Friends() {
     return (
         <>
             <section tabIndex={0} className="w-full sm:w-150 max-w-full  border-x border-rule-light dark:border-rule-dim">
-                <TopHeader menuItems={[t("friends"), t("requests"), t("sent")]} onSetId={setId} id={id} />
+                <TopHeader title={"Friends"} menuItems={[t("friends"), t("requests"), t("sent")]} onSetId={setId} id={id} />
                 <ActiveSection />
             </section>
             <SearchBar />
