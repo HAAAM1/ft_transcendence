@@ -1,9 +1,7 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import defaultProfile from '../assets/default_profile.png'
 import { NavLink } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
-import { House, MagnifyingGlass, Bell, Users, ChatCircle, User, Gear } from "@phosphor-icons/react";
+import { House, MagnifyingGlass, Bell, Users, ChatCircle, User, Gear, NotePencil } from "@phosphor-icons/react";
 
 
 function BottomNavbar({ onOpenPopup }) {
@@ -39,8 +37,8 @@ function BottomNavbar({ onOpenPopup }) {
 					</li>
 				))}
 			</ul>
-			<button onClick={onOpenPopup} className={`fixed bottom-18 right-5 fab ${pathname.startsWith("/chat") ? "hidden" : ""}`}>
-				<FontAwesomeIcon icon={faPenToSquare} size="xl" className="text-ink-white" />
+			<button onClick={onOpenPopup} className={`fixed bottom-18 right-5 fab p-3 ${pathname.startsWith("/chat") ? "hidden" : ""}`}>
+				<NotePencil size={30} />
 			</button>
 		</nav>
 	);

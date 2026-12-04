@@ -1,5 +1,8 @@
 {
-    "placeholder" : "What's happening 1",
-    "add_media" : "Add Media 1",
-    "post_action" : "Post1"
+    "placeholder": "What's happening 1",
+    "add_media": "Add Media 1",
+    "file_type_err": "Only .jpg and .png files are allowed.1",
+    "file_size_err": "Max file size is 5MB.1",
+    "file_criteria": "JPG or PNG, up to 5 MB.1",
+    "post_action": "Post1"
 }

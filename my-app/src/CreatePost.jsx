@@ -9,34 +9,35 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_TYPES = ["image/jpeg", "image/png"];
 const MAX_CHARS = 280;
 
-const schema = z
-    .object({
-        document: z
-            .instanceof(FileList)
-            .optional()
-            .refine(
-                (files) => !files || files.length === 0 || ACCEPTED_TYPES.includes(files[0]?.type),
-                "Only .jpg and .png files are allowed."
-            )
-            .refine(
-                (files) => !files || files.length === 0 || files[0]?.size <= MAX_FILE_SIZE,
-                "Max file size is 5MB."
-            ),
-        text: z
-            .string()
-            .max(MAX_CHARS)
-            .optional(),
-    })
-    .refine(
-        (data) => {
-            const hasFile = data.document && data.document.length > 0;
-            const hasText = data.text && data.text.trim().length > 0;
-            return hasFile || hasText;
-        }
-    );
-
 function CreatePost({ onClosePopUp }) {
-    const {t} = useTranslation("create_post")
+    const { t } = useTranslation("create_post")
+
+    const schema = z
+        .object({
+            document: z
+                .instanceof(FileList)
+                .optional()
+                .refine(
+                    (files) => !files || files.length === 0 || ACCEPTED_TYPES.includes(files[0]?.type),
+                    t("file_type_err")
+                )
+                .refine(
+                    (files) => !files || files.length === 0 || files[0]?.size <= MAX_FILE_SIZE,
+                    t("file_size_err")
+                ),
+            text: z
+                .string()
+                .max(MAX_CHARS)
+                .optional(),
+        })
+        .refine(
+            (data) => {
+                const hasFile = data.document && data.document.length > 0;
+                const hasText = data.text && data.text.trim().length > 0;
+                return hasFile || hasText;
+            }
+        );
+
     const {
         register,
         handleSubmit,
@@ -87,12 +88,12 @@ function CreatePost({ onClosePopUp }) {
                                 <label htmlFor="document" className="btn-outline flex items-center" >
                                     <Plus size={15} weight="bold" className="me-1" />
                                     <span>{t("add_media")}</span>
-                                    <input type="file" id="document" {...register("document")} className="sr-only" />
+                                    <input type="file" id="document" {...register("document")} className="sr-only" /> {/* add accept attr */}
                                 </label>
                             </div>
                             <button type="submit" disabled={errors.text || errors.document || (textValue.length === 0 && !hasFile)} className={"btn py-2 disabled:opacity-50"}>{t("post_action")}</button>
                         </div>
-                        {(errors.document && <p className="err-msg">{errors.document.message}</p>) || <p className="info">JPG or PNG, up to 5 MB.</p>}
+                        {(errors.document && <p className="err-msg">{errors.document.message}</p>) || <p className="info">{t("file_criteria")}</p>}
                         {selectedFile && (
                             <div className="flex mt-1">
                                 <button type="button" onClick={handleRemove} className="pill p-1 px-2 me-1">
