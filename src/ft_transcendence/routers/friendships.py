@@ -1,9 +1,14 @@
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import and_, or_
-from sqlmodel import Session, select
+from sqlmodel import select
 
-from ft_transcendence.utils.permissions import require_permission
-from ft_transcendence.database import get_db
+from ft_transcendence.dependencies import (
+    CurrentAccountDep,
+    SessionDep,
+    require_permission,
+)
 from ft_transcendence.models.account import Account
 from ft_transcendence.models.friendship import (
     Friendship,
@@ -13,7 +18,6 @@ from ft_transcendence.models.friendship import (
     PaginatedFriendships,
 )
 from ft_transcendence.routers.accounts import decode_cursor, encode_cursor
-from ft_transcendence.utils.security import get_current_account
 
 router = APIRouter(prefix="/friendships", tags=["friendships"])
 
@@ -21,9 +25,9 @@ router = APIRouter(prefix="/friendships", tags=["friendships"])
 @router.post("", response_model=FriendshipRead, status_code=201)
 def send_friend_request(
     friendship: FriendshipCreate,
-    current_account: Account = Depends(get_current_account),
-    db: Session = Depends(get_db),
-    _: None = Depends(require_permission("friendships.create"))
+    current_account: CurrentAccountDep,
+    db: SessionDep,
+    _: Annotated[None, Depends(require_permission("friendships.create"))],
 ) -> FriendshipRead:
 
     addressee = db.get(Account, friendship.addressee_id)
@@ -68,10 +72,10 @@ def send_friend_request(
 
 @router.get("", response_model=PaginatedFriendships)
 def get_friendships(
+    current_account: CurrentAccountDep,
+    db: SessionDep,
     cursor: str | None = None,
-    limit: int = Query(default=50, ge=1, le=100),
-    current_account: Account = Depends(get_current_account),
-    db: Session = Depends(get_db),
+    limit: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> PaginatedFriendships:
 
     if cursor is not None:
@@ -120,10 +124,10 @@ def get_friendships(
 
 @router.get("/requests/sent", response_model=PaginatedFriendships)
 def get_sent_friend_requests(
+    current_account: CurrentAccountDep,
+    db: SessionDep,
     cursor: str | None = None,
-    limit: int = Query(default=50, ge=1, le=100),
-    current_account: Account = Depends(get_current_account),
-    db: Session = Depends(get_db)
+    limit: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> PaginatedFriendships:
 
     statement = select(Friendship).where(
@@ -166,10 +170,10 @@ def get_sent_friend_requests(
 
 @router.get("/requests/received", response_model=PaginatedFriendships)
 def get_received_requests(
+    current_account: CurrentAccountDep,
+    db: SessionDep,
     cursor: str | None = None,
-    limit: int = Query(default=50, ge=1, le=100),
-    current_account: Account = Depends(get_current_account),
-    db: Session = Depends(get_db),
+    limit: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> PaginatedFriendships:
 
     statement = select(Friendship).where(
@@ -211,8 +215,8 @@ def get_received_requests(
 @router.post("/{friendship_id}/accept", response_model=FriendshipRead)
 def accept_friend_request(
     friendship_id: str,
-    current_account = Depends(get_current_account),
-    db : Session = Depends(get_db)
+    current_account: CurrentAccountDep,
+    db: SessionDep,
 ) -> FriendshipRead:
 
     statement = select(Friendship).where(
@@ -237,8 +241,8 @@ def accept_friend_request(
 @router.delete("/{friendship_id}", status_code=204)
 def delete_friendship(
     friendship_id: str,
-    current_account: Account = Depends(get_current_account),
-    db: Session  = Depends(get_db) 
+    current_account: CurrentAccountDep,
+    db: SessionDep,
 ) -> None:
     statement = select(Friendship).where(
         and_(

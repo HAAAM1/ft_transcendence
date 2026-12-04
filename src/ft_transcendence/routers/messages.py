@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import APIRouter, Query
 
 from ft_transcendence.models.message import (
@@ -5,7 +7,6 @@ from ft_transcendence.models.message import (
     MessageRead,
     PaginatedMessages,
 )
-
 
 # Direct message router — no conversation_id required.
 # Creates the conversation automatically on first message.
@@ -39,8 +40,7 @@ message_router = APIRouter(
 def get_messages(
     conversation_id: str,
     cursor: str | None = None,
-    limit: int = Query(default=50, ge=1, le=100),
+    limit: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> PaginatedMessages:
     """Retrieve message history for a conversation after cursor."""
     pass
-

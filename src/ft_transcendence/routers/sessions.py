@@ -1,15 +1,15 @@
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
-from sqlmodel import Session, select
+from fastapi import APIRouter, HTTPException, Request, Response
+from sqlmodel import select
 
 from ft_transcendence.config import get_settings
-from ft_transcendence.database import get_db
+from ft_transcendence.dependencies import (
+    AuthenticatedSessionDep,
+    SessionDep,
+)
 from ft_transcendence.models.account import Account
 from ft_transcendence.models.session import AuthSession, SessionCreate, SessionRead
 from ft_transcendence.utils import time_now
 from ft_transcendence.utils.security import create_session, verify_password
-from ft_transcendence.utils.security import (
-    get_current_session as get_authenticated_session,
-)
 
 session_router = APIRouter(prefix="/sessions", tags=["sessions"])
 
@@ -19,7 +19,7 @@ def create_session_route(
     credentials: SessionCreate,
     request: Request,
     response: Response,
-    db: Session = Depends(get_db),
+    db: SessionDep,
 ) -> SessionRead:
 
     statement = select(Account).where(Account.email == credentials.email)
@@ -57,7 +57,7 @@ def create_session_route(
 
 @session_router.get("/current", response_model=SessionRead)
 def get_current_session(
-    auth_session: AuthSession = Depends(get_authenticated_session),
+    auth_session: AuthenticatedSessionDep,
 ) -> AuthSession:
     return auth_session
 
@@ -65,8 +65,8 @@ def get_current_session(
 @session_router.delete("/current", status_code=204)
 def delete_current_session(
     response: Response,
-    auth_session: AuthSession = Depends(get_authenticated_session),
-    db: Session = Depends(get_db),
+    auth_session: AuthenticatedSessionDep,
+    db: SessionDep,
 ) -> None:
     db.delete(auth_session)
     db.commit()
@@ -80,8 +80,8 @@ def delete_current_session(
 
 @session_router.get("", response_model=list[SessionRead])
 def get_sessions(
-    auth_session: AuthSession = Depends(get_authenticated_session),
-    db: Session = Depends(get_db),
+    auth_session: AuthenticatedSessionDep,
+    db: SessionDep,
 ) -> list[AuthSession]:
     statement = select(AuthSession).where(
         AuthSession.account_id == auth_session.account_id,
@@ -94,8 +94,8 @@ def get_sessions(
 @session_router.delete("/{session_id}", status_code=204)
 def delete_session(
     session_id: str,
-    auth_session: AuthSession = Depends(get_authenticated_session),
-    db: Session = Depends(get_db),
+    auth_session: AuthenticatedSessionDep,
+    db: SessionDep,
 ) -> None:
 
     statement = select(AuthSession).where(

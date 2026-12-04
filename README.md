@@ -7,7 +7,7 @@ This README describes what is in the branch and what is ready for the next contr
 ## What the branch contains
 
 - **FastAPI application** in `src/ft_transcendence/main.py`, with routers registered and database initialization on application startup.
-- **PostgreSQL database access** using SQLModel and SQLAlchemy. Table models are in `models/`; shared engine and session dependencies are in `database/`.
+- **PostgreSQL database access** using SQLModel and SQLAlchemy. Table models are in `models/`; FastAPI dependency providers are centralized in `dependencies.py`.
 - **Account management** with account creation, profile creation at signup, account reads and updates, password changes, and cursor-based account listing.
 - **Session authentication** using password hashes, opaque session tokens in an HTTP-only cookie, hashed tokens in the database, and expiration checks.
 - **Social and messaging models and router scaffolding** for profiles, posts, likes, comments, friendships, conversations, and messages.
@@ -100,6 +100,7 @@ src/ft_transcendence/
   main.py                 FastAPI app and router registration
   config/config.py        Environment-backed application settings
   database/               Engine, sessions, table creation, role bootstrap
+  dependencies.py         Database, authentication, and permission dependencies
   models/                  SQLModel tables and request/response schemas
   routers/                 HTTP endpoints, grouped by feature
   utils/security.py        Password hashing and session authentication

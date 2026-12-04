@@ -1,12 +1,13 @@
+from typing import Annotated
+
 from fastapi import APIRouter, File, Query, UploadFile
 
 from ft_transcendence.models.profile import (
+    PaginatedProfiles,
     ProfileCreate,
     ProfileRead,
     ProfileUpdate,
-    PaginatedProfiles,
 )
-
 
 profile_router = APIRouter(prefix="/accounts/{account_id}/profile", tags=["profiles"])
 
@@ -26,7 +27,7 @@ def update_profile(account_id: str, profile: ProfileUpdate) -> ProfileRead:
 @profile_router.put("/avatar", response_model=ProfileRead)
 def update_avatar(
     account_id: str,
-    avatar: UploadFile = File(description="Profile image upload"),
+    avatar: Annotated[UploadFile, File(description="Profile image upload")],
 ) -> ProfileRead:
     """Replace the profile avatar for an account."""
     pass
@@ -38,8 +39,8 @@ search_router = APIRouter(prefix="/profiles", tags=["profiles"])
 @search_router.get("", response_model=PaginatedProfiles)
 def search_profiles(
     q: str | None = None,
-    offset: int = Query(default=0, ge=0),
-    limit: int = Query(default=20, ge=1, le=100),
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PaginatedProfiles:
     """Search profiles by display name across all accounts."""
     pass

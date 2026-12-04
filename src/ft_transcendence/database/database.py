@@ -26,11 +26,6 @@ def get_session() -> Generator[Session]:
         yield session
 
 
-def get_db() -> Generator[Session]:
-    with Session(engine) as session:
-        yield session
-
-
 if __name__ == "__main__":
     print("creating tables ....")
     create_tables()
