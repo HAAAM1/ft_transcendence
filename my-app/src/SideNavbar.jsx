@@ -1,11 +1,9 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import defaultProfile from '../assets/default_profile.png'
 import { NavLink } from "react-router-dom";
 import Logo from './Logo';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { House, MagnifyingGlass, Bell, Users, ChatCircle, User, Gear } from "@phosphor-icons/react";
+import { House, MagnifyingGlass, Bell, Users, ChatCircle, User, Gear, NotePencil } from "@phosphor-icons/react";
 
 
 function SideNavbar({ onOpenPopup }) {
@@ -46,8 +44,8 @@ function SideNavbar({ onOpenPopup }) {
 								</li>
 							))}
 						</ul>
-						<button onClick={onOpenPopup} className={`fab ${!isChat ? "xl:w-full xl:py-3" : ""}  font-bold mt-3 xl:overflow-hidden xl:whitespace-nowrap`}>
-							<FontAwesomeIcon icon={faPenToSquare} size="xl" className={`${!isChat ? "xl:me-1" : ""}`} />
+						<button onClick={onOpenPopup} className={`flex justify-center items-center fab p-3 ${!isChat ? "xl:w-full xl:py-3" : ""}  font-bold mt-3 xl:overflow-hidden xl:whitespace-nowrap`}>
+							<NotePencil size={30} className={`${!isChat ? "xl:me-1" : ""}`}/>
 							<span className={`hidden ${!isChat ? "xl:inline-block" : ""}`}>{t("Post")}</span>
 						</button>
 					</div>
