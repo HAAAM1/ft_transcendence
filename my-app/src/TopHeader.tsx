@@ -2,7 +2,14 @@ import { useLocation } from 'react-router-dom';
 import NavMenu from './NavMenu';
 import BackButton from './BackButton';
 
-function TopHeader({ menuItems, onSetId, id, title }) {
+interface TopHeaderProps {
+	menuItems?: string[];
+	onSetId?: (id: number) => void;
+	id?: number;
+	title?: string;
+}
+
+function TopHeader({ menuItems, onSetId, id, title }: TopHeaderProps) {
 	const location = useLocation();
 	const { pathname } = location;
 	const isHome = pathname === "/";

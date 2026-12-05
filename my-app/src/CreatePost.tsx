@@ -9,7 +9,11 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_TYPES = ["image/jpeg", "image/png"];
 const MAX_CHARS = 280;
 
-function CreatePost({ onClosePopUp }) {
+interface CreatePostProps {
+    onClosePopUp: () => void;
+}
+
+function CreatePost({ onClosePopUp }: CreatePostProps) {
     const { t } = useTranslation("create_post")
 
     const schema = z
@@ -44,7 +48,7 @@ function CreatePost({ onClosePopUp }) {
         watch,
         resetField,
         formState: { errors, isValid, isSubmitting },
-    } = useForm({
+    } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
     });
@@ -58,7 +62,7 @@ function CreatePost({ onClosePopUp }) {
         resetField('document');
     };
 
-    const onSubmit = (data) => {
+    const onSubmit = (data: z.infer<typeof schema>) => {
         console.log("Submitted:", {
             file: data.document?.[0] || null,
             text: data.text || "",

@@ -19,7 +19,7 @@ function LogIn() {
             .min(1, t("password_required_err"))
     })
 
-     const onSubmit = (data) => {
+     const onSubmit = (data: z.infer<typeof schema>) => {
         console.log("Valid form data:", data)
     };
 
@@ -27,7 +27,7 @@ function LogIn() {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
-    } = useForm({
+    } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
     });

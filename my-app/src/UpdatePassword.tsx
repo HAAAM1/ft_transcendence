@@ -4,7 +4,13 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-const onSubmit = (data) => {
+interface UpdatePasswordData {
+    currentPassword: string;
+    newPassword: string;
+    confirmPassword: string;
+}
+
+const onSubmit = (data: UpdatePasswordData) => {
     console.log("Valid form data:", data)
 
     // reset(data); after send to api
@@ -41,7 +47,7 @@ function UpdatePassword() {
         reset,
         handleSubmit,
         formState: { errors, isValid, isSubmitting },
-    } = useForm({
+    } = useForm<UpdatePasswordData>({
         resolver: zodResolver(schema),
         mode: "onChange",
         defaultValues: { currentPassword: "" },

@@ -4,14 +4,18 @@ import Logo from './Logo';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { House, MagnifyingGlass, Bell, Users, ChatCircle, User, Gear, NotePencil } from "@phosphor-icons/react";
+import type { IconWeight } from "@phosphor-icons/react";
 
+interface SideNavbarProps {
+	onOpenPopup: () => void;
+}
 
-function SideNavbar({ onOpenPopup }) {
+function SideNavbar({ onOpenPopup }: SideNavbarProps) {
 	const { pathname } = useLocation();
 	const isChat = pathname.startsWith("/chat");
 	const style = !isChat ? "xl:me-3" : "";
 	const { t } = useTranslation("sidenavbar")
-	const menuItems = [
+	const menuItems: { name: string; icon: typeof House; path: string; activeWeight?: IconWeight }[] = [
 		{ name: t("Home"), icon: House, path: "/" },
 		{ name: t("Explore"), icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
 		{ name: t("Notifications"), icon: Bell, path: "/notifications" },

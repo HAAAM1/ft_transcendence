@@ -11,9 +11,9 @@ import LogIn from "./LogIn";
 import SignUp from "./Signup";
 import Friends from "./Friends";
 import CreatePost from "./CreatePost";
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type EffectCallback } from 'react';
 import Settings from "./Settings";
-import './i18n.js'
+import './i18n'
 
 function App() {
 	const { pathname } = useLocation();
@@ -43,8 +43,10 @@ function App() {
 		return () => window.removeEventListener('popstate', handlePopState);
 	}, []);
 
-	useEffect(() => {
-		const handleEscapeKey = (event) => {
+	// TODO(migration): Existing cleanup returns another cleanup function, so the
+	// keydown listener is not removed by React. Preserved to avoid changing behavior.
+	useEffect((() => {
+		const handleEscapeKey = (event: KeyboardEvent) => {
 			if (event.key === 'Escape' && isOpen) {
 				if (window.history.state?.popupOpen) {
 					window.history.back();
@@ -64,7 +66,7 @@ function App() {
 			document.body.style.overflow = "";
 			return () => document.removeEventListener('keydown', handleEscapeKey);
 		};
-	}, [isOpen]);
+	}) as unknown as EffectCallback, [isOpen]);
 
 	return (
 		<div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all`} >

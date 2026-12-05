@@ -3,14 +3,14 @@ import Conversation from "./Conversation";
 import { Routes, Route } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 
-function useMediaQuery(query) {
+function useMediaQuery(query: string) {
     const [matches, setMatches] = useState(
         () => window.matchMedia(query).matches
     );
 
     useEffect(() => {
         const media = window.matchMedia(query);
-        const listener = (e) => setMatches(e.matches);
+        const listener = (e: MediaQueryListEvent) => setMatches(e.matches);
         media.addEventListener('change', listener);
         return () => media.removeEventListener('change', listener);
     }, []);

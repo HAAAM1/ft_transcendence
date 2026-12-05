@@ -11,7 +11,12 @@ import CharCounter from "./CharCounter";
 const BIO_MAX_CHARS = 160;
 const NAME_MAX_CHARS = 50;
 
-const onSubmit = (data) => {
+interface UpdateProfileData {
+    name: string;
+    bio: string;
+}
+
+const onSubmit = (data: UpdateProfileData) => {
     console.log("Valid form data:", data)
 
     // reset(data); after send to api
@@ -46,7 +51,7 @@ function UpdateProfile() {
         watch,
         reset,
         formState: { errors, isDirty, isValid, isSubmitting },
-    } = useForm({
+    } = useForm<UpdateProfileData>({
         resolver: zodResolver(schema),
         mode: "onChange",
         defaultValues: {
@@ -74,13 +79,15 @@ function UpdateProfile() {
                 <div className="p-5">
                     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
                         <label htmlFor="name" className="label">{t("name")}</label>
-                        <input className="input mb-0" {...register("name")} type="text" id="name" maxlength="50" autoFocus />
+                        {/* TODO(migration): The existing lowercase maxlength prop is
+                        preserved through a narrow assertion to keep its runtime output. */}
+                        <input className="input mb-0" {...register("name")} type="text" id="name" {...({ maxlength: "50" } as unknown as React.InputHTMLAttributes<HTMLInputElement>)} autoFocus />
                         <div className="flex">
                             <p className="form-err-msg flex-1">{errors.name?.message}</p>
                             <CharCounter len={nameValue.length} max_chars={NAME_MAX_CHARS} />
                         </div>
                         <label htmlFor="bio" className="label">{t("bio")}</label>
-                        <textarea id="bio" {...register("bio")} rows="3" maxlength="160" className="input  resize-none"></textarea>
+                        <textarea id="bio" {...register("bio")} rows={"3" as unknown as number} {...({ maxlength: "160" } as unknown as React.TextareaHTMLAttributes<HTMLTextAreaElement>)} className="input  resize-none"></textarea>
                         <div className="flex">
                             <p className="form-err-msg flex-1">{errors.bio?.message}</p>
                             <CharCounter len={textValue.length} max_chars={BIO_MAX_CHARS} />

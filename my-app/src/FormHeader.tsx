@@ -1,6 +1,10 @@
 import Logo from './Logo';
 
-function FormHeader({ text }) {
+interface FormHeaderProps {
+    text: string;
+}
+
+function FormHeader({ text }: FormHeaderProps) {
     return (
         <header className="flex flex-col items-center mb-10">
             <Logo />
