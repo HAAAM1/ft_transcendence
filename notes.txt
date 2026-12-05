@@ -22,5 +22,12 @@ Subscription:
          its 256-event limit (overflowed), allowing slow connections to be closed and
          reconnected to recover missed events.
 
+
+***Coroutine : is created using `async def` and represents an asynchronous operation.
+    The event loop, started with `asyncio.run()`, manages and executes coroutines. 
+    `await` suspends the current coroutine while waiting for another operation
+    to finish, allowing the event loop to execute other coroutines in the meantime.
+
+
 EventHub:
     EventHub:
