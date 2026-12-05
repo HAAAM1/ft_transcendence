@@ -30,10 +30,10 @@ function SignUp() {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
-    } = useForm({
+    } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
     })
-    const onSubmit = (data) => {
+    const onSubmit = (data: z.infer<typeof schema>) => {
         console.log("Valid form data:", data)
     }
 

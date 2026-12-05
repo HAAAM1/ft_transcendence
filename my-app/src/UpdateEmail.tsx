@@ -4,7 +4,12 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-const onSubmit = (data) => {
+interface UpdateEmailData {
+    password: string;
+    email: string;
+}
+
+const onSubmit = (data: UpdateEmailData) => {
     console.log("Valid form data:", data)
     // reset(data); after send to api
 };
@@ -32,7 +37,7 @@ function UpdateEmail() {
         reset,
         handleSubmit,
         formState: { errors, dirtyFields, isValid, isSubmitting },
-    } = useForm({
+    } = useForm<UpdateEmailData>({
         resolver: zodResolver(schema),
         mode: "onChange",
         defaultValues: {

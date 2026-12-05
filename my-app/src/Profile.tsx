@@ -6,7 +6,11 @@ import { useTranslation } from "react-i18next";
 import BackButton from "./BackButton";
 import { ChatCircle, UserPlus, UserMinus } from "@phosphor-icons/react";
 
-function Profile({ user }) {
+interface ProfileProps {
+    user?: unknown;
+}
+
+function Profile({ user }: ProfileProps) {
     const { t } = useTranslation("profile")
     return (
         <>

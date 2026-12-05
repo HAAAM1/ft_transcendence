@@ -1,7 +1,11 @@
 import { ArrowLeft } from "@phosphor-icons/react";
 import { useNavigate } from 'react-router-dom';
 
-function BackButton({ fallbackPath = "/" }) {
+interface BackButtonProps {
+    fallbackPath?: string;
+}
+
+function BackButton({ fallbackPath = "/" }: BackButtonProps) {
     const navigate = useNavigate();
 
     const handleBack = () => {
