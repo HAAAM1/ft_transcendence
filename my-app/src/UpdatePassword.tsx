@@ -4,18 +4,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-interface UpdatePasswordData {
-    currentPassword: string;
-    newPassword: string;
-    confirmPassword: string;
-}
-
-const onSubmit = (data: UpdatePasswordData) => {
-    console.log("Valid form data:", data)
-
-    // reset(data); after send to api
-};
-
 function UpdatePassword() {
     const { t } = useTranslation("update_password")
     const schema = z
@@ -28,19 +16,16 @@ function UpdatePassword() {
                 .min(1, t("password_required_err"))
                 .min(8, t("password_min_len_err"))
                 .refine((val) => val.trim().length > 0, {
-                    // TODO(migration): Zod 4 renamed the deprecated message option to error.
                     error: t("password_spaces_only_err"),
                 }),
             confirmPassword: z
                 .string()
         })
         .refine((data) => data.currentPassword !== data.newPassword, {
-            // TODO(migration): Zod 4 renamed the deprecated message option to error.
             error: t("same_password_err"),
             path: ["newPassword"],
         })
         .refine((data) => data.newPassword === data.confirmPassword, {
-            // TODO(migration): Zod 4 renamed the deprecated message option to error.
             error: t("no_match_err"),
             path: ["confirmPassword"],
         });
@@ -50,11 +35,17 @@ function UpdatePassword() {
         reset,
         handleSubmit,
         formState: { errors, isValid, isSubmitting },
-    } = useForm<UpdatePasswordData>({
+    } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
         defaultValues: { currentPassword: "" },
     });
+
+    const onSubmit = (data: z.infer<typeof schema>) => {
+        console.log("Valid form data:", data)
+
+        // reset(data); after send to api
+    };
 
     return (
         <>

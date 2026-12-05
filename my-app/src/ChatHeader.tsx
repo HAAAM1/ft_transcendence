@@ -1,7 +1,6 @@
 import Avatar from "./Avatar";
 import BackButton from "./BackButton";
 import { useTranslation } from "react-i18next";
-// TODO(migration): The unsuffixed Phosphor export is deprecated; the Icon export is equivalent.
 import { DotsThreeIcon as DotsThree } from "@phosphor-icons/react";
 
 

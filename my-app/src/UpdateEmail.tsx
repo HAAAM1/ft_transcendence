@@ -4,16 +4,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-interface UpdateEmailData {
-    password: string;
-    email: string;
-}
-
-const onSubmit = (data: UpdateEmailData) => {
-    console.log("Valid form data:", data)
-    // reset(data); after send to api
-};
-
 function UpdateEmail() {
     const { t } = useTranslation("update_email")
     const currentEmail = "alex.morgan@westbridge.school"; // should be fetched from the api
@@ -25,13 +15,9 @@ function UpdateEmail() {
             email: z
                 .string().trim().toLowerCase()
                 .min(1, t("email_required_err"))
-                // TODO(migration): Zod 4 deprecates string().email(); this keeps validation after transforms.
-                .refine((email) => z.email().safeParse(email).success, {
-                    error: t("email_invalid_err"),
-                })
+                .check(z.email({ error: t("email_invalid_err") }))
                 .refine(
                     (newEmail) => newEmail !== currentEmail.toLowerCase(),
-                    // TODO(migration): Zod 4 renamed the deprecated message option to error.
                     { error: t("same_email_err") }
                 ),
         })
@@ -41,7 +27,7 @@ function UpdateEmail() {
         reset,
         handleSubmit,
         formState: { errors, dirtyFields, isValid, isSubmitting },
-    } = useForm<UpdateEmailData>({
+    } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
         defaultValues: {
@@ -49,6 +35,11 @@ function UpdateEmail() {
             email: currentEmail
         },
     });
+
+    const onSubmit = (data: z.infer<typeof schema>) => {
+        console.log("Valid form data:", data)
+        // reset(data); after send to api
+    };
 
     const isEmailDirty = Boolean(dirtyFields.email);
 

@@ -1,4 +1,3 @@
-// TODO(migration): The unsuffixed Phosphor export is deprecated; the Icon export is equivalent.
 import { ArrowLeftIcon as ArrowLeft } from "@phosphor-icons/react";
 import { useNavigate } from 'react-router-dom';
 

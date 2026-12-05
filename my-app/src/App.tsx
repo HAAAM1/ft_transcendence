@@ -11,7 +11,7 @@ import LogIn from "./LogIn";
 import SignUp from "./Signup";
 import Friends from "./Friends";
 import CreatePost from "./CreatePost";
-import { useState, useEffect, type EffectCallback } from 'react';
+import { useState, useEffect } from 'react';
 import Settings from "./Settings";
 import './i18n'
 
@@ -43,8 +43,6 @@ function App() {
 		return () => window.removeEventListener('popstate', handlePopState);
 	}, []);
 
-	// TODO(migration): Existing cleanup returns another cleanup function, so the
-	// keydown listener is not removed by React. Preserved to avoid changing behavior.
 	useEffect((() => {
 		const handleEscapeKey = (event: KeyboardEvent) => {
 			if (event.key === 'Escape' && isOpen) {
@@ -64,9 +62,9 @@ function App() {
 
 		return () => {
 			document.body.style.overflow = "";
-			return () => document.removeEventListener('keydown', handleEscapeKey);
+			document.removeEventListener('keydown', handleEscapeKey);
 		};
-	}) as unknown as EffectCallback, [isOpen]);
+	}), [isOpen]);
 
 	return (
 		<div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all`} >
