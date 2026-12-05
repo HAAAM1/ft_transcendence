@@ -26,7 +26,7 @@ function LogIn() {
     const {
         register,
         handleSubmit,
-        formState: { errors },
+        formState: { errors, isSubmitting },
     } = useForm({
         resolver: zodResolver(schema),
         mode: "onChange",
@@ -45,7 +45,7 @@ function LogIn() {
                 <label htmlFor="password" className="label">{t("label.password")}</label>
                 <input className="input" type="password" {...register("password")} id="password" />
                 <p className="form-err-msg">{errors.password?.message}</p>
-                <button className="btn mt-2" type="submit">{t("button.submit")}</button>
+                <button disabled={isSubmitting} className="btn mt-2" type="submit">{t("button.submit")}</button>
             </form>
         </div>
     );
