@@ -1,0 +1,26 @@
+Event:
+    Event : a msg that the server wants to send to a browser
+    Event convert itself to SSE format (encode)
+        ID                      -> SSE id: field
+        Type: e.g chat.message  -> SSE event: field
+        Data                    -> SSE data: field
+                                * blank libe marks the end of the event
+    '-> because the browser EventSource doesn't receive Python objects.
+        EventSource is a browser Web API specifically designed for
+            Server-Sent Events (SSE). It opens a persistent HTTP connection
+            to an SSE endpoint, allowing the server to continuously push 
+            real-time updates to the browser without the client repeatedly 
+            requesting data. It also automatically attempts to reconnect if
+            the connection is lost.
+
+Subscription:
+    Subscription: represents one active browser connection in SSE.
+        It identifies the connection's owner (user_id), stores incoming Events
+        until delivery (queue), and tracks whether the queue is full (overflowed).
+        -queue where the EventHub stores incoming Events and the streaming generator
+         retrieves them for delivery. It also tracks whether the queue has reached
+         its 256-event limit (overflowed), allowing slow connections to be closed and
+         reconnected to recover missed events.
+
+EventHub:
+    EventHub:
