@@ -45,7 +45,7 @@ function UpdateProfile() {
         handleSubmit,
         watch,
         reset,
-        formState: { errors, isDirty, isValid },
+        formState: { errors, isDirty, isValid, isSubmitting },
     } = useForm({
         resolver: zodResolver(schema),
         mode: "onChange",
@@ -87,7 +87,7 @@ function UpdateProfile() {
                         </div>
                         <div className="flex items-center">
                             <p className="form-err-msg flex-1">{errors.root?.message}</p>
-                            <button disabled={!isDirty || !isValid} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("Save profile")}</button>
+                            <button disabled={!isDirty || !isValid || isSubmitting} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("Save profile")}</button>
                         </div>
                     </form>
                 </div>

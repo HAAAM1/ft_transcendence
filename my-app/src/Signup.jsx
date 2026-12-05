@@ -29,7 +29,7 @@ function SignUp() {
     const {
         register,
         handleSubmit,
-        formState: { errors },
+        formState: { errors, isSubmitting },
     } = useForm({
         resolver: zodResolver(schema),
     })
@@ -51,7 +51,7 @@ function SignUp() {
                 <label htmlFor="password" className="label">{t("password")}</label>
                 <input className="input"  {...register("password")} type="password" id="password" />
                 <p className="form-err-msg">{errors.password?.message}</p>
-                <button className="btn mt-2" type="submit">{t("signup_action")}</button>
+                <button disabled={isSubmitting} className="btn mt-2" type="submit">{t("signup_action")}</button>
             </form>
             <FormSwitch text={t("have_account")} link="/login" name={t("form_switch_name")} />
             <SeparatorLine />
