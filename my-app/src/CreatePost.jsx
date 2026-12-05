@@ -26,7 +26,7 @@ function CreatePost({ onClosePopUp }) {
                     t("file_size_err")
                 ),
             text: z
-                .string()
+                .string().trim()
                 .max(MAX_CHARS)
                 .optional(),
         })

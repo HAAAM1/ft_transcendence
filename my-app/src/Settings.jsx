@@ -1,26 +1,60 @@
 import SearchBar from "./SearchBar";
 import TopHeader from "./TopHeader";
-import ProfileSection from "./ProfileSection";
 import { Routes, Route } from 'react-router-dom';
 import UpdateProfile from "./UpdateProfile";
 import { useLocation } from 'react-router-dom';
 import EditAvatar from "./EditAvatar";
+import UpdateEmail from "./UpdateEmail";
+import Avatar from "./Avatar";
+import { useTranslation } from "react-i18next";
+import { Link } from 'react-router-dom';
+import { CaretRight, EnvelopeSimple, Key, Globe, Laptop } from "@phosphor-icons/react";
+import UpdatePassword from "./UpdatePassword";
+
 
 function Settings() {
     const { pathname } = useLocation();
-
+    const { t } = useTranslation("settings")
+    const sections = [
+        { icon: Avatar, title: t("update_profile"), subtitle: "Alex", path: "profile" },
+        { icon: EnvelopeSimple, title: t("email"), subtitle: "alex.morgan@westbridge.school", path: "email" },
+        { icon: Key, title: t("password"), subtitle: t("change_password"), path: "password" },
+        { icon: Globe, title: t("languages"), subtitle: t("change_language"), path: "languages" },
+        { icon: Laptop, title: t("active_sessions"), subtitle: `0  ${t("devices_count")}`, path: "sessions" } // 0 need to replaced later to be dynamic
+    ]
     return (
         <>
             <section tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
                 {pathname === "/settings" ?
                     <>
-                        <TopHeader title={"Settings"} />
-                        <ProfileSection />
+                        <TopHeader title={t("title")} />
+                        {sections.map((item, index) => (
+                            <section key={index} className="border-inherit">
+                                <Link to={item.path} className="block p-4 pill rounded-none border-b border-inherit">
+                                    <div className="flex w-full items-center gap-3">
+                                        <div className="flex justify-center min-w-12">
+                                            {item.path === "profile" ?
+                                                <item.icon size={48} />
+                                                :
+                                                <item.icon size={30} />
+                                            }
+                                        </div>
+                                        <div className="min-w-0 flex-1">
+                                            <h3 className="h3">{item.title}</h3>
+                                            <span className="h6 block mt-1 text-ink-gray dark:text-ink-slate truncate">{item.subtitle}</span>
+                                        </div>
+                                        <CaretRight aria-hidden="true" weight="bold" size={12} className="rtl:rotate-180" />
+                                    </div>
+                                </Link>
+                            </section>
+                        ))}
                     </>
                     :
                     <Routes>
                         <Route path="profile" element={<UpdateProfile />} />
                         <Route path="profile/avatar" element={<EditAvatar />} />
+                        <Route path="email" element={<UpdateEmail />} />
+                        <Route path="password" element={<UpdatePassword />} />
                     </Routes>
                 }
             </section>

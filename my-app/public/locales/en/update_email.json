@@ -1,0 +1,11 @@
+{
+    "title": "Email1",
+    "password": "Password1",
+    "password_required_err": "password can't be blank1",
+    "incorrect_password" : "The password is incorrect, try again.",
+    "email": "Email address1",
+    "email_required_err": "Email can't be blank1",
+    "email_invalid_err" : "Invalid Email 1",
+    "same_email_err" : "New email must be different from your current email1",
+    "save_email": "Save email1"
+}
