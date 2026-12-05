@@ -4,7 +4,6 @@ import NavMenu from "./NavMenu";
 import Avatar from "./Avatar";
 import { useTranslation } from "react-i18next";
 import BackButton from "./BackButton";
-// TODO(migration): Phosphor's unsuffixed exports are deprecated; aliases preserve existing names.
 import { ChatCircleIcon as ChatCircle, UserPlusIcon as UserPlus, UserMinusIcon as UserMinus } from "@phosphor-icons/react";
 
 interface ProfileProps {

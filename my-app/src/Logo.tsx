@@ -7,7 +7,7 @@ function Logo() {
     const style = pathname !== "/login" && pathname !== "/signup" ? "w-8 sm:w-10" : "w-15"
     return (
         <Link to="/">
-            <img src={siteLogo} alt="logo" className={`${style}`} />
+            <img src={siteLogo} alt="logo" className={style} />
         </Link>
     );
 }
