@@ -1,7 +1,14 @@
 import defaultProfile from '../assets/default_profile.png'
 import { useLocation } from 'react-router-dom';
 
-function Avatar({ user, size = 40 }) {
+interface AvatarProps {
+    user?: {
+        avatar?: string;
+    };
+    size?: number;
+}
+
+function Avatar({ user, size = 40 }: AvatarProps) {
     const imgURL = user && user.avatar ? user.avatar : defaultProfile;
     const { pathname } = useLocation();
 

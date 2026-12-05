@@ -34,15 +34,17 @@ function EditAvatar() {
         handleSubmit,
         watch,
         formState: { errors },
-    } = useForm({
+    } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
     });
 
-    const onSubmit = (data) => {
+    const onSubmit = (data: z.infer<typeof schema>) => {
         console.log("Submitted:", {
             file: data.file?.[0] || null,
-            text: data.text || "",
+            // TODO(migration): The existing implementation reads a field that is
+            // not defined by this form schema. Preserved intentionally.
+            text: (data as typeof data & { text?: string }).text || "",
         });
     };
 
@@ -66,7 +68,9 @@ function EditAvatar() {
                     </div>
                     <div className="flex items-center justify-end w-full border-inherit">
                         <button type="button" className="flex-1 sm:flex-none pill border-2 border-inherit font-bold me-2">{t("cancel")}</button>
-                        <button type="submit" disabled={!hasFile || errors.file} className="flex-1 sm:flex-none btn py-2 disabled:opacity-50">{t("save")}</button>
+                        {/* TODO(migration): Existing code passes a FieldError object
+                        as disabled when validation fails. Preserved intentionally. */}
+                        <button type="submit" disabled={(!hasFile || errors.file) as unknown as boolean} className="flex-1 sm:flex-none btn py-2 disabled:opacity-50">{t("save")}</button>
                     </div>
                 </form>
             </section>

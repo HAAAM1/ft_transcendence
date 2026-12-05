@@ -2,10 +2,14 @@ import defaultProfile from '../assets/default_profile.png'
 import { NavLink } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
 import { House, MagnifyingGlass, Bell, Users, ChatCircle, User, Gear, NotePencil } from "@phosphor-icons/react";
+import type { IconWeight } from "@phosphor-icons/react";
 
+interface BottomNavbarProps {
+	onOpenPopup: () => void;
+}
 
-function BottomNavbar({ onOpenPopup }) {
-	const menuItems = [
+function BottomNavbar({ onOpenPopup }: BottomNavbarProps) {
+	const menuItems: { icon: typeof House; path: string; activeWeight?: IconWeight }[] = [
 		{ icon: House, path: "/" },
 		{ icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
 		// { icon: Bell, path: "/notifications" },
