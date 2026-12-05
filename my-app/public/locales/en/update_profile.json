@@ -1,6 +1,10 @@
 {
+    "title": "Update profile 1",
     "edit_avatar": "Edit Avatar 1",
+    "name": "Name1",
+    "bio": "Bio1",
     "name_required_err": "Name can't be blank1",
     "name_max_len_err" : "Name is too long (max is 50 characters).1",
-    "bio_max_len_err" : "bio is too long (max is 160 characters).1"
+    "bio_max_len_err" : "bio is too long (max is 160 characters).1",
+    "no_changes_err": "Make at least one change to save1"
 }

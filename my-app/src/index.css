@@ -174,7 +174,6 @@
 		outline: 1px solid var(--color-ink-slate);
 		border-radius: var(--radius-lg);
 		padding: calc(var(--spacing) * 2);
-		/* margin-block-end: calc(var(--spacing) * 5); */
 	}
 
 	.input:focus {
