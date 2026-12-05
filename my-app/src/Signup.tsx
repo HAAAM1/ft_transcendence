@@ -17,13 +17,17 @@ function SignUp() {
         email: z
             .string().trim().toLowerCase()
             .min(1, t("email_required_err"))
-            .email(t("email_invalid_err")),
+            // TODO(migration): Zod 4 deprecates string().email(); this keeps validation after transforms.
+            .refine((email) => z.email().safeParse(email).success, {
+                error: t("email_invalid_err"),
+            }),
         password: z
             .string()
             .min(1, t("password_required_err"))
             .min(8, t("password_min_len_err"))
             .refine((val) => val.trim().length > 0, {
-                message: t("password_spaces_only_err"),
+                // TODO(migration): Zod 4 renamed the deprecated message option to error.
+                error: t("password_spaces_only_err"),
             }),
     })
     const {

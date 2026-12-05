@@ -17,7 +17,14 @@ export default defineConfig([
     ],
     languageOptions: {
       globals: globals.browser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+        project: './tsconfig.json',
+      },
+    },
+    rules: {
+      // TODO(migration): Keep deprecated APIs from being reintroduced after this audit.
+      '@typescript-eslint/no-deprecated': 'error',
     },
   },
 ])

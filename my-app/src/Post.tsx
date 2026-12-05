@@ -1,5 +1,6 @@
 import Avatar from './Avatar';
-import { ChatCircle, DotsThree, Heart, Eye, BookmarkSimple, PaperPlaneTilt } from "@phosphor-icons/react";
+// TODO(migration): Phosphor's unsuffixed exports are deprecated; aliases preserve existing names.
+import { ChatCircleIcon as ChatCircle, DotsThreeIcon as DotsThree, HeartIcon as Heart, EyeIcon as Eye, BookmarkSimpleIcon as BookmarkSimple, PaperPlaneTiltIcon as PaperPlaneTilt } from "@phosphor-icons/react";
 
 function Post() {
     const items = [

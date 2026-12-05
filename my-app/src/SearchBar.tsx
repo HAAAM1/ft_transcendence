@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from "react-i18next";
-import { MagnifyingGlass } from "@phosphor-icons/react";
+// TODO(migration): The unsuffixed Phosphor export is deprecated; the Icon export is equivalent.
+import { MagnifyingGlassIcon as MagnifyingGlass } from "@phosphor-icons/react";
 
 function SearchBar() {
     const { t } = useTranslation('search');

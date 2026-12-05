@@ -2,7 +2,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
-import { Plus, X } from "@phosphor-icons/react";
+// TODO(migration): Phosphor's unsuffixed exports are deprecated; aliases preserve existing names.
+import { PlusIcon as Plus, XIcon as X } from "@phosphor-icons/react";
 
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB

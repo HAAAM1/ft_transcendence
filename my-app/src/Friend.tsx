@@ -1,6 +1,7 @@
 import Avatar from "./Avatar";
 import { useTranslation } from "react-i18next";
-import { CaretRight } from "@phosphor-icons/react";
+// TODO(migration): The unsuffixed Phosphor export is deprecated; the Icon export is equivalent.
+import { CaretRightIcon as CaretRight } from "@phosphor-icons/react";
 
 function Friend() {
     const {t} = useTranslation('friend')

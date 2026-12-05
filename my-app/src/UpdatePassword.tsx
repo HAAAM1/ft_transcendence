@@ -28,17 +28,20 @@ function UpdatePassword() {
                 .min(1, t("password_required_err"))
                 .min(8, t("password_min_len_err"))
                 .refine((val) => val.trim().length > 0, {
-                    message: t("password_spaces_only_err"),
+                    // TODO(migration): Zod 4 renamed the deprecated message option to error.
+                    error: t("password_spaces_only_err"),
                 }),
             confirmPassword: z
                 .string()
         })
         .refine((data) => data.currentPassword !== data.newPassword, {
-            message: t("same_password_err"),
+            // TODO(migration): Zod 4 renamed the deprecated message option to error.
+            error: t("same_password_err"),
             path: ["newPassword"],
         })
         .refine((data) => data.newPassword === data.confirmPassword, {
-            message: t("no_match_err"),
+            // TODO(migration): Zod 4 renamed the deprecated message option to error.
+            error: t("no_match_err"),
             path: ["confirmPassword"],
         });
 

@@ -1,11 +1,12 @@
-import { ArrowLeft } from "@phosphor-icons/react";
+// TODO(migration): The unsuffixed Phosphor export is deprecated; the Icon export is equivalent.
+import { ArrowLeftIcon as ArrowLeft } from "@phosphor-icons/react";
 import { useNavigate } from 'react-router-dom';
 
 interface BackButtonProps {
     fallbackPath?: string;
 }
 
-function BackButton({ fallbackPath = "/" }: BackButtonProps) {
+function BackButton({ fallbackPath  = "/" }: BackButtonProps) {
     const navigate = useNavigate();
 
     const handleBack = () => {

@@ -25,10 +25,14 @@ function UpdateEmail() {
             email: z
                 .string().trim().toLowerCase()
                 .min(1, t("email_required_err"))
-                .email(t("email_invalid_err"))
+                // TODO(migration): Zod 4 deprecates string().email(); this keeps validation after transforms.
+                .refine((email) => z.email().safeParse(email).success, {
+                    error: t("email_invalid_err"),
+                })
                 .refine(
                     (newEmail) => newEmail !== currentEmail.toLowerCase(),
-                    { message: t("same_email_err") }
+                    // TODO(migration): Zod 4 renamed the deprecated message option to error.
+                    { error: t("same_email_err") }
                 ),
         })
 
