@@ -43,7 +43,7 @@ function CreatePost({ onClosePopUp }) {
         handleSubmit,
         watch,
         resetField,
-        formState: { errors },
+        formState: { errors, isValid, isSubmitting },
     } = useForm({
         resolver: zodResolver(schema),
         mode: "onChange",
@@ -91,7 +91,7 @@ function CreatePost({ onClosePopUp }) {
                                     <input type="file" id="document" {...register("document")} className="sr-only" /> {/* add accept attr */}
                                 </label>
                             </div>
-                            <button type="submit" disabled={errors.text || errors.document || (textValue.length === 0 && !hasFile)} className={"btn py-2 disabled:opacity-50"}>{t("post_action")}</button>
+                            <button type="submit" disabled={!isValid || (textValue.length === 0 && !hasFile) || isSubmitting} className={"btn py-2 disabled:opacity-50"}>{t("post_action")}</button>
                         </div>
                         {(errors.document && <p className="err-msg">{errors.document.message}</p>) || <p className="info">{t("file_criteria")}</p>}
                         {selectedFile && (
