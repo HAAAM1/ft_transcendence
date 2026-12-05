@@ -1,6 +1,5 @@
 import ChatItem from "./ChatItem";
 import SearchBar from "./SearchBar";
-import TopHeader from "./TopHeader";
 
 function ChatSideBar() {
     return (

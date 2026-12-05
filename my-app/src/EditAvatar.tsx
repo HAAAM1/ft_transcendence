@@ -8,8 +8,6 @@ import { useTranslation } from "react-i18next";
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_TYPES = ["image/jpeg", "image/png"];
 
-
-
 function EditAvatar() {
     const {t}  = useTranslation("edit_avatar")
     const schema = z
@@ -33,7 +31,7 @@ function EditAvatar() {
         register,
         handleSubmit,
         watch,
-        formState: { errors },
+        formState: { errors, isValid },
     } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
@@ -42,9 +40,6 @@ function EditAvatar() {
     const onSubmit = (data: z.infer<typeof schema>) => {
         console.log("Submitted:", {
             file: data.file?.[0] || null,
-            // TODO(migration): The existing implementation reads a field that is
-            // not defined by this form schema. Preserved intentionally.
-            text: (data as typeof data & { text?: string }).text || "",
         });
     };
 
@@ -68,9 +63,7 @@ function EditAvatar() {
                     </div>
                     <div className="flex items-center justify-end w-full border-inherit">
                         <button type="button" className="flex-1 sm:flex-none pill border-2 border-inherit font-bold me-2">{t("cancel")}</button>
-                        {/* TODO(migration): Existing code passes a FieldError object
-                        as disabled when validation fails. Preserved intentionally. */}
-                        <button type="submit" disabled={(!hasFile || errors.file) as unknown as boolean} className="flex-1 sm:flex-none btn py-2 disabled:opacity-50">{t("save")}</button>
+                        <button type="submit" disabled={!hasFile || !isValid} className="flex-1 sm:flex-none btn py-2 disabled:opacity-50">{t("save")}</button>
                     </div>
                 </form>
             </section>

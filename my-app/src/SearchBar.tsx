@@ -1,6 +1,5 @@
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from "react-i18next";
-// TODO(migration): The unsuffixed Phosphor export is deprecated; the Icon export is equivalent.
 import { MagnifyingGlassIcon as MagnifyingGlass } from "@phosphor-icons/react";
 
 function SearchBar() {
@@ -9,7 +8,7 @@ function SearchBar() {
     const divStyle = pathname === "/explore" || pathname.startsWith("/chat") ? "w-full my-2" : "hidden 2md:block min-w-70 mx-3";
 
     return (
-        <aside className={`${divStyle}`}>
+        <aside className={divStyle}>
             <div className="sticky top-2">
                 <div className="p-2 border border-rule-light dark:border-rule-dim rounded-full \
                                 flex items-center focus-within:ring-2 focus-within:ring-primary focus-within:border-primary">

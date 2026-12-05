@@ -2,7 +2,6 @@ import Avatar from "./Avatar";
 import TopHeader from "./TopHeader";
 import { Link } from 'react-router-dom';
 import { useTranslation } from "react-i18next";
-// TODO(migration): The unsuffixed Phosphor export is deprecated; the Icon export is equivalent.
 import { CaretRightIcon as CaretRight } from "@phosphor-icons/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,17 +10,6 @@ import CharCounter from "./CharCounter";
 
 const BIO_MAX_CHARS = 160;
 const NAME_MAX_CHARS = 50;
-
-interface UpdateProfileData {
-    name: string;
-    bio: string;
-}
-
-const onSubmit = (data: UpdateProfileData) => {
-    console.log("Valid form data:", data)
-
-    // reset(data); after send to api
-};
 
 function UpdateProfile() {
     const { t } = useTranslation("update_profile")
@@ -41,7 +29,6 @@ function UpdateProfile() {
         .refine(
             (data) => data.name !== currentName || data.bio !== currentBio,
             {
-                // TODO(migration): Zod 4 renamed the deprecated message option to error.
                 error: t("no_changes_err"),
                 path: ["root"],
             }
@@ -53,7 +40,7 @@ function UpdateProfile() {
         watch,
         reset,
         formState: { errors, isDirty, isValid, isSubmitting },
-    } = useForm<UpdateProfileData>({
+    } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
         defaultValues: {
@@ -64,6 +51,12 @@ function UpdateProfile() {
 
     const nameValue = watch("name") || "";
     const textValue = watch("bio") || "";
+
+    const onSubmit = (data: z.infer<typeof schema>) => {
+        console.log("Valid form data:", data)
+
+        // reset(data); after send to api
+    };
 
     return (
         <>
@@ -81,8 +74,6 @@ function UpdateProfile() {
                 <div className="p-5">
                     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
                         <label htmlFor="name" className="label">{t("name")}</label>
-                        {/* TODO(migration): React uses the standard maxLength JSX prop;
-                        it renders the same maxlength HTML attribute. */}
                         <input className="input mb-0" {...register("name")} type="text" id="name" maxLength={50} autoFocus />
                         <div className="flex">
                             <p className="form-err-msg flex-1">{errors.name?.message}</p>

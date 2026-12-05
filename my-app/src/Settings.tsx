@@ -8,7 +8,6 @@ import UpdateEmail from "./UpdateEmail";
 import Avatar from "./Avatar";
 import { useTranslation } from "react-i18next";
 import { Link } from 'react-router-dom';
-// TODO(migration): Phosphor's unsuffixed exports are deprecated; aliases preserve existing names.
 import { CaretRightIcon as CaretRight, EnvelopeSimpleIcon as EnvelopeSimple, KeyIcon as Key, GlobeIcon as Globe, LaptopIcon as Laptop } from "@phosphor-icons/react";
 import UpdatePassword from "./UpdatePassword";
 

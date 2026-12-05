@@ -1,6 +1,5 @@
 import Avatar from "./Avatar";
 import { useTranslation } from "react-i18next";
-// TODO(migration): Phosphor's unsuffixed exports are deprecated; aliases preserve existing names.
 import { XIcon as X, CheckIcon as Check } from "@phosphor-icons/react";
 
 
