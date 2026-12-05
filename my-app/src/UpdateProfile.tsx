@@ -2,7 +2,8 @@ import Avatar from "./Avatar";
 import TopHeader from "./TopHeader";
 import { Link } from 'react-router-dom';
 import { useTranslation } from "react-i18next";
-import { CaretRight } from "@phosphor-icons/react";
+// TODO(migration): The unsuffixed Phosphor export is deprecated; the Icon export is equivalent.
+import { CaretRightIcon as CaretRight } from "@phosphor-icons/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -40,7 +41,8 @@ function UpdateProfile() {
         .refine(
             (data) => data.name !== currentName || data.bio !== currentBio,
             {
-                message: t("no_changes_err"),
+                // TODO(migration): Zod 4 renamed the deprecated message option to error.
+                error: t("no_changes_err"),
                 path: ["root"],
             }
         );
@@ -79,15 +81,15 @@ function UpdateProfile() {
                 <div className="p-5">
                     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
                         <label htmlFor="name" className="label">{t("name")}</label>
-                        {/* TODO(migration): The existing lowercase maxlength prop is
-                        preserved through a narrow assertion to keep its runtime output. */}
-                        <input className="input mb-0" {...register("name")} type="text" id="name" {...({ maxlength: "50" } as unknown as React.InputHTMLAttributes<HTMLInputElement>)} autoFocus />
+                        {/* TODO(migration): React uses the standard maxLength JSX prop;
+                        it renders the same maxlength HTML attribute. */}
+                        <input className="input mb-0" {...register("name")} type="text" id="name" maxLength={50} autoFocus />
                         <div className="flex">
                             <p className="form-err-msg flex-1">{errors.name?.message}</p>
                             <CharCounter len={nameValue.length} max_chars={NAME_MAX_CHARS} />
                         </div>
                         <label htmlFor="bio" className="label">{t("bio")}</label>
-                        <textarea id="bio" {...register("bio")} rows={"3" as unknown as number} {...({ maxlength: "160" } as unknown as React.TextareaHTMLAttributes<HTMLTextAreaElement>)} className="input  resize-none"></textarea>
+                        <textarea id="bio" {...register("bio")} rows={3} maxLength={160} className="input  resize-none"></textarea>
                         <div className="flex">
                             <p className="form-err-msg flex-1">{errors.bio?.message}</p>
                             <CharCounter len={textValue.length} max_chars={BIO_MAX_CHARS} />

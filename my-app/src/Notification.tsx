@@ -1,5 +1,6 @@
 import TopHeader from "./TopHeader";
-import { Bell } from "@phosphor-icons/react";
+// TODO(migration): The unsuffixed Phosphor export is deprecated; the Icon export is equivalent.
+import { BellIcon as Bell } from "@phosphor-icons/react";
 
 import Avatar from "./Avatar";
 import SearchBar from "./SearchBar";
