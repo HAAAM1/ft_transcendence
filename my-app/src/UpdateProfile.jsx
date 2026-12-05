@@ -13,10 +13,15 @@ const NAME_MAX_CHARS = 50;
 
 const onSubmit = (data) => {
     console.log("Valid form data:", data)
+
+    // reset(data); after send to api
 };
 
 function UpdateProfile() {
     const { t } = useTranslation("update_profile")
+    const currentName = "alex"; // should be fetched from the api
+    const currentBio = "Music, science and reading."; // should be fetched from the api
+
     const schema = z
         .object({
             name: z
@@ -24,28 +29,38 @@ function UpdateProfile() {
                 .min(1, t("name_required_err"))
                 .max(NAME_MAX_CHARS, t("name_max_len_err")),
             bio: z
-                .string()
-                .max(BIO_MAX_CHARS, t("bio_max_len_err"))
-                .optional(),
+                .string().trim()
+                .max(BIO_MAX_CHARS, t("bio_max_len_err")),
         })
+        .refine(
+            (data) => data.name !== currentName || data.bio !== currentBio,
+            {
+                message: t("no_changes_err"),
+                path: ["root"],
+            }
+        );
 
     const {
         register,
         handleSubmit,
         watch,
-        formState: { errors },
+        reset,
+        formState: { errors, isDirty, isValid },
     } = useForm({
         resolver: zodResolver(schema),
         mode: "onChange",
+        defaultValues: {
+            name: currentName,
+            bio: currentBio,
+        },
     });
 
     const nameValue = watch("name") || "";
     const textValue = watch("bio") || "";
 
-
     return (
         <>
-            <TopHeader title={"Update profile"} />
+            <TopHeader title={t("title")} />
             <section tabIndex={0} className="border-inherit">
                 <Link to={"avatar"} className="block p-5 pill rounded-none border-b border-inherit">
                     <div className="flex w-full items-center gap-3">
@@ -58,19 +73,22 @@ function UpdateProfile() {
                 </Link>
                 <div className="p-5">
                     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
-                        <label htmlFor="name" className="label">Name</label>
-                        <input className="input mb-0" defaultValue="Old name" {...register("name")} type="text" id="name" maxlength="50" autoFocus />
+                        <label htmlFor="name" className="label">{t("name")}</label>
+                        <input className="input mb-0" {...register("name")} type="text" id="name" maxlength="50" autoFocus />
                         <div className="flex">
                             <p className="form-err-msg flex-1">{errors.name?.message}</p>
                             <CharCounter len={nameValue.length} max_chars={NAME_MAX_CHARS} />
                         </div>
-                        <label htmlFor="bio" className="label">Bio</label>
-                        <textarea id="bio" defaultValue="Old bio" {...register("bio")} rows="3" maxlength="160" className="input  resize-none"></textarea>
+                        <label htmlFor="bio" className="label">{t("bio")}</label>
+                        <textarea id="bio" {...register("bio")} rows="3" maxlength="160" className="input  resize-none"></textarea>
                         <div className="flex">
                             <p className="form-err-msg flex-1">{errors.bio?.message}</p>
                             <CharCounter len={textValue.length} max_chars={BIO_MAX_CHARS} />
                         </div>
-                        <button disabled={!nameValue || errors.name || errors.bio} className="btn w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("Save profile")}</button>
+                        <div className="flex items-center">
+                            <p className="form-err-msg flex-1">{errors.root?.message}</p>
+                            <button disabled={!isDirty || !isValid} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("Save profile")}</button>
+                        </div>
                     </form>
                 </div>
             </section>

@@ -12,7 +12,7 @@ function LogIn() {
     const schema = z
     .object({
         email: z
-            .string().trim()
+            .string().trim().toLowerCase()
             .min(1, t("email_required_err")),
         password: z
             .string()

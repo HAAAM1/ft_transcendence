@@ -1,6 +1,4 @@
 import { useLocation } from 'react-router-dom';
-import SearchBar from './SearchBar';
-import Logo from './Logo';
 import NavMenu from './NavMenu';
 import BackButton from './BackButton';
 

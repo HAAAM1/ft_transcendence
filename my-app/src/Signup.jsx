@@ -15,7 +15,7 @@ function SignUp() {
             .min(1, t("name_required_err"))
             .max(50, t("name_max_len_err")),
         email: z
-            .string().trim()
+            .string().trim().toLowerCase()
             .min(1, t("email_required_err"))
             .email(t("email_invalid_err")),
         password: z
