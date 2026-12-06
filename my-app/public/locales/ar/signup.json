@@ -1,0 +1,16 @@
+{
+    "title": "إنشاء حساب",
+    "name_required_err": "الاسم مطلوب.",
+    "name_max_len_err": "لا يمكن أن يزيد الاسم على 50 حرفًا.",
+    "email_required_err": "البريد الإلكتروني مطلوب.",
+    "email_invalid_err": "عنوان البريد الإلكتروني غير صالح.",
+    "password_required_err": "كلمة المرور مطلوبة.",
+    "password_min_len_err": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
+    "password_spaces_only_err": "لا يمكن أن تتكون كلمة المرور من مسافات فقط.",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور (8 أحرف على الأقل)",
+    "signup_action": "إنشاء حساب",
+    "have_account": "هل لديك حساب بالفعل؟",
+    "form_switch_name": "تسجيل الدخول"
+}

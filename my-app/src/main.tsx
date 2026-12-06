@@ -4,13 +4,16 @@ import './index.css'
 import App from './App'
 import { BrowserRouter } from 'react-router-dom';
 import { Suspense } from 'react';
+import LanguageProvider from './LanguageProvider';
 
 createRoot(document.getElementById('root')).render(
   <Suspense fallback={<div>Loading...</div>}>
-    <StrictMode>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </StrictMode>
+   <StrictMode>
+    <LanguageProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+    </LanguageProvider>
+     </StrictMode>
   </Suspense>
 )

@@ -18,8 +18,12 @@ export const languages: Language[] = [
     { code: 'ar', label: 'العربية' },
 ];
 
+function changeLangue(newLang:string, i18n)
+{
+    
+}
 function LanguageSwitcher({ value, onChange }: LanguageSelectProps) {
-    const { t } = useTranslation("change_lang");
+    const { t , i18n } = useTranslation("change_lang");
     return (
         <>
             <TopHeader title={t("title")} />
@@ -30,8 +34,8 @@ function LanguageSwitcher({ value, onChange }: LanguageSelectProps) {
                 <div className="relative border-primary">
                     <select className="border pe-15 ps-4 py-2 rounded-3xl appearance-none border-inherit"
                         id="language-selector"
-                        value={value}
-                        onChange={(e) => onChange(e.target.value)}
+                        value={i18n.language}
+                        onChange={(e) => {i18n.changeLanguage(e.target.value)}}
                     >
                         {languages.map((lang) => (
                             <option key={lang.code} value={lang.code}>

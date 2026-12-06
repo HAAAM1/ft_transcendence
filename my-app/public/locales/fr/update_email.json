@@ -1,0 +1,11 @@
+{
+    "title": "Adresse e-mail",
+    "password": "Mot de passe",
+    "password_required_err": "Le mot de passe ne peut pas être vide.",
+    "incorrect_password": "Le mot de passe est incorrect. Réessayez.",
+    "email": "Adresse e-mail",
+    "email_required_err": "L’adresse e-mail ne peut pas être vide.",
+    "email_invalid_err": "L’adresse e-mail est invalide.",
+    "same_email_err": "La nouvelle adresse e-mail doit être différente de l’adresse actuelle.",
+    "save_email": "Enregistrer l’adresse e-mail"
+}

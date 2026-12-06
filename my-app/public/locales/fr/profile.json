@@ -1,0 +1,15 @@
+{
+    "message": "Envoyer un message",
+    "edit_profile": "Modifier le profil",
+    "posts": "Publications",
+    "comments": "Commentaires",
+    "likes": "Mentions J’aime",
+    "posts_zero": "Aucune publication",
+    "posts_one": "{{count}} publication",
+    "posts_other": "{{count}} publications",
+    "friends": "Amis",
+    "add_friend": "Ajouter aux amis",
+    "remove_friend": "Retirer des amis",
+    "requested": "Demande envoyée",
+    "posts_many": "{{count}} publications"
+}

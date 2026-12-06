@@ -1,0 +1,8 @@
+{
+    "placeholder": "Quoi de neuf ?",
+    "add_media": "Ajouter un média",
+    "file_type_err": "Seuls les fichiers .jpg et .png sont autorisés.",
+    "file_size_err": "La taille maximale du fichier est de 5 Mo.",
+    "file_criteria": "JPG ou PNG, jusqu’à 5 Mo.",
+    "post_action": "Publier"
+}

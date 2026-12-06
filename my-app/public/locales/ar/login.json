@@ -1,0 +1,10 @@
+{
+    "title": "مرحبًا بعودتك!",
+    "formswitch.text": "ليس لديك حساب؟",
+    "formswitch.name": "إنشاء حساب",
+    "label.email": "البريد الإلكتروني",
+    "email_required_err": "البريد الإلكتروني مطلوب.",
+    "password_required_err": "كلمة المرور مطلوبة.",
+    "label.password": "كلمة المرور",
+    "button.submit": "تسجيل الدخول"
+}
