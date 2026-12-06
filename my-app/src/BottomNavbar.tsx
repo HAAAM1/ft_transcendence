@@ -1,7 +1,6 @@
-import defaultProfile from '../assets/default_profile.png'
 import { NavLink } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
-import { HouseIcon as House, MagnifyingGlassIcon as MagnifyingGlass, BellIcon as Bell, UsersIcon as Users, ChatCircleIcon as ChatCircle, UserIcon as User, GearIcon as Gear, NotePencilIcon as NotePencil } from "@phosphor-icons/react";
+import { HouseIcon as House, MagnifyingGlassIcon as MagnifyingGlass, BellIcon as Bell, UsersIcon as Users, ChatCircleIcon as ChatCircle, UserIcon as User, NotePencilIcon as NotePencil } from "@phosphor-icons/react";
 import type { IconWeight } from "@phosphor-icons/react";
 
 interface BottomNavbarProps {
@@ -12,11 +11,9 @@ function BottomNavbar({ onOpenPopup }: BottomNavbarProps) {
 	const menuItems: { icon: typeof House; path: string; activeWeight?: IconWeight }[] = [
 		{ icon: House, path: "/" },
 		{ icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
-		// { icon: Bell, path: "/notifications" },
+		{ icon: Bell, path: "/notifications" },
 		{ icon: Users, path: "/friends" },
 		{ icon: ChatCircle, path: "/chat" },
-		{ icon: User, path: "/profile" },
-		// { icon: Gear, path: "/settings" },
 	];
 
 	const { pathname } = useLocation();
@@ -30,18 +27,14 @@ function BottomNavbar({ onOpenPopup }: BottomNavbarProps) {
 						<NavLink key={item.path} to={item.path} end={item.path === "/"}>
 							{({ isActive }) => (
 								<div className={`p-3 pill ${isActive ? "text-primary" : ""}`}>
-									{item.path === "/profile" ?
-										<img src={defaultProfile} className=" w-8 rounded-full" alt="profile image" />
-										:
-										<item.icon size={30} weight={isActive ? (item.activeWeight ?? "fill") : "regular"} />
-									}
+									<item.icon size={30} weight={isActive ? (item.activeWeight ?? "fill") : "regular"} />
 								</div>
 							)}
 						</NavLink>
 					</li>
 				))}
 			</ul>
-			<button onClick={onOpenPopup} className={`fixed bottom-18 right-5 fab p-3 ${pathname.startsWith("/chat") ? "hidden" : ""}`}>
+			<button onClick={onOpenPopup} className={`fixed bottom-18 inset-e-5 fab p-3 ${pathname.startsWith("/chat") ? "hidden" : ""}`}>
 				<NotePencil size={30} />
 			</button>
 		</nav>

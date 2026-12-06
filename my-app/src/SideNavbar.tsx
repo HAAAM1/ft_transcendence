@@ -48,7 +48,7 @@ function SideNavbar({ onOpenPopup }: SideNavbarProps) {
 								</li>
 							))}
 						</ul>
-						<button onClick={onOpenPopup} className={`flex justify-center items-center fab p-3 ${!isChat ? "xl:w-full xl:py-3" : ""}  font-bold mt-3 xl:overflow-hidden xl:whitespace-nowrap`}>
+						<button onClick={onOpenPopup} className={`flex justify-center items-center fab p-3 ${!isChat ? "xl:w-full xl:py-2" : ""}  font-bold mt-1 xl:overflow-hidden xl:whitespace-nowrap`}>
 							<NotePencil size={30} className={`${!isChat ? "xl:me-1" : ""}`}/>
 							<span className={`hidden ${!isChat ? "xl:inline-block" : ""}`}>{t("Post")}</span>
 						</button>
