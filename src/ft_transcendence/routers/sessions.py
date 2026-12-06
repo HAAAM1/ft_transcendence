@@ -93,7 +93,7 @@ def get_sessions(
 
 @session_router.delete("/{session_id}", status_code=204)
 def delete_session(
-    session_id: str,
+    session_id: int,
     auth_session: AuthenticatedSessionDep,
     db: SessionDep,
 ) -> None:

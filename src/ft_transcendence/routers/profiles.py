@@ -13,20 +13,20 @@ profile_router = APIRouter(prefix="/accounts/{account_id}/profile", tags=["profi
 
 
 @profile_router.get("", response_model=ProfileRead)
-def get_profile(account_id: str) -> ProfileRead:
+def get_profile(account_id: int) -> ProfileRead:
     """Retrieve the profile for an account."""
     pass
 
 
 @profile_router.patch("", response_model=ProfileRead)
-def update_profile(account_id: str, profile: ProfileUpdate) -> ProfileRead:
+def update_profile(account_id: int, profile: ProfileUpdate) -> ProfileRead:
     """Update the profile for an account."""
     pass
 
 
 @profile_router.put("/avatar", response_model=ProfileRead)
 def update_avatar(
-    account_id: str,
+    account_id: int,
     avatar: Annotated[UploadFile, File(description="Profile image upload")],
 ) -> ProfileRead:
     """Replace the profile avatar for an account."""

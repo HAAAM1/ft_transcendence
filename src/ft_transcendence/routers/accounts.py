@@ -18,7 +18,7 @@ from ft_transcendence.models.profile import Profile
 from ft_transcendence.utils.security import hash_password, verify_password
 
 
-def decode_cursor(cursor: str) -> tuple[datetime, str]:
+def decode_cursor(cursor: str) -> tuple[datetime, int]:
     try:
         decoded = base64.b64decode(
             cursor,
@@ -26,14 +26,13 @@ def decode_cursor(cursor: str) -> tuple[datetime, str]:
             validate=True,
         ).decode()
 
-        created_at_str, account_id = decoded.split("|")
+        created_at_str, account_id_str = decoded.split("|")
 
         cursor_created_at = datetime.fromisoformat(created_at_str)
         if cursor_created_at.tzinfo is None:
             raise ValueError
 
-        if not account_id:
-            raise ValueError
+        account_id = int(account_id_str)
 
         return cursor_created_at, account_id
     except ValueError:
@@ -43,7 +42,7 @@ def decode_cursor(cursor: str) -> tuple[datetime, str]:
         )
 
 
-def encode_cursor(created_at: datetime, account_id: str) -> str:
+def encode_cursor(created_at: datetime, account_id: int) -> str:
     value = f"{created_at.isoformat()}|{account_id}"
 
     encoded = base64.urlsafe_b64encode(value.encode()).decode()
@@ -124,7 +123,7 @@ def get_accounts(
 
 @account_router.get("/{account_id}", response_model=AccountRead)
 def get_account(
-    account_id: str,
+    account_id: int,
     db: SessionDep,
 ) -> AccountRead:
     account = db.get(Account, account_id)
@@ -138,7 +137,7 @@ def get_account(
 
 @account_router.patch("/{account_id}", response_model=AccountRead)
 def update_account(
-    account_id: str,
+    account_id: int,
     account: AccountUpdate,
     current_account: CurrentAccountDep,
     db: SessionDep,
@@ -170,7 +169,7 @@ def update_account(
 
 @account_router.delete("/{account_id}", status_code=204)
 def delete_account(
-    account_id: str,
+    account_id: int,
     current_account: CurrentAccountDep,
     db: SessionDep,
 ) -> None:
@@ -186,7 +185,7 @@ def delete_account(
 
 @account_router.patch("/{account_id}/password", status_code=204)
 def change_password(
-    account_id: str,
+    account_id: int,
     payload: PasswordChange,
     current_account: CurrentAccountDep,
     db: SessionDep,

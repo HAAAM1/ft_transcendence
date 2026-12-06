@@ -25,7 +25,7 @@ def send_message(message: MessageCreate) -> MessageRead:
 
 
 @direct_router.delete("/{message_id}", status_code=204)
-def delete_message(message_id: str) -> None:
+def delete_message(message_id: int) -> None:
     """Delete a message sent by the authenticated account."""
     pass
 
@@ -38,7 +38,7 @@ message_router = APIRouter(
 
 @message_router.get("", response_model=PaginatedMessages)
 def get_messages(
-    conversation_id: str,
+    conversation_id: int,
     cursor: str | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> PaginatedMessages:

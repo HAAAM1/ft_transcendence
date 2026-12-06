@@ -2,7 +2,6 @@ from ft_transcendence.utils import time_now
 from ft_transcendence.config import get_settings
 # from ft_transcendence.models.account import Account
 from sqlmodel import Field, SQLModel, Relationship
-import uuid
 
 class ProfileBase(SQLModel):
     display_name: str = Field(min_length=1, max_length=50)
@@ -17,7 +16,7 @@ class ProfileUpdate(SQLModel):
 
 
 class ProfileRead(ProfileBase):
-    account_id: str
+    account_id: int
     avatar_url: str
 
 
@@ -31,7 +30,7 @@ class PaginatedProfiles(SQLModel):
 class Profile(ProfileBase, table=True):
     __tablename__ = "profiles"
 
-    account_id: uuid.UUID = Field(
+    account_id: int = Field(
         default=None,
         foreign_key="accounts.id",
         ondelete="CASCADE",

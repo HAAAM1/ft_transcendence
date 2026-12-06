@@ -4,9 +4,8 @@ from enum import StrEnum, auto
 from sqlalchemy import CheckConstraint, Index, func
 from sqlmodel import Field, SQLModel
 
-from ft_transcendence.models.id import IdUuid
+from ft_transcendence.models.id import IdMixin
 from ft_transcendence.utils import time_now
-import uuid
 
 class FriendshipStatus(StrEnum):
     pending = auto()
@@ -14,13 +13,13 @@ class FriendshipStatus(StrEnum):
 
 
 class FriendshipCreate(SQLModel):
-    addressee_id: str
+    addressee_id: int
 
 
 class FriendshipRead(SQLModel):
-    id: str
-    requester_id: str
-    addressee_id: str
+    id: int
+    requester_id: int
+    addressee_id: int
     status: FriendshipStatus
     created_at: datetime
 
@@ -30,7 +29,7 @@ class PaginatedFriendships(SQLModel):
     next_cursor: str | None
 
 
-class Friendship(IdUuid, SQLModel, table=True):
+class Friendship(IdMixin, SQLModel, table=True):
     __tablename__ = "friendships"
 
     __table_args__ = (
@@ -39,12 +38,12 @@ class Friendship(IdUuid, SQLModel, table=True):
             name="ck_friendships_different_accounts",
         ),
     )
-    requester_id: uuid.UUID = Field(
+    requester_id: int = Field(
         foreign_key="accounts.id",
         ondelete="CASCADE",
         index=True,
     )
-    addressee_id: uuid.UUID = Field(
+    addressee_id: int = Field(
         foreign_key="accounts.id",
         ondelete="CASCADE",
         index=True,

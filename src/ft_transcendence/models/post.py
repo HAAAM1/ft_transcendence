@@ -4,9 +4,8 @@ from pydantic import field_validator
 from sqlalchemy import Text
 from sqlmodel import Field, SQLModel
 
-from ft_transcendence.models.id import IdUuid
+from ft_transcendence.models.id import IdMixin
 from ft_transcendence.utils import time_now
-import uuid
 
 class PostBase(SQLModel):
     content: str = Field(sa_type=Text, min_length=1, max_length=255)
@@ -25,13 +24,13 @@ class PostCreate(PostBase):
 
 
 class PostAuthorRead(SQLModel):
-    account_id: str
+    account_id: int
     display_name: str
     avatar_url: str
 
 
 class PostRead(PostBase):
-    id: str
+    id: int
     created_at: datetime
     author: PostAuthorRead
     like_count: int
@@ -51,8 +50,8 @@ class PostSearchResult(SQLModel):
     limit: int
 
 
-class Post(IdUuid, PostBase, table=True):
+class Post(IdMixin, PostBase, table=True):
     __tablename__ = "posts"
 
-    account_id: uuid.UUID = Field(foreign_key="accounts.id", ondelete="CASCADE")
+    account_id: int = Field(foreign_key="accounts.id", ondelete="CASCADE")
     created_at: datetime = Field(default_factory=time_now)

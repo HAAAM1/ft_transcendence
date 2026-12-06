@@ -16,12 +16,12 @@ def get_conversations(cursor: str | None = None) -> PaginatedConversations:
 
 
 @conversation_router.get("/{conversation_id}", response_model=ConversationRead)
-def get_conversation(conversation_id: str) -> ConversationRead:
+def get_conversation(conversation_id: int) -> ConversationRead:
     """Retrieve a single conversation."""
     pass
 
 
 @conversation_router.delete("/{conversation_id}", status_code=204)
-def delete_conversation(conversation_id: str) -> None:
+def delete_conversation(conversation_id: int) -> None:
     """Delete a conversation."""
     pass

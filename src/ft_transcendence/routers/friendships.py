@@ -214,7 +214,7 @@ def get_received_requests(
 
 @router.post("/{friendship_id}/accept", response_model=FriendshipRead)
 def accept_friend_request(
-    friendship_id: str,
+    friendship_id: int,
     current_account: CurrentAccountDep,
     db: SessionDep,
 ) -> FriendshipRead:
@@ -240,7 +240,7 @@ def accept_friend_request(
 
 @router.delete("/{friendship_id}", status_code=204)
 def delete_friendship(
-    friendship_id: str,
+    friendship_id: int,
     current_account: CurrentAccountDep,
     db: SessionDep,
 ) -> None:

@@ -16,14 +16,14 @@ account_post_router = APIRouter(
 
 
 @account_post_router.post("", response_model=PostRead, status_code=201)
-def create_post(account_id: str, post: PostCreate) -> PostRead:
+def create_post(account_id: int, post: PostCreate) -> PostRead:
     """Create a new post for an account."""
     pass
 
 
 @account_post_router.get("", response_model=PaginatedPosts)
 def get_posts(
-    account_id: str,
+    account_id: int,
     cursor: str | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PaginatedPosts:
@@ -73,12 +73,12 @@ def get_liked_posts(
 
 
 @post_router.get("/{post_id}", response_model=PostRead)
-def get_post(post_id: str) -> PostRead:
+def get_post(post_id: int) -> PostRead:
     """Retrieve a single post by ID."""
     pass
 
 
 @post_router.delete("/{post_id}", status_code=204)
-def delete_post(post_id: str) -> None:
+def delete_post(post_id: int) -> None:
     """Delete a post."""
     pass

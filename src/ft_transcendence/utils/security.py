@@ -24,7 +24,7 @@ def hash_session_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 def create_session(
-    account_id: str,
+    account_id: int,
     db: Session,
     ip_address: str | None = None,
     user_agent: str | None = None,

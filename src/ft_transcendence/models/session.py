@@ -4,9 +4,8 @@ from sqlalchemy import DateTime
 from pydantic import EmailStr
 from sqlmodel import Field, SQLModel
 
-from ft_transcendence.models.id import IdUuid
+from ft_transcendence.models.id import IdMixin
 from ft_transcendence.utils import time_now
-import uuid
 
 class SessionCreate(SQLModel):
     email: EmailStr
@@ -14,18 +13,18 @@ class SessionCreate(SQLModel):
 
 
 class SessionRead(SQLModel):
-    id: str
-    account_id: str
+    id: int
+    account_id: int
     ip_address: str | None
     user_agent: str | None
     created_at: datetime
     expires_at: datetime
 
 
-class AuthSession(IdUuid, SQLModel, table=True):
+class AuthSession(IdMixin, SQLModel, table=True):
     __tablename__ = "sessions"
 
-    account_id: uuid.UUID = Field(
+    account_id: int = Field(
         foreign_key="accounts.id",
         ondelete="CASCADE",
         index=True,
