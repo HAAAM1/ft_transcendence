@@ -69,7 +69,7 @@ function App() {
 	}), [isOpen]);
 
 	return (
-		<div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all`} >
+		<div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all font-sans`} >
 			{pathname === "/login" || pathname === "/signup" ?
 				<main className="flex w-100 items-center">
 					<Routes>
