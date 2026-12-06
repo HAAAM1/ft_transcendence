@@ -1,0 +1,8 @@
+{
+    "avatar_not_selected": "Veuillez sélectionner une image à importer.",
+    "type_file_avatar_error": "Seuls les fichiers .jpg et .png sont autorisés.",
+    "size_error": "La taille maximale du fichier est de 5 Mo.",
+    "choose_file": "Choisir un fichier",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+}

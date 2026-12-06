@@ -1,0 +1,11 @@
+{
+    "title": "الإعدادات",
+    "update_profile": "تعديل الملف الشخصي",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "change_password": "تغيير كلمة مرور حسابك",
+    "languages": "اللغات",
+    "change_language": "اختر لغتك المفضلة",
+    "active_sessions": "الجلسات النشطة",
+    "devices_count": "أجهزة متصلة"
+}

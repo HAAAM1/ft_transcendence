@@ -1,0 +1,11 @@
+{
+    "title": "Paramètres",
+    "update_profile": "Modifier le profil",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "change_password": "Modifier le mot de passe de votre compte",
+    "languages": "Langues",
+    "change_language": "Choisissez votre langue préférée",
+    "active_sessions": "Sessions actives",
+    "devices_count": "appareils connectés"
+}
