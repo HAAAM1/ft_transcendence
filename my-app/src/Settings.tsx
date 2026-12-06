@@ -10,8 +10,13 @@ import { useTranslation } from "react-i18next";
 import { Link } from 'react-router-dom';
 import { CaretRightIcon as CaretRight, EnvelopeSimpleIcon as EnvelopeSimple, KeyIcon as Key, GlobeIcon as Globe, LaptopIcon as Laptop } from "@phosphor-icons/react";
 import UpdatePassword from "./UpdatePassword";
-import LanguageSwitcher from "./LanguageSwitcher";
-import { useState, useEffect } from 'react';
+import LanguageSwitcher, { languages } from "./LanguageSwitcher";
+import { useState } from 'react';
+
+interface Language {
+    code: string;
+    label: string;
+}
 
 function Settings() {
     const { pathname } = useLocation();
@@ -21,7 +26,7 @@ function Settings() {
         { icon: Avatar, title: t("update_profile"), subtitle: "Alex", path: "profile" },
         { icon: EnvelopeSimple, title: t("email"), subtitle: "alex.morgan@westbridge.school", path: "email" },
         { icon: Key, title: t("password"), subtitle: t("change_password"), path: "password" },
-        { icon: Globe, title: t("languages"), subtitle: t("change_language"), path: "language" },
+        { icon: Globe, title: t("languages"), subtitle: languages.find(lang => lang.code === language)?.label, path: "language" },
         { icon: Laptop, title: t("active_sessions"), subtitle: `0  ${t("devices_count")}`, path: "sessions" } // 0 need to replaced later to be dynamic
     ]
 
