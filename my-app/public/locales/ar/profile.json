@@ -1,0 +1,17 @@
+{
+    "message": "إرسال رسالة",
+    "edit_profile": "تعديل الملف الشخصي",
+    "posts": "المنشورات",
+    "comments": "التعليقات",
+    "likes": "الإعجابات",
+    "posts_zero": "لا توجد منشورات",
+    "posts_one": "منشور واحد",
+    "posts_other": "{{count}} منشور",
+    "friends": "الأصدقاء",
+    "add_friend": "إضافة صديق",
+    "remove_friend": "إزالة الصديق",
+    "requested": "تم إرسال الطلب",
+    "posts_two": "منشوران",
+    "posts_few": "{{count}} منشورات",
+    "posts_many": "{{count}} منشورًا"
+}

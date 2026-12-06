@@ -1,0 +1,16 @@
+{
+    "title": "Créer un compte",
+    "name_required_err": "Le nom est obligatoire.",
+    "name_max_len_err": "Le nom ne peut pas dépasser 50 caractères.",
+    "email_required_err": "L’adresse e-mail est obligatoire.",
+    "email_invalid_err": "L’adresse e-mail est invalide.",
+    "password_required_err": "Le mot de passe est obligatoire.",
+    "password_min_len_err": "Le mot de passe doit contenir au moins 8 caractères.",
+    "password_spaces_only_err": "Le mot de passe ne peut pas contenir uniquement des espaces.",
+    "name": "Nom",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe (8 caractères minimum)",
+    "signup_action": "S’inscrire",
+    "have_account": "Vous avez déjà un compte ?",
+    "form_switch_name": "Se connecter"
+}
