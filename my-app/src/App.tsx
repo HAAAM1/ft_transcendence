@@ -14,10 +14,12 @@ import CreatePost from "./CreatePost";
 import { useState, useEffect } from 'react';
 import Settings from "./Settings";
 import './i18n'
+import MobileSideBar from "./MobileSideBar";
 
 function App() {
 	const { pathname } = useLocation();
 	const [isOpen, setIsOpen] = useState(false);
+	const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 	const style = pathname.startsWith("/chat/conversation/") ? "" : "pb-14 sm:pb-0";
 
 	const handleOpenPopUp = () => {
@@ -80,7 +82,7 @@ function App() {
 					<SideNavbar onOpenPopup={handleOpenPopUp} />
 					<main className={`flex w-full min-w-0 sm:w-fit ${style}`}>
 						<Routes>
-							<Route path="/" element={<Home />} />
+							<Route path="/" element={<Home onOpenSideBar={setIsSidebarOpen} />} />
 							<Route path="/explore" element={<Explore />} />
 							<Route path="/notifications" element={<Notification />} />
 							<Route path="/friends" element={<Friends />} />
@@ -90,7 +92,9 @@ function App() {
 						</Routes>
 					</main>
 					<BottomNavbar onOpenPopup={handleOpenPopUp} />
+					<MobileSideBar onCloseSideBar={setIsSidebarOpen} isSidebarOpen={isSidebarOpen} />
 					{isOpen && <CreatePost onClosePopUp={handleClosePopup} />}
+					{isSidebarOpen && <div className="fixed top-0 w-full h-full z-12 bg-overlay"></div>}
 				</>
 			}
 		</div>

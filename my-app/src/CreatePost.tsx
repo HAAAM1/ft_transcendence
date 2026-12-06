@@ -69,11 +69,11 @@ function CreatePost({ onClosePopUp }: CreatePostProps) {
     };
 
     return (
-        <div className="flex w-full h-screen justify-center fixed top-0 left-0 z-11 bg-black/30">
+        <div className="flex w-full h-screen justify-center fixed top-0 inset-s-0 z-11 bg-overlay">
             <div className="flex w-full h-full fixed sm:top-20 justify-center sm:px-5">
                 <div className="flex flex-col p-5 h-full max-w-150 sm:h-fit w-full top-0 bg-light-bg dark:bg-dark-bg sm:rounded-3xl">
                     <button onClick={onClosePopUp} className="self-end pill p-3">
-                        <X size={15} weight="bold" />
+                        <X size={18} weight="bold" />
                     </button>
                     <form onSubmit={handleSubmit(onSubmit)}>
                         <div className="pt-2">

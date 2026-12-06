@@ -18,7 +18,15 @@ function NavMenu({ items, onSetId, id }: NavMenuProps) {
                     </button>
                 ))}
             </div>
-            <span style={{ transform: `translateX(${id * 100}%)`, width: `calc((1 / ${items?.length}) * 100%)` }} className={style}></span>
+            <span
+                style={
+                    {
+                        "--index": id,
+                        width: `calc((1 / ${items?.length}) * 100%)`,
+                    } as React.CSSProperties
+                }
+                className={`${style} translate-x-[calc(var(--index)*100%)] rtl:translate-x-[calc(var(--index)*-100%)]`}
+            ></span>
         </>
     );
 }
