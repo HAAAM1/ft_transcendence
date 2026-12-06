@@ -17,8 +17,8 @@ function Post() {
             </div>
             <div className="w-full min-w-0">
                 <div className="flex items-center">
-                    <div className="flex min-w-0 flex-1">
-                        <a href="#" className="truncate">Name</a>
+                    <div className="flex items-center min-w-0 flex-1">
+                        <a href="#" className="h5 truncate">Name</a>
                         <span className="text-ink-gray dark:text-ink-slate whitespace-pre"> . 1h</span>
                     </div>
                     <button type="button" aria-label="More options" className="pill p-2 group">
