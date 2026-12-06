@@ -1,10 +1,10 @@
 {
-    "title" : "Login1",
+    "title" : "Welcome back!1",
     "formswitch.text" : "Don't have an account? 1",
-    "formswitch.name" : "Signup1",
+    "formswitch.name" : "Sign up1",
     "label.email" : "Email1",
     "email_required_err" : "Email is required 1",
     "password_required_err" : "Password is Required 1",
     "label.password" : "password 1",
-    "button.submit" : "Log In 1"
+    "button.submit" : "Log in 1"
 }

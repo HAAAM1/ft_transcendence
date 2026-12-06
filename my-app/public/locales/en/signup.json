@@ -1,5 +1,5 @@
 {
-    "title" : "Signup1",
+    "title" : "Sign up1",
     "name_required_err" : "Name is required 1",
     "name_max_len_err" : "Max length is 50 character",
     "email_required_err" : "Email is required 1",
@@ -12,5 +12,5 @@
     "password" : "Password (min 8 characters) 1",
     "signup_action" : "Sign up 1",
     "have_account" : "Already have an account? 1",
-    "form_switch_name" : "Log In 1"
+    "form_switch_name" : "Log in1"
 }
