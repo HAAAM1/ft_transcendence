@@ -10,18 +10,27 @@ import { useTranslation } from "react-i18next";
 import { Link } from 'react-router-dom';
 import { CaretRightIcon as CaretRight, EnvelopeSimpleIcon as EnvelopeSimple, KeyIcon as Key, GlobeIcon as Globe, LaptopIcon as Laptop } from "@phosphor-icons/react";
 import UpdatePassword from "./UpdatePassword";
-
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useState, useEffect } from 'react';
 
 function Settings() {
     const { pathname } = useLocation();
+    const [language, setLanguage] = useState('en');
     const { t } = useTranslation("settings")
     const sections = [
         { icon: Avatar, title: t("update_profile"), subtitle: "Alex", path: "profile" },
         { icon: EnvelopeSimple, title: t("email"), subtitle: "alex.morgan@westbridge.school", path: "email" },
         { icon: Key, title: t("password"), subtitle: t("change_password"), path: "password" },
-        { icon: Globe, title: t("languages"), subtitle: t("change_language"), path: "languages" },
+        { icon: Globe, title: t("languages"), subtitle: t("change_language"), path: "language" },
         { icon: Laptop, title: t("active_sessions"), subtitle: `0  ${t("devices_count")}`, path: "sessions" } // 0 need to replaced later to be dynamic
     ]
+
+    const handleLanguageChange = (newLang: string) => {
+        setLanguage(newLang);
+        document.documentElement.lang = newLang;
+        // document.documentElement.dir = newLang === 'ar' ? 'rtl' : 'ltr';
+    };
+
     return (
         <>
             <section tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
@@ -55,6 +64,7 @@ function Settings() {
                         <Route path="profile/avatar" element={<EditAvatar />} />
                         <Route path="email" element={<UpdateEmail />} />
                         <Route path="password" element={<UpdatePassword />} />
+                        <Route path="language" element={<LanguageSwitcher value={language} onChange={handleLanguageChange} />} />
                     </Routes>
                 }
             </section>

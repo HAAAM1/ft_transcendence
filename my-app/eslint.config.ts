@@ -23,7 +23,6 @@ export default defineConfig([
       },
     },
     rules: {
-      // TODO(migration): Keep deprecated APIs from being reintroduced after this audit.
       '@typescript-eslint/no-deprecated': 'error',
     },
   },
