@@ -89,7 +89,3 @@ def get_conversation(
     return conversation
 
 
-
-@conversation_router.delete("/{conversation_id}", status_code=204)
-def delete_conversation(conversation_id: int) -> None:
-    """Delete a conversation."""
