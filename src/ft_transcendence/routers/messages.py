@@ -3,11 +3,11 @@ from sqlmodel import Session, select
 from sqlalchemy import and_, or_
 
 from ft_transcendence.utils import time_now
-from ft_transcendence.database import get_db
+from ft_transcendence.dependencies import get_db
 from ft_transcendence.models.account import Account
 from ft_transcendence.models.conversation import Conversation
 from ft_transcendence.models.message import Message, MessageCreate, MessageRead
-from ft_transcendence.utils.security import get_current_account
+from ft_transcendence.dependencies import get_current_account
 
 # Direct message router — no conversation_id required.
 # Creates the conversation automatically on first message.
@@ -85,11 +85,11 @@ message_router = APIRouter(
 )
 
 
-@message_router.get("", response_model=PaginatedMessages)
-def get_messages(
-    conversation_id: int,
-    cursor: str | None = None,
-    limit: Annotated[int, Query(ge=1, le=100)] = 50,
-) -> PaginatedMessages:
-    """Retrieve message history for a conversation after cursor."""
-    pass
+# @message_router.get("", response_model=PaginatedMessages)
+# def get_messages(
+#     conversation_id: int,
+#     cursor: str | None = None,
+#     limit: Annotated[int, Query(ge=1, le=100)] = 50,
+# ) -> PaginatedMessages:
+#     """Retrieve message history for a conversation after cursor."""
+#     pass

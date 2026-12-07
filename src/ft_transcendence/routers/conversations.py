@@ -2,14 +2,14 @@ from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy import and_, or_
 from sqlmodel import Session, select
 
-from ft_transcendence.database import get_db
+from ft_transcendence.dependencies import get_db
 from ft_transcendence.models.account import Account
 from ft_transcendence.models.conversation import (
     Conversation,
     ConversationRead,
     PaginatedConversations,
 )
-from ft_transcendence.utils.security import get_current_account
+from ft_transcendence.dependencies import get_current_account
 from ft_transcendence.routers.accounts import decode_cursor , encode_cursor
 conversation_router = APIRouter(prefix="/conversations", tags=["conversations"])
 
