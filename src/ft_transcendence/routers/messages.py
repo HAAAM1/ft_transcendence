@@ -6,7 +6,8 @@ from ft_transcendence.utils import time_now
 from ft_transcendence.dependencies import get_db
 from ft_transcendence.models.account import Account
 from ft_transcendence.models.conversation import Conversation
-from ft_transcendence.models.message import Message, MessageCreate, MessageRead
+from ft_transcendence.routers.accounts import decode_cursor ,encode_cursor
+from ft_transcendence.models.message import Message, MessageCreate, MessageRead, PaginatedMessages
 from ft_transcendence.dependencies import get_current_account
 
 # Direct message router — no conversation_id required.
@@ -85,11 +86,71 @@ message_router = APIRouter(
 )
 
 
-# @message_router.get("", response_model=PaginatedMessages)
-# def get_messages(
-#     conversation_id: int,
-#     cursor: str | None = None,
-#     limit: Annotated[int, Query(ge=1, le=100)] = 50,
-# ) -> PaginatedMessages:
-#     """Retrieve message history for a conversation after cursor."""
-#     pass
+@message_router.get("", response_model=PaginatedMessages)
+def get_messages(
+    conversation_id: int,
+    cursor: str | None = None,
+    limit: int = Query(default=50, ge=1, le=100),
+    current_account: Account = Depends(get_current_account),
+    db: Session = Depends(get_db),
+) -> PaginatedMessages:
+    """Retrieve message history for a conversation after cursor."""
+
+    statement = select(Conversation).where(
+        and_(
+            Conversation.id == conversation_id,
+            or_(
+                Conversation.user1_id == current_account.id,
+                Conversation.user2_id == current_account.id
+            )
+        )
+    )
+
+    conversation = db.exec(statement).first()
+    if conversation is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Conversation not found"
+        )
+    
+    statement = select(Message).where(
+        Message.conversation_id == conversation_id 
+    )
+
+    if cursor is not None:
+        cursor_created_at , cursor_id = decode_cursor(cursor)
+        statement = statement.where(
+            or_(
+                Message.created_at > cursor_created_at,
+                and_(
+                    Message.created_at == cursor_created_at,
+                    Message.id > cursor_id
+                )
+            )
+        )
+
+    statement = statement.order_by(
+        Message.created_at,
+        Message.id
+    )
+
+    messages = db.exec(statement.limit(limit + 1)).all()
+    has_next = len(messages) > limit
+    messages = messages[:limit]
+    next_cursor = None
+
+    if has_next:
+        last_message = messages[-1]
+
+        next_cursor = encode_cursor(
+            last_message.created_at, 
+            last_message.id
+        )
+
+    return PaginatedMessages(
+        messages=messages,
+        next_cursor=next_cursor
+    )
+
+
+    

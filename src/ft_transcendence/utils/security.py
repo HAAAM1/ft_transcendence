@@ -46,6 +46,7 @@ def create_session(
         created_at=now,
         expires_at=expires_at,
     )
+    
     db.add(new_session)
     db.commit()
     db.refresh(new_session)
