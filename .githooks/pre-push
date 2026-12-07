@@ -1,0 +1,14 @@
+#!/bin/sh
+
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+cd "$repo_root"
+
+echo "Checking FastAPI before push..."
+if ! make check-fastapi; then
+    echo >&2 "Push blocked: the FastAPI compile/import check failed."
+    exit 1
+fi
+
+echo "FastAPI check passed."
