@@ -45,7 +45,7 @@ class Account(IdMixin, AccountBase, table=True):
 
     password_hash: str = Field(max_length=1255)
     role_id: int | None = Field(default=None, foreign_key="role.id")
-    role: Role | None = Relationship()
+    role: Role = Relationship()
     profile: Profile | None = Relationship(
     back_populates="account",
     cascade_delete=True,

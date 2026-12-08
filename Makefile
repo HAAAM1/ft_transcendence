@@ -1,12 +1,15 @@
 
 .PHONY: all clean check-fastapi install-hooks
 
-all: .env clean
+all: .env clean install-hooks
 	docker compose up -d
 	sleep 3
 	uv sync
 	uv run start-db
 	uv run fastapi dev src/ft_transcendence/main.py
+
+test:
+	uv run pytest -v --tb=no --show-capture=no --disable-warnings
 
 check-fastapi:
 	uv run --frozen python -m compileall -q src/ft_transcendence

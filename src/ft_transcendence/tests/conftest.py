@@ -113,6 +113,7 @@ def client(db_session):
         yield test_client
     app.dependency_overrides.clear()
 
+xnashPassword = "012345678912"
 
 @pytest.fixture(scope="function")
 def create_xnash(client):
@@ -121,12 +122,19 @@ def create_xnash(client):
         json={
             "display_name": "xnash11",
             "email": "xnash@1337.ma",
-            "password": "012345678912",
+            "password": xnashPassword,
         },
     )
     assert r.status_code == 201, r.json()
+    return r.json()
+   
+
+@pytest.fixture(scope="function")
+def sign_as_xnash(client, create_xnash):
+    print("ff", create_xnash)
     r = client.post("/sessions", 
-        json={
-        "email": "xnash@1337.ma",
-        "password": "012345678912"})
-    assert r.status_code == 201
+          json={
+          "email": create_xnash["email"],
+          "password": "012345678912"})
+    assert r.status_code == 201, r.json()
+    return r.json()

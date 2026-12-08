@@ -5,11 +5,10 @@ from sqlmodel import SQLModel, Field
 
 
 from ft_transcendence.models.id import IdMixin
-from ft_transcendence.types import TrimmedStr
 from ft_transcendence.utils import time_now
 
 class MessageBase(SQLModel):
-    content: TrimmedStr = Field(sa_type=Text, min_length=1, max_length=255)
+    content: str = Field(sa_type=Text, min_length=1, max_length=255)
 
 
 class MessageCreate(MessageBase):

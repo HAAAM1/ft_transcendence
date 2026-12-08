@@ -8,6 +8,6 @@ auth_router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 @auth_router.get("/status", response_model=AuthStatusRead)
-def read_auth_status(currentAccount:CurrentAccountDep) -> AuthStatusRead:
+def read_auth_status(current_account: CurrentAccountDep) -> AuthStatusRead:
     """Return the authentication status, account ID, and role."""
-    pass
+ 

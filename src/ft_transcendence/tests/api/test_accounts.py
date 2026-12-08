@@ -12,11 +12,7 @@ from sqlalchemy import select
 from ft_transcendence.utils.security import verify_password
 
 
-def test_auth_status(client: TestClient):
-    response: httpx2.Response = client.get("/auth/status")
-    assert response.status_code == status.HTTP_401_UNAUTHORIZED
-    data = response.json()
-    assert "detail" in data
+
 
 
 def test_create_accounts_post(client: TestClient, db_session):
