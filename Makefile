@@ -1,10 +1,20 @@
 
+.PHONY: all clean check-fastapi install-hooks
+
 all: .env clean
 	docker compose up -d
 	sleep 3
 	uv sync
 	uv run start-db
 	uv run fastapi dev src/ft_transcendence/main.py
+
+check-fastapi:
+	uv run --frozen python -m compileall -q src/ft_transcendence
+	uv run --frozen python -c "from ft_transcendence.main import app"
+
+install-hooks:
+	git config core.hooksPath .githooks
+
 .env : .env.example
 	cp .env.example .env
 clean :
