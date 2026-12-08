@@ -58,6 +58,12 @@ Account update/delete/password handlers check that the path account ID matches t
 | `GET /sessions` | List unexpired sessions belonging to the authenticated account. |
 | `DELETE /sessions/{session_id}` | Revoke one session belonging to the authenticated account. |
 
+### Authentication status endpoint
+
+| Method and path | Purpose |
+|---|---|
+| `GET /auth/status` | Placeholder: check whether the session cookie is valid and return the authenticated account ID and role. |
+
 The cookie token is random. The database stores its SHA-256 hash rather than the raw token. `get_current_session` validates the cookie and expiry; `get_current_account` resolves the account from that session. The cookie is currently configured with `secure=False`, suitable for local HTTP development; review this setting for HTTPS deployment.
 
 ### Friendship API progress

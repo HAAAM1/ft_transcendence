@@ -8,6 +8,7 @@ from ft_transcendence.models.post import (
     PostRead,
     PostSearchResult,
 )
+from ft_transcendence.types import TrimmedStr
 
 account_post_router = APIRouter(
     prefix="/accounts/{account_id}/posts",
@@ -36,7 +37,7 @@ post_router = APIRouter(prefix="/posts", tags=["posts"])
 
 @post_router.get("", response_model=PostSearchResult)
 def search_posts(
-    q: str,
+    q: TrimmedStr,
     offset: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PostSearchResult:

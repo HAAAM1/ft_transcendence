@@ -1,22 +1,132 @@
-from sqlmodel import create_engine
-from fastapi.testclient import TestClient
-from sqlalchemy import event
-
-sqli_engine = create_engine("sqlite:///test.db")
-
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import URL
+from sqlalchemy.orm import sessionmaker
+from sqlmodel import SQLModel, Session
 
-engine_patcher = patch("ft_transcendence.database.database.engine", sqli_engine)
-engine_patcher.start()
-import ft_transcendence.models
+# Replace these imports with your actual app modules
 from ft_transcendence.main import app
+from ft_transcendence.database import database as db_module
+from ft_transcendence.database.database import get_session
 
-@event.listens_for(sqli_engine, "connect")
-def register_sqlite_functions(dbapi_connection, connection_record):
-    dbapi_connection.create_function("least", 2, min, deterministic=True)
-    dbapi_connection.create_function("greatest", 2, max, deterministic=True)
+from ft_transcendence.dependencies import get_db
+# Optional: import any module that executed `from ft_transcendence.database.database import engine`
+# from ft_transcendence.routers import auth as auth_router
 
-def test_foo():
-    with TestClient(app) as testClient:
-        print("passed")
-test_foo()
+TEST_DB_NAME = "ft_transcendence_test"
+
+
+def ensure_test_database() -> None:
+    """Connect to the `postgres` admin database in AUTOCOMMIT mode and create `db_name` if missing."""
+    settings = db_module.get_settings()
+    admin_url = URL.create(
+        drivername=settings.db_drivername,
+        username=settings.db_user,
+        password=settings.db_password,
+        host=settings.db_host,
+        database="postgres",
+    )
+
+    admin_engine = create_engine(admin_url, isolation_level="AUTOCOMMIT", echo=False)
+    try:
+        with admin_engine.connect() as conn:
+            exists = conn.execute(
+                text("SELECT 1 FROM pg_database WHERE datname = :dbname"),
+                {"dbname": TEST_DB_NAME},
+            ).scalar()
+
+            if not exists:
+                conn.execute(text(f'CREATE DATABASE "{TEST_DB_NAME}"'))
+    finally:
+        admin_engine.dispose()
+
+
+def build_test_postgres_engine(db_name: str = TEST_DB_NAME):
+    settings = db_module.get_settings()
+    test_url = URL.create(
+        drivername=settings.db_drivername,
+        username=settings.db_user,
+        password=settings.db_password,
+        host=settings.db_host,
+        database=db_name,
+    )
+    return create_engine(test_url, echo=False)
+
+
+@pytest.fixture(scope="session")
+def pg_test_engine():
+
+    ensure_test_database()
+    engine = build_test_postgres_engine()
+
+    SQLModel.metadata.drop_all(engine)
+    try:
+        yield engine
+    finally:
+        SQLModel.metadata.drop_all(engine)
+        engine.dispose()
+
+
+@pytest.fixture(scope="session")
+def patched_engine(pg_test_engine):
+
+    engine_patcher = patch(
+        "ft_transcendence.database.database.engine",
+        pg_test_engine,
+    )
+    engine_patcher.start()
+    try:
+        yield pg_test_engine
+    finally:
+        engine_patcher.stop()
+
+
+@pytest.fixture
+def db_session(patched_engine):
+    connection = patched_engine.connect()
+    transaction = connection.begin()
+
+    session = Session(
+        bind=connection,
+        join_transaction_mode="create_savepoint",
+        expire_on_commit=False,
+    )
+
+    try:
+        yield session
+    finally:
+        session.close()
+        transaction.rollback()
+        connection.close()
+
+
+@pytest.fixture
+def client(db_session):
+    def _override_get_session():
+        yield db_session
+
+    app.dependency_overrides[get_db] = _override_get_session
+    with TestClient(app) as test_client:
+        yield test_client
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture(scope="function")
+def create_xnash(client):
+    r = client.post(
+        "/accounts",
+        json={
+            "display_name": "xnash11",
+            "email": "xnash@1337.ma",
+            "password": "012345678912",
+        },
+    )
+    assert r.status_code == 201, r.json()
+    r = client.post("/sessions", 
+        json={
+        "email": "xnash@1337.ma",
+        "password": "012345678912"})
+    assert r.status_code == 201

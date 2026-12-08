@@ -11,9 +11,9 @@ from ft_transcendence.utils import time_now
 from ft_transcendence.utils.permissions import get_account_permissions
 from ft_transcendence.utils.security import hash_session_token
 
-
+from ft_transcendence.database import get_session
 def get_db() -> Generator[Session]:
-    with Session(database.engine) as session:
+    with get_session() as session:
         yield session
 
 

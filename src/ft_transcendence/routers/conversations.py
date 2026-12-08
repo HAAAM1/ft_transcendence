@@ -2,24 +2,22 @@ from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy import and_, or_
 from sqlmodel import Session, select
 
-from ft_transcendence.dependencies import get_db
 from ft_transcendence.models.account import Account
 from ft_transcendence.models.conversation import (
     Conversation,
     ConversationRead,
     PaginatedConversations,
 )
-from ft_transcendence.dependencies import get_current_account
 from ft_transcendence.routers.accounts import decode_cursor , encode_cursor
 conversation_router = APIRouter(prefix="/conversations", tags=["conversations"])
-
+from ft_transcendence.dependencies import SessionDep, CurrentAccountDep
 
 @conversation_router.get("", response_model=PaginatedConversations)
 def get_conversations(
+    db: SessionDep,
+    current_account: CurrentAccountDep,
     cursor: str | None = None,
     limit: int = Query(default=50, ge=1, le=100),
-    current_account: Account = Depends(get_current_account),
-    db: Session = Depends(get_db),
 ) -> PaginatedConversations:
     """List conversations for the authenticated account, ordered by recent activity."""
     statement = select(Conversation).where(
@@ -64,9 +62,9 @@ def get_conversations(
 
 @conversation_router.get("/{conversation_id}", response_model=ConversationRead)
 def get_conversation(
+    db: SessionDep,
+     current_account: CurrentAccountDep,
     conversation_id: int,
-    current_account: Account = Depends(get_current_account),
-    db: Session = Depends(get_db),
 ) -> ConversationRead:
     """Retrieve a single conversation."""
     statement = select(Conversation).where(

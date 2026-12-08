@@ -8,6 +8,7 @@ from ft_transcendence.models.profile import (
     ProfileRead,
     ProfileUpdate,
 )
+from ft_transcendence.types import TrimmedStr
 
 profile_router = APIRouter(prefix="/accounts/{account_id}/profile", tags=["profiles"])
 
@@ -38,7 +39,7 @@ search_router = APIRouter(prefix="/profiles", tags=["profiles"])
 
 @search_router.get("", response_model=PaginatedProfiles)
 def search_profiles(
-    q: str | None = None,
+    q: TrimmedStr | None = None,
     offset: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PaginatedProfiles:

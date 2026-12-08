@@ -5,6 +5,7 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException, Query
 from sqlmodel import select
 
+from ft_transcendence.database import USER_ROLE_NAME
 from ft_transcendence.dependencies import CurrentAccountDep, SessionDep
 from ft_transcendence.models.account import (
     Account,
@@ -15,6 +16,7 @@ from ft_transcendence.models.account import (
     PasswordChange,
 )
 from ft_transcendence.models.profile import Profile
+from ft_transcendence.models.role import Role
 from ft_transcendence.utils.security import hash_password, verify_password
 
 
@@ -65,9 +67,13 @@ def create_account(
             status_code=409,
             detail="Email already registered",
         )
+    user_role = db.exec(
+        select(Role).where(Role.name == USER_ROLE_NAME)
+    ).one()
     new_account = Account(
         email=account.email,
         password_hash=hash_password(account.password),
+        role=user_role,
         profile=Profile(
             display_name=account.display_name,
         ),
