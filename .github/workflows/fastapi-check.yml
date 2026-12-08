@@ -26,4 +26,4 @@ jobs:
           enable-cache: true
 
       - name: Compile and import FastAPI application
-        run: make check-fastapi
+        run: make -C backend check-fastapi
