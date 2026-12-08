@@ -1,22 +1,14 @@
 from datetime import datetime
 
-from pydantic import field_validator
 from sqlalchemy import Text
 from sqlmodel import Field, SQLModel
 
 from ft_transcendence.models.id import IdMixin
+from ft_transcendence.types import TrimmedStr
 from ft_transcendence.utils import time_now
 
 class PostBase(SQLModel):
-    content: str = Field(sa_type=Text, min_length=1, max_length=255)
-
-    @field_validator("content")
-    @classmethod
-    def content_must_not_be_blank(cls, content: str) -> str:
-        content = content.strip()
-        if not content:
-            raise ValueError("content must not be blank")
-        return content
+    content: TrimmedStr = Field(sa_type=Text, min_length=1, max_length=255)
 
 
 class PostCreate(PostBase):

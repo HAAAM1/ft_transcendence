@@ -1,10 +1,12 @@
 from ft_transcendence.utils import time_now
 from ft_transcendence.config import get_settings
+from ft_transcendence.types import TrimmedStr
 # from ft_transcendence.models.account import Account
 from sqlmodel import Field, SQLModel, Relationship
 
 class ProfileBase(SQLModel):
-    display_name: str = Field(min_length=1, max_length=50)
+    display_name: TrimmedStr = Field(min_length=1, max_length=50)
+
 
 
 class ProfileCreate(ProfileBase):
@@ -12,12 +14,14 @@ class ProfileCreate(ProfileBase):
 
 
 class ProfileUpdate(SQLModel):
-    display_name: str | None = Field(default=None, min_length=1, max_length=50)
+    display_name: TrimmedStr | None = Field(default=None, min_length=1, max_length=50)
+    bio: TrimmedStr | None = Field(min_length=1, max_length=150)
 
 
 class ProfileRead(ProfileBase):
     account_id: int
     avatar_url: str
+    bio: TrimmedStr | None = Field(max_length=150)
 
 
 class PaginatedProfiles(SQLModel):
@@ -36,6 +40,7 @@ class Profile(ProfileBase, table=True):
         ondelete="CASCADE",
         primary_key=True,
     )
+    bio: TrimmedStr | None = Field(max_length=150)
     account: "Account" = Relationship(
     back_populates="profile"
     )

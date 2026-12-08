@@ -4,10 +4,11 @@ from sqlalchemy import Text
 from sqlmodel import Field, SQLModel
 
 from ft_transcendence.models.id import IdMixin
+from ft_transcendence.types import TrimmedStr
 from ft_transcendence.utils import time_now
 
 class CommentBase(SQLModel):
-    content: str = Field(sa_type=Text, max_length=255)
+    content: TrimmedStr = Field(sa_type=Text, min_length=1, max_length=255)
 
 
 class CommentCreate(CommentBase):

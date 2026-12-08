@@ -1,5 +1,6 @@
 from sqlmodel import Relationship
-from ft_transcendence.models.profile import Profile, ProfileCreate
+from ft_transcendence.models.profile import Profile, ProfileCreate, ProfileRead
+from ft_transcendence.models.role import Role, RoleRead
 from ft_transcendence.utils import time_now
 from datetime import datetime
 
@@ -20,6 +21,8 @@ class AccountCreate(AccountBase, ProfileCreate):
 class AccountRead(AccountBase):
     created_at: datetime
     id: int
+    profile: ProfileRead
+    role: RoleRead | None
 
 
 
@@ -42,6 +45,7 @@ class Account(IdMixin, AccountBase, table=True):
 
     password_hash: str = Field(max_length=1255)
     role_id: int | None = Field(default=None, foreign_key="role.id")
+    role: Role | None = Relationship()
     profile: Profile | None = Relationship(
     back_populates="account",
     cascade_delete=True,
