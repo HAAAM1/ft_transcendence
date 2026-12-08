@@ -6,7 +6,7 @@ repo_root=$(git rev-parse --show-toplevel)
 cd "$repo_root"
 
 echo "Checking FastAPI before push..."
-if ! make check-fastapi; then
+if ! make -C backend check-fastapi; then
     echo >&2 "Push blocked: the FastAPI compile/import check failed."
     exit 1
 fi
