@@ -31,3 +31,39 @@ Subscription:
 
 EventHub:
     EventHub:
+
+                         EventHub
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+       ▼                    ▼                    ▼
+  Subscriptions        Event History        Event ID Generator
+       |                    |                    |
+       |                    |                    |
+  Manages users'       Stores previously    Generates unique,
+  active connections   generated events      incrementing IDs
+       |                    |                    |
+       ▼                    ▼                    |
+  Event Queues        ┌─────┴─────┐              |
+       |              |           |              |
+       ▼              ▼           ▼              |
+  Stores events     User       Broadcast         |
+  waiting to be    History      History          |
+  delivered           |           |              |
+       |              |           |              |
+  Max 256 events   Last 100    Last 100          |
+  per connection   events      broadcast         |
+                               events            |
+       |                    |                    |
+       └────────────────────┼────────────────────┘
+                            |
+       ┌────────────────────┼────────────────────┐
+       |                    |                    |
+       ▼                    ▼                    ▼
+   Thread Lock         Asyncio Loop          Online Status
+       |                    |                    |
+       ▼                    ▼                    ▼
+  Protects shared     Stores the async       Checks whether
+  data from           event loop reference   a user has at least
+  concurrent          used for scheduling    one active
+  thread access       async operations       subscription

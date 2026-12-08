@@ -21,7 +21,6 @@ class TestEvent(unittest.TestCase):
 
     def test_event_encode(self):
         event = Event(123, "message", {"text": "Hello"})
-
         encoded = event.encode()
 
         self.assertIn("id: 123\n", encoded)
@@ -36,7 +35,6 @@ class TestEvent(unittest.TestCase):
 
     def test_event_encode_non_serializable_data(self):
         event = Event(1, "message", {"value": object()})
-
         encoded = event.encode()
 
         self.assertIn("data: ", encoded)
@@ -100,8 +98,8 @@ class TestEventHubInitialization(unittest.TestCase):
         self.assertEqual(len(self.hub._broadcast_history), 0)
 
     def test_event_ids_are_generated(self):
-        first = next(self.hub.ids)
-        second = next(self.hub.ids)
+        first = next(self.hub._ids)
+        second = next(self.hub._ids)
 
         self.assertEqual(second, first + 1)
 
@@ -110,7 +108,6 @@ class TestEventHubInitialization(unittest.TestCase):
 
         try:
             self.hub.bind_loop(loop)
-
             self.assertIs(self.hub._loop, loop)
         finally:
             loop.close()
@@ -207,15 +204,14 @@ class TestEventHubSubscriptions(unittest.TestCase):
 
     def test_is_online_after_subscribe(self):
         self.hub.subscribe("user1")
-
         self.assertTrue(self.hub.is_online("user1"))
 
     def test_is_online_after_unsubscribe(self):
         sub, _ = self.hub.subscribe("user1")
-
         self.hub.unsubscribe(sub)
 
         self.assertFalse(self.hub.is_online("user1"))
+
 
 
 # ==========================================
@@ -362,6 +358,364 @@ class TestMissedEvents(unittest.TestCase):
         _, backlog = self.hub.subscribe("user1")
 
         self.assertEqual(backlog, [])
+
+
+
+# ==========================================
+# Publish tests
+# ==========================================
+
+class TestEventHubPublish(unittest.TestCase):
+
+    def setUp(self):
+        self.hub = EventHub()
+
+    def test_publish_creates_event(self):
+        self.hub.publish(
+            ["user1"],
+            "message",
+            {"text": "Hello"}
+        )
+
+        history = self.hub._history["user1"]
+
+        self.assertEqual(len(history), 1)
+        self.assertEqual(history[0].type, "message")
+        self.assertEqual(history[0].data, {"text": "Hello"})
+
+    def test_publish_to_multiple_users(self):
+        self.hub.publish(
+            ["user1", "user2"],
+            "message",
+            {"text": "Hello"}
+        )
+
+        self.assertEqual(len(self.hub._history["user1"]), 1)
+        self.assertEqual(len(self.hub._history["user2"]), 1)
+
+        event1 = self.hub._history["user1"][0]
+        event2 = self.hub._history["user2"][0]
+
+        self.assertEqual(event1, event2)
+
+    def test_publish_does_not_duplicate_users(self):
+        self.hub.publish(
+            ["user1", "user1", "user1"],
+            "message",
+            {}
+        )
+
+        self.assertEqual(len(self.hub._history["user1"]), 1)
+
+    def test_publish_with_no_users(self):
+        self.hub.publish([], "message", {})
+
+        self.assertEqual(len(self.hub._history), 0)
+
+    def test_publish_invalid_event_type(self):
+        with self.assertRaises(ValueError):
+            self.hub.publish(["user1"], "", {})
+
+    def test_publish_invalid_event_type_newline(self):
+        with self.assertRaises(ValueError):
+            self.hub.publish(
+                ["user1"],
+                "message\ninvalid",
+                {}
+            )
+
+    def test_publish_increments_event_ids(self):
+        self.hub.publish(["user1"], "message", {})
+        self.hub.publish(["user1"], "message", {})
+
+        events = list(self.hub._history["user1"])
+
+        self.assertEqual(
+            events[1].id,
+            events[0].id + 1
+        )
+
+    def test_publish_adds_event_to_subscription_targets(self):
+        loop = asyncio.new_event_loop()
+        self.hub.bind_loop(loop)
+
+        sub, _ = self.hub.subscribe("user1")
+
+        try:
+            self.hub.publish(["user1"], "message", {})
+
+            loop.run_until_complete(asyncio.sleep(0))
+
+            self.assertEqual(sub.queue.qsize(), 1)
+        finally:
+            loop.close()
+
+
+# ==========================================
+# Broadcast tests
+# ==========================================
+
+class TestEventHubBroadcast(unittest.TestCase):
+
+    def setUp(self):
+        self.hub = EventHub()
+
+    def test_broadcast_creates_event(self):
+        self.hub.broadcast(
+            "announcement",
+            {"text": "Hello everyone"}
+        )
+
+        self.assertEqual(
+            len(self.hub._broadcast_history),
+            1
+        )
+
+        event = self.hub._broadcast_history[0]
+
+        self.assertEqual(event.type, "announcement")
+        self.assertEqual(
+            event.data,
+            {"text": "Hello everyone"}
+        )
+
+    def test_broadcast_invalid_event_type(self):
+        with self.assertRaises(ValueError):
+            self.hub.broadcast("", {})
+
+    def test_broadcast_invalid_event_type_newline(self):
+        with self.assertRaises(ValueError):
+            self.hub.broadcast("message\ninvalid", {})
+
+    def test_broadcast_increments_event_ids(self):
+        self.hub.broadcast("message", {})
+        self.hub.broadcast("message", {})
+
+        events = list(self.hub._broadcast_history)
+
+        self.assertEqual(
+            events[1].id,
+            events[0].id + 1
+        )
+
+    def test_broadcast_delivers_to_all_users(self):
+        loop = asyncio.new_event_loop()
+        self.hub.bind_loop(loop)
+
+        sub1, _ = self.hub.subscribe("user1")
+        sub2, _ = self.hub.subscribe("user2")
+
+        try:
+            self.hub.broadcast(
+                "announcement",
+                {"text": "Hello"}
+            )
+
+            loop.run_until_complete(asyncio.sleep(0))
+
+            self.assertEqual(sub1.queue.qsize(), 1)
+            self.assertEqual(sub2.queue.qsize(), 1)
+
+        finally:
+            loop.close()
+
+    def test_broadcast_delivers_to_multiple_connections(self):
+        loop = asyncio.new_event_loop()
+        self.hub.bind_loop(loop)
+
+        sub1, _ = self.hub.subscribe("user1")
+        sub2, _ = self.hub.subscribe("user1")
+
+        try:
+            self.hub.broadcast("announcement", {})
+
+            loop.run_until_complete(asyncio.sleep(0))
+
+            self.assertEqual(sub1.queue.qsize(), 1)
+            self.assertEqual(sub2.queue.qsize(), 1)
+
+        finally:
+            loop.close()
+
+    def test_broadcast_without_subscribers(self):
+        self.hub.broadcast("announcement", {})
+
+        self.assertEqual(
+            len(self.hub._broadcast_history),
+            1
+        )
+
+
+# ==========================================
+# Schedule tests
+# ==========================================
+
+class TestEventHubSchedule(unittest.TestCase):
+
+    def setUp(self):
+        self.hub = EventHub()
+
+    def test_schedule_without_targets(self):
+        loop = asyncio.new_event_loop()
+        self.hub.bind_loop(loop)
+
+        try:
+            event = Event(1, "message", {})
+
+            self.hub._schedule(event, [])
+
+            self.assertEqual(
+                len(self.hub._broadcast_history),
+                0
+            )
+        finally:
+            loop.close()
+
+    def test_schedule_without_loop(self):
+        sub = Subscription("user1")
+        event = Event(1, "message", {})
+
+        self.hub._schedule(event, [sub])
+
+        self.assertTrue(sub.queue.empty())
+
+    def test_schedule_delivers_event(self):
+        loop = asyncio.new_event_loop()
+        self.hub.bind_loop(loop)
+
+        sub = Subscription("user1")
+        event = Event(1, "message", {})
+
+        try:
+            self.hub._schedule(event, [sub])
+
+            loop.run_until_complete(asyncio.sleep(0))
+
+            self.assertEqual(
+                sub.queue.get_nowait(),
+                event
+            )
+        finally:
+            loop.close()
+
+    def test_schedule_closed_loop(self):
+        loop = asyncio.new_event_loop()
+        self.hub.bind_loop(loop)
+        loop.close()
+
+        sub = Subscription("user1")
+        event = Event(1, "message", {})
+
+        # Should not raise RuntimeError.
+        self.hub._schedule(event, [sub])
+
+        self.assertTrue(sub.queue.empty())
+
+
+# ==========================================
+# Deliver tests
+# ==========================================
+
+class TestEventHubDeliver(unittest.TestCase):
+
+    def test_deliver_to_single_subscription(self):
+        sub = Subscription("user1")
+        event = Event(1, "message", {"text": "Hello"})
+
+        EventHub._deliver(event, [sub])
+
+        self.assertEqual(
+            sub.queue.get_nowait(),
+            event
+        )
+
+    def test_deliver_to_multiple_subscriptions(self):
+        sub1 = Subscription("user1")
+        sub2 = Subscription("user2")
+
+        event = Event(1, "message", {})
+
+        EventHub._deliver(event, [sub1, sub2])
+
+        self.assertEqual(sub1.queue.get_nowait(), event)
+        self.assertEqual(sub2.queue.get_nowait(), event)
+
+    def test_deliver_multiple_events(self):
+        sub = Subscription("user1")
+
+        events = [
+            Event(1, "message", {}),
+            Event(2, "message", {}),
+            Event(3, "message", {}),
+        ]
+
+        for event in events:
+            EventHub._deliver(event, [sub])
+
+        received = [
+            sub.queue.get_nowait()
+            for _ in range(3)
+        ]
+
+        self.assertEqual(received, events)
+
+    def test_deliver_queue_overflow(self):
+        sub = Subscription("user1")
+
+        for i in range(QUEUE_SIZE):
+            sub.queue.put_nowait(
+                Event(i, "message", {})
+            )
+
+        event = Event(999, "message", {})
+
+        EventHub._deliver(event, [sub])
+
+        self.assertTrue(sub.overflowed)
+        self.assertEqual(
+            sub.queue.qsize(),
+            QUEUE_SIZE
+        )
+
+    def test_deliver_overflow_does_not_affect_other_subscriptions(self):
+        sub1 = Subscription("user1")
+        sub2 = Subscription("user2")
+
+        for i in range(QUEUE_SIZE):
+            sub1.queue.put_nowait(
+                Event(i, "message", {})
+            )
+
+        event = Event(999, "message", {})
+
+        EventHub._deliver(event, [sub1, sub2])
+
+        self.assertTrue(sub1.overflowed)
+        self.assertFalse(sub2.overflowed)
+
+        self.assertEqual(
+            sub1.queue.qsize(),
+            QUEUE_SIZE
+        )
+
+        self.assertEqual(
+            sub2.queue.get_nowait(),
+            event
+        )
+
+    def test_deliver_empty_targets(self):
+        event = Event(1, "message", {})
+
+        EventHub._deliver(event, [])
+
+    def test_deliver_does_not_overflow_when_queue_has_space(self):
+        sub = Subscription("user1")
+        event = Event(1, "message", {})
+
+        EventHub._deliver(event, [sub])
+
+        self.assertFalse(sub.overflowed)
+        self.assertEqual(sub.queue.qsize(), 1)
 
 
 # ==========================================

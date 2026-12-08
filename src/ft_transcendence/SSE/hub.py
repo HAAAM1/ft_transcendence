@@ -8,6 +8,7 @@ import threading
 import itertools
 import time
 from collections import defaultdict, deque
+from collections.abc import Iterable
 
 QUEUE_SIZE = 256
 HISTORY_PER_USER = 100
@@ -30,11 +31,15 @@ class Subscription:
         self.queue: asyncio.Queue[Event] = asyncio.Queue(maxsize=QUEUE_SIZE)
         self.overflowed = False
 
+def _check_event_type(event_type: str) -> None:
+    if not event_type or "\n" in event_type or "\r" in event_type:
+        raise ValueError("event type must be a non-empty single line")
+
 class EventHub:
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._loop: asyncio.AbstractEventLoop | None = None
-        self.ids = itertools.count(time.time_ns() // 1000)
+        self._ids = itertools.count(time.time_ns() // 1000)
         self._subs: dict[str, set[Subscription]] = defaultdict(set)
         self._history: dict[str, deque[Event]] = defaultdict(
             lambda: deque(maxlen=HISTORY_PER_USER)
@@ -79,3 +84,39 @@ class EventHub:
     def is_online(self, user_id: str) -> bool:
         with self._lock:
             return bool(self._subs.get(user_id))
+
+    def publish(self, user_ids: Iterable[str], event_type: str, data: dict[str, Any]) -> None:
+        _check_event_type(event_type)
+        with self._lock:
+            event = Event(next(self._ids), event_type, data)
+            targets: list[Subscription] = []
+            for user_id in set(user_ids):
+                self._history[user_id].append(event)
+                targets.extend(self._subs.get(user_id, ()))
+            self._schedule(event, targets)
+
+    def broadcast(self, event_type: str, data: dict[str, Any]) -> None:
+        _check_event_type(event_type)
+        with self._lock:
+            event = Event(next(self._ids), event_type, data)
+            self._broadcast_history.append(event)
+            targets = [sub for subs in self._subs.values() for sub in subs]
+            self._schedule(event, targets)
+
+    def _schedule(self, event: Event, targets: list[Subscription]) -> None:
+        if not targets or self._loop is None:
+            return
+        try:
+            self._loop.call_soon_threadsafe(self._deliver, event, targets)
+        except RuntimeError:
+            pass
+
+    @staticmethod
+    def _deliver(event: Event, targets: list[Subscription]) -> None:
+        for sub in targets:
+            try:
+                sub.queue.put_nowait(event)
+            except asyncio.QueueFull:
+                sub.overflowed = True
+
+hub = EventHub()
