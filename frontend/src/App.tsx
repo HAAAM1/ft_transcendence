@@ -1,19 +1,19 @@
-import BottomNavbar from "./BottomNavbar"
-import SideNavbar from "./SideNavbar"
-import Home from "./Home"
+import BottomNavbar from "./components/layout/BottomNavbar"
+import SideNavbar from "./components/layout/SideNavbar"
+import Home from "./pages/Home"
 import { Routes, Route } from 'react-router-dom';
-import Explore from "./Explore";
-import Notification from "./Notification";
-import Profile from "./Profile";
-import Chat from "./Chat";
+import Explore from "./pages/Explore";
+import Notification from "./pages/Notification";
+import Profile from "./pages/Profile";
+import Chat from "./pages/Chat";
 import { useLocation } from 'react-router-dom';
-import LogIn from "./LogIn";
-import SignUp from "./Signup";
-import Friends from "./Friends";
-import CreatePost from "./CreatePost";
+import LogIn from "./pages/LogIn";
+import SignUp from "./pages/Signup";
+import Friends from "./pages/Friends";
+import CreatePost from "./features/posts/components/CreatePost";
 import { useState, useEffect } from 'react';
-import Settings from "./Settings";
-import MobileSideBar from "./MobileSideBar";
+import Settings from "./pages/Settings";
+import MobileSideBar from "./components/layout/MobileSideBar";
 
 function App() {
 	const { pathname } = useLocation();

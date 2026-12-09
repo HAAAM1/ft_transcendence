@@ -6,12 +6,7 @@ CONTAINER_NAME = my-node-container
 all: run
 
 build:
-	@if [ -z "$$(docker images -q $(IMAGE_NAME) 2> /dev/null)" ]; then \
-		echo "🚀 Image '$(IMAGE_NAME)' not found. Building it now..."; \
-		docker build -t $(IMAGE_NAME) .; \
-	else \
-		echo "✅ Image '$(IMAGE_NAME)' already exists. Skipping build phase."; \
-	fi
+	docker build -t $(IMAGE_NAME) .
 
 run: build
 	@if [ "$$(docker ps -aq -f name=$(CONTAINER_NAME))" ]; then \

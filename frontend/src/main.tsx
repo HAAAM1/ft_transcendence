@@ -4,7 +4,7 @@ import './index.css'
 import App from './App'
 import { BrowserRouter } from 'react-router-dom';
 import { Suspense } from 'react';
-import LanguageProvider from './LanguageProvider';
+import LanguageProvider from './providers/LanguageProvider';
 
 createRoot(document.getElementById('root')).render(
   <Suspense fallback={<div>Loading...</div>}>
