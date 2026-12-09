@@ -8,6 +8,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 class Settings(BaseSettings):
     db_drivername: str = "postgresql+psycopg"
+    session_cookie_name: str = "session_id"
     db_name: str
     db_user: str
     db_password: str

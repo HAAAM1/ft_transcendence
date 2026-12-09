@@ -14,12 +14,14 @@ class SessionCreate(SQLModel):
 
 class SessionRead(SQLModel):
     id: int
-    account_id: int
     ip_address: str | None
     user_agent: str | None
     created_at: datetime
     expires_at: datetime
 
+class PaginatedSessionRead(SQLModel):
+    next_cursor : str | None = None
+    sessions : list[SessionRead]
 
 class AuthSession(IdMixin, SQLModel, table=True):
     __tablename__ = "sessions"

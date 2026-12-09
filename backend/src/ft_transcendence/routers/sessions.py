@@ -45,7 +45,7 @@ def create_session_route(
     )
 
     response.set_cookie(
-        key="session_id",
+        key=get_settings().session_cookie_name,
         value=token,
         httponly=True,
         secure=False,

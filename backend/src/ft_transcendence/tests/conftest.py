@@ -138,3 +138,13 @@ def sign_as_xnash(client, create_xnash):
           "password": "012345678912"})
     assert r.status_code == 201, r.json()
     return r.json()
+
+@pytest.fixture(scope="function")
+def fc_sign_as_xnash(client, create_xnash):
+    def sign():
+        r = client.post("/sessions", 
+            json={
+            "email": create_xnash["email"],
+            "password": "012345678912"})
+        return r
+    return sign
