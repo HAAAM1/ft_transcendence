@@ -15,7 +15,7 @@ class ProfileCreate(ProfileBase):
 
 class ProfileUpdate(SQLModel):
     display_name: TrimmedStr | None = Field(default=None, min_length=1, max_length=50)
-    bio: TrimmedStr | None = Field(min_length=1, max_length=150)
+    bio: TrimmedStr | None = Field(default=None,min_length=1, max_length=150)
 
 
 class ProfileRead(ProfileBase):

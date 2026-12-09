@@ -1,22 +1,42 @@
 from typing import Annotated
+from sqlmodel import Session, select
 
-from fastapi import APIRouter, File, Query, UploadFile
+from fastapi import APIRouter, File, Query, UploadFile, HTTPException, status, Depends
 
 from ft_transcendence.models.profile import (
     PaginatedProfiles,
     ProfileCreate,
     ProfileRead,
     ProfileUpdate,
+    Profile
 )
+
 from ft_transcendence.types import TrimmedStr
+from ft_transcendence.dependencies import get_db
 
 profile_router = APIRouter(prefix="/accounts/{account_id}/profile", tags=["profiles"])
 
 
 @profile_router.get("", response_model=ProfileRead)
-def get_profile(account_id: int) -> ProfileRead:
+def get_profile(
+    account_id: int,
+    db: Session = Depends(get_db)
+) -> ProfileRead:
     """Retrieve the profile for an account."""
-    pass
+
+    statement = select(Profile).where(
+        Profile.account_id == account_id
+    )
+
+    profile = db.exec(statement).first()
+    if profile is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Profile not found"
+        )
+    
+    return profile
+ 
 
 
 @profile_router.patch("", response_model=ProfileRead)
