@@ -19,9 +19,13 @@ from ft_transcendence.routers.posts import account_post_router, post_router
 from ft_transcendence.routers.profiles import profile_router, search_router
 from ft_transcendence.routers.sessions import session_router
 
+import asyncio
+from ft_transcendence.SSE import hub
+from ft_transcendence.routers.events import events_router
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    hub.bind_loop(asyncio.get_running_loop())
     create_tables()
     with get_session() as session:
         bootstrap_authorization(session)
@@ -42,6 +46,8 @@ app.include_router(friendship_router)
 # app.include_router(direct_router)
 # app.include_router(message_router)
 # app.include_router(session_router)
+
+app.include_router(events_router)
 
 
 def create_account():
