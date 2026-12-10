@@ -1,6 +1,6 @@
 from typing import Annotated
 from sqlmodel import Session, select
-from ft_transcendence.dependencies import SessionDep, require_permission
+from ft_transcendence.dependencies import SessionDep, require_permission , CurrentAccountDep
 from fastapi import APIRouter, File, Query, UploadFile, HTTPException, status, Depends
 
 from ft_transcendence.models.profile import (
@@ -27,7 +27,7 @@ def get_profile(
     statement = select(Profile).where(
         Profile.account_id == account_id
     )
-
+    
     profile = db.exec(statement).first()
     if profile is None:
         raise HTTPException(
@@ -43,11 +43,18 @@ def get_profile(
 def update_profile(
     account_id: int,
     profile: ProfileUpdate,
+    current_account: CurrentAccountDep,
     _: Annotated[None, Depends(require_permission("profile.update"))],
     db : SessionDep
 ) -> ProfileRead:
     """Update the profile for an account."""
 
+    if current_account.id != account_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You can only update your own profile",
+        )
+    
     statement =  select(Profile).where(
         Profile.account_id == account_id,
     )
@@ -69,7 +76,7 @@ def update_profile(
         existing_profile.bio = profile_data["bio"]
 
     db.commit()
-    
+
     return existing_profile
     
 
