@@ -58,6 +58,13 @@ CREATE TABLE post_like (
     UNIQUE (post_id, user_id)
 );
 
+-- this approche might be better, commented here to consider later.
+-- CREATE TABLE post_like (
+--     post_id BIGINT NOT NULL REFERENCES post(id) ON DELETE CASCADE,
+--     user_id BIGINT NOT NULL REFERENCES account(id) ON DELETE CASCADE,
+--     PRIMARY KEY (post_id, user_id)
+-- );
+
 CREATE TABLE friendship (
     requester_id BIGINT NOT NULL REFERENCES account(id) ON DELETE CASCADE,
     addressee_id BIGINT NOT NULL REFERENCES account(id) ON DELETE CASCADE,
