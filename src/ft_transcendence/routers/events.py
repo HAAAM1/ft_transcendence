@@ -1,12 +1,18 @@
-from fastapi import APIRouter
-from fastapi import Cookie, HTTPException
+import asyncio
+from collections.abc import AsyncIterator
+
+from fastapi import APIRouter, Cookie, HTTPException, Depends, Header
 from sqlmodel import select
+from fastapi.responses import StreamingResponse
 
 from ft_transcendence.database import get_session
 from ft_transcendence.models.session import AuthSession
 from ft_transcendence.utils import time_now
 from ft_transcendence.utils.security import hash_session_token
+from ft_transcendence.SSE import hub
 
+HEARTBEAT_SECONDS = 15
+RECONNECT_DELAY_MS = 3000
 
 events_router = APIRouter(prefix="/events", tags=["events"])
 
@@ -26,3 +32,39 @@ def get_stream_user_id(
         if auth_session.expires_at <= time_now():
             raise HTTPException(status_code=401, detail="Session expired")
         return auth_session.account_id
+
+async def _event_stream(user_id: str, last_event_id: int | None) -> AsyncIterator[str]:
+    sub, backlog = hub.Subscription(user_id, last_event_id)
+    try:
+        yield f"retry: {RECONNECT_DELAY_MS}\n\n"
+        for event in backlog:
+            yield event.encode()
+        while not sub.overflowed:
+            try:
+                event = await asyncio.wait_for(sub.queue.get(), HEARTBEAT_SECONDS)
+            except TimeoutError:
+                yield ":ping\n\n"
+                continue
+            yield event.encode()
+    finally:
+        hub.unsubscribe(sub)
+
+def _parse_event_id(value: str | None) -> int | None:
+    try:
+        return int(value) if value is not None else None
+    except ValueError:
+        return None
+
+@events_router.get("")
+async def stream_events(
+    user_id: str = Depends(get_stream_user_id),
+    last_event_id: str | None = Header(default=None),
+) -> StreamingResponse:
+    return StreamingResponse(
+        _event_stream(user_id, _parse_event_id(last_event_id)),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",
+        },
+    )
