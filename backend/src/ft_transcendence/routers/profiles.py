@@ -1,6 +1,6 @@
 from typing import Annotated
 from sqlmodel import Session, select
-
+from ft_transcendence.dependencies import SessionDep, require_permission
 from fastapi import APIRouter, File, Query, UploadFile, HTTPException, status, Depends
 
 from ft_transcendence.models.profile import (
@@ -40,9 +40,38 @@ def get_profile(
 
 
 @profile_router.patch("", response_model=ProfileRead)
-def update_profile(account_id: int, profile: ProfileUpdate) -> ProfileRead:
+def update_profile(
+    account_id: int,
+    profile: ProfileUpdate,
+    _: Annotated[None, Depends(require_permission("profile.update"))],
+    db : SessionDep
+) -> ProfileRead:
     """Update the profile for an account."""
-    pass
+
+    statement =  select(Profile).where(
+        Profile.account_id == account_id,
+    )
+
+    existing_profile = db.exec(statement).first()
+
+    if existing_profile is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Profile not found",
+        )
+    
+    profile_data = profile.model_dump(exclude_unset=True)
+    
+    if "display_name" in profile_data:
+        existing_profile.display_name = profile_data["display_name"]
+
+    if "bio" in profile_data:
+        existing_profile.bio = profile_data["bio"]
+
+    db.commit()
+    
+    return existing_profile
+    
 
 
 @profile_router.put("/avatar", response_model=ProfileRead)
