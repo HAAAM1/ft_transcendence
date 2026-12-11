@@ -1,5 +1,5 @@
-import { NavLink } from 'react-router-dom';
-import { useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router';
+import { useLocation } from 'react-router';
 import { HouseIcon as House, MagnifyingGlassIcon as MagnifyingGlass, BellIcon as Bell, UsersIcon as Users, ChatCircleIcon as ChatCircle, UserIcon as User, NotePencilIcon as NotePencil } from "@phosphor-icons/react";
 import type { IconWeight } from "@phosphor-icons/react";
 

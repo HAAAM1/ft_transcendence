@@ -1,6 +1,6 @@
 import Avatar from "../../../components/ui/Avatar";
 import TopHeader from "../../../components/layout/TopHeader";
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useTranslation } from "react-i18next";
 import { CaretRightIcon as CaretRight } from "@phosphor-icons/react";
 import { useForm } from "react-hook-form";

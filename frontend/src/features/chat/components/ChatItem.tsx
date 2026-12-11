@@ -1,5 +1,5 @@
 import Avatar from "../../../components/ui/Avatar";
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 function ChatItem() {
     return (

@@ -7,22 +7,13 @@ interface Language {
     label: string;
 }
 
-interface LanguageSelectProps {
-    value: string;
-    onChange: (languageCode: string) => void;
-}
-
 export const languages: Language[] = [
     { code: 'en', label: 'English' },
     { code: 'fr', label: 'Français' },
     { code: 'ar', label: 'العربية' },
 ];
 
-function changeLangue(newLang:string, i18n)
-{
-    
-}
-function LanguageSwitcher({ value, onChange }: LanguageSelectProps) {
+function LanguageSwitcher() {
     const { t , i18n } = useTranslation("change_lang");
     return (
         <>

@@ -1,0 +1,58 @@
+import { Link } from "react-router";
+import TopHeader from "../components/layout/TopHeader";
+import { CaretRightIcon as CaretRight, EnvelopeSimpleIcon as EnvelopeSimple, KeyIcon as Key, GlobeIcon as Globe, LaptopIcon as Laptop } from "@phosphor-icons/react";
+import { languages } from "../features/settings/components/LanguageSwitcher";
+import { useTranslation } from "react-i18next";
+import Avatar from "../components/ui/Avatar";
+import i18n from "../i18n";
+
+
+function SettingsMenu() {
+    const { t } = useTranslation("settings")
+    const language = languages.find(lang => lang.code === i18n.language)?.label;
+    const sections = [
+        { icon: Avatar, title: t("update_profile"), subtitle: "Alex", path: "profile" },
+        { icon: EnvelopeSimple, title: t("email"), subtitle: "alex.morgan@westbridge.school", path: "email" },
+        { icon: Key, title: t("password"), subtitle: t("change_password"), path: "password" },
+        { icon: Globe, title: t("languages"), subtitle: language, path: "language" },
+        { icon: Laptop, title: t("active_sessions"), subtitle: `0  ${t("devices_count")}`, path: "sessions" } // 0 need to replaced later to be dynamic
+    ]
+
+    return (
+        <>
+            <TopHeader title={t("title")} />
+            {sections.map((item, index) => (
+                <section key={index} className="border-inherit">
+                    <Link
+                        to={item.path}
+                        className="block p-4 pill rounded-none border-b border-inherit"
+                    >
+                        <div className="flex w-full items-center gap-3">
+                            <div className="flex justify-center min-w-12">
+                                {item.path === "profile" ? (
+                                    <item.icon size={48} />
+                                ) : (
+                                    <item.icon size={30} />
+                                )}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                                <h3 className="h3">{item.title}</h3>
+                                <span className="h6 block mt-1 text-ink-gray dark:text-ink-slate truncate">
+                                    {item.subtitle}
+                                </span>
+                            </div>
+                            <CaretRight
+                                aria-hidden="true"
+                                weight="bold"
+                                size={12}
+                                className="rtl:rotate-180"
+                            />
+                        </div>
+                    </Link>
+                </section>
+            ))}
+        </>
+    );
+}
+
+export default SettingsMenu;

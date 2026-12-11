@@ -1,5 +1,5 @@
 import defaultProfile from '../../assets/default_profile.png'
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 
 interface AvatarProps {
     user?: {

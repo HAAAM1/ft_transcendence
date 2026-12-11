@@ -1,5 +1,5 @@
 import Avatar from "../ui/Avatar";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useTranslation } from 'react-i18next';
 import { XIcon as X, UserIcon as User, GearIcon as Gear } from "@phosphor-icons/react";
 
