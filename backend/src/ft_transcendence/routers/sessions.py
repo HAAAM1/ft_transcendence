@@ -1,13 +1,15 @@
-from fastapi import APIRouter, HTTPException, Request, Response
-from sqlmodel import select
+from fastapi import APIRouter, HTTPException, Request, Response, Query
+from sqlmodel import select , and_ , or_
 
+from typing import Annotated
 from ft_transcendence.config import get_settings
 from ft_transcendence.dependencies import (
     AuthenticatedSessionDep,
     SessionDep,
 )
-from ft_transcendence.models.account import Account
-from ft_transcendence.models.session import AuthSession, SessionCreate, SessionRead
+from ft_transcendence.models.account import Account 
+from ft_transcendence.routers.accounts import decode_cursor, encode_cursor
+from ft_transcendence.models.session import AuthSession, SessionCreate, SessionRead , PaginatedSessionRead
 from ft_transcendence.utils import time_now
 from ft_transcendence.utils.security import create_session, verify_password
 
@@ -78,17 +80,54 @@ def delete_current_session(
     )
 
 
-@session_router.get("", response_model=list[SessionRead])
+@session_router.get("", response_model=PaginatedSessionRead)
 def get_sessions(
     auth_session: AuthenticatedSessionDep,
     db: SessionDep,
-) -> list[AuthSession]:
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    cursor: str | None = None
+) -> PaginatedSessionRead:
+
     statement = select(AuthSession).where(
-        AuthSession.account_id == auth_session.account_id,
-        AuthSession.expires_at > time_now(),
+            AuthSession.account_id == auth_session.account_id,
+            AuthSession.expires_at > time_now(),
     )
+
+    if cursor:
+        cursor_created_at, cursor_session_id = decode_cursor(cursor)
+        statement = statement.where(
+            or_(
+               AuthSession.created_at < cursor_created_at,
+               and_(
+                   AuthSession.created_at == cursor_created_at,
+                   AuthSession.id < cursor_session_id
+               )
+            )
+        )
+
+    statement = statement.order_by(
+        AuthSession.created_at.desc(),
+        AuthSession.id.desc()
+    )
+    
+    statement = statement.limit(limit + 1)
     sessions = db.exec(statement).all()
-    return sessions
+    has_next = len(sessions) > limit
+    sessions = sessions[:limit]
+    next_cursor = None
+
+    if has_next:
+        last_session = sessions[-1]
+
+        next_cursor = encode_cursor(
+            last_session.created_at,
+            last_session.id
+        )
+
+    return PaginatedSessionRead(
+        sessions=sessions,
+        next_cursor=next_cursor
+    )
 
 
 @session_router.delete("/{session_id}", status_code=204)

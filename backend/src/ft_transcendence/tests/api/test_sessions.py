@@ -83,6 +83,7 @@ def test_get_sessions(client, fc_sign_as_xnash):
         i = i - 1
     response = client.get("/sessions")
     data = response.json()
+    print(data)
     assert len(data["sessions"]) == 17
 
 def test_get_sessions_with_pagination(client, fc_sign_as_xnash):
