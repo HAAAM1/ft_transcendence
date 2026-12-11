@@ -1,7 +1,7 @@
 import defaultProfile from '../../assets/default_profile.png'
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import Logo from '../ui/Logo';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { HouseIcon as House, MagnifyingGlassIcon as MagnifyingGlass, BellIcon as Bell, UsersIcon as Users, ChatCircleIcon as ChatCircle, UserIcon as User, GearIcon as Gear, NotePencilIcon as NotePencil } from "@phosphor-icons/react";
 import type { IconWeight } from "@phosphor-icons/react";

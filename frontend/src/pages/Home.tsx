@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import NavMenu from "../components/layout/NavMenu";
 import Avatar from "../components/ui/Avatar";
 import Logo from "../components/ui/Logo";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { GearIcon as Gear} from "@phosphor-icons/react";
 
 function Home({ onOpenSideBar }) {

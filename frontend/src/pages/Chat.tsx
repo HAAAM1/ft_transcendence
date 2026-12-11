@@ -1,6 +1,6 @@
 import ChatSideBar from "../features/chat/components/ChatSideBar";
 import Conversation from "../features/chat/components/Conversation";
-import { Routes, Route } from 'react-router-dom';
+import { Outlet } from "react-router";
 import { useState, useEffect } from 'react';
 
 function useMediaQuery(query: string) {
@@ -30,10 +30,7 @@ function Chat() {
                 </div>
                 :
                 <div className="h-full">
-                    <Routes>
-                        <Route path="/" element={<ChatSideBar />} />
-                        <Route path="conversation/:id?" element={<Conversation />} />
-                    </Routes>
+                    <Outlet />
                 </div>
             }
         </div>

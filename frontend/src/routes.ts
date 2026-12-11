@@ -1,0 +1,33 @@
+import {
+    type RouteConfig,
+    index,
+    layout,
+    route,
+} from "@react-router/dev/routes";
+
+export default [
+    layout("./layouts/AuthLayout.tsx", [
+        route("/login", "./pages/LogIn.tsx"),
+        route("/signup", "./pages/Signup.tsx"),
+    ]),
+    layout("./layouts/AppLayout.tsx", [
+        index("./pages/Home.tsx"),
+        route("/explore", "./pages/Explore.tsx"),
+        route("/notifications", "./pages/Notification.tsx"),
+        route("/friends", "./pages/Friends.tsx"),
+        route("/chat/", "./pages/Chat.tsx", [
+            index("./features/chat/components/ChatSideBar.tsx"),
+            route("conversation/:id?", "./features/chat/components/Conversation.tsx")
+        ]),
+        route("/profile", "./pages/Profile.tsx"),
+        route("/settings", "./pages/Settings.tsx", [
+            index("./pages/SettingsMenu.tsx"),
+            route("profile", "./features/settings/components/UpdateProfile.tsx"),
+            route("profile/avatar", "./features/settings/components/EditAvatar.tsx"),
+            route("email", "./features/settings/components/UpdateEmail.tsx"),
+            route("password", "./features/settings/components/UpdatePassword.tsx"),
+            route("language", "./features/settings/components/LanguageSwitcher.tsx"),
+        ]),
+    ]),
+    route("*?", "catchall.tsx"),
+] satisfies RouteConfig;
