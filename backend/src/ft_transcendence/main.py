@@ -7,13 +7,16 @@ from ft_transcendence.database import (
     create_tables,
     get_session,
 )
+
+from ft_transcendence.routers.permissions import permission_router
 from ft_transcendence.models.account import Account, AccountCreate
 from ft_transcendence.models.profile import Profile
 from ft_transcendence.routers.accounts import account_router
+# from ft_transcendence.routers.auth import auth_router
 from ft_transcendence.routers.comments import comment_router
 from ft_transcendence.routers.conversations import conversation_router
 from ft_transcendence.routers.friendships import router as friendship_router
-from ft_transcendence.routers.messages import direct_router, message_router
+##from ft_transcendence.routers.messages import direct_router, message_router
 from ft_transcendence.routers.post_likes import post_like_router
 from ft_transcendence.routers.posts import account_post_router, post_router
 from ft_transcendence.routers.profiles import profile_router, search_router
@@ -34,8 +37,10 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(account_router)
+# app.include_router(auth_router)
 app.include_router(profile_router)
 app.include_router(session_router)
+app.include_router(permission_router)
 # app.include_router(search_router)
 # app.include_router(account_post_router)
 # app.include_router(post_router)

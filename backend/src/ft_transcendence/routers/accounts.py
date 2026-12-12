@@ -1,10 +1,12 @@
 import base64
 from datetime import datetime
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlmodel import Session, select
+from fastapi import APIRouter, HTTPException, Query
+from sqlmodel import select
 
-from ft_transcendence.database import get_db
+from ft_transcendence.database import USER_ROLE_NAME
+from ft_transcendence.dependencies import CurrentAccountDep, SessionDep
 from ft_transcendence.models.account import (
     Account,
     AccountCreate,
@@ -14,14 +16,11 @@ from ft_transcendence.models.account import (
     PasswordChange,
 )
 from ft_transcendence.models.profile import Profile
-from ft_transcendence.utils.security import (
-    get_current_account,
-    hash_password,
-    verify_password,
-)
+from ft_transcendence.models.role import Role
+from ft_transcendence.utils.security import hash_password, verify_password
 
 
-def decode_cursor(cursor: str) -> tuple[datetime, str]:
+def decode_cursor(cursor: str) -> tuple[datetime, int]:
     try:
         decoded = base64.b64decode(
             cursor,
@@ -29,14 +28,13 @@ def decode_cursor(cursor: str) -> tuple[datetime, str]:
             validate=True,
         ).decode()
 
-        created_at_str, account_id = decoded.split("|")
+        created_at_str, account_id_str = decoded.split("|")
 
         cursor_created_at = datetime.fromisoformat(created_at_str)
         if cursor_created_at.tzinfo is None:
             raise ValueError
 
-        if not account_id:
-            raise ValueError
+        account_id = int(account_id_str)
 
         return cursor_created_at, account_id
     except ValueError:
@@ -46,7 +44,7 @@ def decode_cursor(cursor: str) -> tuple[datetime, str]:
         )
 
 
-def encode_cursor(created_at: datetime, account_id: str) -> str:
+def encode_cursor(created_at: datetime, account_id: int) -> str:
     value = f"{created_at.isoformat()}|{account_id}"
 
     encoded = base64.urlsafe_b64encode(value.encode()).decode()
@@ -59,7 +57,8 @@ account_router = APIRouter(prefix="/accounts", tags=["accounts"])
 
 @account_router.post("", response_model=AccountRead, status_code=201)
 def create_account(
-    account: AccountCreate, db: Session = Depends(get_db)
+    account: AccountCreate,
+    db: SessionDep,
 ) -> AccountRead:
     statement = select(Account).where(Account.email == account.email)
     existing_account = db.exec(statement).first()
@@ -68,9 +67,13 @@ def create_account(
             status_code=409,
             detail="Email already registered",
         )
+    user_role = db.exec(
+        select(Role).where(Role.name == USER_ROLE_NAME)
+    ).one()
     new_account = Account(
         email=account.email,
         password_hash=hash_password(account.password),
+        role=user_role,
         profile=Profile(
             display_name=account.display_name,
         ),
@@ -83,16 +86,16 @@ def create_account(
 
 @account_router.get("/me", response_model=AccountRead)
 def read_current_account(
-    current_account: Account = Depends(get_current_account),
+    current_account: CurrentAccountDep,
 ) -> Account:
     return current_account
 
 
 @account_router.get("", response_model=PaginatedAccounts)
 def get_accounts(
+    db: SessionDep,
     cursor: str | None = None,
-    limit: int = Query(default=10, ge=1, le=100),
-    db: Session = Depends(get_db),
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
 ) -> PaginatedAccounts:
     statement = select(Account).order_by(
         Account.created_at,
@@ -125,7 +128,10 @@ def get_accounts(
     )
 
 @account_router.get("/{account_id}", response_model=AccountRead)
-def get_account(account_id: str, db: Session = Depends(get_db)) -> AccountRead:
+def get_account(
+    account_id: int,
+    db: SessionDep,
+) -> AccountRead:
     account = db.get(Account, account_id)
 
     if account is None:
@@ -137,10 +143,10 @@ def get_account(account_id: str, db: Session = Depends(get_db)) -> AccountRead:
 
 @account_router.patch("/{account_id}", response_model=AccountRead)
 def update_account(
-    account_id: str,
+    account_id: int,
     account: AccountUpdate,
-    current_account: Account = Depends(get_current_account),
-    db: Session = Depends(get_db),
+    current_account: CurrentAccountDep,
+    db: SessionDep,
 ) -> Account:
 
     if current_account.id != account_id:
@@ -169,9 +175,9 @@ def update_account(
 
 @account_router.delete("/{account_id}", status_code=204)
 def delete_account(
-    account_id: str,
-    current_account: Account = Depends(get_current_account),
-    db: Session = Depends(get_db),
+    account_id: int,
+    current_account: CurrentAccountDep,
+    db: SessionDep,
 ) -> None:
 
     if current_account.id != account_id:
@@ -185,10 +191,10 @@ def delete_account(
 
 @account_router.patch("/{account_id}/password", status_code=204)
 def change_password(
-    account_id: str,
+    account_id: int,
     payload: PasswordChange,
-    current_account: Account = Depends(get_current_account),
-    db: Session = Depends(get_db),
+    current_account: CurrentAccountDep,
+    db: SessionDep,
 ) -> None:
     if current_account.id != account_id:
         raise HTTPException(

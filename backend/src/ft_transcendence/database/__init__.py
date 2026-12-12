@@ -7,7 +7,7 @@ from .bootstrap import (
     bootstrap_authorization,
 )
 
-from .database import create_tables, get_session , get_db
+from .database import create_tables, get_session
 
 __all__ = (
     "ADMIN_PERMISSIONS",

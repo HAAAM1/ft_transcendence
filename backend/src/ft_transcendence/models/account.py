@@ -1,13 +1,13 @@
 from sqlmodel import Relationship
-from ft_transcendence.models.profile import Profile, ProfileCreate
+from ft_transcendence.models.profile import Profile, ProfileCreate, ProfileRead
+from ft_transcendence.models.role import Role, RoleRead
 from ft_transcendence.utils import time_now
 from datetime import datetime
 
 
 from pydantic import EmailStr
 from sqlmodel import Field, SQLModel
-from ft_transcendence.models.id import IdUuid
-import uuid
+from ft_transcendence.models.id import IdMixin
 
 class AccountBase(SQLModel):
     email: EmailStr = Field(
@@ -20,7 +20,9 @@ class AccountCreate(AccountBase, ProfileCreate):
 
 class AccountRead(AccountBase):
     created_at: datetime
-    id: str
+    id: int
+    profile: ProfileRead
+    role: RoleRead | None
 
 
 
@@ -38,11 +40,12 @@ class PasswordChange(SQLModel):
     new_password: str = Field(min_length=12, max_length=128)
 
 
-class Account(IdUuid, AccountBase, table=True):
+class Account(IdMixin, AccountBase, table=True):
     __tablename__ = "accounts"
 
     password_hash: str = Field(max_length=1255)
-    role_id: uuid.UUID | None = Field(default=None, foreign_key="role.id")
+    role_id: int | None = Field(default=None, foreign_key="role.id")
+    role: Role = Relationship()
     profile: Profile | None = Relationship(
     back_populates="account",
     cascade_delete=True,

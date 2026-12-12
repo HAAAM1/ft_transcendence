@@ -153,7 +153,7 @@ def bootstrap_authorization(session: Session) -> None:
     admin_role = _get_or_create_role(session, ADMIN_ROLE_NAME)
     user_role = _get_or_create_role(session, USER_ROLE_NAME)
 
-    # Flush server-generated UUIDs before creating association records.
+    # Flush server-generated IDs before creating association records.
     session.flush()
 
     _synchronize_role_permissions(

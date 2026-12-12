@@ -13,3 +13,20 @@ __pycache__
 
 notes.txt
 .vscode
+# IDEs & Code Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Frontend / Node (ft_transcendence web client)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.next/
+.nuxt/
+
+test.py

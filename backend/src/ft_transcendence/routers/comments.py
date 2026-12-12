@@ -14,24 +14,24 @@ comment_router = APIRouter(
 
 
 @comment_router.post("", response_model=CommentRead, status_code=201)
-def create_comment(post_id: str, comment: CommentCreate) -> CommentRead:
+def create_comment(post_id: int, comment: CommentCreate) -> CommentRead:
     """Add a comment to a post."""
     pass
 
 
 @comment_router.get("", response_model=PaginatedComments)
-def get_comments(post_id: str, cursor: str | None = None) -> PaginatedComments:
+def get_comments(post_id: int, cursor: str | None = None) -> PaginatedComments:
     """Retrieve comments for a post after cursor."""
     pass
 
 
 @comment_router.get("/{comment_id}", response_model=CommentRead)
-def get_comment(post_id: str, comment_id: str) -> CommentRead:
+def get_comment(post_id: int, comment_id: int) -> CommentRead:
     """Retrieve a single comment."""
     pass
 
 
 @comment_router.delete("/{comment_id}", status_code=204)
-def delete_comment(post_id: str, comment_id: str) -> None:
+def delete_comment(post_id: int, comment_id: int) -> None:
     """Delete a comment."""
     pass

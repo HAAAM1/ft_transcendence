@@ -7,7 +7,7 @@ This README describes what is in the branch and what is ready for the next contr
 ## What the branch contains
 
 - **FastAPI application** in `src/ft_transcendence/main.py`, with routers registered and database initialization on application startup.
-- **PostgreSQL database access** using SQLModel and SQLAlchemy. Table models are in `models/`; shared engine and session dependencies are in `database/`.
+- **PostgreSQL database access** using SQLModel and SQLAlchemy. Table models are in `models/`; FastAPI dependency providers are centralized in `dependencies.py`.
 - **Account management** with account creation, profile creation at signup, account reads and updates, password changes, and cursor-based account listing.
 - **Session authentication** using password hashes, opaque session tokens in an HTTP-only cookie, hashed tokens in the database, and expiration checks.
 - **Social and messaging models and router scaffolding** for profiles, posts, likes, comments, friendships, conversations, and messages.
@@ -58,6 +58,12 @@ Account update/delete/password handlers check that the path account ID matches t
 | `GET /sessions` | List unexpired sessions belonging to the authenticated account. |
 | `DELETE /sessions/{session_id}` | Revoke one session belonging to the authenticated account. |
 
+### Authentication status endpoint
+
+| Method and path | Purpose |
+|---|---|
+| `GET /auth/status` | Placeholder: check whether the session cookie is valid and return the authenticated account ID and role. |
+
 The cookie token is random. The database stores its SHA-256 hash rather than the raw token. `get_current_session` validates the cookie and expiry; `get_current_account` resolves the account from that session. The cookie is currently configured with `secure=False`, suitable for local HTTP development; review this setting for HTTPS deployment.
 
 ### Friendship API progress
@@ -100,6 +106,7 @@ src/ft_transcendence/
   main.py                 FastAPI app and router registration
   config/config.py        Environment-backed application settings
   database/               Engine, sessions, table creation, role bootstrap
+  dependencies.py         Database, authentication, and permission dependencies
   models/                  SQLModel tables and request/response schemas
   routers/                 HTTP endpoints, grouped by feature
   utils/security.py        Password hashing and session authentication
