@@ -9,7 +9,7 @@ function MessageInput() {
                 <textarea placeholder={t("placeholder")} className="self-center field-sizing-content resize-none max-h-60 w-full focus:outline-none
                 placeholder-ink-gray dark:placeholder-ink-slate" name="Message" id="Message"></textarea>
                  <button type="submit" className="btn rounded-full ms-2 p-2 self-end">
-                    <ArrowUp weight="bold" />
+                    <ArrowUp weight="bold" size={15} />
                 </button>
             </form>
         </footer>

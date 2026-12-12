@@ -5,7 +5,7 @@ import { DotsThreeIcon as DotsThree } from "@phosphor-icons/react";
 
 
 function ChatHeader() {
-    const {t} = useTranslation("chat_header")
+    const {t} = useTranslation("chat")
     return (
         <header className="sticky top-0 p-3 border-b border-rule-light dark:border-rule-dim bg-light-bg dark:bg-dark-bg">
             <div className="flex items-center">

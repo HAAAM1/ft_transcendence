@@ -2,10 +2,10 @@ function Message() {
     return (
         <>
             <div className="max-w-[75%] sm:max-w-[55%] card my-5">
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab praesentium ipsa ut. Dolor ad magni quaerat molestiae officiis corporis quidem fuga ab, debitis neque commodi non laborum, quasi, illum ex!</p>
+                <p dir="auto">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab praesentium ipsa ut. Dolor ad magni quaerat molestiae officiis corporis quidem fuga ab, debitis neque commodi non laborum, quasi, illum ex!</p>
             </div>
             <div className="max-w-[75%] sm:max-w-[55%] card bg-primary text-ink-white my-5 self-end">
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab praesentium ipsa ut. Dolor ad magni quaerat molestiae officiis corporis quidem fuga ab, debitis neque commodi non laborum, quasi, illum ex!</p>
+                <p dir="auto">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab praesentium ipsa ut. Dolor ad magni quaerat molestiae officiis corporis quidem fuga ab, debitis neque commodi non laborum, quasi, illum ex!</p>
             </div>
         </>
     );

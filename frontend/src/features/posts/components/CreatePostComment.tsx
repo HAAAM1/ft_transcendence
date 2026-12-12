@@ -6,7 +6,7 @@ import Avatar from "../../../components/ui/Avatar";
 import CharCounter from "../../../components/ui/CharCounter";
 
 const MAX_CHARS = 280;
-function PostComment() {
+function CreatePostComment({ autoFocus = false }) {
     const schema = z
         .object({
             text: z
@@ -25,7 +25,7 @@ function PostComment() {
         mode: "onChange",
     });
 
-    const textValue = watch("text") || "";
+    const commentText = watch("text") || "";
     const onSubmit = (data: z.infer<typeof schema>) => {
         console.log("Valid form data:", data)
     };
@@ -38,15 +38,16 @@ function PostComment() {
                 </Link>
                 <textarea
                     {...register("text")}
-                    placeholder={"Post your Replay"} maxLength={280}  className="field-sizing-content
+                    autoFocus={autoFocus}
+                    placeholder={"Post your Replay"} maxLength={280} className="field-sizing-content
                         resize-none max-h-30 w-full focus:outline-none placeholder-ink-gray placeholder:text-lg dark:placeholder-ink-slate"></textarea>
             </div>
             <div className="self-end flex gap-2 items-center">
-                <CharCounter len={textValue.length} max_chars={MAX_CHARS} isSubtle={false} />
+                <CharCounter len={commentText.length} max_chars={MAX_CHARS} isSubtle={false} />
                 <button type="submit" disabled={!isValid || isSubmitting} className="btn py-2 disabled:opacity-50">Reply</button>
             </div>
         </form>
     );
 }
 
-export default PostComment;
+export default CreatePostComment;
