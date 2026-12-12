@@ -6,7 +6,7 @@ all: .env clean install-hooks
 	sleep 3
 	uv sync
 	uv run start-db
-	uv run fastapi dev src/ft_transcendence/main.py
+	uv run fastapi dev src/ft_transcendence/main.py 
 
 test:
 	uv run pytest -v --tb=no --show-capture=no --disable-warnings || exit 0

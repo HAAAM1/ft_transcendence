@@ -1,9 +1,10 @@
 from fastapi import APIRouter, Depends, Query, HTTPException, status
-from sqlmodel import Session, select
+from sqlmodel import Session, select, delete
 from sqlalchemy import and_, or_
 
+
 from ft_transcendence.utils import time_now
-from ft_transcendence.dependencies import get_db
+from ft_transcendence.dependencies import get_db , CurrentAccountDep
 from ft_transcendence.models.account import Account
 from ft_transcendence.models.conversation import Conversation
 from ft_transcendence.routers.accounts import decode_cursor ,encode_cursor
@@ -75,9 +76,26 @@ def send_message(
 
 
 @direct_router.delete("/{message_id}", status_code=204)
-def delete_message(message_id: int) -> None:
+def delete_message(
+    message_id: int,
+    current_account : CurrentAccountDep,
+    db : Session = Depends(get_db)
+) -> None:
     """Delete a message sent by the authenticated account."""
-    pass
+
+    statement = delete(Message).where(
+        Message.id == message_id,
+        Message.sender_id == current_account.id
+    )
+
+    result = db.exec(statement)
+    if result.rowcount == 0:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Message not found"
+        )
+
+    db.commit()
 
 
 message_router = APIRouter(
