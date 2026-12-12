@@ -26,6 +26,8 @@ class CommentRead(CommentBase):
     post_id: int
     creation_date: datetime
     author: CommentAuthorRead
+    # Number of replies in the `replies` table pointing to this comment.
+    reply_count: int = 0
 
 
 class PaginatedComments(SQLModel):

@@ -1,37 +1,276 @@
-from fastapi import APIRouter
+from collections.abc import Sequence
+from typing import Annotated
 
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import and_, func, or_
+from sqlmodel import Session, select
+
+from ft_transcendence.database import ADMIN_ROLE_NAME
+from ft_transcendence.dependencies import (
+    CurrentAccountDep,
+    SessionDep,
+    require_permission,
+)
 from ft_transcendence.models.comment import (
+    Comment,
+    CommentAuthorRead,
     CommentCreate,
     CommentRead,
     PaginatedComments,
 )
+from ft_transcendence.models.post import Post
+from ft_transcendence.models.profile import Profile
+from ft_transcendence.models.reply import Reply
+from ft_transcendence.models.role import Role
+from ft_transcendence.routers.accounts import decode_cursor, encode_cursor
 
-
+# Router for comments attached to a specific post: /posts/{post_id}/comments
 comment_router = APIRouter(
     prefix="/posts/{post_id}/comments",
     tags=["comments"],
 )
 
 
+def _build_comment_reads(
+    db: Session,
+    comments: Sequence[Comment],
+) -> list[CommentRead]:
+    """Hydrate Comment ORM rows into CommentRead schemas with author info and reply counts."""
+    # Short-circuit if the page is empty so we do not execute SQL queries with an empty IN ().
+    if not comments:
+        return []
+
+    # Collect comment IDs and unique author account IDs to batch-fetch related rows in 2 constant queries
+    # instead of issuing separate queries inside a loop (avoiding the N+1 query problem).
+    comment_ids = [comment.id for comment in comments]
+    user_ids = {comment.user_id for comment in comments}
+
+    # Query 1: Fetch all author profiles needed for this batch of comments in one SELECT ... WHERE IN (...).
+    profiles = db.exec(
+        select(Profile).where(Profile.account_id.in_(user_ids))
+    ).all()
+    # Index profiles by account_id in a dictionary for O(1) lookup below.
+    profiles_by_account_id = {profile.account_id: profile for profile in profiles}
+
+    # Query 2: Count how many rows in the `replies` table belong to each comment_id via SQL GROUP BY.
+    # db.exec(...) yields (comment_id, count) tuples which dict(...) converts into {comment_id: count}.
+    reply_counts = dict(
+        db.exec(
+            select(Reply.comment_id, func.count(Reply.id))
+            .where(Reply.comment_id.in_(comment_ids))
+            .group_by(Reply.comment_id)
+        ).all()
+    )
+
+    results: list[CommentRead] = []
+    for comment in comments:
+        # Look up the commenter's profile from the pre-fetched dictionary.
+        profile = profiles_by_account_id.get(comment.user_id)
+        # Guard against missing profile rows so FastAPI returns a clean 404 instead of crashing.
+        if profile is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Profile not found",
+            )
+        # Assemble the public CommentRead schema combining comment fields, author info, and reply count.
+        results.append(
+            CommentRead(
+                id=comment.id,
+                post_id=comment.post_id,
+                content=comment.content,
+                creation_date=comment.creation_date,
+                author=CommentAuthorRead(
+                    account_id=profile.account_id,
+                    display_name=profile.display_name,
+                    avatar_url=profile.avatar_url,
+                ),
+                # GROUP BY omits comments that have zero replies, so default missing keys to 0.
+                reply_count=reply_counts.get(comment.id, 0),
+            )
+        )
+    return results
+
+
 @comment_router.post("", response_model=CommentRead, status_code=201)
-def create_comment(post_id: int, comment: CommentCreate) -> CommentRead:
+def create_comment(
+    post_id: int,
+    comment: CommentCreate,
+    current_account: CurrentAccountDep,
+    db: SessionDep,
+    _: Annotated[None, Depends(require_permission("comments.create"))],
+) -> CommentRead:
     """Add a comment to a post."""
-    pass
+    # Behind the scenes, FastAPI has already:
+    # 1. Validated and trimmed `comment.content` via CommentCreate / TrimmedStr (422 if invalid).
+    # 2. Resolved `current_account` from the session_id cookie (401 if missing/expired).
+    # 3. Verified the account's role has the "comments.create" permission (403 if not).
+
+    # Ensure the target post exists before inserting a comment against it.
+    post = db.get(Post, post_id)
+    if post is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Post not found",
+        )
+
+    # Load the commenter's profile so we can embed display_name and avatar_url in CommentRead.
+    profile = db.get(Profile, current_account.id)
+    if profile is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Profile not found",
+        )
+
+    # Create the ORM row; `id` is generated by PostgreSQL and `creation_date` defaults to UTC now.
+    new_comment = Comment(
+        post_id=post_id,
+        user_id=current_account.id,
+        content=comment.content,
+    )
+    # Stage the INSERT in SQLAlchemy's session, commit the transaction, and reload DB-generated fields.
+    db.add(new_comment)
+    db.commit()
+    db.refresh(new_comment)
+
+    # Return the new comment immediately; it starts with 0 replies.
+    return CommentRead(
+        id=new_comment.id,
+        post_id=new_comment.post_id,
+        content=new_comment.content,
+        creation_date=new_comment.creation_date,
+        author=CommentAuthorRead(
+            account_id=profile.account_id,
+            display_name=profile.display_name,
+            avatar_url=profile.avatar_url,
+        ),
+        reply_count=0,
+    )
 
 
 @comment_router.get("", response_model=PaginatedComments)
-def get_comments(post_id: int, cursor: str | None = None) -> PaginatedComments:
-    """Retrieve comments for a post after cursor."""
-    pass
+def get_comments(
+    post_id: int,
+    db: SessionDep,
+    _: Annotated[None, Depends(require_permission("comments.read"))],
+    cursor: str | None = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+) -> PaginatedComments:
+    """Retrieve comments for a post after cursor, ordered newest first."""
+    # Verify the post exists so requesting comments on an unknown post returns 404 instead of [].
+    post = db.get(Post, post_id)
+    if post is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Post not found",
+        )
+
+    # Base query selecting all comments belonging to this post.
+    statement = select(Comment).where(Comment.post_id == post_id)
+
+    # When a cursor token is supplied, decode its (creation_date, id) boundary and fetch strictly older rows.
+    if cursor is not None:
+        cursor_created_at, cursor_id = decode_cursor(cursor)
+        # Because results are sorted DESC by (creation_date, id), "older" means an earlier timestamp
+        # or the same timestamp with a smaller ID as a deterministic tie-breaker.
+        statement = statement.where(
+            or_(
+                Comment.creation_date < cursor_created_at,
+                and_(
+                    Comment.creation_date == cursor_created_at,
+                    Comment.id < cursor_id,
+                ),
+            )
+        )
+
+    # Sort newest comments first, using Comment.id.desc() when timestamps match.
+    statement = statement.order_by(
+        Comment.creation_date.desc(),
+        Comment.id.desc(),
+    )
+    # Fetch `limit + 1` rows as a lookahead check to know if a next page exists without a COUNT(*) query.
+    comments = db.exec(statement.limit(limit + 1)).all()
+    has_next = len(comments) > limit
+    # Trim the extra lookahead row so at most `limit` items are returned.
+    comments = comments[:limit]
+
+    # Encode the last returned comment's (creation_date, id) into `next_cursor` only if more rows remain.
+    next_cursor = None
+    if has_next:
+        last_comment = comments[-1]
+        next_cursor = encode_cursor(last_comment.creation_date, last_comment.id)
+
+    return PaginatedComments(
+        comments=_build_comment_reads(db, comments),
+        cursor=next_cursor,
+    )
 
 
 @comment_router.get("/{comment_id}", response_model=CommentRead)
-def get_comment(post_id: int, comment_id: int) -> CommentRead:
+def get_comment(
+    post_id: int,
+    comment_id: int,
+    db: SessionDep,
+    _: Annotated[None, Depends(require_permission("comments.read"))],
+) -> CommentRead:
     """Retrieve a single comment."""
-    pass
+    # Ensure the parent post exists first.
+    post = db.get(Post, post_id)
+    if post is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Post not found",
+        )
+
+    # Fetch the comment and verify it belongs to `post_id` so mismatched post/comment IDs return 404.
+    comment = db.get(Comment, comment_id)
+    if comment is None or comment.post_id != post_id:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Comment not found",
+        )
+
+    # Reuse _build_comment_reads so author info and reply_count match GET /posts/{post_id}/comments.
+    return _build_comment_reads(db, [comment])[0]
 
 
 @comment_router.delete("/{comment_id}", status_code=204)
-def delete_comment(post_id: int, comment_id: int) -> None:
+def delete_comment(
+    post_id: int,
+    comment_id: int,
+    current_account: CurrentAccountDep,
+    db: SessionDep,
+    _: Annotated[None, Depends(require_permission("comments.delete"))],
+) -> None:
     """Delete a comment."""
-    pass
+    # Ensure the parent post exists first.
+    post = db.get(Post, post_id)
+    if post is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Post not found",
+        )
+
+    # Fetch the comment and verify it belongs to `post_id`.
+    comment = db.get(Comment, comment_id)
+    if comment is None or comment.post_id != post_id:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Comment not found",
+        )
+
+    # Ownership / moderation check: allow deletion only by the comment's author or an ADMIN.
+    if comment.user_id != current_account.id:
+        role = (
+            db.get(Role, current_account.role_id)
+            if current_account.role_id is not None
+            else None
+        )
+        if role is None or role.name != ADMIN_ROLE_NAME:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="You cannot delete another account's comment",
+            )
+
+    # Deleting the Comment triggers PostgreSQL ON DELETE CASCADE for all rows in `replies` pointing to it.
+    db.delete(comment)
+    db.commit()
