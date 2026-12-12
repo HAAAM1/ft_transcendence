@@ -19,9 +19,7 @@ function LanguageSwitcher() {
         <>
             <TopHeader title={t("title")} />
             <section className="flex justify-between items-center p-4 border-b border-inherit">
-                <label htmlFor="language-selector" className="h3">
-                    Select Language
-                </label>
+                <label htmlFor="language-selector" className="h3">{t("select_language")}</label>
                 <div className="relative border-inherit">
                     <select className="border-2 pe-15 ps-4 py-2 rounded-3xl appearance-none border-inherit focus:outline-none focus:border-primary"
                         id="language-selector"
