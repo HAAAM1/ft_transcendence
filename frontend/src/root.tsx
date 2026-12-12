@@ -7,6 +7,7 @@ import {
 } from "react-router";
 import { StrictMode } from 'react'
 import LanguageProvider from './providers/LanguageProvider';
+import { IconContext } from "@phosphor-icons/react";
 
 export function Layout({
   children,
@@ -42,11 +43,13 @@ export function Layout({
 export default function Root() {
   return (
     <StrictMode>
-      <LanguageProvider>
-        <div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all font-sans`} >
-          <Outlet />;
-        </div>
-      </LanguageProvider>
+      <IconContext.Provider value={{ "aria-hidden": true }}>
+        <LanguageProvider>
+          <div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all font-sans`} >
+            <Outlet />
+          </div>
+        </LanguageProvider>
+      </IconContext.Provider>
     </StrictMode >
   );
 }

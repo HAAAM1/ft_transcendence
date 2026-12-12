@@ -12,7 +12,7 @@ function SearchBar() {
             <div className="sticky top-2">
                 <div className="p-2 border border-rule-light dark:border-rule-dim rounded-full \
                                 flex items-center focus-within:ring-2 focus-within:ring-primary focus-within:border-primary">
-                    <MagnifyingGlass aria-hidden="true" size={20} weight="bold" className="text-ink-gray dark:text-ink-slate me-2" />
+                    <MagnifyingGlass size={20} weight="bold" className="text-ink-gray dark:text-ink-slate me-2" />
                     <input type="text" placeholder={t('search_placeholder')} className="w-full focus:outline-none \
                 placeholder-ink-gray dark:placeholder-ink-slate" name="search" id="search" />
                 </div>

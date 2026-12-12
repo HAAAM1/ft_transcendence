@@ -1,10 +1,10 @@
 {
-  "Home": "Home1",
-  "Explore" : "Explore1",
-  "Notifications" : "Notifications1",
-  "Friends" : "Friends1",
-  "Chat" : "Chat1",
-  "Profile" : "Profile1",
-  "Settings" : "Settings1",
-  "Post" : "Post1"
+  "Home": "Home",
+  "Explore" : "Explore",
+  "Notifications" : "Notifications",
+  "Friends" : "Friends",
+  "Chat" : "Chat",
+  "Profile" : "Profile",
+  "Settings" : "Settings",
+  "Post" : "Post"
 }

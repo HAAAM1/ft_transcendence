@@ -22,19 +22,19 @@ function LanguageSwitcher() {
                 <label htmlFor="language-selector" className="h3">
                     Select Language
                 </label>
-                <div className="relative border-primary">
-                    <select className="border pe-15 ps-4 py-2 rounded-3xl appearance-none border-inherit"
+                <div className="relative border-inherit">
+                    <select className="border-2 pe-15 ps-4 py-2 rounded-3xl appearance-none border-inherit focus:outline-none focus:border-primary"
                         id="language-selector"
                         value={i18n.language}
                         onChange={(e) => {i18n.changeLanguage(e.target.value)}}
                     >
                         {languages.map((lang) => (
-                            <option key={lang.code} value={lang.code}>
+                            <option key={lang.code} value={lang.code} className="bg-light-bg dark:bg-dark-bg">
                                 {lang.label}
                             </option>
                         ))}
                     </select>
-                    <CaretDown className="absolute top-[35%] inset-e-4"/>
+                    <CaretDown size={12} className="absolute top-[40%] inset-e-4"/>
                 </div>
             </section>
         </>

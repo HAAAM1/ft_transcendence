@@ -1,4 +1,3 @@
-import { useLocation } from 'react-router';
 import NavMenu from './NavMenu';
 import BackButton from '../ui/BackButton';
 
@@ -10,19 +9,15 @@ interface TopHeaderProps {
 }
 
 function TopHeader({ menuItems, onSetId, id, title }: TopHeaderProps) {
-	const location = useLocation();
-	const { pathname } = location;
-	const isHome = pathname === "/";
-	const divStyle = isHome ? "sm:hidden justify-center" : "";
 
 	return (
 		<header className="flex bg-light-bg dark:bg-dark-bg sticky top-0 border-b border-rule-light dark:border-rule-dim z-10">
 			<nav className="w-full">
-				<div className="flex p-4">
+				<div className="flex py-3 w-full">
 					{title &&
-						<div className="flex items-center">
+						<div className="flex items-center w-full relative">
 							<BackButton />
-							<h2 className="h2">{title}</h2>
+							<h2 className="h2 m-auto">{title}</h2>
 						</div>
 					}
 				</div>

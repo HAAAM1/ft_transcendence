@@ -1,8 +1,8 @@
 {
     "title" : "Friends",
-    "friends" : "Friends1",
-    "requests" : "Request1",
-    "sent" : "Sent1",
+    "friends" : "Friends",
+    "requests" : "Request",
+    "sent" : "Sent",
     "decline" : "Decline",
     "accept" : "Accept",
     "cancel" : "Cancel"

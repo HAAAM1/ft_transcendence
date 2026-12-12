@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { PlusIcon as Plus, XIcon as X } from "@phosphor-icons/react";
+import CharCounter from "../../../components/ui/CharCounter";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_TYPES = ["image/jpeg", "image/png"];
@@ -78,23 +79,19 @@ function CreatePost({ onClosePopUp }: CreatePostProps) {
                     <form onSubmit={handleSubmit(onSubmit)}>
                         <div className="pt-2">
                             <textarea
-                                {...register("text")}
-                                placeholder={t("placeholder")} className="field-sizing-content
+                                {...register("text")} maxLength={280} placeholder={t("placeholder")} className="field-sizing-content \
                         resize-none max-h-60 w-full focus:outline-none placeholder-ink-gray placeholder:text-lg dark:placeholder-ink-slate" ></textarea>
-                            <div className="font-bold text-end">
-                                <span className={`${textValue.length > MAX_CHARS ? "text-ink-red" : ""}`}>{textValue.length}</span>
-                                <span> / {MAX_CHARS}</span>
-                            </div>
+                            <CharCounter len={textValue.length} max_chars={MAX_CHARS} isSubtle={false} />
                         </div>
                         <div className="flex justify-between items-center pt-2 text-sm">
                             <div>
                                 <label htmlFor="document" className="btn-outline flex items-center" >
                                     <Plus size={15} weight="bold" className="me-1" />
                                     <span>{t("add_media")}</span>
-                                    <input type="file" id="document" {...register("document")} className="sr-only" /> {/* add accept attr */}
+                                    <input type="file" id="document" accept="image/png, image/jpeg" {...register("document")} className="sr-only" />
                                 </label>
                             </div>
-                            <button type="submit" disabled={!isValid || (textValue.length === 0 && !hasFile) || isSubmitting} className={"btn py-2 disabled:opacity-50"}>{t("post_action")}</button>
+                            <button type="submit" disabled={!isValid || (textValue.length === 0 && !hasFile) || isSubmitting} className="btn py-2 disabled:opacity-50">{t("post_action")}</button>
                         </div>
                         {(errors.document && <p className="err-msg">{errors.document.message}</p>) || <p className="info">{t("file_criteria")}</p>}
                         {selectedFile && (

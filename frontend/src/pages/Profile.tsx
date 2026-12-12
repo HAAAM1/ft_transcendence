@@ -17,7 +17,7 @@ function Profile({ user }: ProfileProps) {
             <div tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
                 <header className="flex items-center sticky top-0 bg-light-bg dark:bg-dark-bg border-b border-inherit p-4 py-2 z-10">
                     <BackButton />
-                    <div className="min-w-0">
+                    <div className="min-w-0 ms-11">
                         <h2 className="h2 truncate">Name</h2>
                         <span className="h6 text-ink-gray dark:text-ink-slate">0 posts</span>
                     </div>
@@ -34,17 +34,17 @@ function Profile({ user }: ProfileProps) {
                     </div>
                     <div className="flex gap-2 justify-end w-full border-inherit">
                         <button className="flex justify-center  items-center flex-1 sm:flex-none pill border-2 border-inherit">
-                            <ChatCircle aria-hidden="true" size={25} />
+                            <ChatCircle size={25} />
                             <span className="ms-1 font-bold">{t("message")}</span>
                         </button>
                         {/* <button className="flex justify-center items-center  flex-1 sm:flex-none btn py-2">
-                            <UserPlus aria-hidden="true" size={25} weight="bold" className="me-1" />
+                            <UserPlus size={25} weight="bold" className="me-1" />
                             <span>{t("add_friend")}</span>
                         </button> */}
                         {/* <button className="flex-1 sm:flex-none btn-outline border-inherit text-ink-gray dark:text-ink-slate \
                         bg-inherit">{t("requested")}</button> */}
                         {/* <button className="flex items-center flex-1 sm:flex-none btn bg-ink-red me-1 py-2">
-                            <UserMinus aria-hidden="true" size={25} weight="bold" className="me-1" />
+                            <UserMinus size={25} weight="bold" className="me-1" />
                             <span>{t("remove_friend")}</span>
                         </button> */}
                         <button className="flex-1 sm:flex-none btn py-1">{t("edit_profile")}</button>
