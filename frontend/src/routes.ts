@@ -28,6 +28,7 @@ export default [
             route("password", "./features/settings/components/UpdatePassword.tsx"),
             route("language", "./features/settings/components/LanguageSwitcher.tsx"),
         ]),
+        route("/post/:id", "./features/posts/components/PostPage.tsx"),
     ]),
     route("*?", "catchall.tsx"),
 ] satisfies RouteConfig;

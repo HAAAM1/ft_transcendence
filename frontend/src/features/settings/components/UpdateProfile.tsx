@@ -68,7 +68,7 @@ function UpdateProfile() {
                         <div className="min-w-0 flex-1">
                             <h3 className="h3">{t("edit_avatar")}</h3>
                         </div>
-                        <CaretRight aria-hidden="true" weight="bold" size={12} className="rtl:rotate-180" />
+                        <CaretRight weight="bold" size={12} className="rtl:rotate-180" />
                     </div>
                 </Link>
                 <div className="p-5">

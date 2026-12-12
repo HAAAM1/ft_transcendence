@@ -42,7 +42,6 @@ function SettingsMenu() {
                                 </span>
                             </div>
                             <CaretRight
-                                aria-hidden="true"
                                 weight="bold"
                                 size={12}
                                 className="rtl:rotate-180"

@@ -10,7 +10,7 @@ export default function NotificationItem({ accountName, timeAgo }: NotificationI
     return (
         <li tabIndex={0} className="flex gap-2 card py-2 px-5 rounded-none border-b border-inherit dark:border-inherit">
             <div className="self-center rounded-full p-2 translate-y-[-25%]">
-                <Bell aria-hidden="true" weight="fill" size={25} className="text-primary" />
+                <Bell weight="fill" size={25} className="text-primary" />
             </div>
             <div className="flex flex-col w-full min-w-0">
                 <div className="mb-2">
