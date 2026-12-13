@@ -14,7 +14,7 @@ from ft_transcendence.models.profile import (
 from ft_transcendence.types import TrimmedStr
 from ft_transcendence.dependencies import get_db
 
-profile_router = APIRouter(prefix="/accounts/{account_id}/profile", tags=["profiles"])
+profile_router = APIRouter(prefix="/accounts/{account_id}/profiles", tags=["profiles"])
 
 
 @profile_router.get("", response_model=ProfileRead)
@@ -34,7 +34,6 @@ def get_profile(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Profile not found"
         )
-    
     return profile
 
 @profile_router.patch("", response_model=ProfileRead)
@@ -42,11 +41,10 @@ def update_profile(
     account_id: int,
     profile: ProfileUpdate,
     current_account: CurrentAccountDep,
-    _: Annotated[str, Depends(require_permission("profile.update"))],
+    # _: Annotated[str, Depends(require_permission("profile.update"))],
     db : SessionDep
 ) -> ProfileRead:
     """Update the profile for an account."""
-
     if current_account.id != account_id:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

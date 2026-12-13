@@ -13,6 +13,7 @@ from ft_transcendence.database import database as db_module
 from ft_transcendence.database.database import get_session
 
 from ft_transcendence.dependencies import get_db
+from ft_transcendence.models.account import AccountCreate
 # Optional: import any module that executed `from ft_transcendence.database.database import engine`
 # from ft_transcendence.routers import auth as auth_router
 
@@ -129,15 +130,50 @@ def create_xnash(client):
     return r.json()
    
 
+@pytest.fixture()
+def create_account(client):
+    def create(display_name:str, email:str, password:str) -> AccountCreate:
+        r = client.post(
+			"/accounts",
+			json={
+				"display_name": display_name,
+				"email": email,
+				"password": password
+			},
+		)
+        assert r.status_code == 201, r.json()
+        return r.json()
+    return create
+
+@pytest.fixture()
+def _create_and_login_fc():
+    def create_and_login(display_name:str, email:str, password:str) -> AccountCreate:
+        r = client.post("/accounts",
+                json={
+                    "display_name": display_name,
+                    "email": email,
+                    "password": password
+                },
+            )
+        assert r.status_code == 201, r.json()
+        r1 = client.post("/sessions",
+                        json={
+                            "email": email,
+                            "password": password
+                        },
+                    )
+        assert r1.status_code == 201, r.json()
+        return r.json(), r1.json()
+    return create_and_login
+
 @pytest.fixture(scope="function")
 def sign_as_xnash(client, create_xnash):
-    print("ff", create_xnash)
     r = client.post("/sessions", 
           json={
           "email": create_xnash["email"],
           "password": "012345678912"})
     assert r.status_code == 201, r.json()
-    return r.json()
+    return r.json(), create_xnash
 
 @pytest.fixture(scope="function")
 def fc_sign_as_xnash(client, create_xnash):
