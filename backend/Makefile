@@ -18,7 +18,11 @@ check-fastapi:
 install-hooks:
 	git config core.hooksPath .githooks
 
+test-%:
+	uv run pytest src/ft_transcendence/tests/api/test_$*.py -s
+	
 .env : .env.example
 	cp .env.example .env
 clean :
 	docker compose down
+
