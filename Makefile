@@ -1,3 +1,5 @@
+LOAD_ENV = set -a && . ./.env && set +a
+
 .PHONY: all up build down status logs clean fclean re db-shell dev test check-fastapi install-hooks
 
 all: build
@@ -36,15 +38,15 @@ db-shell:
 dev: .env install-hooks
 	docker compose up -d database
 	cd backend && uv sync
-	cd backend && uv run start-db
-	cd backend && uv run fastapi dev src/ft_transcendence/main.py
+	$(LOAD_ENV) && export DB_HOST=localhost && cd backend && uv run start-db
+	$(LOAD_ENV) && export DB_HOST=localhost && cd backend && uv run fastapi dev src/ft_transcendence/main.py
 
-test:
-	cd backend && uv run pytest -v --tb=no --show-capture=no --disable-warnings || exit 0
+test: .env
+	$(LOAD_ENV) && export DB_HOST=localhost && cd backend && uv run pytest -v --tb=no --show-capture=no --disable-warnings || exit 0
 
-check-fastapi:
-	cd backend && uv run --frozen python -m compileall -q src/ft_transcendence
-	cd backend && uv run --frozen python -c "from ft_transcendence.main import app"
+check-fastapi: .env
+	$(LOAD_ENV) && cd backend && uv run --frozen python -m compileall -q src/ft_transcendence
+	$(LOAD_ENV) && cd backend && uv run --frozen python -c "from ft_transcendence.main import app"
 
 install-hooks:
 	git config core.hooksPath .githooks
