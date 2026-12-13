@@ -35,8 +35,7 @@ class ProfileRead(ProfileBase):
 
 class PaginatedProfiles(SQLModel):
     profiles: list[ProfileRead]
-    total: int
-    offset: int
+    cursor: int | None
     limit: int
 
 

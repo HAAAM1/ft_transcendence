@@ -100,3 +100,28 @@ def test_update_missing_profile(client, sign_as_xnash):
     _, xnash = sign_as_xnash
     r = client.patch(f"/accounts/-1/profiles", json={"display_name":"whatever"})
     assert r.status_code == status.HTTP_403_FORBIDDEN
+
+
+def test_search_profiles_cursor_pagination(client, create_account, sign_as_xnash):
+    matching_ids = {
+        create_account(f"Player {i}", f"player{i}@example.com", "stringstring")["id"]
+        for i in range(3)
+    }
+    create_account("Spectator", "spectator@example.com", "stringstring")
+    params = {"q": "Player", "limit": 2}
+
+    response = client.get("/profiles", params=params)
+    print(response.json())
+    assert response.status_code == status.HTTP_200_OK
+    first_page = response.json()
+    first_ids = [profile["account_id"] for profile in first_page["profiles"]]
+    assert len(first_ids) == 2
+    assert first_page["cursor"]
+
+    response = client.get("/profiles", params={**params, "cursor": first_page["cursor"]})
+    assert response.status_code == status.HTTP_200_OK
+    last_page = response.json()
+    last_ids = [profile["account_id"] for profile in last_page["profiles"]]
+    assert len(last_ids) == 1
+    assert set(first_ids + last_ids) == matching_ids
+    assert last_page["cursor"] is None

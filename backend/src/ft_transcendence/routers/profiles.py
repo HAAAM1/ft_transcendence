@@ -86,33 +86,26 @@ def update_avatar(
     pass
 
 
-search_router = APIRouter(prefix="/profiles", tags=["profiles"])
+search_profile_router = APIRouter(prefix="/profiles", tags=["profiles"])
 
 
-@search_router.get("", response_model=PaginatedProfiles)
+@search_profile_router.get("", response_model=PaginatedProfiles)
 def search_profiles(
     db: SessionDep,
-    q: TrimmedStr | None = None,
-    offset: Annotated[int, Query(ge=0)] = 0,
+    q: TrimmedStr = None,
+    cursor: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PaginatedProfiles:
     """Search profiles by display name across all accounts."""
-    statement  = select(Profile)
     
-    if q:
-        statement = statement.where(
-            Profile.display_name.ilike(f"%{q}%")
-        )
+    statement  = select(Profile).where(Profile.display_name.ilike(f"%{q}%"))
 
-    count_statement = select(func.count()).select_from(statement.subquery())
-    total =  db.exec(count_statement).one()
 
-    statement = statement.offset(offset).limit(limit)
+    statement = statement.offset(cursor).limit(limit + 1)
     profiles = db.exec(statement).all()
 
     return PaginatedProfiles(
-        profiles=profiles,
-        total=total,
-        offset=offset,
+        profiles=profiles[0:limit],
+        cursor= (cursor + limit) if len(profiles) > limit else None,
         limit=limit
     )

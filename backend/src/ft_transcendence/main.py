@@ -18,7 +18,7 @@ from ft_transcendence.routers.friendships import router as friendship_router
 ##from ft_transcendence.routers.messages import direct_router, message_router
 from ft_transcendence.routers.post_likes import post_like_router
 from ft_transcendence.routers.posts import account_post_router, post_router
-from ft_transcendence.routers.profiles import profile_router, search_router
+from ft_transcendence.routers.profiles import profile_router, search_profile_router
 from ft_transcendence.routers.sessions import session_router
 
 
@@ -35,7 +35,7 @@ app.include_router(account_router)
 app.include_router(profile_router)
 app.include_router(session_router)
 app.include_router(permission_router)
-# app.include_router(search_router)
+app.include_router(search_profile_router)
 # app.include_router(account_post_router)
 # app.include_router(post_router)
 # app.include_router(post_like_router)
