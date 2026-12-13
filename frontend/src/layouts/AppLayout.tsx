@@ -59,7 +59,7 @@ export default function AppLayout() {
     }), [isOpen]);
 
     return (
-        <>
+        <div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all font-sans`} >
             <SideNavbar onOpenPopup={handleOpenPopUp} />
             <main className={`flex w-full min-w-0 sm:w-fit ${style}`}>
                 <Outlet context={{ onOpenSideBar: setIsSidebarOpen }} />
@@ -68,6 +68,6 @@ export default function AppLayout() {
             <MobileSideBar onCloseSideBar={setIsSidebarOpen} isSidebarOpen={isSidebarOpen} />
             {isOpen && <CreatePost onClosePopUp={handleClosePopup} />}
             {isSidebarOpen && <div className="fixed top-0 w-full h-full z-12 bg-overlay"></div>}
-        </>
-	)
+        </div>
+    )
 }

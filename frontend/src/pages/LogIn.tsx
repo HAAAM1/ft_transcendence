@@ -33,7 +33,7 @@ function LogIn() {
     });
 
     return (
-        <div className="w-full flex flex-col items-center p-10">
+        <div className="w-120 flex flex-col items-center p-10">
             <FormHeader text={t("title")} />
             <FormSwitch text={t("formswitch.text")} link="/signup" name={t("formswitch.name")} />
             <GoogleSignIn />

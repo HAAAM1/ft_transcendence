@@ -8,7 +8,7 @@ function FormHeader({ text }: FormHeaderProps) {
     return (
         <header className="flex flex-col items-center mb-10">
             <Logo />
-            <h1 className="h1 mt-5">{text}</h1>
+            <h1 className="h1 text-ink-black mt-5">{text}</h1>
         </header>
     );
 }

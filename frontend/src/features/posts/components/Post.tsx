@@ -1,6 +1,7 @@
 import Avatar from '../../../components/ui/Avatar';
 import { ChatCircleIcon as ChatCircle, DotsThreeIcon as DotsThree, HeartIcon as Heart, BookmarkSimpleIcon as BookmarkSimple, PaperPlaneTiltIcon as PaperPlaneTilt } from "@phosphor-icons/react";
 import { useNavigate, Link } from "react-router";
+import img from '../../../assets/img.jpg'
 
 function Post({ isComment = false }) {
     const navigate = useNavigate();
@@ -63,7 +64,7 @@ function Post({ isComment = false }) {
                     quia molestias sint sed! Vero, culpa optio molestias reiciendis
                     alias deleniti labore vitae accusamus excepturi.
                 </p>
-                {!isComment && <img src="/img.jpg" className="mt-2 rounded-2xl" />}
+                {!isComment && <img src={img} className="mt-2 rounded-2xl" />}
                 <div className="flex justify-between items-center py-1 text-ink-gray dark:text-ink-slate">
                     {items.map((item, index) => (
                         <button key={index} onClick={() => handleBtnClick(item.name)} title={item.name} className="flex items-center p-2 rounded-full cursor-pointer hover:bg-slate-200 focus:bg-slate-200 \
