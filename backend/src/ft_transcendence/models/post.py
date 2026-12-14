@@ -28,6 +28,8 @@ class PostRead(PostBase):
     like_count: int
     comment_count: int
     liked_by_me: bool
+    # True when the currently authenticated user has bookmarked this post.
+    bookmarked_by_me: bool = False
 
 
 class PaginatedPosts(SQLModel):
