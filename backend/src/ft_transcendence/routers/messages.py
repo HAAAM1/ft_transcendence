@@ -1,10 +1,11 @@
 from fastapi import APIRouter, Depends, Query, HTTPException, status
 from sqlmodel import Session, select, delete
 from sqlalchemy import and_, or_
+from typing import Annotated
 
 
 from ft_transcendence.utils import time_now
-from ft_transcendence.dependencies import get_db , CurrentAccountDep
+from ft_transcendence.dependencies import get_db , CurrentAccountDep, require_permission
 from ft_transcendence.models.account import Account
 from ft_transcendence.models.conversation import Conversation
 from ft_transcendence.routers.accounts import decode_cursor ,encode_cursor

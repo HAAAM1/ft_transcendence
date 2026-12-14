@@ -72,3 +72,5 @@ pnpm-debug.log*
 .nuxt/
 
 test.py
+
+*.mmdb
