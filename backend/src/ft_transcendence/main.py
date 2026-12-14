@@ -1,6 +1,8 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 
 from ft_transcendence.database import (
     bootstrap_authorization,
@@ -22,10 +24,12 @@ from ft_transcendence.routers.profiles import profile_router, search_profile_rou
 from ft_transcendence.routers.replies import reply_router
 from ft_transcendence.routers.sessions import session_router
 from ft_transcendence.routers.bookmarks import post_bookmark_router
+from ft_transcendence.routers.test_file_upload import file_upload
 
 import asyncio
 from ft_transcendence.SSE import hub
 from ft_transcendence.routers.events import events_router
+from ft_transcendence.routers.test_file_upload import file_upload
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -49,12 +53,19 @@ app.include_router(comment_router)
 app.include_router(reply_router)
 app.include_router(post_bookmark_router)
 app.include_router(friendship_router)
+app.include_router(file_upload)
 # app.include_router(conversation_router)
 # app.include_router(direct_router)
 # app.include_router(message_router)
 # app.include_router(session_router)
 
 app.include_router(events_router)
+app.include_router(file_upload)
+
+
+@app.get("/upload-test", include_in_schema=False)
+def upload_test_page():
+    return FileResponse(Path(__file__).parent / "static" / "upload.html")
 
 
 def create_account():
