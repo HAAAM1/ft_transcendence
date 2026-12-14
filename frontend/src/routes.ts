@@ -9,6 +9,11 @@ export default [
     layout("./layouts/AuthLayout.tsx", [
         route("/login", "./pages/LogIn.tsx"),
         route("/signup", "./pages/Signup.tsx"),
+
+    ]),
+    layout("./layouts/LabLayout.tsx", [
+        route("/lab", "./pages/Lab.tsx"),
+
     ]),
     layout("./layouts/AppLayout.tsx", [
         index("./pages/Home.tsx"),
