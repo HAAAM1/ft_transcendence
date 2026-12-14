@@ -4,15 +4,27 @@ import maxminddb
 
 DATABASE_PATH = "../data/geoip/dbip-city-lite-2026-12.mmdb"
 
+reader = None
 
-def lookup_ip(ip_address: str):
+def open_geoip_database():
+    global reader
+
+    reader = maxminddb.open_database(DATABASE_PATH)
+
+def close_geoip_database():
+    global reader
+
+    if reader is not None:
+        reader.close()
+        reader = None
+
+def lookup_ip(reader, ip_address: str) -> dict | None:
     try:
         ip = ipaddress.ip_address(ip_address)
     except ValueError:
         return None
 
-    with maxminddb.open_database(DATABASE_PATH) as reader:
-        result = reader.get(str(ip))
+    result = reader.get(str(ip))
 
     if ip.is_private or ip.is_loopback:
         return None
@@ -26,6 +38,7 @@ def lookup_ip(ip_address: str):
         "country_code": result.get("country", {}).get("iso_code"),
         "latitude": result.get("location", {}).get("latitude"),
         "longitude": result.get("location", {}).get("longitude"),
+        "timezone": result.get("location", {}).get("time_zone"),
     }
 
 
