@@ -1,8 +1,8 @@
 import ipaddress
 import maxminddb
+from pathlib import Path
 
-
-DATABASE_PATH = "../data/geoip/dbip-city-lite-2026-12.mmdb"
+DATABASE_PATH = Path(__file__).parent.parent  / "data/geoip/dbip-city-lite-2026-12.mmdb" 
 
 reader = None
 
@@ -41,5 +41,3 @@ def lookup_ip(reader, ip_address: str) -> dict | None:
         "timezone": result.get("location", {}).get("time_zone"),
     }
 
-
-print(lookup_ip("8.8.8.8"))

@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from ft_transcendence.services import geoip
 
 from fastapi import FastAPI
 
@@ -15,6 +16,7 @@ from ft_transcendence.routers.accounts import account_router
 from ft_transcendence.routers.comments import comment_router
 from ft_transcendence.routers.conversations import conversation_router
 from ft_transcendence.routers.friendships import router as friendship_router
+from ft_transcendence.routers.geoip import geoip_router
 ##from ft_transcendence.routers.messages import direct_router, message_router
 from ft_transcendence.routers.post_likes import post_like_router
 from ft_transcendence.routers.posts import account_post_router, post_router
@@ -27,7 +29,12 @@ async def lifespan(_: FastAPI):
     create_tables()
     with get_session() as session:
         bootstrap_authorization(session)
-    yield
+
+    geoip.open_geoip_database()
+    try:
+        yield
+    finally:
+        geoip.close_geoip_database()
 
 
 app = FastAPI(lifespan=lifespan)
@@ -36,6 +43,7 @@ app.include_router(profile_router)
 app.include_router(session_router)
 app.include_router(permission_router)
 app.include_router(search_profile_router)
+app.include_router(geoip_router)
 # app.include_router(account_post_router)
 # app.include_router(post_router)
 # app.include_router(post_like_router)
