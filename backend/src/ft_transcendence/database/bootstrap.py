@@ -40,6 +40,12 @@ POST_LIKE_PERMISSIONS = frozenset({
     "post_likes.create",
     "post_likes.delete",
 })
+# Permissions for saving, listing, and removing post bookmarks.
+BOOKMARK_PERMISSIONS = frozenset({
+    "bookmarks.create",
+    "bookmarks.read",
+    "bookmarks.delete",
+})
 FRIENDSHIP_PERMISSIONS = frozenset({
     "friendships.create",
     "friendships.read",
@@ -69,6 +75,7 @@ REQUIRED_PERMISSIONS = (
     | COMMENT_PERMISSIONS
     | REPLY_PERMISSIONS
     | POST_LIKE_PERMISSIONS
+    | BOOKMARK_PERMISSIONS
     | FRIENDSHIP_PERMISSIONS
     | CONVERSATION_PERMISSIONS
     | MESSAGE_PERMISSIONS

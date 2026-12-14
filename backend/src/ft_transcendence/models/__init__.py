@@ -1,4 +1,5 @@
 from . import account
+from . import bookmark
 from . import post
 from . import comment
 from . import reply

@@ -13,6 +13,7 @@ from ft_transcendence.models.account import Account, AccountCreate
 from ft_transcendence.models.profile import Profile
 from ft_transcendence.routers.accounts import account_router
 from ft_transcendence.routers.auth import auth_router
+from ft_transcendence.routers.bookmarks import bookmark_router, post_bookmark_router
 from ft_transcendence.routers.comments import comment_router
 from ft_transcendence.routers.conversations import conversation_router
 from ft_transcendence.routers.friendships import router as friendship_router
@@ -40,10 +41,12 @@ app.include_router(session_router)
 app.include_router(permission_router)
 # app.include_router(search_router)
 app.include_router(account_post_router)
-# app.include_router(post_router)
-# app.include_router(post_like_router)
+app.include_router(post_router)
+app.include_router(post_like_router)
 app.include_router(comment_router)
 app.include_router(reply_router)
+app.include_router(post_bookmark_router)
+app.include_router(bookmark_router)
 app.include_router(friendship_router)
 # app.include_router(conversation_router)
 # app.include_router(direct_router)
