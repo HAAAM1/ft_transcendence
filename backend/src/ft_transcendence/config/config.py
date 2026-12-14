@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     pr_avatar_default_url: str
     PR_MINIMUM_AGE: int
     model_config = SettingsConfigDict(
-        env_file=PROJECT_ROOT / ".env.example", env_file_encoding="utf-8"
+        env_file=PROJECT_ROOT / ".env", env_file_encoding="utf-8"
     )
 
 

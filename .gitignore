@@ -1,60 +1,18 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-
-# Virtual Environments (uv, venv, virtualenv)
-.venv/
-venv/
-env/
-ENV/
-env.bak/
-venv.bak/
-
-# Environment Variables & Secrets
 .env
 .env.*
-*.env
 !.env.example
-!.env.template
 
-# Databases
-*.db
-*.sqlite
-*.sqlite3
-database.db
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
 
-# Distribution / Packaging
-build/
-dist/
-*.egg-info/
-*.egg
-wheels/
-
-# Testing & Coverage
-.pytest_cache/
-.coverage
-.coverage.*
-htmlcov/
-.tox/
-.nox/
-coverage.xml
-
-# Code Quality & Type Checking (Ruff, Mypy)
-.ruff_cache/
-.mypy_cache/
-.pyre/
-.pytype/
-
-# Logs
-*.log
-
-# Operating System Files
 .DS_Store
-Thumbs.db
-Desktop.ini
 
+notes.txt
+.vscode
 # IDEs & Code Editors
 .idea/
 .vscode/
