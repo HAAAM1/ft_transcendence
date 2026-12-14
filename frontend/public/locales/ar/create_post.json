@@ -1,0 +1,8 @@
+{
+    "placeholder": "ما الجديد؟",
+    "add_media": "إضافة وسائط",
+    "file_type_err": "يُسمح فقط بملفات ‎.jpg و‎.png.",
+    "file_size_err": "الحد الأقصى لحجم الملف هو 5 ميغابايت.",
+    "file_criteria": "JPG أو PNG، حتى 5 ميغابايت.",
+    "post_action": "نشر"
+}

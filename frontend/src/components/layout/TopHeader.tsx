@@ -1,0 +1,30 @@
+import NavMenu from './NavMenu';
+import BackButton from '../ui/BackButton';
+
+interface TopHeaderProps {
+	menuItems?: string[];
+	onSetId?: (id: number) => void;
+	id?: number;
+	title?: string;
+}
+
+function TopHeader({ menuItems, onSetId, id, title }: TopHeaderProps) {
+
+	return (
+		<header className="flex bg-light-bg dark:bg-dark-bg sticky top-0 border-b border-rule-light dark:border-rule-dim z-10">
+			<nav className="w-full">
+				<div className="flex py-3 w-full">
+					{title &&
+						<div className="flex items-center w-full relative">
+							<BackButton />
+							<h2 className="h2 m-auto">{title}</h2>
+						</div>
+					}
+				</div>
+				{menuItems && <NavMenu items={menuItems} onSetId={onSetId} id={id} />}
+			</nav>
+		</header>
+	);
+}
+
+export default TopHeader;

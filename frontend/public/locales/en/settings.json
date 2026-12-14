@@ -1,0 +1,11 @@
+{
+    "title": "Settings",
+    "update_profile": "Update profile",
+    "email": "Email",
+    "password": "Password",
+    "change_password": "Update your account password",
+    "languages": "Languages",
+    "change_language": "Choose your preferred language",
+    "active_sessions": "Active sessions",
+    "devices_count": "devices signed in"
+}

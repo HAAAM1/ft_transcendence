@@ -1,0 +1,8 @@
+{
+    "placeholder": "What's happening ?",
+    "add_media": "Add Media",
+    "file_type_err": "Only .jpg and .png files are allowed.",
+    "file_size_err": "Max file size is 5MB.",
+    "file_criteria": "JPG or PNG, up to 5 MB.",
+    "post_action": "Post"
+}
