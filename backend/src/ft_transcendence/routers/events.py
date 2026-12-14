@@ -34,7 +34,7 @@ def get_stream_user_id(
         return auth_session.account_id
 
 async def _event_stream(user_id: str, last_event_id: int | None) -> AsyncIterator[str]:
-    sub, backlog = hub.Subscription(user_id, last_event_id)
+    sub, backlog = hub.subscribe(user_id, last_event_id)
     try:
         yield f"retry: {RECONNECT_DELAY_MS}\n\n"
         for event in backlog:
