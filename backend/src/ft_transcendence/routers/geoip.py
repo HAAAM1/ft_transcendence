@@ -1,5 +1,8 @@
 from fastapi import APIRouter, HTTPException, status
+from sqlmodel import select
 
+from ft_transcendence.dependencies import AuthenticatedSessionDep ,SessionDep
+from ft_transcendence.models.session_location import SessionLocation
 from ft_transcendence.services import geoip
 
 geoip_router = APIRouter(
@@ -8,14 +11,19 @@ geoip_router = APIRouter(
 )
 
 
-@geoip_router.get("/{ip_address}")
-def get_ip_location(ip_address: str):
-    result = geoip.lookup_ip(geoip.reader, ip_address)
+@geoip_router.get("/location")
+def get_location(
+    auth_session: AuthenticatedSessionDep,
+    db: SessionDep,
+):
+    statement = select(SessionLocation)
+    
+    location = db.exec(statement).all()
 
-    if result is None:
+    if location is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Location not found",
+            detail="Location information not found",
         )
 
-    return result
+    return location

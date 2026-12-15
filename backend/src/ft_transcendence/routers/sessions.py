@@ -7,9 +7,12 @@ from ft_transcendence.dependencies import (
     AuthenticatedSessionDep,
     SessionDep,
 )
+
 from ft_transcendence.models.account import Account 
 from ft_transcendence.routers.accounts import decode_cursor, encode_cursor
 from ft_transcendence.models.session import AuthSession, SessionCreate, SessionRead , PaginatedSessionRead
+from ft_transcendence.models.session_location import SessionLocation , LocationStatus
+from ft_transcendence.services import geoip
 from ft_transcendence.utils import time_now
 from ft_transcendence.utils.security import create_session, verify_password
 
@@ -45,6 +48,27 @@ def create_session_route(
         ip_address=request.client.host if request.client else None,
         user_agent=request.headers.get("user-agent"),
     )
+
+    client_ip = request.client.host if request.client else None
+    if client_ip is not None:
+        try:
+            location = geoip.lookup_ip(geoip.reader, client_ip)
+        except Exception:
+            location = None
+            
+        session_location = SessionLocation(
+            status=LocationStatus.logged
+        )
+
+        if location is not None:
+            session_location.country = location.get("country")
+            session_location.country_code = location.get("country_code")
+            session_location.city = location.get("city")
+            session_location.latitude = location.get("latitude")
+            session_location.longitude = location.get("longitude")
+
+        db.add(session_location)
+        db.commit()
 
     response.set_cookie(
         key=get_settings().session_cookie_name,

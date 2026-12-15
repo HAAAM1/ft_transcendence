@@ -1,6 +1,10 @@
+from unittest.mock import patch
+
 from fastapi import status
+from sqlmodel import select
 
 from ft_transcendence.config import get_settings
+from ft_transcendence.models.session_location import SessionLocation
 from ft_transcendence.tests.conftest import xnashPassword
 import httpx2
 
@@ -14,7 +18,6 @@ def test_valid_login(client, create_xnash):
     # assert response.json()["account_id"] == create_xnash["id"]
     cookie_name = get_settings().session_cookie_name
     assert response.cookies.get(cookie_name), f"Missing or empty {cookie_name} cookie"
-
 
 def test_wrong_password(client, create_xnash):
     response = client.post(

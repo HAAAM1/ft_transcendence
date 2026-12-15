@@ -4,7 +4,7 @@ from pathlib import Path
 
 DATABASE_PATH = Path(__file__).parent.parent  / "data/geoip/dbip-city-lite-2026-12.mmdb" 
 
-reader = None
+reader = None 
 
 def open_geoip_database():
     global reader
