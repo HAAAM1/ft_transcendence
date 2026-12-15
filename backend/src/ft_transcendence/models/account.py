@@ -47,10 +47,10 @@ class Account(IdMixin, AccountBase, table=True):
     role_id: int | None = Field(default=None, foreign_key="role.id")
     role: Role = Relationship()
     profile: Profile | None = Relationship(
-    back_populates="account",
-    cascade_delete=True,
+        back_populates="account",
+        cascade_delete=True,
     )
-    created_at : datetime = Field(
+    created_at : datetime = Field(  
         default_factory=time_now
     )
    

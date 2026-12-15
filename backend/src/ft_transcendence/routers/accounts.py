@@ -181,11 +181,12 @@ def delete_account(
 ) -> None:
 
     if current_account.id != account_id:
-        raise HTTPException(
-            status_code=403,
-            detail="You cannot delete another account",
-        )
-
+        if current_account.role is None or current_account.role.name != "ADMIN":
+            raise HTTPException(
+                status_code=403,
+                detail="You cannot delete another account",
+            )
+        
     db.delete(current_account)
     db.commit()
 
