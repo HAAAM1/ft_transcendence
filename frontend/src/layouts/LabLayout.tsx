@@ -2,43 +2,28 @@ import { useState, type FormEvent } from "react";
 import { Outlet } from "react-router";
 
 import { FooSdk, type AccountRead } from "../client";
-
+import { useCreateAccount } from "../hooks/accounts";
 const client = new FooSdk();
 
 function CreateAccountForm() {
-  const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
+  const {data, mutate, error, isPending:pending, isSuccess
+  } = useCreateAccount();
 
-  async function createAccount(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const fields = new FormData(form);
-    setPending(true);
-    setMessage("");
-    try {
-      const result = await client.createAccountAccountsPost({
-        body: {
-          email: String(fields.get("email")),
-          password: String(fields.get("password")),
-          display_name: String(fields.get("display_name")),
-        },
-      });
-      if (!result.response?.ok) {
-        setMessage("Could not create the account.");
-        return;
-      }
-      form.reset();
-      setMessage("Account created.");
-    } catch {
-      setMessage("Could not reach the account service.");
-    } finally {
-      setPending(false);
-    }
+  async function createAccount1(event: FormEvent<HTMLFormElement>) {
+	  console.log(event)
+	  event.preventDefault()
+	  mutate({
+		body : {
+			display_name : "event.ddd",
+			email : " ffff11111111111@gmail.com",
+			password : "fffffffffffffffffffffffffff"
+		}
+	  })
   }
-
   const inputClass = "rounded border border-current/30 px-3 py-2";
   return (
-    <form onSubmit={createAccount} className="grid max-w-sm gap-4">
+    <form onSubmit={createAccount1} className="grid max-w-sm gap-4">
       <label className="grid gap-1">
         Email
         <input className={inputClass} type="email" name="email" autoComplete="email" required />
@@ -69,7 +54,7 @@ function MyProfile() {
     setMessage("");
     setPending(true);
     try {
-      const { data, response } = await client.readCurrentAccountAccountsMeGet({
+      const { data, response } = await client.readCurrentAccount({
         credentials: "include",
       });
       if (response?.ok && data) {
@@ -119,7 +104,7 @@ function Login() {
     setPending(true);
     setMessage("");
     try {
-      const { response } = await client.createSessionRouteSessionsPost({
+      const { response } = await client.createSessionRoute({
         credentials: "include",
         body: {
           email: String(fields.get("email")),

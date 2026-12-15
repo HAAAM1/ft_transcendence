@@ -53,9 +53,9 @@ export type AccountUpdate = {
 };
 
 /**
- * Body_update_avatar_accounts__account_id__profiles_avatar_put
+ * Body_update_avatar
  */
-export type BodyUpdateAvatarAccountsAccountIdProfilesAvatarPut = {
+export type BodyUpdateAvatar = {
     /**
      * Avatar
      *
@@ -565,7 +565,7 @@ export type ValidationError = {
     };
 };
 
-export type GetAccountsAccountsGetData = {
+export type GetAccountsData = {
     body?: never;
     path?: never;
     query?: {
@@ -581,75 +581,75 @@ export type GetAccountsAccountsGetData = {
     url: '/accounts';
 };
 
-export type GetAccountsAccountsGetErrors = {
+export type GetAccountsErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetAccountsAccountsGetError = GetAccountsAccountsGetErrors[keyof GetAccountsAccountsGetErrors];
+export type GetAccountsError = GetAccountsErrors[keyof GetAccountsErrors];
 
-export type GetAccountsAccountsGetResponses = {
+export type GetAccountsResponses = {
     /**
      * Successful Response
      */
     200: PaginatedAccounts;
 };
 
-export type GetAccountsAccountsGetResponse = GetAccountsAccountsGetResponses[keyof GetAccountsAccountsGetResponses];
+export type GetAccountsResponse = GetAccountsResponses[keyof GetAccountsResponses];
 
-export type CreateAccountAccountsPostData = {
+export type CreateAccountData = {
     body: AccountCreate;
     path?: never;
     query?: never;
     url: '/accounts';
 };
 
-export type CreateAccountAccountsPostErrors = {
+export type CreateAccountErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type CreateAccountAccountsPostError = CreateAccountAccountsPostErrors[keyof CreateAccountAccountsPostErrors];
+export type CreateAccountError = CreateAccountErrors[keyof CreateAccountErrors];
 
-export type CreateAccountAccountsPostResponses = {
+export type CreateAccountResponses = {
     /**
      * Successful Response
      */
     201: AccountRead;
 };
 
-export type CreateAccountAccountsPostResponse = CreateAccountAccountsPostResponses[keyof CreateAccountAccountsPostResponses];
+export type CreateAccountResponse = CreateAccountResponses[keyof CreateAccountResponses];
 
-export type ReadCurrentAccountAccountsMeGetData = {
+export type ReadCurrentAccountData = {
     body?: never;
     path?: never;
     query?: never;
     url: '/accounts/me';
 };
 
-export type ReadCurrentAccountAccountsMeGetErrors = {
+export type ReadCurrentAccountErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type ReadCurrentAccountAccountsMeGetError = ReadCurrentAccountAccountsMeGetErrors[keyof ReadCurrentAccountAccountsMeGetErrors];
+export type ReadCurrentAccountError = ReadCurrentAccountErrors[keyof ReadCurrentAccountErrors];
 
-export type ReadCurrentAccountAccountsMeGetResponses = {
+export type ReadCurrentAccountResponses = {
     /**
      * Successful Response
      */
     200: AccountRead;
 };
 
-export type ReadCurrentAccountAccountsMeGetResponse = ReadCurrentAccountAccountsMeGetResponses[keyof ReadCurrentAccountAccountsMeGetResponses];
+export type ReadCurrentAccountResponse = ReadCurrentAccountResponses[keyof ReadCurrentAccountResponses];
 
-export type DeleteAccountAccountsAccountIdDeleteData = {
+export type DeleteAccountData = {
     body?: never;
     path: {
         /**
@@ -661,25 +661,25 @@ export type DeleteAccountAccountsAccountIdDeleteData = {
     url: '/accounts/{account_id}';
 };
 
-export type DeleteAccountAccountsAccountIdDeleteErrors = {
+export type DeleteAccountErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type DeleteAccountAccountsAccountIdDeleteError = DeleteAccountAccountsAccountIdDeleteErrors[keyof DeleteAccountAccountsAccountIdDeleteErrors];
+export type DeleteAccountError = DeleteAccountErrors[keyof DeleteAccountErrors];
 
-export type DeleteAccountAccountsAccountIdDeleteResponses = {
+export type DeleteAccountResponses = {
     /**
      * Successful Response
      */
     204: void;
 };
 
-export type DeleteAccountAccountsAccountIdDeleteResponse = DeleteAccountAccountsAccountIdDeleteResponses[keyof DeleteAccountAccountsAccountIdDeleteResponses];
+export type DeleteAccountResponse = DeleteAccountResponses[keyof DeleteAccountResponses];
 
-export type GetAccountAccountsAccountIdGetData = {
+export type GetAccountData = {
     body?: never;
     path: {
         /**
@@ -691,25 +691,25 @@ export type GetAccountAccountsAccountIdGetData = {
     url: '/accounts/{account_id}';
 };
 
-export type GetAccountAccountsAccountIdGetErrors = {
+export type GetAccountErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetAccountAccountsAccountIdGetError = GetAccountAccountsAccountIdGetErrors[keyof GetAccountAccountsAccountIdGetErrors];
+export type GetAccountError = GetAccountErrors[keyof GetAccountErrors];
 
-export type GetAccountAccountsAccountIdGetResponses = {
+export type GetAccountResponses = {
     /**
      * Successful Response
      */
     200: AccountRead;
 };
 
-export type GetAccountAccountsAccountIdGetResponse = GetAccountAccountsAccountIdGetResponses[keyof GetAccountAccountsAccountIdGetResponses];
+export type GetAccountResponse = GetAccountResponses[keyof GetAccountResponses];
 
-export type UpdateAccountAccountsAccountIdPatchData = {
+export type UpdateAccountData = {
     body: AccountUpdate;
     path: {
         /**
@@ -721,25 +721,25 @@ export type UpdateAccountAccountsAccountIdPatchData = {
     url: '/accounts/{account_id}';
 };
 
-export type UpdateAccountAccountsAccountIdPatchErrors = {
+export type UpdateAccountErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type UpdateAccountAccountsAccountIdPatchError = UpdateAccountAccountsAccountIdPatchErrors[keyof UpdateAccountAccountsAccountIdPatchErrors];
+export type UpdateAccountError = UpdateAccountErrors[keyof UpdateAccountErrors];
 
-export type UpdateAccountAccountsAccountIdPatchResponses = {
+export type UpdateAccountResponses = {
     /**
      * Successful Response
      */
     200: AccountRead;
 };
 
-export type UpdateAccountAccountsAccountIdPatchResponse = UpdateAccountAccountsAccountIdPatchResponses[keyof UpdateAccountAccountsAccountIdPatchResponses];
+export type UpdateAccountResponse = UpdateAccountResponses[keyof UpdateAccountResponses];
 
-export type ChangePasswordAccountsAccountIdPasswordPatchData = {
+export type ChangePasswordData = {
     body: PasswordChange;
     path: {
         /**
@@ -751,25 +751,25 @@ export type ChangePasswordAccountsAccountIdPasswordPatchData = {
     url: '/accounts/{account_id}/password';
 };
 
-export type ChangePasswordAccountsAccountIdPasswordPatchErrors = {
+export type ChangePasswordErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type ChangePasswordAccountsAccountIdPasswordPatchError = ChangePasswordAccountsAccountIdPasswordPatchErrors[keyof ChangePasswordAccountsAccountIdPasswordPatchErrors];
+export type ChangePasswordError = ChangePasswordErrors[keyof ChangePasswordErrors];
 
-export type ChangePasswordAccountsAccountIdPasswordPatchResponses = {
+export type ChangePasswordResponses = {
     /**
      * Successful Response
      */
     204: void;
 };
 
-export type ChangePasswordAccountsAccountIdPasswordPatchResponse = ChangePasswordAccountsAccountIdPasswordPatchResponses[keyof ChangePasswordAccountsAccountIdPasswordPatchResponses];
+export type ChangePasswordResponse = ChangePasswordResponses[keyof ChangePasswordResponses];
 
-export type GetProfileAccountsAccountIdProfilesGetData = {
+export type GetProfileData = {
     body?: never;
     path: {
         /**
@@ -781,25 +781,25 @@ export type GetProfileAccountsAccountIdProfilesGetData = {
     url: '/accounts/{account_id}/profiles';
 };
 
-export type GetProfileAccountsAccountIdProfilesGetErrors = {
+export type GetProfileErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetProfileAccountsAccountIdProfilesGetError = GetProfileAccountsAccountIdProfilesGetErrors[keyof GetProfileAccountsAccountIdProfilesGetErrors];
+export type GetProfileError = GetProfileErrors[keyof GetProfileErrors];
 
-export type GetProfileAccountsAccountIdProfilesGetResponses = {
+export type GetProfileResponses = {
     /**
      * Successful Response
      */
     200: ProfileRead;
 };
 
-export type GetProfileAccountsAccountIdProfilesGetResponse = GetProfileAccountsAccountIdProfilesGetResponses[keyof GetProfileAccountsAccountIdProfilesGetResponses];
+export type GetProfileResponse = GetProfileResponses[keyof GetProfileResponses];
 
-export type UpdateProfileAccountsAccountIdProfilesPatchData = {
+export type UpdateProfileData = {
     body: ProfileUpdate;
     path: {
         /**
@@ -811,26 +811,26 @@ export type UpdateProfileAccountsAccountIdProfilesPatchData = {
     url: '/accounts/{account_id}/profiles';
 };
 
-export type UpdateProfileAccountsAccountIdProfilesPatchErrors = {
+export type UpdateProfileErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type UpdateProfileAccountsAccountIdProfilesPatchError = UpdateProfileAccountsAccountIdProfilesPatchErrors[keyof UpdateProfileAccountsAccountIdProfilesPatchErrors];
+export type UpdateProfileError = UpdateProfileErrors[keyof UpdateProfileErrors];
 
-export type UpdateProfileAccountsAccountIdProfilesPatchResponses = {
+export type UpdateProfileResponses = {
     /**
      * Successful Response
      */
     200: ProfileRead;
 };
 
-export type UpdateProfileAccountsAccountIdProfilesPatchResponse = UpdateProfileAccountsAccountIdProfilesPatchResponses[keyof UpdateProfileAccountsAccountIdProfilesPatchResponses];
+export type UpdateProfileResponse = UpdateProfileResponses[keyof UpdateProfileResponses];
 
-export type UpdateAvatarAccountsAccountIdProfilesAvatarPutData = {
-    body: BodyUpdateAvatarAccountsAccountIdProfilesAvatarPut;
+export type UpdateAvatarData = {
+    body: BodyUpdateAvatar;
     path: {
         /**
          * Account Id
@@ -841,25 +841,25 @@ export type UpdateAvatarAccountsAccountIdProfilesAvatarPutData = {
     url: '/accounts/{account_id}/profiles/avatar';
 };
 
-export type UpdateAvatarAccountsAccountIdProfilesAvatarPutErrors = {
+export type UpdateAvatarErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type UpdateAvatarAccountsAccountIdProfilesAvatarPutError = UpdateAvatarAccountsAccountIdProfilesAvatarPutErrors[keyof UpdateAvatarAccountsAccountIdProfilesAvatarPutErrors];
+export type UpdateAvatarError = UpdateAvatarErrors[keyof UpdateAvatarErrors];
 
-export type UpdateAvatarAccountsAccountIdProfilesAvatarPutResponses = {
+export type UpdateAvatarResponses = {
     /**
      * Successful Response
      */
     200: ProfileRead;
 };
 
-export type UpdateAvatarAccountsAccountIdProfilesAvatarPutResponse = UpdateAvatarAccountsAccountIdProfilesAvatarPutResponses[keyof UpdateAvatarAccountsAccountIdProfilesAvatarPutResponses];
+export type UpdateAvatarResponse = UpdateAvatarResponses[keyof UpdateAvatarResponses];
 
-export type GetSessionsSessionsGetData = {
+export type GetSessionsData = {
     body?: never;
     path?: never;
     query?: {
@@ -875,100 +875,100 @@ export type GetSessionsSessionsGetData = {
     url: '/sessions';
 };
 
-export type GetSessionsSessionsGetErrors = {
+export type GetSessionsErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetSessionsSessionsGetError = GetSessionsSessionsGetErrors[keyof GetSessionsSessionsGetErrors];
+export type GetSessionsError = GetSessionsErrors[keyof GetSessionsErrors];
 
-export type GetSessionsSessionsGetResponses = {
+export type GetSessionsResponses = {
     /**
      * Successful Response
      */
     200: PaginatedSessionRead;
 };
 
-export type GetSessionsSessionsGetResponse = GetSessionsSessionsGetResponses[keyof GetSessionsSessionsGetResponses];
+export type GetSessionsResponse = GetSessionsResponses[keyof GetSessionsResponses];
 
-export type CreateSessionRouteSessionsPostData = {
+export type CreateSessionRouteData = {
     body: SessionCreate;
     path?: never;
     query?: never;
     url: '/sessions';
 };
 
-export type CreateSessionRouteSessionsPostErrors = {
+export type CreateSessionRouteErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type CreateSessionRouteSessionsPostError = CreateSessionRouteSessionsPostErrors[keyof CreateSessionRouteSessionsPostErrors];
+export type CreateSessionRouteError = CreateSessionRouteErrors[keyof CreateSessionRouteErrors];
 
-export type CreateSessionRouteSessionsPostResponses = {
+export type CreateSessionRouteResponses = {
     /**
      * Successful Response
      */
     201: SessionRead;
 };
 
-export type CreateSessionRouteSessionsPostResponse = CreateSessionRouteSessionsPostResponses[keyof CreateSessionRouteSessionsPostResponses];
+export type CreateSessionRouteResponse = CreateSessionRouteResponses[keyof CreateSessionRouteResponses];
 
-export type DeleteCurrentSessionSessionsCurrentDeleteData = {
+export type DeleteCurrentSessionData = {
     body?: never;
     path?: never;
     query?: never;
     url: '/sessions/current';
 };
 
-export type DeleteCurrentSessionSessionsCurrentDeleteErrors = {
+export type DeleteCurrentSessionErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type DeleteCurrentSessionSessionsCurrentDeleteError = DeleteCurrentSessionSessionsCurrentDeleteErrors[keyof DeleteCurrentSessionSessionsCurrentDeleteErrors];
+export type DeleteCurrentSessionError = DeleteCurrentSessionErrors[keyof DeleteCurrentSessionErrors];
 
-export type DeleteCurrentSessionSessionsCurrentDeleteResponses = {
+export type DeleteCurrentSessionResponses = {
     /**
      * Successful Response
      */
     204: void;
 };
 
-export type DeleteCurrentSessionSessionsCurrentDeleteResponse = DeleteCurrentSessionSessionsCurrentDeleteResponses[keyof DeleteCurrentSessionSessionsCurrentDeleteResponses];
+export type DeleteCurrentSessionResponse = DeleteCurrentSessionResponses[keyof DeleteCurrentSessionResponses];
 
-export type GetCurrentSessionSessionsCurrentGetData = {
+export type GetCurrentSessionData = {
     body?: never;
     path?: never;
     query?: never;
     url: '/sessions/current';
 };
 
-export type GetCurrentSessionSessionsCurrentGetErrors = {
+export type GetCurrentSessionErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetCurrentSessionSessionsCurrentGetError = GetCurrentSessionSessionsCurrentGetErrors[keyof GetCurrentSessionSessionsCurrentGetErrors];
+export type GetCurrentSessionError = GetCurrentSessionErrors[keyof GetCurrentSessionErrors];
 
-export type GetCurrentSessionSessionsCurrentGetResponses = {
+export type GetCurrentSessionResponses = {
     /**
      * Successful Response
      */
     200: SessionRead;
 };
 
-export type GetCurrentSessionSessionsCurrentGetResponse = GetCurrentSessionSessionsCurrentGetResponses[keyof GetCurrentSessionSessionsCurrentGetResponses];
+export type GetCurrentSessionResponse = GetCurrentSessionResponses[keyof GetCurrentSessionResponses];
 
-export type DeleteSessionSessionsSessionIdDeleteData = {
+export type DeleteSessionData = {
     body?: never;
     path: {
         /**
@@ -980,43 +980,43 @@ export type DeleteSessionSessionsSessionIdDeleteData = {
     url: '/sessions/{session_id}';
 };
 
-export type DeleteSessionSessionsSessionIdDeleteErrors = {
+export type DeleteSessionErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type DeleteSessionSessionsSessionIdDeleteError = DeleteSessionSessionsSessionIdDeleteErrors[keyof DeleteSessionSessionsSessionIdDeleteErrors];
+export type DeleteSessionError = DeleteSessionErrors[keyof DeleteSessionErrors];
 
-export type DeleteSessionSessionsSessionIdDeleteResponses = {
+export type DeleteSessionResponses = {
     /**
      * Successful Response
      */
     204: void;
 };
 
-export type DeleteSessionSessionsSessionIdDeleteResponse = DeleteSessionSessionsSessionIdDeleteResponses[keyof DeleteSessionSessionsSessionIdDeleteResponses];
+export type DeleteSessionResponse = DeleteSessionResponses[keyof DeleteSessionResponses];
 
-export type ReadMyPermissionsPermissionsMeGetData = {
+export type ReadMyPermissionsData = {
     body?: never;
     path?: never;
     query?: never;
     url: '/permissions/me';
 };
 
-export type ReadMyPermissionsPermissionsMeGetErrors = {
+export type ReadMyPermissionsErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type ReadMyPermissionsPermissionsMeGetError = ReadMyPermissionsPermissionsMeGetErrors[keyof ReadMyPermissionsPermissionsMeGetErrors];
+export type ReadMyPermissionsError = ReadMyPermissionsErrors[keyof ReadMyPermissionsErrors];
 
-export type ReadMyPermissionsPermissionsMeGetResponses = {
+export type ReadMyPermissionsResponses = {
     /**
-     * Response Read My Permissions Permissions Me Get
+     * Response Read My Permissions
      *
      * Successful Response
      */
@@ -1025,9 +1025,9 @@ export type ReadMyPermissionsPermissionsMeGetResponses = {
     };
 };
 
-export type ReadMyPermissionsPermissionsMeGetResponse = ReadMyPermissionsPermissionsMeGetResponses[keyof ReadMyPermissionsPermissionsMeGetResponses];
+export type ReadMyPermissionsResponse = ReadMyPermissionsResponses[keyof ReadMyPermissionsResponses];
 
-export type SearchProfilesProfilesGetData = {
+export type SearchProfilesData = {
     body?: never;
     path?: never;
     query?: {
@@ -1047,25 +1047,25 @@ export type SearchProfilesProfilesGetData = {
     url: '/profiles';
 };
 
-export type SearchProfilesProfilesGetErrors = {
+export type SearchProfilesErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type SearchProfilesProfilesGetError = SearchProfilesProfilesGetErrors[keyof SearchProfilesProfilesGetErrors];
+export type SearchProfilesError = SearchProfilesErrors[keyof SearchProfilesErrors];
 
-export type SearchProfilesProfilesGetResponses = {
+export type SearchProfilesResponses = {
     /**
      * Successful Response
      */
     200: PaginatedProfiles;
 };
 
-export type SearchProfilesProfilesGetResponse = SearchProfilesProfilesGetResponses[keyof SearchProfilesProfilesGetResponses];
+export type SearchProfilesResponse = SearchProfilesResponses[keyof SearchProfilesResponses];
 
-export type GetPostsAccountsAccountIdPostsGetData = {
+export type GetPostsData = {
     body?: never;
     path: {
         /**
@@ -1086,25 +1086,25 @@ export type GetPostsAccountsAccountIdPostsGetData = {
     url: '/accounts/{account_id}/posts';
 };
 
-export type GetPostsAccountsAccountIdPostsGetErrors = {
+export type GetPostsErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetPostsAccountsAccountIdPostsGetError = GetPostsAccountsAccountIdPostsGetErrors[keyof GetPostsAccountsAccountIdPostsGetErrors];
+export type GetPostsError = GetPostsErrors[keyof GetPostsErrors];
 
-export type GetPostsAccountsAccountIdPostsGetResponses = {
+export type GetPostsResponses = {
     /**
      * Successful Response
      */
     200: PaginatedPosts;
 };
 
-export type GetPostsAccountsAccountIdPostsGetResponse = GetPostsAccountsAccountIdPostsGetResponses[keyof GetPostsAccountsAccountIdPostsGetResponses];
+export type GetPostsResponse = GetPostsResponses[keyof GetPostsResponses];
 
-export type CreatePostAccountsAccountIdPostsPostData = {
+export type CreatePostData = {
     body: PostCreate;
     path: {
         /**
@@ -1116,25 +1116,25 @@ export type CreatePostAccountsAccountIdPostsPostData = {
     url: '/accounts/{account_id}/posts';
 };
 
-export type CreatePostAccountsAccountIdPostsPostErrors = {
+export type CreatePostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type CreatePostAccountsAccountIdPostsPostError = CreatePostAccountsAccountIdPostsPostErrors[keyof CreatePostAccountsAccountIdPostsPostErrors];
+export type CreatePostError = CreatePostErrors[keyof CreatePostErrors];
 
-export type CreatePostAccountsAccountIdPostsPostResponses = {
+export type CreatePostResponses = {
     /**
      * Successful Response
      */
     201: PostRead;
 };
 
-export type CreatePostAccountsAccountIdPostsPostResponse = CreatePostAccountsAccountIdPostsPostResponses[keyof CreatePostAccountsAccountIdPostsPostResponses];
+export type CreatePostResponse = CreatePostResponses[keyof CreatePostResponses];
 
-export type SearchPostsPostsGetData = {
+export type SearchPostsData = {
     body?: never;
     path?: never;
     query: {
@@ -1154,25 +1154,25 @@ export type SearchPostsPostsGetData = {
     url: '/posts';
 };
 
-export type SearchPostsPostsGetErrors = {
+export type SearchPostsErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type SearchPostsPostsGetError = SearchPostsPostsGetErrors[keyof SearchPostsPostsGetErrors];
+export type SearchPostsError = SearchPostsErrors[keyof SearchPostsErrors];
 
-export type SearchPostsPostsGetResponses = {
+export type SearchPostsResponses = {
     /**
      * Successful Response
      */
     200: PostSearchResult;
 };
 
-export type SearchPostsPostsGetResponse = SearchPostsPostsGetResponses[keyof SearchPostsPostsGetResponses];
+export type SearchPostsResponse = SearchPostsResponses[keyof SearchPostsResponses];
 
-export type GetFriendsPostsPostsFriendsGetData = {
+export type GetFriendsPostsData = {
     body?: never;
     path?: never;
     query?: {
@@ -1188,25 +1188,25 @@ export type GetFriendsPostsPostsFriendsGetData = {
     url: '/posts/friends';
 };
 
-export type GetFriendsPostsPostsFriendsGetErrors = {
+export type GetFriendsPostsErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetFriendsPostsPostsFriendsGetError = GetFriendsPostsPostsFriendsGetErrors[keyof GetFriendsPostsPostsFriendsGetErrors];
+export type GetFriendsPostsError = GetFriendsPostsErrors[keyof GetFriendsPostsErrors];
 
-export type GetFriendsPostsPostsFriendsGetResponses = {
+export type GetFriendsPostsResponses = {
     /**
      * Successful Response
      */
     200: PaginatedPosts;
 };
 
-export type GetFriendsPostsPostsFriendsGetResponse = GetFriendsPostsPostsFriendsGetResponses[keyof GetFriendsPostsPostsFriendsGetResponses];
+export type GetFriendsPostsResponse = GetFriendsPostsResponses[keyof GetFriendsPostsResponses];
 
-export type GetLikedPostsPostsLikedGetData = {
+export type GetLikedPostsData = {
     body?: never;
     path?: never;
     query?: {
@@ -1222,25 +1222,25 @@ export type GetLikedPostsPostsLikedGetData = {
     url: '/posts/liked';
 };
 
-export type GetLikedPostsPostsLikedGetErrors = {
+export type GetLikedPostsErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetLikedPostsPostsLikedGetError = GetLikedPostsPostsLikedGetErrors[keyof GetLikedPostsPostsLikedGetErrors];
+export type GetLikedPostsError = GetLikedPostsErrors[keyof GetLikedPostsErrors];
 
-export type GetLikedPostsPostsLikedGetResponses = {
+export type GetLikedPostsResponses = {
     /**
      * Successful Response
      */
     200: PaginatedPosts;
 };
 
-export type GetLikedPostsPostsLikedGetResponse = GetLikedPostsPostsLikedGetResponses[keyof GetLikedPostsPostsLikedGetResponses];
+export type GetLikedPostsResponse = GetLikedPostsResponses[keyof GetLikedPostsResponses];
 
-export type DeletePostPostsPostIdDeleteData = {
+export type DeletePostData = {
     body?: never;
     path: {
         /**
@@ -1252,25 +1252,25 @@ export type DeletePostPostsPostIdDeleteData = {
     url: '/posts/{post_id}';
 };
 
-export type DeletePostPostsPostIdDeleteErrors = {
+export type DeletePostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type DeletePostPostsPostIdDeleteError = DeletePostPostsPostIdDeleteErrors[keyof DeletePostPostsPostIdDeleteErrors];
+export type DeletePostError = DeletePostErrors[keyof DeletePostErrors];
 
-export type DeletePostPostsPostIdDeleteResponses = {
+export type DeletePostResponses = {
     /**
      * Successful Response
      */
     204: void;
 };
 
-export type DeletePostPostsPostIdDeleteResponse = DeletePostPostsPostIdDeleteResponses[keyof DeletePostPostsPostIdDeleteResponses];
+export type DeletePostResponse = DeletePostResponses[keyof DeletePostResponses];
 
-export type GetPostPostsPostIdGetData = {
+export type GetPostData = {
     body?: never;
     path: {
         /**
@@ -1282,25 +1282,25 @@ export type GetPostPostsPostIdGetData = {
     url: '/posts/{post_id}';
 };
 
-export type GetPostPostsPostIdGetErrors = {
+export type GetPostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetPostPostsPostIdGetError = GetPostPostsPostIdGetErrors[keyof GetPostPostsPostIdGetErrors];
+export type GetPostError = GetPostErrors[keyof GetPostErrors];
 
-export type GetPostPostsPostIdGetResponses = {
+export type GetPostResponses = {
     /**
      * Successful Response
      */
     200: PostRead;
 };
 
-export type GetPostPostsPostIdGetResponse = GetPostPostsPostIdGetResponses[keyof GetPostPostsPostIdGetResponses];
+export type GetPostResponse = GetPostResponses[keyof GetPostResponses];
 
-export type UnlikePostPostsPostIdLikesDeleteData = {
+export type UnlikePostData = {
     body?: never;
     path: {
         /**
@@ -1312,25 +1312,25 @@ export type UnlikePostPostsPostIdLikesDeleteData = {
     url: '/posts/{post_id}/likes';
 };
 
-export type UnlikePostPostsPostIdLikesDeleteErrors = {
+export type UnlikePostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type UnlikePostPostsPostIdLikesDeleteError = UnlikePostPostsPostIdLikesDeleteErrors[keyof UnlikePostPostsPostIdLikesDeleteErrors];
+export type UnlikePostError = UnlikePostErrors[keyof UnlikePostErrors];
 
-export type UnlikePostPostsPostIdLikesDeleteResponses = {
+export type UnlikePostResponses = {
     /**
      * Successful Response
      */
     204: void;
 };
 
-export type UnlikePostPostsPostIdLikesDeleteResponse = UnlikePostPostsPostIdLikesDeleteResponses[keyof UnlikePostPostsPostIdLikesDeleteResponses];
+export type UnlikePostResponse = UnlikePostResponses[keyof UnlikePostResponses];
 
-export type LikePostPostsPostIdLikesPostData = {
+export type LikePostData = {
     body?: never;
     path: {
         /**
@@ -1342,25 +1342,25 @@ export type LikePostPostsPostIdLikesPostData = {
     url: '/posts/{post_id}/likes';
 };
 
-export type LikePostPostsPostIdLikesPostErrors = {
+export type LikePostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type LikePostPostsPostIdLikesPostError = LikePostPostsPostIdLikesPostErrors[keyof LikePostPostsPostIdLikesPostErrors];
+export type LikePostError = LikePostErrors[keyof LikePostErrors];
 
-export type LikePostPostsPostIdLikesPostResponses = {
+export type LikePostResponses = {
     /**
      * Successful Response
      */
     201: PostLikeStatus;
 };
 
-export type LikePostPostsPostIdLikesPostResponse = LikePostPostsPostIdLikesPostResponses[keyof LikePostPostsPostIdLikesPostResponses];
+export type LikePostResponse = LikePostResponses[keyof LikePostResponses];
 
-export type GetCommentsPostsPostIdCommentsGetData = {
+export type GetCommentsData = {
     body?: never;
     path: {
         /**
@@ -1381,25 +1381,25 @@ export type GetCommentsPostsPostIdCommentsGetData = {
     url: '/posts/{post_id}/comments';
 };
 
-export type GetCommentsPostsPostIdCommentsGetErrors = {
+export type GetCommentsErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetCommentsPostsPostIdCommentsGetError = GetCommentsPostsPostIdCommentsGetErrors[keyof GetCommentsPostsPostIdCommentsGetErrors];
+export type GetCommentsError = GetCommentsErrors[keyof GetCommentsErrors];
 
-export type GetCommentsPostsPostIdCommentsGetResponses = {
+export type GetCommentsResponses = {
     /**
      * Successful Response
      */
     200: PaginatedComments;
 };
 
-export type GetCommentsPostsPostIdCommentsGetResponse = GetCommentsPostsPostIdCommentsGetResponses[keyof GetCommentsPostsPostIdCommentsGetResponses];
+export type GetCommentsResponse = GetCommentsResponses[keyof GetCommentsResponses];
 
-export type CreateCommentPostsPostIdCommentsPostData = {
+export type CreateCommentData = {
     body: CommentCreate;
     path: {
         /**
@@ -1411,25 +1411,25 @@ export type CreateCommentPostsPostIdCommentsPostData = {
     url: '/posts/{post_id}/comments';
 };
 
-export type CreateCommentPostsPostIdCommentsPostErrors = {
+export type CreateCommentErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type CreateCommentPostsPostIdCommentsPostError = CreateCommentPostsPostIdCommentsPostErrors[keyof CreateCommentPostsPostIdCommentsPostErrors];
+export type CreateCommentError = CreateCommentErrors[keyof CreateCommentErrors];
 
-export type CreateCommentPostsPostIdCommentsPostResponses = {
+export type CreateCommentResponses = {
     /**
      * Successful Response
      */
     201: CommentRead;
 };
 
-export type CreateCommentPostsPostIdCommentsPostResponse = CreateCommentPostsPostIdCommentsPostResponses[keyof CreateCommentPostsPostIdCommentsPostResponses];
+export type CreateCommentResponse = CreateCommentResponses[keyof CreateCommentResponses];
 
-export type DeleteCommentPostsPostIdCommentsCommentIdDeleteData = {
+export type DeleteCommentData = {
     body?: never;
     path: {
         /**
@@ -1445,25 +1445,25 @@ export type DeleteCommentPostsPostIdCommentsCommentIdDeleteData = {
     url: '/posts/{post_id}/comments/{comment_id}';
 };
 
-export type DeleteCommentPostsPostIdCommentsCommentIdDeleteErrors = {
+export type DeleteCommentErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type DeleteCommentPostsPostIdCommentsCommentIdDeleteError = DeleteCommentPostsPostIdCommentsCommentIdDeleteErrors[keyof DeleteCommentPostsPostIdCommentsCommentIdDeleteErrors];
+export type DeleteCommentError = DeleteCommentErrors[keyof DeleteCommentErrors];
 
-export type DeleteCommentPostsPostIdCommentsCommentIdDeleteResponses = {
+export type DeleteCommentResponses = {
     /**
      * Successful Response
      */
     204: void;
 };
 
-export type DeleteCommentPostsPostIdCommentsCommentIdDeleteResponse = DeleteCommentPostsPostIdCommentsCommentIdDeleteResponses[keyof DeleteCommentPostsPostIdCommentsCommentIdDeleteResponses];
+export type DeleteCommentResponse = DeleteCommentResponses[keyof DeleteCommentResponses];
 
-export type GetCommentPostsPostIdCommentsCommentIdGetData = {
+export type GetCommentData = {
     body?: never;
     path: {
         /**
@@ -1479,25 +1479,25 @@ export type GetCommentPostsPostIdCommentsCommentIdGetData = {
     url: '/posts/{post_id}/comments/{comment_id}';
 };
 
-export type GetCommentPostsPostIdCommentsCommentIdGetErrors = {
+export type GetCommentErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetCommentPostsPostIdCommentsCommentIdGetError = GetCommentPostsPostIdCommentsCommentIdGetErrors[keyof GetCommentPostsPostIdCommentsCommentIdGetErrors];
+export type GetCommentError = GetCommentErrors[keyof GetCommentErrors];
 
-export type GetCommentPostsPostIdCommentsCommentIdGetResponses = {
+export type GetCommentResponses = {
     /**
      * Successful Response
      */
     200: CommentRead;
 };
 
-export type GetCommentPostsPostIdCommentsCommentIdGetResponse = GetCommentPostsPostIdCommentsCommentIdGetResponses[keyof GetCommentPostsPostIdCommentsCommentIdGetResponses];
+export type GetCommentResponse = GetCommentResponses[keyof GetCommentResponses];
 
-export type GetRepliesCommentsCommentIdRepliesGetData = {
+export type GetRepliesData = {
     body?: never;
     path: {
         /**
@@ -1518,25 +1518,25 @@ export type GetRepliesCommentsCommentIdRepliesGetData = {
     url: '/comments/{comment_id}/replies';
 };
 
-export type GetRepliesCommentsCommentIdRepliesGetErrors = {
+export type GetRepliesErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetRepliesCommentsCommentIdRepliesGetError = GetRepliesCommentsCommentIdRepliesGetErrors[keyof GetRepliesCommentsCommentIdRepliesGetErrors];
+export type GetRepliesError = GetRepliesErrors[keyof GetRepliesErrors];
 
-export type GetRepliesCommentsCommentIdRepliesGetResponses = {
+export type GetRepliesResponses = {
     /**
      * Successful Response
      */
     200: PaginatedReplies;
 };
 
-export type GetRepliesCommentsCommentIdRepliesGetResponse = GetRepliesCommentsCommentIdRepliesGetResponses[keyof GetRepliesCommentsCommentIdRepliesGetResponses];
+export type GetRepliesResponse = GetRepliesResponses[keyof GetRepliesResponses];
 
-export type CreateReplyCommentsCommentIdRepliesPostData = {
+export type CreateReplyData = {
     body: ReplyCreate;
     path: {
         /**
@@ -1548,25 +1548,25 @@ export type CreateReplyCommentsCommentIdRepliesPostData = {
     url: '/comments/{comment_id}/replies';
 };
 
-export type CreateReplyCommentsCommentIdRepliesPostErrors = {
+export type CreateReplyErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type CreateReplyCommentsCommentIdRepliesPostError = CreateReplyCommentsCommentIdRepliesPostErrors[keyof CreateReplyCommentsCommentIdRepliesPostErrors];
+export type CreateReplyError = CreateReplyErrors[keyof CreateReplyErrors];
 
-export type CreateReplyCommentsCommentIdRepliesPostResponses = {
+export type CreateReplyResponses = {
     /**
      * Successful Response
      */
     201: ReplyRead;
 };
 
-export type CreateReplyCommentsCommentIdRepliesPostResponse = CreateReplyCommentsCommentIdRepliesPostResponses[keyof CreateReplyCommentsCommentIdRepliesPostResponses];
+export type CreateReplyResponse = CreateReplyResponses[keyof CreateReplyResponses];
 
-export type DeleteReplyCommentsCommentIdRepliesReplyIdDeleteData = {
+export type DeleteReplyData = {
     body?: never;
     path: {
         /**
@@ -1582,25 +1582,25 @@ export type DeleteReplyCommentsCommentIdRepliesReplyIdDeleteData = {
     url: '/comments/{comment_id}/replies/{reply_id}';
 };
 
-export type DeleteReplyCommentsCommentIdRepliesReplyIdDeleteErrors = {
+export type DeleteReplyErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type DeleteReplyCommentsCommentIdRepliesReplyIdDeleteError = DeleteReplyCommentsCommentIdRepliesReplyIdDeleteErrors[keyof DeleteReplyCommentsCommentIdRepliesReplyIdDeleteErrors];
+export type DeleteReplyError = DeleteReplyErrors[keyof DeleteReplyErrors];
 
-export type DeleteReplyCommentsCommentIdRepliesReplyIdDeleteResponses = {
+export type DeleteReplyResponses = {
     /**
      * Successful Response
      */
     204: void;
 };
 
-export type DeleteReplyCommentsCommentIdRepliesReplyIdDeleteResponse = DeleteReplyCommentsCommentIdRepliesReplyIdDeleteResponses[keyof DeleteReplyCommentsCommentIdRepliesReplyIdDeleteResponses];
+export type DeleteReplyResponse = DeleteReplyResponses[keyof DeleteReplyResponses];
 
-export type GetReplyCommentsCommentIdRepliesReplyIdGetData = {
+export type GetReplyData = {
     body?: never;
     path: {
         /**
@@ -1616,25 +1616,25 @@ export type GetReplyCommentsCommentIdRepliesReplyIdGetData = {
     url: '/comments/{comment_id}/replies/{reply_id}';
 };
 
-export type GetReplyCommentsCommentIdRepliesReplyIdGetErrors = {
+export type GetReplyErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetReplyCommentsCommentIdRepliesReplyIdGetError = GetReplyCommentsCommentIdRepliesReplyIdGetErrors[keyof GetReplyCommentsCommentIdRepliesReplyIdGetErrors];
+export type GetReplyError = GetReplyErrors[keyof GetReplyErrors];
 
-export type GetReplyCommentsCommentIdRepliesReplyIdGetResponses = {
+export type GetReplyResponses = {
     /**
      * Successful Response
      */
     200: ReplyRead;
 };
 
-export type GetReplyCommentsCommentIdRepliesReplyIdGetResponse = GetReplyCommentsCommentIdRepliesReplyIdGetResponses[keyof GetReplyCommentsCommentIdRepliesReplyIdGetResponses];
+export type GetReplyResponse = GetReplyResponses[keyof GetReplyResponses];
 
-export type UnbookmarkPostPostsPostIdBookmarksDeleteData = {
+export type UnbookmarkPostData = {
     body?: never;
     path: {
         /**
@@ -1646,25 +1646,25 @@ export type UnbookmarkPostPostsPostIdBookmarksDeleteData = {
     url: '/posts/{post_id}/bookmarks';
 };
 
-export type UnbookmarkPostPostsPostIdBookmarksDeleteErrors = {
+export type UnbookmarkPostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type UnbookmarkPostPostsPostIdBookmarksDeleteError = UnbookmarkPostPostsPostIdBookmarksDeleteErrors[keyof UnbookmarkPostPostsPostIdBookmarksDeleteErrors];
+export type UnbookmarkPostError = UnbookmarkPostErrors[keyof UnbookmarkPostErrors];
 
-export type UnbookmarkPostPostsPostIdBookmarksDeleteResponses = {
+export type UnbookmarkPostResponses = {
     /**
      * Successful Response
      */
     204: void;
 };
 
-export type UnbookmarkPostPostsPostIdBookmarksDeleteResponse = UnbookmarkPostPostsPostIdBookmarksDeleteResponses[keyof UnbookmarkPostPostsPostIdBookmarksDeleteResponses];
+export type UnbookmarkPostResponse = UnbookmarkPostResponses[keyof UnbookmarkPostResponses];
 
-export type BookmarkPostPostsPostIdBookmarksPostData = {
+export type BookmarkPostData = {
     body?: never;
     path: {
         /**
@@ -1676,25 +1676,25 @@ export type BookmarkPostPostsPostIdBookmarksPostData = {
     url: '/posts/{post_id}/bookmarks';
 };
 
-export type BookmarkPostPostsPostIdBookmarksPostErrors = {
+export type BookmarkPostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type BookmarkPostPostsPostIdBookmarksPostError = BookmarkPostPostsPostIdBookmarksPostErrors[keyof BookmarkPostPostsPostIdBookmarksPostErrors];
+export type BookmarkPostError = BookmarkPostErrors[keyof BookmarkPostErrors];
 
-export type BookmarkPostPostsPostIdBookmarksPostResponses = {
+export type BookmarkPostResponses = {
     /**
      * Successful Response
      */
     201: BookmarkStatus;
 };
 
-export type BookmarkPostPostsPostIdBookmarksPostResponse = BookmarkPostPostsPostIdBookmarksPostResponses[keyof BookmarkPostPostsPostIdBookmarksPostResponses];
+export type BookmarkPostResponse = BookmarkPostResponses[keyof BookmarkPostResponses];
 
-export type GetFriendshipsFriendshipsGetData = {
+export type GetFriendshipsData = {
     body?: never;
     path?: never;
     query?: {
@@ -1710,50 +1710,50 @@ export type GetFriendshipsFriendshipsGetData = {
     url: '/friendships';
 };
 
-export type GetFriendshipsFriendshipsGetErrors = {
+export type GetFriendshipsErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetFriendshipsFriendshipsGetError = GetFriendshipsFriendshipsGetErrors[keyof GetFriendshipsFriendshipsGetErrors];
+export type GetFriendshipsError = GetFriendshipsErrors[keyof GetFriendshipsErrors];
 
-export type GetFriendshipsFriendshipsGetResponses = {
+export type GetFriendshipsResponses = {
     /**
      * Successful Response
      */
     200: PaginatedFriendships;
 };
 
-export type GetFriendshipsFriendshipsGetResponse = GetFriendshipsFriendshipsGetResponses[keyof GetFriendshipsFriendshipsGetResponses];
+export type GetFriendshipsResponse = GetFriendshipsResponses[keyof GetFriendshipsResponses];
 
-export type SendFriendRequestFriendshipsPostData = {
+export type SendFriendRequestData = {
     body: FriendshipCreate;
     path?: never;
     query?: never;
     url: '/friendships';
 };
 
-export type SendFriendRequestFriendshipsPostErrors = {
+export type SendFriendRequestErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type SendFriendRequestFriendshipsPostError = SendFriendRequestFriendshipsPostErrors[keyof SendFriendRequestFriendshipsPostErrors];
+export type SendFriendRequestError = SendFriendRequestErrors[keyof SendFriendRequestErrors];
 
-export type SendFriendRequestFriendshipsPostResponses = {
+export type SendFriendRequestResponses = {
     /**
      * Successful Response
      */
     201: FriendshipRead;
 };
 
-export type SendFriendRequestFriendshipsPostResponse = SendFriendRequestFriendshipsPostResponses[keyof SendFriendRequestFriendshipsPostResponses];
+export type SendFriendRequestResponse = SendFriendRequestResponses[keyof SendFriendRequestResponses];
 
-export type GetSentFriendRequestsFriendshipsRequestsSentGetData = {
+export type GetSentFriendRequestsData = {
     body?: never;
     path?: never;
     query?: {
@@ -1769,25 +1769,25 @@ export type GetSentFriendRequestsFriendshipsRequestsSentGetData = {
     url: '/friendships/requests/sent';
 };
 
-export type GetSentFriendRequestsFriendshipsRequestsSentGetErrors = {
+export type GetSentFriendRequestsErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetSentFriendRequestsFriendshipsRequestsSentGetError = GetSentFriendRequestsFriendshipsRequestsSentGetErrors[keyof GetSentFriendRequestsFriendshipsRequestsSentGetErrors];
+export type GetSentFriendRequestsError = GetSentFriendRequestsErrors[keyof GetSentFriendRequestsErrors];
 
-export type GetSentFriendRequestsFriendshipsRequestsSentGetResponses = {
+export type GetSentFriendRequestsResponses = {
     /**
      * Successful Response
      */
     200: PaginatedFriendships;
 };
 
-export type GetSentFriendRequestsFriendshipsRequestsSentGetResponse = GetSentFriendRequestsFriendshipsRequestsSentGetResponses[keyof GetSentFriendRequestsFriendshipsRequestsSentGetResponses];
+export type GetSentFriendRequestsResponse = GetSentFriendRequestsResponses[keyof GetSentFriendRequestsResponses];
 
-export type GetReceivedRequestsFriendshipsRequestsReceivedGetData = {
+export type GetReceivedRequestsData = {
     body?: never;
     path?: never;
     query?: {
@@ -1803,25 +1803,25 @@ export type GetReceivedRequestsFriendshipsRequestsReceivedGetData = {
     url: '/friendships/requests/received';
 };
 
-export type GetReceivedRequestsFriendshipsRequestsReceivedGetErrors = {
+export type GetReceivedRequestsErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetReceivedRequestsFriendshipsRequestsReceivedGetError = GetReceivedRequestsFriendshipsRequestsReceivedGetErrors[keyof GetReceivedRequestsFriendshipsRequestsReceivedGetErrors];
+export type GetReceivedRequestsError = GetReceivedRequestsErrors[keyof GetReceivedRequestsErrors];
 
-export type GetReceivedRequestsFriendshipsRequestsReceivedGetResponses = {
+export type GetReceivedRequestsResponses = {
     /**
      * Successful Response
      */
     200: PaginatedFriendships;
 };
 
-export type GetReceivedRequestsFriendshipsRequestsReceivedGetResponse = GetReceivedRequestsFriendshipsRequestsReceivedGetResponses[keyof GetReceivedRequestsFriendshipsRequestsReceivedGetResponses];
+export type GetReceivedRequestsResponse = GetReceivedRequestsResponses[keyof GetReceivedRequestsResponses];
 
-export type AcceptFriendRequestFriendshipsFriendshipIdAcceptPostData = {
+export type AcceptFriendRequestData = {
     body?: never;
     path: {
         /**
@@ -1833,25 +1833,25 @@ export type AcceptFriendRequestFriendshipsFriendshipIdAcceptPostData = {
     url: '/friendships/{friendship_id}/accept';
 };
 
-export type AcceptFriendRequestFriendshipsFriendshipIdAcceptPostErrors = {
+export type AcceptFriendRequestErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type AcceptFriendRequestFriendshipsFriendshipIdAcceptPostError = AcceptFriendRequestFriendshipsFriendshipIdAcceptPostErrors[keyof AcceptFriendRequestFriendshipsFriendshipIdAcceptPostErrors];
+export type AcceptFriendRequestError = AcceptFriendRequestErrors[keyof AcceptFriendRequestErrors];
 
-export type AcceptFriendRequestFriendshipsFriendshipIdAcceptPostResponses = {
+export type AcceptFriendRequestResponses = {
     /**
      * Successful Response
      */
     200: FriendshipRead;
 };
 
-export type AcceptFriendRequestFriendshipsFriendshipIdAcceptPostResponse = AcceptFriendRequestFriendshipsFriendshipIdAcceptPostResponses[keyof AcceptFriendRequestFriendshipsFriendshipIdAcceptPostResponses];
+export type AcceptFriendRequestResponse = AcceptFriendRequestResponses[keyof AcceptFriendRequestResponses];
 
-export type DeleteFriendshipFriendshipsFriendshipIdDeleteData = {
+export type DeleteFriendshipData = {
     body?: never;
     path: {
         /**
@@ -1863,25 +1863,25 @@ export type DeleteFriendshipFriendshipsFriendshipIdDeleteData = {
     url: '/friendships/{friendship_id}';
 };
 
-export type DeleteFriendshipFriendshipsFriendshipIdDeleteErrors = {
+export type DeleteFriendshipErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type DeleteFriendshipFriendshipsFriendshipIdDeleteError = DeleteFriendshipFriendshipsFriendshipIdDeleteErrors[keyof DeleteFriendshipFriendshipsFriendshipIdDeleteErrors];
+export type DeleteFriendshipError = DeleteFriendshipErrors[keyof DeleteFriendshipErrors];
 
-export type DeleteFriendshipFriendshipsFriendshipIdDeleteResponses = {
+export type DeleteFriendshipResponses = {
     /**
      * Successful Response
      */
     204: void;
 };
 
-export type DeleteFriendshipFriendshipsFriendshipIdDeleteResponse = DeleteFriendshipFriendshipsFriendshipIdDeleteResponses[keyof DeleteFriendshipFriendshipsFriendshipIdDeleteResponses];
+export type DeleteFriendshipResponse = DeleteFriendshipResponses[keyof DeleteFriendshipResponses];
 
-export type StreamEventsEventsGetData = {
+export type StreamEventsData = {
     body?: never;
     headers?: {
         /**
@@ -1894,16 +1894,16 @@ export type StreamEventsEventsGetData = {
     url: '/events';
 };
 
-export type StreamEventsEventsGetErrors = {
+export type StreamEventsErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type StreamEventsEventsGetError = StreamEventsEventsGetErrors[keyof StreamEventsEventsGetErrors];
+export type StreamEventsError = StreamEventsErrors[keyof StreamEventsErrors];
 
-export type StreamEventsEventsGetResponses = {
+export type StreamEventsResponses = {
     /**
      * Successful Response
      */
