@@ -2,11 +2,10 @@ import base64
 from datetime import datetime
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
 from sqlmodel import select
-
 from ft_transcendence.database import USER_ROLE_NAME
-from ft_transcendence.dependencies import CurrentAccountDep, SessionDep
+from ft_transcendence.dependencies import CurrentAccountDep, SessionDep , set_location
 from ft_transcendence.models.account import (
     Account,
     AccountCreate,
@@ -59,6 +58,7 @@ account_router = APIRouter(prefix="/accounts", tags=["accounts"])
 def create_account(
     account: AccountCreate,
     db: SessionDep,
+    request : Request
 ) -> AccountRead:
     statement = select(Account).where(Account.email == account.email)
     existing_account = db.exec(statement).first()
@@ -77,6 +77,16 @@ def create_account(
         profile=Profile(
             display_name=account.display_name,
         ),
+    )
+    client_ip = request.client.host if request.client else None
+    session_location = SessionLocation(
+                    status=LocationStatus.created
+                )
+    
+    set_location(
+        client_ip,
+        db,
+        session_location 
     )
     db.add(new_account)
     db.commit()

@@ -30,11 +30,11 @@ async def lifespan(_: FastAPI):
     with get_session() as session:
         bootstrap_authorization(session)
 
-    geoip.open_geoip_database()
-    try:
+    # geoip.open_geoip_database()
+    # try:
         yield
-    finally:
-        geoip.close_geoip_database()
+    # finally:
+    #     geoip.close_geoip_database()
 
 
 app = FastAPI(lifespan=lifespan)
