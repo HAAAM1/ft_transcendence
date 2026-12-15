@@ -9,8 +9,8 @@ export default defineConfig({
 		{
 			name: "@hey-api/sdk",
 			operations: {
-				containerName: "FooSdk",
-				strategy: "single",
+				strategy: "byTags",
+      			containerName: "{{name}}Service",
 			},
 		},
 		"@hey-api/sdk",

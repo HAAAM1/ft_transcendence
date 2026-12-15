@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Outlet } from "react-router";
 
-import { FooSdk, type AccountRead } from "../client";
 import { useCreateAccount } from "../hooks/accounts";
-const client = new FooSdk();
+import { useSignUp } from "../hooks/sessions";
 
 function CreateAccountForm() {
   const [message, setMessage] = useState("");
@@ -13,13 +12,13 @@ function CreateAccountForm() {
   async function createAccount1(event: FormEvent<HTMLFormElement>) {
 	  console.log(event)
 	  event.preventDefault()
+	  const data = new FormData(event.currentTarget);
 	  mutate({
-		body : {
-			display_name : "event.ddd",
-			email : " ffff11111111111@gmail.com",
-			password : "fffffffffffffffffffffffffff"
+			display_name : String(data.get("display_name") ?? ""),
+			email : String(data.get("email")),
+			password : String(data.get("password"))
 		}
-	  })
+	  )
   }
   const inputClass = "rounded border border-current/30 px-3 py-2";
   return (
@@ -96,36 +95,33 @@ function MyProfile() {
 function Login() {
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
-
+  const f = useSignUp()
   async function logIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const fields = new FormData(form);
-    setPending(true);
-    setMessage("");
-    try {
-      const { response } = await client.createSessionRoute({
-        credentials: "include",
-        body: {
-          email: String(fields.get("email")),
-          password: String(fields.get("password")),
-        },
-      });
-      if (response?.ok) {
-        form.reset();
-        setMessage("Logged in.");
-      } else if (response?.status === 401) {
-        setMessage("Incorrect email or password.");
-      } else {
-        setMessage("Could not log in. Please try again.");
-      }
-    } catch {
-      setMessage("Could not reach the login service.");
-    } finally {
-      setPending(false);
-    }
+	f.mutate({
+		body :{
+			email: String(fields.get("email")),
+        	password: String(fields.get("password")),
+		}
+	})
+    
   }
+function formatDetail(detail: string | ValidationError[] | undefined): string {
+  if (!detail) return "Something went wrong";
+  if (typeof detail === "string") return detail;
 
+  return detail
+    .map((err) => {
+      if (typeof err === "string") return err;
+      if (err && typeof err === "object" && "msg" in err) {
+        return String((err as { msg: unknown }).msg);
+      }
+      return JSON.stringify(err);
+    })
+    .join(", ");
+}
   const inputClass = "rounded border border-current/30 px-3 py-2";
   return (
     <form onSubmit={logIn} className="grid max-w-sm gap-4">
@@ -137,10 +133,13 @@ function Login() {
         Password
         <input className={inputClass} type="password" name="password" autoComplete="current-password" required />
       </label>
-      <button type="submit" disabled={pending} className="rounded bg-ink-black px-4 py-2 text-white disabled:opacity-60">
+      <button type="submit" disabled={f.isPending} className="rounded bg-ink-black px-4 py-2 text-white disabled:opacity-60">
         {pending ? "Logging in…" : "Log in"}
       </button>
-      <p role="status">{message}</p>
+      <p role="status"></p>
+      <p role="status">{f.isError && (
+  <p>{formatDetail(f.error?.detail)}</p>
+)}</p>
     </form>
   );
 }

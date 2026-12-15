@@ -3,7 +3,7 @@
 import { type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { FooSdk, type Options } from '../sdk.gen';
+import { AccountsService, BookmarksService, CommentsService, EventsService, FriendshipsService, LikesService, type Options, PermissionsService, PostsService, ProfilesService, RepliesService, SessionsService } from '../sdk.gen';
 import type { AcceptFriendRequestData, AcceptFriendRequestError, AcceptFriendRequestResponse, BookmarkPostData, BookmarkPostError, BookmarkPostResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CreateAccountData, CreateAccountError, CreateAccountResponse, CreateCommentData, CreateCommentError, CreateCommentResponse, CreatePostData, CreatePostError, CreatePostResponse, CreateReplyData, CreateReplyError, CreateReplyResponse, CreateSessionRouteData, CreateSessionRouteError, CreateSessionRouteResponse, DeleteAccountData, DeleteAccountError, DeleteAccountResponse, DeleteCommentData, DeleteCommentError, DeleteCommentResponse, DeleteCurrentSessionData, DeleteCurrentSessionError, DeleteCurrentSessionResponse, DeleteFriendshipData, DeleteFriendshipError, DeleteFriendshipResponse, DeletePostData, DeletePostError, DeletePostResponse, DeleteReplyData, DeleteReplyError, DeleteReplyResponse, DeleteSessionData, DeleteSessionError, DeleteSessionResponse, GetAccountData, GetAccountError, GetAccountResponse, GetAccountsData, GetAccountsError, GetAccountsResponse, GetCommentData, GetCommentError, GetCommentResponse, GetCommentsData, GetCommentsError, GetCommentsResponse, GetCurrentSessionData, GetCurrentSessionError, GetCurrentSessionResponse, GetFriendshipsData, GetFriendshipsError, GetFriendshipsResponse, GetFriendsPostsData, GetFriendsPostsError, GetFriendsPostsResponse, GetLikedPostsData, GetLikedPostsError, GetLikedPostsResponse, GetPostData, GetPostError, GetPostResponse, GetPostsData, GetPostsError, GetPostsResponse, GetProfileData, GetProfileError, GetProfileResponse, GetReceivedRequestsData, GetReceivedRequestsError, GetReceivedRequestsResponse, GetRepliesData, GetRepliesError, GetRepliesResponse, GetReplyData, GetReplyError, GetReplyResponse, GetSentFriendRequestsData, GetSentFriendRequestsError, GetSentFriendRequestsResponse, GetSessionsData, GetSessionsError, GetSessionsResponse, LikePostData, LikePostError, LikePostResponse, ReadCurrentAccountData, ReadCurrentAccountError, ReadCurrentAccountResponse, ReadMyPermissionsData, ReadMyPermissionsError, ReadMyPermissionsResponse, SearchPostsData, SearchPostsError, SearchPostsResponse, SearchProfilesData, SearchProfilesError, SearchProfilesResponse, SendFriendRequestData, SendFriendRequestError, SendFriendRequestResponse, StreamEventsData, StreamEventsError, UnbookmarkPostData, UnbookmarkPostError, UnbookmarkPostResponse, UnlikePostData, UnlikePostError, UnlikePostResponse, UpdateAccountData, UpdateAccountError, UpdateAccountResponse, UpdateAvatarData, UpdateAvatarError, UpdateAvatarResponse, UpdateProfileData, UpdateProfileError, UpdateProfileResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
@@ -46,7 +46,7 @@ export const getAccountsQueryKey = (options?: Options<GetAccountsData>) => creat
  */
 export const getAccountsOptions = (options?: Options<GetAccountsData>) => queryOptions<GetAccountsResponse, GetAccountsError, GetAccountsResponse, ReturnType<typeof getAccountsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getAccounts({
+        const { data } = await AccountsService.getAccounts({
             ...options,
             ...queryKey[0],
             signal,
@@ -103,7 +103,7 @@ export const getAccountsInfiniteOptions = (options?: Options<GetAccountsData>) =
                 }
             };
             const params = createInfiniteParams(queryKey, page);
-            const { data } = await FooSdk.__registry.get().getAccounts({
+            const { data } = await AccountsService.getAccounts({
                 ...options,
                 ...params,
                 signal,
@@ -122,7 +122,7 @@ export const getAccountsInfiniteOptions = (options?: Options<GetAccountsData>) =
 export const createAccountMutation = (options?: Partial<Options<CreateAccountData>>): UseMutationOptions<CreateAccountResponse, CreateAccountError, Options<CreateAccountData>> => {
     const mutationOptions: UseMutationOptions<CreateAccountResponse, CreateAccountError, Options<CreateAccountData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().createAccount({
+            const { data } = await AccountsService.createAccount({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -140,7 +140,7 @@ export const readCurrentAccountQueryKey = (options?: Options<ReadCurrentAccountD
  */
 export const readCurrentAccountOptions = (options?: Options<ReadCurrentAccountData>) => queryOptions<ReadCurrentAccountResponse, ReadCurrentAccountError, ReadCurrentAccountResponse, ReturnType<typeof readCurrentAccountQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().readCurrentAccount({
+        const { data } = await AccountsService.readCurrentAccount({
             ...options,
             ...queryKey[0],
             signal,
@@ -157,7 +157,7 @@ export const readCurrentAccountOptions = (options?: Options<ReadCurrentAccountDa
 export const deleteAccountMutation = (options?: Partial<Options<DeleteAccountData>>): UseMutationOptions<DeleteAccountResponse, DeleteAccountError, Options<DeleteAccountData>> => {
     const mutationOptions: UseMutationOptions<DeleteAccountResponse, DeleteAccountError, Options<DeleteAccountData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().deleteAccount({
+            const { data } = await AccountsService.deleteAccount({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -175,7 +175,7 @@ export const getAccountQueryKey = (options: Options<GetAccountData>) => createQu
  */
 export const getAccountOptions = (options: Options<GetAccountData>) => queryOptions<GetAccountResponse, GetAccountError, GetAccountResponse, ReturnType<typeof getAccountQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getAccount({
+        const { data } = await AccountsService.getAccount({
             ...options,
             ...queryKey[0],
             signal,
@@ -192,7 +192,7 @@ export const getAccountOptions = (options: Options<GetAccountData>) => queryOpti
 export const updateAccountMutation = (options?: Partial<Options<UpdateAccountData>>): UseMutationOptions<UpdateAccountResponse, UpdateAccountError, Options<UpdateAccountData>> => {
     const mutationOptions: UseMutationOptions<UpdateAccountResponse, UpdateAccountError, Options<UpdateAccountData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().updateAccount({
+            const { data } = await AccountsService.updateAccount({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -209,7 +209,7 @@ export const updateAccountMutation = (options?: Partial<Options<UpdateAccountDat
 export const changePasswordMutation = (options?: Partial<Options<ChangePasswordData>>): UseMutationOptions<ChangePasswordResponse, ChangePasswordError, Options<ChangePasswordData>> => {
     const mutationOptions: UseMutationOptions<ChangePasswordResponse, ChangePasswordError, Options<ChangePasswordData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().changePassword({
+            const { data } = await AccountsService.changePassword({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -229,7 +229,7 @@ export const getProfileQueryKey = (options: Options<GetProfileData>) => createQu
  */
 export const getProfileOptions = (options: Options<GetProfileData>) => queryOptions<GetProfileResponse, GetProfileError, GetProfileResponse, ReturnType<typeof getProfileQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getProfile({
+        const { data } = await ProfilesService.getProfile({
             ...options,
             ...queryKey[0],
             signal,
@@ -248,7 +248,7 @@ export const getProfileOptions = (options: Options<GetProfileData>) => queryOpti
 export const updateProfileMutation = (options?: Partial<Options<UpdateProfileData>>): UseMutationOptions<UpdateProfileResponse, UpdateProfileError, Options<UpdateProfileData>> => {
     const mutationOptions: UseMutationOptions<UpdateProfileResponse, UpdateProfileError, Options<UpdateProfileData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().updateProfile({
+            const { data } = await ProfilesService.updateProfile({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -267,7 +267,7 @@ export const updateProfileMutation = (options?: Partial<Options<UpdateProfileDat
 export const updateAvatarMutation = (options?: Partial<Options<UpdateAvatarData>>): UseMutationOptions<UpdateAvatarResponse, UpdateAvatarError, Options<UpdateAvatarData>> => {
     const mutationOptions: UseMutationOptions<UpdateAvatarResponse, UpdateAvatarError, Options<UpdateAvatarData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().updateAvatar({
+            const { data } = await ProfilesService.updateAvatar({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -285,7 +285,7 @@ export const getSessionsQueryKey = (options?: Options<GetSessionsData>) => creat
  */
 export const getSessionsOptions = (options?: Options<GetSessionsData>) => queryOptions<GetSessionsResponse, GetSessionsError, GetSessionsResponse, ReturnType<typeof getSessionsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getSessions({
+        const { data } = await SessionsService.getSessions({
             ...options,
             ...queryKey[0],
             signal,
@@ -313,7 +313,7 @@ export const getSessionsInfiniteOptions = (options?: Options<GetSessionsData>) =
                 }
             };
             const params = createInfiniteParams(queryKey, page);
-            const { data } = await FooSdk.__registry.get().getSessions({
+            const { data } = await SessionsService.getSessions({
                 ...options,
                 ...params,
                 signal,
@@ -332,7 +332,7 @@ export const getSessionsInfiniteOptions = (options?: Options<GetSessionsData>) =
 export const createSessionRouteMutation = (options?: Partial<Options<CreateSessionRouteData>>): UseMutationOptions<CreateSessionRouteResponse, CreateSessionRouteError, Options<CreateSessionRouteData>> => {
     const mutationOptions: UseMutationOptions<CreateSessionRouteResponse, CreateSessionRouteError, Options<CreateSessionRouteData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().createSessionRoute({
+            const { data } = await SessionsService.createSessionRoute({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -349,7 +349,7 @@ export const createSessionRouteMutation = (options?: Partial<Options<CreateSessi
 export const deleteCurrentSessionMutation = (options?: Partial<Options<DeleteCurrentSessionData>>): UseMutationOptions<DeleteCurrentSessionResponse, DeleteCurrentSessionError, Options<DeleteCurrentSessionData>> => {
     const mutationOptions: UseMutationOptions<DeleteCurrentSessionResponse, DeleteCurrentSessionError, Options<DeleteCurrentSessionData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().deleteCurrentSession({
+            const { data } = await SessionsService.deleteCurrentSession({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -367,7 +367,7 @@ export const getCurrentSessionQueryKey = (options?: Options<GetCurrentSessionDat
  */
 export const getCurrentSessionOptions = (options?: Options<GetCurrentSessionData>) => queryOptions<GetCurrentSessionResponse, GetCurrentSessionError, GetCurrentSessionResponse, ReturnType<typeof getCurrentSessionQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getCurrentSession({
+        const { data } = await SessionsService.getCurrentSession({
             ...options,
             ...queryKey[0],
             signal,
@@ -384,7 +384,7 @@ export const getCurrentSessionOptions = (options?: Options<GetCurrentSessionData
 export const deleteSessionMutation = (options?: Partial<Options<DeleteSessionData>>): UseMutationOptions<DeleteSessionResponse, DeleteSessionError, Options<DeleteSessionData>> => {
     const mutationOptions: UseMutationOptions<DeleteSessionResponse, DeleteSessionError, Options<DeleteSessionData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().deleteSession({
+            const { data } = await SessionsService.deleteSession({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -402,7 +402,7 @@ export const readMyPermissionsQueryKey = (options?: Options<ReadMyPermissionsDat
  */
 export const readMyPermissionsOptions = (options?: Options<ReadMyPermissionsData>) => queryOptions<ReadMyPermissionsResponse, ReadMyPermissionsError, ReadMyPermissionsResponse, ReturnType<typeof readMyPermissionsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().readMyPermissions({
+        const { data } = await PermissionsService.readMyPermissions({
             ...options,
             ...queryKey[0],
             signal,
@@ -422,7 +422,7 @@ export const searchProfilesQueryKey = (options?: Options<SearchProfilesData>) =>
  */
 export const searchProfilesOptions = (options?: Options<SearchProfilesData>) => queryOptions<SearchProfilesResponse, SearchProfilesError, SearchProfilesResponse, ReturnType<typeof searchProfilesQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().searchProfiles({
+        const { data } = await ProfilesService.searchProfiles({
             ...options,
             ...queryKey[0],
             signal,
@@ -452,7 +452,7 @@ export const searchProfilesInfiniteOptions = (options?: Options<SearchProfilesDa
                 }
             };
             const params = createInfiniteParams(queryKey, page);
-            const { data } = await FooSdk.__registry.get().searchProfiles({
+            const { data } = await ProfilesService.searchProfiles({
                 ...options,
                 ...params,
                 signal,
@@ -474,7 +474,7 @@ export const getPostsQueryKey = (options: Options<GetPostsData>) => createQueryK
  */
 export const getPostsOptions = (options: Options<GetPostsData>) => queryOptions<GetPostsResponse, GetPostsError, GetPostsResponse, ReturnType<typeof getPostsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getPosts({
+        const { data } = await PostsService.getPosts({
             ...options,
             ...queryKey[0],
             signal,
@@ -504,7 +504,7 @@ export const getPostsInfiniteOptions = (options: Options<GetPostsData>) => {
                 }
             };
             const params = createInfiniteParams(queryKey, page);
-            const { data } = await FooSdk.__registry.get().getPosts({
+            const { data } = await PostsService.getPosts({
                 ...options,
                 ...params,
                 signal,
@@ -525,7 +525,7 @@ export const getPostsInfiniteOptions = (options: Options<GetPostsData>) => {
 export const createPostMutation = (options?: Partial<Options<CreatePostData>>): UseMutationOptions<CreatePostResponse, CreatePostError, Options<CreatePostData>> => {
     const mutationOptions: UseMutationOptions<CreatePostResponse, CreatePostError, Options<CreatePostData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().createPost({
+            const { data } = await PostsService.createPost({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -545,7 +545,7 @@ export const searchPostsQueryKey = (options: Options<SearchPostsData>) => create
  */
 export const searchPostsOptions = (options: Options<SearchPostsData>) => queryOptions<SearchPostsResponse, SearchPostsError, SearchPostsResponse, ReturnType<typeof searchPostsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().searchPosts({
+        const { data } = await PostsService.searchPosts({
             ...options,
             ...queryKey[0],
             signal,
@@ -575,7 +575,7 @@ export const searchPostsInfiniteOptions = (options: Options<SearchPostsData>) =>
                 }
             };
             const params = createInfiniteParams(queryKey, page);
-            const { data } = await FooSdk.__registry.get().searchPosts({
+            const { data } = await PostsService.searchPosts({
                 ...options,
                 ...params,
                 signal,
@@ -601,7 +601,7 @@ export const getFriendsPostsQueryKey = (options?: Options<GetFriendsPostsData>) 
  */
 export const getFriendsPostsOptions = (options?: Options<GetFriendsPostsData>) => queryOptions<GetFriendsPostsResponse, GetFriendsPostsError, GetFriendsPostsResponse, ReturnType<typeof getFriendsPostsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getFriendsPosts({
+        const { data } = await PostsService.getFriendsPosts({
             ...options,
             ...queryKey[0],
             signal,
@@ -635,7 +635,7 @@ export const getFriendsPostsInfiniteOptions = (options?: Options<GetFriendsPosts
                 }
             };
             const params = createInfiniteParams(queryKey, page);
-            const { data } = await FooSdk.__registry.get().getFriendsPosts({
+            const { data } = await PostsService.getFriendsPosts({
                 ...options,
                 ...params,
                 signal,
@@ -661,7 +661,7 @@ export const getLikedPostsQueryKey = (options?: Options<GetLikedPostsData>) => c
  */
 export const getLikedPostsOptions = (options?: Options<GetLikedPostsData>) => queryOptions<GetLikedPostsResponse, GetLikedPostsError, GetLikedPostsResponse, ReturnType<typeof getLikedPostsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getLikedPosts({
+        const { data } = await PostsService.getLikedPosts({
             ...options,
             ...queryKey[0],
             signal,
@@ -695,7 +695,7 @@ export const getLikedPostsInfiniteOptions = (options?: Options<GetLikedPostsData
                 }
             };
             const params = createInfiniteParams(queryKey, page);
-            const { data } = await FooSdk.__registry.get().getLikedPosts({
+            const { data } = await PostsService.getLikedPosts({
                 ...options,
                 ...params,
                 signal,
@@ -716,7 +716,7 @@ export const getLikedPostsInfiniteOptions = (options?: Options<GetLikedPostsData
 export const deletePostMutation = (options?: Partial<Options<DeletePostData>>): UseMutationOptions<DeletePostResponse, DeletePostError, Options<DeletePostData>> => {
     const mutationOptions: UseMutationOptions<DeletePostResponse, DeletePostError, Options<DeletePostData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().deletePost({
+            const { data } = await PostsService.deletePost({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -736,7 +736,7 @@ export const getPostQueryKey = (options: Options<GetPostData>) => createQueryKey
  */
 export const getPostOptions = (options: Options<GetPostData>) => queryOptions<GetPostResponse, GetPostError, GetPostResponse, ReturnType<typeof getPostQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getPost({
+        const { data } = await PostsService.getPost({
             ...options,
             ...queryKey[0],
             signal,
@@ -755,7 +755,7 @@ export const getPostOptions = (options: Options<GetPostData>) => queryOptions<Ge
 export const unlikePostMutation = (options?: Partial<Options<UnlikePostData>>): UseMutationOptions<UnlikePostResponse, UnlikePostError, Options<UnlikePostData>> => {
     const mutationOptions: UseMutationOptions<UnlikePostResponse, UnlikePostError, Options<UnlikePostData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().unlikePost({
+            const { data } = await LikesService.unlikePost({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -774,7 +774,7 @@ export const unlikePostMutation = (options?: Partial<Options<UnlikePostData>>): 
 export const likePostMutation = (options?: Partial<Options<LikePostData>>): UseMutationOptions<LikePostResponse, LikePostError, Options<LikePostData>> => {
     const mutationOptions: UseMutationOptions<LikePostResponse, LikePostError, Options<LikePostData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().likePost({
+            const { data } = await LikesService.likePost({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -794,7 +794,7 @@ export const getCommentsQueryKey = (options: Options<GetCommentsData>) => create
  */
 export const getCommentsOptions = (options: Options<GetCommentsData>) => queryOptions<GetCommentsResponse, GetCommentsError, GetCommentsResponse, ReturnType<typeof getCommentsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getComments({
+        const { data } = await CommentsService.getComments({
             ...options,
             ...queryKey[0],
             signal,
@@ -824,7 +824,7 @@ export const getCommentsInfiniteOptions = (options: Options<GetCommentsData>) =>
                 }
             };
             const params = createInfiniteParams(queryKey, page);
-            const { data } = await FooSdk.__registry.get().getComments({
+            const { data } = await CommentsService.getComments({
                 ...options,
                 ...params,
                 signal,
@@ -845,7 +845,7 @@ export const getCommentsInfiniteOptions = (options: Options<GetCommentsData>) =>
 export const createCommentMutation = (options?: Partial<Options<CreateCommentData>>): UseMutationOptions<CreateCommentResponse, CreateCommentError, Options<CreateCommentData>> => {
     const mutationOptions: UseMutationOptions<CreateCommentResponse, CreateCommentError, Options<CreateCommentData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().createComment({
+            const { data } = await CommentsService.createComment({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -864,7 +864,7 @@ export const createCommentMutation = (options?: Partial<Options<CreateCommentDat
 export const deleteCommentMutation = (options?: Partial<Options<DeleteCommentData>>): UseMutationOptions<DeleteCommentResponse, DeleteCommentError, Options<DeleteCommentData>> => {
     const mutationOptions: UseMutationOptions<DeleteCommentResponse, DeleteCommentError, Options<DeleteCommentData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().deleteComment({
+            const { data } = await CommentsService.deleteComment({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -884,7 +884,7 @@ export const getCommentQueryKey = (options: Options<GetCommentData>) => createQu
  */
 export const getCommentOptions = (options: Options<GetCommentData>) => queryOptions<GetCommentResponse, GetCommentError, GetCommentResponse, ReturnType<typeof getCommentQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getComment({
+        const { data } = await CommentsService.getComment({
             ...options,
             ...queryKey[0],
             signal,
@@ -904,7 +904,7 @@ export const getRepliesQueryKey = (options: Options<GetRepliesData>) => createQu
  */
 export const getRepliesOptions = (options: Options<GetRepliesData>) => queryOptions<GetRepliesResponse, GetRepliesError, GetRepliesResponse, ReturnType<typeof getRepliesQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getReplies({
+        const { data } = await RepliesService.getReplies({
             ...options,
             ...queryKey[0],
             signal,
@@ -934,7 +934,7 @@ export const getRepliesInfiniteOptions = (options: Options<GetRepliesData>) => {
                 }
             };
             const params = createInfiniteParams(queryKey, page);
-            const { data } = await FooSdk.__registry.get().getReplies({
+            const { data } = await RepliesService.getReplies({
                 ...options,
                 ...params,
                 signal,
@@ -955,7 +955,7 @@ export const getRepliesInfiniteOptions = (options: Options<GetRepliesData>) => {
 export const createReplyMutation = (options?: Partial<Options<CreateReplyData>>): UseMutationOptions<CreateReplyResponse, CreateReplyError, Options<CreateReplyData>> => {
     const mutationOptions: UseMutationOptions<CreateReplyResponse, CreateReplyError, Options<CreateReplyData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().createReply({
+            const { data } = await RepliesService.createReply({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -974,7 +974,7 @@ export const createReplyMutation = (options?: Partial<Options<CreateReplyData>>)
 export const deleteReplyMutation = (options?: Partial<Options<DeleteReplyData>>): UseMutationOptions<DeleteReplyResponse, DeleteReplyError, Options<DeleteReplyData>> => {
     const mutationOptions: UseMutationOptions<DeleteReplyResponse, DeleteReplyError, Options<DeleteReplyData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().deleteReply({
+            const { data } = await RepliesService.deleteReply({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -994,7 +994,7 @@ export const getReplyQueryKey = (options: Options<GetReplyData>) => createQueryK
  */
 export const getReplyOptions = (options: Options<GetReplyData>) => queryOptions<GetReplyResponse, GetReplyError, GetReplyResponse, ReturnType<typeof getReplyQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getReply({
+        const { data } = await RepliesService.getReply({
             ...options,
             ...queryKey[0],
             signal,
@@ -1013,7 +1013,7 @@ export const getReplyOptions = (options: Options<GetReplyData>) => queryOptions<
 export const unbookmarkPostMutation = (options?: Partial<Options<UnbookmarkPostData>>): UseMutationOptions<UnbookmarkPostResponse, UnbookmarkPostError, Options<UnbookmarkPostData>> => {
     const mutationOptions: UseMutationOptions<UnbookmarkPostResponse, UnbookmarkPostError, Options<UnbookmarkPostData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().unbookmarkPost({
+            const { data } = await BookmarksService.unbookmarkPost({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -1032,7 +1032,7 @@ export const unbookmarkPostMutation = (options?: Partial<Options<UnbookmarkPostD
 export const bookmarkPostMutation = (options?: Partial<Options<BookmarkPostData>>): UseMutationOptions<BookmarkPostResponse, BookmarkPostError, Options<BookmarkPostData>> => {
     const mutationOptions: UseMutationOptions<BookmarkPostResponse, BookmarkPostError, Options<BookmarkPostData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().bookmarkPost({
+            const { data } = await BookmarksService.bookmarkPost({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -1050,7 +1050,7 @@ export const getFriendshipsQueryKey = (options?: Options<GetFriendshipsData>) =>
  */
 export const getFriendshipsOptions = (options?: Options<GetFriendshipsData>) => queryOptions<GetFriendshipsResponse, GetFriendshipsError, GetFriendshipsResponse, ReturnType<typeof getFriendshipsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getFriendships({
+        const { data } = await FriendshipsService.getFriendships({
             ...options,
             ...queryKey[0],
             signal,
@@ -1078,7 +1078,7 @@ export const getFriendshipsInfiniteOptions = (options?: Options<GetFriendshipsDa
                 }
             };
             const params = createInfiniteParams(queryKey, page);
-            const { data } = await FooSdk.__registry.get().getFriendships({
+            const { data } = await FriendshipsService.getFriendships({
                 ...options,
                 ...params,
                 signal,
@@ -1097,7 +1097,7 @@ export const getFriendshipsInfiniteOptions = (options?: Options<GetFriendshipsDa
 export const sendFriendRequestMutation = (options?: Partial<Options<SendFriendRequestData>>): UseMutationOptions<SendFriendRequestResponse, SendFriendRequestError, Options<SendFriendRequestData>> => {
     const mutationOptions: UseMutationOptions<SendFriendRequestResponse, SendFriendRequestError, Options<SendFriendRequestData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().sendFriendRequest({
+            const { data } = await FriendshipsService.sendFriendRequest({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -1115,7 +1115,7 @@ export const getSentFriendRequestsQueryKey = (options?: Options<GetSentFriendReq
  */
 export const getSentFriendRequestsOptions = (options?: Options<GetSentFriendRequestsData>) => queryOptions<GetSentFriendRequestsResponse, GetSentFriendRequestsError, GetSentFriendRequestsResponse, ReturnType<typeof getSentFriendRequestsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getSentFriendRequests({
+        const { data } = await FriendshipsService.getSentFriendRequests({
             ...options,
             ...queryKey[0],
             signal,
@@ -1143,7 +1143,7 @@ export const getSentFriendRequestsInfiniteOptions = (options?: Options<GetSentFr
                 }
             };
             const params = createInfiniteParams(queryKey, page);
-            const { data } = await FooSdk.__registry.get().getSentFriendRequests({
+            const { data } = await FriendshipsService.getSentFriendRequests({
                 ...options,
                 ...params,
                 signal,
@@ -1163,7 +1163,7 @@ export const getReceivedRequestsQueryKey = (options?: Options<GetReceivedRequest
  */
 export const getReceivedRequestsOptions = (options?: Options<GetReceivedRequestsData>) => queryOptions<GetReceivedRequestsResponse, GetReceivedRequestsError, GetReceivedRequestsResponse, ReturnType<typeof getReceivedRequestsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().getReceivedRequests({
+        const { data } = await FriendshipsService.getReceivedRequests({
             ...options,
             ...queryKey[0],
             signal,
@@ -1191,7 +1191,7 @@ export const getReceivedRequestsInfiniteOptions = (options?: Options<GetReceived
                 }
             };
             const params = createInfiniteParams(queryKey, page);
-            const { data } = await FooSdk.__registry.get().getReceivedRequests({
+            const { data } = await FriendshipsService.getReceivedRequests({
                 ...options,
                 ...params,
                 signal,
@@ -1210,7 +1210,7 @@ export const getReceivedRequestsInfiniteOptions = (options?: Options<GetReceived
 export const acceptFriendRequestMutation = (options?: Partial<Options<AcceptFriendRequestData>>): UseMutationOptions<AcceptFriendRequestResponse, AcceptFriendRequestError, Options<AcceptFriendRequestData>> => {
     const mutationOptions: UseMutationOptions<AcceptFriendRequestResponse, AcceptFriendRequestError, Options<AcceptFriendRequestData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().acceptFriendRequest({
+            const { data } = await FriendshipsService.acceptFriendRequest({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -1227,7 +1227,7 @@ export const acceptFriendRequestMutation = (options?: Partial<Options<AcceptFrie
 export const deleteFriendshipMutation = (options?: Partial<Options<DeleteFriendshipData>>): UseMutationOptions<DeleteFriendshipResponse, DeleteFriendshipError, Options<DeleteFriendshipData>> => {
     const mutationOptions: UseMutationOptions<DeleteFriendshipResponse, DeleteFriendshipError, Options<DeleteFriendshipData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await FooSdk.__registry.get().deleteFriendship({
+            const { data } = await FriendshipsService.deleteFriendship({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -1245,7 +1245,7 @@ export const streamEventsQueryKey = (options?: Options<StreamEventsData>) => cre
  */
 export const streamEventsOptions = (options?: Options<StreamEventsData>) => queryOptions<unknown, StreamEventsError, unknown, ReturnType<typeof streamEventsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await FooSdk.__registry.get().streamEvents({
+        const { data } = await EventsService.streamEvents({
             ...options,
             ...queryKey[0],
             signal,
