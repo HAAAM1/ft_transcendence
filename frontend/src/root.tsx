@@ -8,6 +8,7 @@ import {
 import { StrictMode } from 'react'
 import LanguageProvider from './providers/LanguageProvider';
 import { IconContext } from "@phosphor-icons/react";
+import { Toaster } from 'sonner';
 
 export function Layout({
   children,
@@ -62,6 +63,14 @@ declare global {
 if (typeof window !== "undefined") {
   window.__TANSTACK_QUERY_CLIENT__ = queryClient;
 }
+import { client } from "./client/client.gen";
+
+client.setConfig({
+	credentials:"include",
+	throwOnError:true
+	
+})
+
 export default function Root() {
   return (
     <StrictMode>
@@ -69,6 +78,7 @@ export default function Root() {
 		<QueryClientProvider client={queryClient}>
         <LanguageProvider>
             <Outlet />
+			<Toaster position="bottom-right" richColors />
         </LanguageProvider>
 		  <ReactQueryDevtools initialIsOpen={false} />
 		</QueryClientProvider>

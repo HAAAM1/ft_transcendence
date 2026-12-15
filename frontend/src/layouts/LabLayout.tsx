@@ -1,16 +1,30 @@
-import { useState, type FormEvent } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useState, type SubmitEvent } from "react";
 import { Outlet } from "react-router";
 
-import { useCreateAccount } from "../hooks/accounts";
-import { useSignUp } from "../hooks/sessions";
+import type { ProfileRead } from "../client";
+import { useCreateAccount, useCurrentAccount, useDeleteAccount } from "../hooks/accounts";
+import { useGetProfile, useGetProfiles } from "../hooks/profile";
+import { useLogin, useLogout } from "../hooks/sessions";
+
+function requestErrorMessage(error: unknown, fallback: string): string {
+  if (error instanceof Error) return error.message;
+  if (!error || typeof error !== "object" || !("detail" in error)) return fallback;
+
+  const { detail } = error;
+  if (typeof detail === "string") return detail;
+  if (!Array.isArray(detail)) return fallback;
+
+  const messages = detail.flatMap((item: unknown) =>
+    item && typeof item === "object" && "msg" in item ? [String(item.msg)] : []
+  );
+  return messages.join(", ") || fallback;
+}
 
 function CreateAccountForm() {
-  const [message, setMessage] = useState("");
-  const {data, mutate, error, isPending:pending, isSuccess
-  } = useCreateAccount();
+  const { mutate, isPending: pending } = useCreateAccount();
 
-  async function createAccount1(event: FormEvent<HTMLFormElement>) {
-	  console.log(event)
+  function createAccount1(event: SubmitEvent<HTMLFormElement>) {
 	  event.preventDefault()
 	  const data = new FormData(event.currentTarget);
 	  mutate({
@@ -38,40 +52,41 @@ function CreateAccountForm() {
       <button type="submit" disabled={pending} className="rounded bg-ink-black px-4 py-2 text-white disabled:opacity-60">
         {pending ? "Creating account…" : "Create account"}
       </button>
-      <p role="status">{message}</p>
     </form>
   );
 }
 
 function MyProfile() {
-  const [account, setAccount] = useState<AccountRead | null>(null);
-  const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState("");
+  const queryClient = useQueryClient();
+  const { data, isFetching, isError, refetch } = useCurrentAccount();
+  const deleteAccount = useDeleteAccount();
+  const logout = useLogout();
+  const account = isError ? undefined : data?.data;
+  let message = "";
+  if (deleteAccount.isSuccess && !account) {
+    message = "Account deleted.";
+  } else if (data?.response?.status === 401) {
+    message = "Log in to view your account.";
+  } else if (isError || (data && !data.response?.ok)) {
+    message = "Could not load your account.";
+  }
 
-  async function fetchAccount() {
-    setAccount(null);
-    setMessage("");
-    setPending(true);
+  async function deleteCurrentAccount(accountId: number) {
+    if (!window.confirm("Permanently delete your account?")) return;
+
     try {
-      const { data, response } = await client.readCurrentAccount({
-        credentials: "include",
-      });
-      if (response?.ok && data) {
-        setAccount(data);
-      } else {
-        setMessage(response?.status === 401 ? "Log in to view your account." : "Could not load your account.");
-      }
+      await deleteAccount.mutateAsync(accountId);
     } catch {
-      setMessage("Could not reach the account service.");
-    } finally {
-      setPending(false);
+      return; // The delete hook shows the request error.
     }
+
+    await queryClient.resetQueries({ queryKey: ["user"], exact: true });
   }
 
   return (
     <div className="grid max-w-sm gap-4">
-      <button type="button" onClick={fetchAccount} disabled={pending} className="justify-self-start rounded bg-ink-black px-4 py-2 text-white disabled:opacity-60">
-        {pending ? "Loading account…" : "Fetch account"}
+      <button type="button" onClick={() => void refetch()} disabled={isFetching} className="justify-self-start rounded bg-ink-black px-4 py-2 text-white disabled:opacity-60">
+        {isFetching ? "Loading account…" : "Fetch account"}
       </button>
       <div aria-live="polite">
         {message && <p>{message}</p>}
@@ -85,43 +100,41 @@ function MyProfile() {
               <dt>Role</dt><dd>{account.role?.name ?? "Unassigned"}</dd>
               <dt>Joined</dt><dd><time dateTime={account.created_at}>{new Date(account.created_at).toLocaleDateString()}</time></dd>
             </dl>
+            <button
+              type="button"
+              className="mt-4 rounded px-3 py-2 font-semibold text-red-700 dark:text-red-300 disabled:opacity-60"
+              disabled={isFetching || deleteAccount.isPending || logout.isPending}
+              onClick={() => void deleteCurrentAccount(account.id)}
+            >
+              {deleteAccount.isPending ? "Deleting account…" : "Delete account"}
+            </button>
+            <button
+              type="button"
+              className="mt-4 rounded px-3 py-2 font-semibold disabled:opacity-60"
+              disabled={isFetching || deleteAccount.isPending || logout.isPending}
+              onClick={() => logout.mutate(undefined, { onSuccess: () => void refetch() })}
+            >
+              {logout.isPending ? "Logging out…" : "Log out"}
+            </button>
           </article>
         )}
+        {logout.isError && <p role="alert">{requestErrorMessage(logout.error, "Could not log out.")}</p>}
       </div>
     </div>
   );
 }
 
 function Login() {
-  const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState("");
-  const f = useSignUp()
-  async function logIn(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const fields = new FormData(form);
-	f.mutate({
-		body :{
-			email: String(fields.get("email")),
-        	password: String(fields.get("password")),
-		}
-	})
-    
-  }
-function formatDetail(detail: string | ValidationError[] | undefined): string {
-  if (!detail) return "Something went wrong";
-  if (typeof detail === "string") return detail;
+  const login = useLogin();
 
-  return detail
-    .map((err) => {
-      if (typeof err === "string") return err;
-      if (err && typeof err === "object" && "msg" in err) {
-        return String((err as { msg: unknown }).msg);
-      }
-      return JSON.stringify(err);
-    })
-    .join(", ");
-}
+  function logIn(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    login.mutate({
+      email: String(fields.get("email")),
+      password: String(fields.get("password")),
+    });
+  }
   const inputClass = "rounded border border-current/30 px-3 py-2";
   return (
     <form onSubmit={logIn} className="grid max-w-sm gap-4">
@@ -133,14 +146,103 @@ function formatDetail(detail: string | ValidationError[] | undefined): string {
         Password
         <input className={inputClass} type="password" name="password" autoComplete="current-password" required />
       </label>
-      <button type="submit" disabled={f.isPending} className="rounded bg-ink-black px-4 py-2 text-white disabled:opacity-60">
-        {pending ? "Logging in…" : "Log in"}
+      <button type="submit" disabled={login.isPending} className="rounded bg-ink-black px-4 py-2 text-white disabled:opacity-60">
+        {login.isPending ? "Logging in…" : "Log in"}
       </button>
-      <p role="status"></p>
-      <p role="status">{f.isError && (
-  <p>{formatDetail(f.error?.detail)}</p>
-)}</p>
+      <p role="status">
+        {login.isError && requestErrorMessage(login.error, "Could not log in.")}
+      </p>
     </form>
+  );
+}
+
+function ProfileDetails({ accountId }: { accountId: number }) {
+  const profile = useGetProfile(accountId);
+
+  if (profile.isPending) return <p role="status">Loading profile…</p>;
+  if (profile.isError) {
+    return <p role="alert">{requestErrorMessage(profile.error, "Could not load the profile.")}</p>;
+  }
+
+  const details = profile.data?.data;
+  return details && (
+    <article className="rounded-xl border border-current/15 p-4">
+      <h2 className="font-semibold">{details.display_name}</h2>
+      <p>Account ID {details.account_id}</p>
+      {details.bio && <p>{details.bio}</p>}
+    </article>
+  );
+}
+
+function ProfileSearchResults({ query }: { query: string }) {
+  const search = useGetProfiles(query, 2);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const profilesById = new Map<number, ProfileRead>();
+  for (const page of search.data?.pages ?? []) {
+    for (const profile of page.data?.profiles ?? []) {
+      profilesById.set(profile.account_id, profile);
+    }
+  }
+  const profiles = Array.from(profilesById.values());
+
+  return (
+    <div className="grid gap-3">
+      {search.isPending && <p role="status">Searching profiles…</p>}
+      {search.isError && <p role="alert">{requestErrorMessage(search.error, "Could not load profiles.")}</p>}
+      {search.isSuccess && profiles.length === 0 && <p>No matching profiles.</p>}
+      {profiles.length > 0 && (
+        <ul className="grid gap-2">
+          {profiles.map((profile) => (
+            <li key={profile.account_id}>
+              <button
+                type="button"
+                className="rounded border border-current/30 px-3 py-2 text-start aria-pressed:font-semibold"
+                aria-pressed={selectedId === profile.account_id}
+                onClick={() => setSelectedId(profile.account_id)}
+              >
+                {profile.display_name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {search.hasNextPage && (
+        <button
+          type="button"
+          className="justify-self-start rounded border border-current/30 px-3 py-2 disabled:opacity-60"
+          onClick={() => void search.fetchNextPage()}
+          disabled={search.isFetching}
+        >
+          {search.isFetchingNextPage ? "Loading more…" : "Load more"}
+        </button>
+      )}
+      {selectedId !== null && <ProfileDetails key={selectedId} accountId={selectedId} />}
+    </div>
+  );
+}
+
+function SearchProfiles() {
+  const [query, setQuery] = useState("");
+
+  function searchProfiles(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    setQuery(String(fields.get("query") ?? "").trim());
+  }
+
+  return (
+    <div className="grid max-w-md gap-4">
+      <form onSubmit={searchProfiles} className="grid gap-3">
+        <label className="grid gap-1">
+          Display name
+          <input className="rounded border border-current/30 px-3 py-2" name="query" type="search" required />
+        </label>
+        <button type="submit" className="justify-self-start rounded bg-ink-black px-4 py-2 text-white">
+          Search profiles
+        </button>
+      </form>
+      {query && <ProfileSearchResults key={query} query={query} />}
+    </div>
   );
 }
 
@@ -148,6 +250,7 @@ const tabs = [
   { id: "create-account", label: "Create account", Panel: CreateAccountForm },
   { id: "Login", label: "Login", Panel: Login },
   { id: "my profile", label: "Fetch Account", Panel:  MyProfile},
+  { id: "profiles", label: "Search Profiles", Panel: SearchProfiles },
 ];
 
 
@@ -189,7 +292,7 @@ export default function LabLayout() {
       </div>
       {tabs.map(({ id, Panel }) => (
         <section key={id} id={`panel-${id}`} role="tabpanel" aria-labelledby={`tab-${id}`} hidden={activeTab !== id}>
-          {(id !== "my profile" || activeTab === id) && <Panel />}
+          {((id !== "my profile" && id !== "profiles") || activeTab === id) && <Panel />}
         </section>
       ))}
       <Outlet />
