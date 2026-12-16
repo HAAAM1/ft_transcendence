@@ -22,7 +22,7 @@ function BackButton({ fallbackPath  = "/" }: BackButtonProps) {
             onClick={handleBack}
             aria-hidden="false"
             aria-label="Go back"
-            className="p-2 rounded-full pill me-2 cursor-pointer absolute start-3"
+            className="p-2 rounded-full pill me-2 cursor-pointer"
         >
             <ArrowLeft weight="bold" size={20} className="text-ink-black dark:text-ink-white" />
         </button>

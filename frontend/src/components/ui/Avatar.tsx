@@ -6,16 +6,17 @@ interface AvatarProps {
         avatar?: string;
     };
     size?: number;
+    isFriend?: boolean
 }
 
-function Avatar({ user, size = 40 }: AvatarProps) {
+function Avatar({ user, size = 40, isFriend = false }: AvatarProps) {
     const imgURL = user && user.avatar ? user.avatar : defaultProfile;
     const { pathname } = useLocation();
 
     return (
         <div className="relative shrink-0">
             <img src={imgURL} width={size} className="rounded-full hover:brightness-90 transition-[filter] ease-in-out" alt="" />
-            {(pathname.startsWith("/chat") || pathname === "/friends") &&
+            {isFriend &&
                 (
                     size > 48 ?
                         // <span className="absolute bottom-1 inset-e-1 inline-block size-20/100 bg-ink-green border-4 border-ink-white dark:border-dark-bg rounded-full"></span>

@@ -1,10 +1,12 @@
 import defaultProfile from '../../assets/default_profile.png'
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import Logo from '../ui/Logo';
 import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { HouseIcon as House, MagnifyingGlassIcon as MagnifyingGlass, BellIcon as Bell, UsersIcon as Users, ChatCircleIcon as ChatCircle, UserIcon as User, GearIcon as Gear, NotePencilIcon as NotePencil } from "@phosphor-icons/react";
+import { HouseIcon as House, MagnifyingGlassIcon as MagnifyingGlass, BellIcon as Bell, UsersIcon as Users, ChatCircleIcon as ChatCircle, UserIcon as User, GearIcon as Gear, NotePencilIcon as NotePencil, SignOutIcon as SignOut } from "@phosphor-icons/react";
 import type { IconWeight } from "@phosphor-icons/react";
+import { useState } from 'react';
+import { useLogout } from '../../hooks/sessions';
 
 interface SideNavbarProps {
 	onOpenPopup: () => void;
@@ -15,6 +17,8 @@ function SideNavbar({ onOpenPopup }: SideNavbarProps) {
 	const isChat = pathname.startsWith("/chat");
 	const style = !isChat ? "xl:me-3" : "";
 	const { t } = useTranslation("sidenavbar")
+	const [isOpen, setIsOpen] = useState(false);
+	const navigate = useNavigate();
 	const menuItems: { name: string; icon: typeof House; path: string; activeWeight?: IconWeight }[] = [
 		{ name: t("Home"), icon: House, path: "/" },
 		{ name: t("Explore"), icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
@@ -25,10 +29,14 @@ function SideNavbar({ onOpenPopup }: SideNavbarProps) {
 		{ name: t("Settings"), icon: Gear, path: "/settings" },
 	];
 
+	function logOut() {
+		useLogout();
+		navigate("/");
+	}
 
 	return (
 		<>
-			<div className="sticky top-0 self-start min-h-screen hidden sm:flex">
+			<div className="sticky top-0 self-start min-h-screen hidden sm:flex z-10">
 				<nav className={`px-2 flex flex-col justify-between w-20 ${!isChat ? "xl:w-65" : ""} transition-[width] duration-250`}>
 					<div className="flex flex-col items-center w-full">
 						<div className={`p-3 mb-3 ${!isChat ? "xl:self-start" : ""}`}>
@@ -49,14 +57,18 @@ function SideNavbar({ onOpenPopup }: SideNavbarProps) {
 							))}
 						</ul>
 						<button onClick={onOpenPopup} className={`flex justify-center items-center fab p-3 ${!isChat ? "xl:w-full xl:py-2" : ""}  font-bold mt-1 xl:overflow-hidden xl:whitespace-nowrap`}>
-							<NotePencil size={30} className={`${!isChat ? "xl:me-1" : ""}`}/>
+							<NotePencil size={30} className={`${!isChat ? "xl:me-1" : ""}`} />
 							<span className={`hidden ${!isChat ? "xl:inline-block" : ""}`}>{t("Post")}</span>
 						</button>
 					</div>
-					<button className="flex pill p-2 justify-center items-center my-2 cursor-pointer">
+					<button className="flex pill p-2 justify-center items-center my-2 cursor-pointer relative" onClick={() => setIsOpen(!isOpen)}>
 						<img src={defaultProfile} className={`size-10 rounded-full ${style}`} alt="default profile image" />
 						<div className={`hidden text-start ${!isChat ? "xl:block" : ""} min-w-0 flex-1`}>
 							<span className="h5 truncate">Name</span>
+						</div>
+						<div className={`justify-center absolute inset-s-0 -top-full card p-3 xl:w-full font-bold whitespace-pre ${isOpen ? "flex" : "hidden"}`} onClick={logOut}>
+							<SignOut size={25} className='me-3' />
+							Log out
 						</div>
 					</button>
 				</nav>

@@ -42,7 +42,7 @@ function Post({ isComment = false }) {
     }
 
     return (
-        <article onClick={handleCardClick} className="relative flex gap-3 p-3 pb-0 border-y border-rule-light dark:border-rule-dim">
+        <article onClick={handleCardClick} className="relative flex gap-3 p-3 pb-0 border-y border-rule-light dark:border-rule-dim ">
             <Link to={`/post/1`} aria-label="View post" className="absolute inset-0 pointer-events-none"></Link>
             <Link to={"/profile"} className="self-start flex">
                 <Avatar />

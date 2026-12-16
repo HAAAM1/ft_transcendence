@@ -17,7 +17,7 @@ function Profile({ user }: ProfileProps) {
             <div tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
                 <header className="flex items-center sticky top-0 bg-light-bg dark:bg-dark-bg border-b border-inherit p-4 py-2 z-10">
                     <BackButton />
-                    <div className="min-w-0 ms-11">
+                    <div className="min-w-0">
                         <h2 className="h2 truncate">Name</h2>
                         <span className="h6 text-ink-gray dark:text-ink-slate">0 posts</span>
                     </div>

@@ -2,6 +2,7 @@ import ChatSideBar from "../features/chat/components/ChatSideBar";
 import Conversation from "../features/chat/components/Conversation";
 import { Outlet } from "react-router";
 import { useState, useEffect } from 'react';
+import { useLayoutContext } from "../layouts/AppLayout";
 
 function useMediaQuery(query: string) {
     const [matches, setMatches] = useState(
@@ -19,6 +20,7 @@ function useMediaQuery(query: string) {
 }
 
 function Chat() {
+    const layoutContext = useLayoutContext();
     const isLargeScreen = useMediaQuery('(min-width: 976px)');
 
     return (
@@ -30,7 +32,7 @@ function Chat() {
                 </div>
                 :
                 <div className="h-full">
-                    <Outlet />
+                    <Outlet context={layoutContext} />
                 </div>
             }
         </div>

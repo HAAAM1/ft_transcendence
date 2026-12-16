@@ -6,17 +6,16 @@ import Avatar from "../components/ui/Avatar";
 import Logo from "../components/ui/Logo";
 import { Link } from "react-router";
 import { GearIcon as Gear} from "@phosphor-icons/react";
+import MobileNavTrigger from "../components/layout/MobileNavTrigger";
 
-function Home({ onOpenSideBar }) {
+function Home() {
     const { t } = useTranslation("home")
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
                 <header className="sticky top-0 bg-light-bg dark:bg-dark-bg border-b border-inherit z-10">
                     <div className="flex p-3 pb-0 items-center justify-between sm:hidden">
-                        <div className="flex cursor-pointer" onClick={() => onOpenSideBar(true)}>
-                            <Avatar />
-                        </div>
+                        <MobileNavTrigger />
                         <Logo />
                         <Link to={"/settings"} className="pill p-1">
                             <Gear size={25} />
