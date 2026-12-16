@@ -39,9 +39,7 @@ class PaginatedPosts(SQLModel):
 
 class PostSearchResult(SQLModel):
     posts: list[PostRead]
-    total: int
-    offset: int
-    limit: int
+    next_offset: int | None
 
 
 class Post(IdMixin, PostBase, table=True):

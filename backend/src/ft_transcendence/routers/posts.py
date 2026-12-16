@@ -29,6 +29,8 @@ from ft_transcendence.models.role import Role
 from ft_transcendence.routers.accounts import decode_cursor, encode_cursor
 from ft_transcendence.types import TrimmedStr
 
+POST_SEARCH_PAGE_SIZE = 20
+
 # Router for endpoints scoped to a single author account: /accounts/{account_id}/posts
 account_post_router = APIRouter(
     prefix="/accounts/{account_id}/posts",
@@ -270,7 +272,6 @@ def search_posts(
     db: SessionDep,
     _: Annotated[None, Depends(require_permission("posts.read"))],
     offset: Annotated[int, Query(ge=0)] = 0,
-    limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PostSearchResult:
     """Search posts by content keyword across all accounts."""
     # Escape SQL LIKE wildcards (\, %, _) in the search query so characters like "%" match literally.
@@ -278,21 +279,19 @@ def search_posts(
     # Build a case-insensitive substring filter (`ILIKE '%keyword%'` in PostgreSQL).
     statement = select(Post).where(Post.content.ilike(f"%{escaped_q}%", escape="\\"))
 
-    # Wrap the filtered query in a subquery to count total matching rows for offset pagination metadata.
-    total = db.exec(select(func.count()).select_from(statement.subquery())).one()
-
-    # Fetch the requested slice ordered newest-first so pages remain consistent across offsets.
+    # Fetch one extra row to tell whether another page exists.
     posts = db.exec(
         statement.order_by(Post.created_at.desc(), Post.id.desc())
         .offset(offset)
-        .limit(limit)
+        .limit(POST_SEARCH_PAGE_SIZE + 1)
     ).all()
+    next_offset = (
+        offset + POST_SEARCH_PAGE_SIZE if len(posts) > POST_SEARCH_PAGE_SIZE else None
+    )
 
     return PostSearchResult(
-        posts=_build_post_reads(db, posts, current_account.id),
-        total=total,
-        offset=offset,
-        limit=limit,
+        posts=_build_post_reads(db, posts[:POST_SEARCH_PAGE_SIZE], current_account.id),
+        next_offset=next_offset,
     )
 
 

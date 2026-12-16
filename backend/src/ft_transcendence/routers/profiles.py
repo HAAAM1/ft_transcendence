@@ -1,5 +1,5 @@
 from typing import Annotated
-from sqlmodel import Session, select, func
+from sqlmodel import Session, select, func, col
 from ft_transcendence.dependencies import SessionDep, require_permission , CurrentAccountDep
 from fastapi import APIRouter, File, Query, UploadFile, HTTPException, status, Depends
 
@@ -92,13 +92,13 @@ search_profile_router = APIRouter(prefix="/profiles", tags=["profiles"])
 @search_profile_router.get("", response_model=PaginatedProfiles)
 def search_profiles(
     db: SessionDep,
-    q: TrimmedStr ,
+    q:  Annotated[TrimmedStr, Query(min_length=1)],
     cursor: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PaginatedProfiles:
     """Search profiles by display name across all accounts."""
     
-    statement  = select(Profile).where(Profile.display_name.ilike(f"%{q}%"))
+    statement  = select(Profile).where(col(Profile.display_name).ilike(f"%{q}%"))
 
 
     statement = statement.offset(cursor).limit(limit + 1)
