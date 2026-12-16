@@ -24,7 +24,7 @@ function MobileSideBar({ onCloseSideBar, isSidebarOpen }) {
                     {menuItems.map((item, index) => (
                         <li key={index}>
                             <Link to={item.path} onClick={() => onCloseSideBar(false)} >
-                                <div className={`flex gap-3 items-center p-3 pill rounded-none`}>
+                                <div className={`flex gap-3 items-center px-5 py-3 pill rounded-none`}>
                                     <item.icon size={30} weight={"regular"} />
                                     <span className="font-bold">{item.name}</span>
                                 </div>

@@ -6,9 +6,13 @@ import SeparatorLine from '../features/auth/components/SeparatorLine';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useLogin } from '../hooks/sessions';
+import { SessionCreate } from '../client';
+
 
 function LogIn() {
-    const {t} = useTranslation("login")
+    const {t} = useTranslation("login");
+    const { mutate, isPending, isError, error } = useLogin();
     const schema = z
     .object({
         email: z
@@ -19,14 +23,14 @@ function LogIn() {
             .min(1, t("password_required_err"))
     })
 
-     const onSubmit = (data: z.infer<typeof schema>) => {
-        console.log("Valid form data:", data)
+     const onSubmit = (data: SessionCreate) => {
+        mutate(data);
     };
 
     const {
         register,
         handleSubmit,
-        formState: { errors, isSubmitting },
+        formState: { errors },
     } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
@@ -34,7 +38,7 @@ function LogIn() {
 
     return (
         <div className="w-120 flex flex-col items-center p-10">
-            <FormHeader text={t("title")} />
+            <FormHeader isError={isError} error={error} text={t("title")} />
             <FormSwitch text={t("formswitch.text")} link="/signup" name={t("formswitch.name")} />
             <GoogleSignIn />
             <SeparatorLine />
@@ -45,7 +49,7 @@ function LogIn() {
                 <label htmlFor="password" className="label">{t("label.password")}</label>
                 <input className="input" type="password" {...register("password")} id="password" />
                 <p className="form-err-msg">{errors.password?.message}</p>
-                <button disabled={isSubmitting} className="btn mt-2" type="submit">{t("button.submit")}</button>
+                <button disabled={isPending} className="btn mt-2" type="submit">{t("button.submit")}</button>
             </form>
         </div>
     );

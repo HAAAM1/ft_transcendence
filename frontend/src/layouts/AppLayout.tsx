@@ -1,10 +1,18 @@
 import BottomNavbar from "../components/layout/BottomNavbar"
 import SideNavbar from "../components/layout/SideNavbar"
-import { useLocation } from 'react-router';
+import { useLocation, useOutletContext } from 'react-router';
 import CreatePost from "../features/posts/components/CreatePost";
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import MobileSideBar from "../components/layout/MobileSideBar";
 import { Outlet } from "react-router";
+
+type LayoutContext = {
+  onOpenSideBar: Dispatch<SetStateAction<boolean>>;
+};
+
+export function useLayoutContext() {
+  return useOutletContext<LayoutContext>();
+}
 
 export default function AppLayout() {
     const { pathname } = useLocation();
@@ -62,7 +70,7 @@ export default function AppLayout() {
         <div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all font-sans`} >
             <SideNavbar onOpenPopup={handleOpenPopUp} />
             <main className={`flex w-full min-w-0 sm:w-fit ${style}`}>
-                <Outlet context={{ onOpenSideBar: setIsSidebarOpen }} />
+                <Outlet context={{ onOpenSideBar: setIsSidebarOpen } satisfies LayoutContext} />
             </main>
             <BottomNavbar onOpenPopup={handleOpenPopUp} />
             <MobileSideBar onCloseSideBar={setIsSidebarOpen} isSidebarOpen={isSidebarOpen} />

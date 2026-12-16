@@ -1,5 +1,6 @@
 import NavMenu from './NavMenu';
 import BackButton from '../ui/BackButton';
+import MobileNavTrigger from './MobileNavTrigger';
 
 interface TopHeaderProps {
 	menuItems?: string[];
@@ -16,7 +17,12 @@ function TopHeader({ menuItems, onSetId, id, title }: TopHeaderProps) {
 				<div className="flex py-3 w-full">
 					{title &&
 						<div className="flex items-center w-full relative">
-							<BackButton />
+							<div className='hidden sm:block absolute inset-s-3'>
+								<BackButton />
+							</div>
+							<div className='absolute inset-s-3 sm:hidden'>
+								<MobileNavTrigger />
+							</div>
 							<h2 className="h2 m-auto">{title}</h2>
 						</div>
 					}

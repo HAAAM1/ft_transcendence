@@ -10,7 +10,7 @@ interface NotificationItemProps {
 export default function NotificationItem({ accountName, timeAgo }: NotificationItemProps) {
     const { t } = useTranslation("notifications")
     return (
-        <li tabIndex={0} className="flex gap-2 card py-2 px-5 rounded-none border-b border-inherit dark:border-inherit">
+        <li tabIndex={0} className="flex gap-2 card border-0 py-2 px-5 rounded-none border-b border-inherit dark:border-inherit">
             <div className="self-center rounded-full p-2 translate-y-[-25%]">
                 <Bell weight="fill" size={25} className="text-primary" />
             </div>

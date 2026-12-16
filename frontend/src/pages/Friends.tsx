@@ -6,6 +6,7 @@ import SentRequest from "../features/friends/components/SentRequest";
 import { useState } from 'react';
 import { useTranslation } from "react-i18next";
 import NavMenu from "../components/layout/NavMenu";
+import MobileNavTrigger from "../components/layout/MobileNavTrigger";
 
 function Friends() {
     const [id, setId] = useState(0);
@@ -17,9 +18,7 @@ function Friends() {
     return (
         <>
             <section tabIndex={0} className="w-full sm:w-150 max-w-full  border-x border-rule-light dark:border-rule-dim">
-                <div className="border-b border-inherit">
-                    <NavMenu items={menuItems} onSetId={setId} id={id} />
-                </div>
+                <TopHeader title={t("friends")} menuItems={menuItems} onSetId={setId} id={id} />
                 <ActiveSection />
             </section>
             <SearchBar />
