@@ -114,3 +114,23 @@ def mark_read(
     db.refresh(notification)
 
     return notification
+
+@notification_router.post("/read-all")
+def mark_all_read(
+    account: CurrentAccountDep,
+    db: SessionDep
+) -> dict[str, int]:
+
+    rows = db.exec(
+        select(Notification).where(
+            Notification.user_id == account.id,
+            Notification.is_read == False
+        )
+    ).all()
+
+    for notification in rows:
+        notification.is_read = True
+
+    db.commit()
+
+    return {"updated": len(rows)}
