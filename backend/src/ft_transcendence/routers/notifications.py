@@ -134,3 +134,22 @@ def mark_all_read(
     db.commit()
 
     return {"updated": len(rows)}
+
+@notification_router.delete(
+    "/{notification_id}",
+    status_code=204
+)
+def delete_notification(
+    notification_id: int,
+    account: CurrentAccountDep,
+    db: SessionDep,
+) -> None:
+
+    notification = _get_own(
+        db,
+        account.id,
+        notification_id
+    )
+
+    db.delete(notification)
+    db.commit()
