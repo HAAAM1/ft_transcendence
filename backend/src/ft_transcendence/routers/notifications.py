@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Query
-from sqlmodel import SQLModel, select
+from sqlmodel import SQLModel, select, func
 
 from datetime import datetime
 from typing import Annotated
@@ -53,3 +53,20 @@ def list_notifications(
         notifications=rows,
         next_cursor=rows[-1].id if has_next else None
     )
+
+@notification_router.get("/unread-count")
+def unread_count(
+    account: CurrentAccountDep,
+    db: SessionDep
+) -> dict[str, int]:
+
+    count = db.exec(
+        select(func.count())
+        .select_from(Notification)
+        .where(
+            Notification.user_id == account.id,
+            Notification.is_read == False
+        )
+    ).one()
+
+    return {"unread": count}
