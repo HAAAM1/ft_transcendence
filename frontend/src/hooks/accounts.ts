@@ -36,12 +36,6 @@ export function useCurrentAccount() {
       const result = await AccountsService.readCurrentAccount({
         throwOnError: false,
       });
-      if (result.response?.status == 401) {
-        return null;
-      }
-      if (result.error !== undefined) {
-        throw result.error;
-      }
       return result.data;
     },
 	staleTime:Infinity
