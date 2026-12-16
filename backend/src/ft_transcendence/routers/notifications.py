@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, HTTPException
 from sqlmodel import SQLModel, select, func
 
 from datetime import datetime
@@ -70,3 +70,47 @@ def unread_count(
     ).one()
 
     return {"unread": count}
+
+def _get_own(
+    db: SessionDep,
+    account_id: int,
+    notification_id: int
+) -> Notification:
+
+    notification = db.exec(
+        select(Notification).where(
+            Notification.id == notification_id,
+            Notification.user_id == account_id
+        )
+    ).first()
+
+    if notification is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Notifications not found"
+        )
+
+    return notification
+
+@notification_router.post(
+    "/{notification_id/read}",
+    response_model=NotificationRead
+)
+def mark_read(
+    notification_id: int,
+    account: CurrentAccountDep,
+    db: SessionDep
+) -> Notification:
+
+    notification = _get_own(
+        db,
+        account.id,
+        notification_id
+    )
+
+    notification.is_read = True
+
+    db.commit()
+    db.refresh(notification)
+
+    return notification
