@@ -10,6 +10,7 @@ import {
   ProfileUpdate,
   UpdateProfileData,
 } from "../client";
+import useCustomToast from "./useCustomToast";
 
 export function useGetProfile(id: number) {
   return useQuery({
@@ -26,6 +27,7 @@ export function useGetProfile(id: number) {
 
 export function useUpdateProfile() {
   const queryClient = useQueryClient();
+  const { showErrorToast, showSuccessToast } = useCustomToast();
   const id = queryClient.getQueryData<AccountRead>(["user"]).id;
   return useMutation({
     mutationFn: (data: ProfileUpdate) => {
@@ -38,22 +40,33 @@ export function useUpdateProfile() {
         },
       });
     },
+    onSuccess: ({ data: profile }) => {
+      queryClient.setQueryData<AccountRead>(["user"], (oldData) => {
+        return { ...oldData, profile };
+      });
+      showSuccessToast();
+    },
+    onError: () => {
+      showErrorToast();
+    },
   });
 }
 
 export function useGetProfiles(q: string, limit: number = 100) {
   return useInfiniteQuery({
     queryKey: ["profiles", q, limit],
-    queryFn: ({ pageParam }) => {
-      return ProfilesService.searchProfiles({
+    queryFn: async ({ pageParam }) => {
+      const { data } = await ProfilesService.searchProfiles({
         query: {
           q,
           limit,
           cursor: pageParam,
         },
       });
+      return data;
     },
-    getNextPageParam: (lastpage) => lastpage.data.cursor,
+    select: (result) => result.pages.flatMap((page) => page.profiles),
+    getNextPageParam: (lastpage) => lastpage.cursor,
     initialPageParam: 0,
   });
 }

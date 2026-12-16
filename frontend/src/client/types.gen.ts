@@ -49,7 +49,11 @@ export type AccountUpdate = {
     /**
      * Email
      */
-    email?: string | null;
+    email: string;
+    /**
+     * Password
+     */
+    password: string;
 };
 
 /**
@@ -383,17 +387,9 @@ export type PostSearchResult = {
      */
     posts: Array<PostRead>;
     /**
-     * Total
+     * Next Offset
      */
-    total: number;
-    /**
-     * Offset
-     */
-    offset: number;
-    /**
-     * Limit
-     */
-    limit: number;
+    next_offset: number | null;
 };
 
 /**
@@ -1030,11 +1026,11 @@ export type ReadMyPermissionsResponse = ReadMyPermissionsResponses[keyof ReadMyP
 export type SearchProfilesData = {
     body?: never;
     path?: never;
-    query?: {
+    query: {
         /**
          * Q
          */
-        q?: string;
+        q: string;
         /**
          * Cursor
          */
@@ -1146,10 +1142,6 @@ export type SearchPostsData = {
          * Offset
          */
         offset?: number;
-        /**
-         * Limit
-         */
-        limit?: number;
     };
     url: '/posts';
 };

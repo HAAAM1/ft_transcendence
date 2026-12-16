@@ -32,7 +32,6 @@ export function useLogout() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["user"] });
-      queryClient.cancelQueries();
     },
   });
 }
