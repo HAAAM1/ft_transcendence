@@ -67,9 +67,7 @@ def create_account(
             status_code=409,
             detail="Email already registered",
         )
-    user_role = db.exec(
-        select(Role).where(Role.name == USER_ROLE_NAME)
-    ).one()
+    user_role = db.exec(select(Role).where(Role.name == USER_ROLE_NAME)).one()
     new_account = Account(
         email=account.email,
         password_hash=hash_password(account.password),
@@ -127,6 +125,7 @@ def get_accounts(
         cursor=next_cursor,
     )
 
+
 @account_router.get("/{account_id}", response_model=AccountRead)
 def get_account(
     account_id: int,
@@ -140,6 +139,7 @@ def get_account(
             detail="Account not found",
         )
     return account
+
 
 @account_router.patch("/{account_id}", response_model=AccountRead)
 def update_account(
@@ -155,8 +155,13 @@ def update_account(
             detail="You cannot update another account",
         )
 
-    if account.email is not None:
-        statement = select(Account).where(
+    if not verify_password(account.password, current_account.password_hash):
+        raise HTTPException(
+            status_code=401,
+            detail="password",
+        )
+
+    statement = select(Account).where(
             Account.email == account.email,
             Account.id != account_id,
         )
@@ -173,6 +178,7 @@ def update_account(
 
     return current_account
 
+
 @account_router.delete("/{account_id}", status_code=204)
 def delete_account(
     account_id: int,
@@ -181,13 +187,15 @@ def delete_account(
 ) -> None:
 
     if current_account.id != account_id:
-        raise HTTPException(
-            status_code=403,
-            detail="You cannot delete another account",
-        )
+        if current_account.role is None or current_account.role.name != "ADMIN":
+            raise HTTPException(
+                status_code=403,
+                detail="You cannot delete another account",
+            )
 
     db.delete(current_account)
     db.commit()
+
 
 @account_router.patch("/{account_id}/password", status_code=204)
 def change_password(

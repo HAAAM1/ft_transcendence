@@ -27,7 +27,8 @@ class AccountRead(AccountBase):
 
 
 class AccountUpdate(SQLModel):
-    email: EmailStr | None = Field(default=None, max_length=255)
+    email: EmailStr = Field(max_length=255)
+    password: str = Field(min_length=12, max_length=128)
 
 
 class PaginatedAccounts(SQLModel):
@@ -47,10 +48,10 @@ class Account(IdMixin, AccountBase, table=True):
     role_id: int | None = Field(default=None, foreign_key="role.id")
     role: Role = Relationship()
     profile: Profile | None = Relationship(
-    back_populates="account",
-    cascade_delete=True,
-    )
-    created_at : datetime = Field(
+        back_populates="account",
+        cascade_delete=True,
+    )   
+    created_at : datetime = Field(  
         default_factory=time_now
     )
    
