@@ -92,7 +92,7 @@ search_profile_router = APIRouter(prefix="/profiles", tags=["profiles"])
 @search_profile_router.get("", response_model=PaginatedProfiles)
 def search_profiles(
     db: SessionDep,
-    q: TrimmedStr = None,
+    q: TrimmedStr ,
     cursor: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PaginatedProfiles:

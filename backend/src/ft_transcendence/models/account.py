@@ -28,6 +28,7 @@ class AccountRead(AccountBase):
 
 class AccountUpdate(SQLModel):
     email: EmailStr = Field(max_length=255)
+    password: str = Field(min_length=12, max_length=128)
 
 
 class PaginatedAccounts(SQLModel):

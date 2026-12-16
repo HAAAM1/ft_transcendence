@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.routing import APIRoute
 
 from ft_transcendence.database import (
     bootstrap_authorization,
@@ -35,8 +36,28 @@ async def lifespan(_: FastAPI):
         bootstrap_authorization(session)
     yield
 
+from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(lifespan=lifespan)
+
+def custom_generate_unique_id(route: APIRoute) -> str:
+    return route.name
+
+
+app = FastAPI(generate_unique_id_function=custom_generate_unique_id)
+
+origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",  # Optional, good practice if you switch between localhost and IP
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(account_router)
 app.include_router(profile_router)
 app.include_router(session_router)
