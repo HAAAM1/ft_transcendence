@@ -413,14 +413,14 @@ export const readMyPermissionsOptions = (options?: Options<ReadMyPermissionsData
     queryKey: readMyPermissionsQueryKey(options)
 });
 
-export const searchProfilesQueryKey = (options?: Options<SearchProfilesData>) => createQueryKey('searchProfiles', options);
+export const searchProfilesQueryKey = (options: Options<SearchProfilesData>) => createQueryKey('searchProfiles', options);
 
 /**
  * Search Profiles
  *
  * Search profiles by display name across all accounts.
  */
-export const searchProfilesOptions = (options?: Options<SearchProfilesData>) => queryOptions<SearchProfilesResponse, SearchProfilesError, SearchProfilesResponse, ReturnType<typeof searchProfilesQueryKey>>({
+export const searchProfilesOptions = (options: Options<SearchProfilesData>) => queryOptions<SearchProfilesResponse, SearchProfilesError, SearchProfilesResponse, ReturnType<typeof searchProfilesQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
         const { data } = await ProfilesService.searchProfiles({
             ...options,
@@ -433,14 +433,14 @@ export const searchProfilesOptions = (options?: Options<SearchProfilesData>) => 
     queryKey: searchProfilesQueryKey(options)
 });
 
-export const searchProfilesInfiniteQueryKey = (options?: Options<SearchProfilesData>): QueryKey<Options<SearchProfilesData>> => createQueryKey('searchProfiles', options, true);
+export const searchProfilesInfiniteQueryKey = (options: Options<SearchProfilesData>): QueryKey<Options<SearchProfilesData>> => createQueryKey('searchProfiles', options, true);
 
 /**
  * Search Profiles
  *
  * Search profiles by display name across all accounts.
  */
-export const searchProfilesInfiniteOptions = (options?: Options<SearchProfilesData>) => {
+export const searchProfilesInfiniteOptions = (options: Options<SearchProfilesData>) => {
     const opts = infiniteQueryOptions<SearchProfilesResponse, SearchProfilesError, InfiniteData<SearchProfilesResponse>, QueryKey<Options<SearchProfilesData>>, number | Pick<QueryKey<Options<SearchProfilesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
     // @ts-ignore
     {

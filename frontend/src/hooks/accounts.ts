@@ -3,27 +3,23 @@ import {
   AccountCreate,
   AccountRead,
   AccountsService,
+  AccountUpdate,
   PasswordChange,
 } from "../client";
 import { createAccountMutation } from "../client/@tanstack/react-query.gen";
 import { data } from "react-router";
 import useCustomToast from "./useCustomToast";
 
+export const createAccountMutationKey = ["create-account"] as const;
+
 export function useCreateAccount() {
   const { showSuccessToast, showErrorToast } = useCustomToast();
   const r = useMutation({
+    mutationKey: createAccountMutationKey,
     mutationFn: async (data: AccountCreate) => {
-      const result = await AccountsService.createAccount({
+      return AccountsService.createAccount({
         body: data,
-        throwOnError: false,
       });
-      if (result.response?.status == 401) {
-        return null;
-      }
-      if (result.error !== undefined) {
-        throw result.error;
-      }
-      return result.data;
     },
     onSuccess: (data) => {
       showSuccessToast();
@@ -36,9 +32,13 @@ export function useCreateAccount() {
 export function useCurrentAccount() {
   return useQuery({
     queryKey: ["user"],
-    queryFn: () => {
-      return AccountsService.readCurrentAccount();
+    queryFn: async () => {
+      const result = await AccountsService.readCurrentAccount({
+        throwOnError: false,
+      });
+      return result.data;
     },
+	staleTime:Infinity
   });
 }
 
@@ -57,6 +57,7 @@ export function useDeleteAccount() {
     onSuccess: () => {
       //   queryClient.invalidateQueries({ queryKey: [""] });
       queryClient.resetQueries();
+	  queryClient.invalidateQueries({queryKey:["user"]})
       showSuccessToast();
     },
     onError: () => showErrorToast(),
@@ -68,17 +69,20 @@ export function useUpdateEmail() {
   const queryClient = useQueryClient();
   const id: number = queryClient.getQueryData<AccountRead>(["user"]).id;
   return useMutation({
-    mutationFn: (email: string) => {
+    mutationFn: (data: AccountUpdate) => {
       return AccountsService.updateAccount({
-        body: {
-          email,
-        },
+        body: data,
         path: {
           account_id: id,
         },
       });
     },
-    onSuccess: () => showSuccessToast(),
+    onSuccess: (result) => {
+		queryClient.setQueryData(["user"], ()=>{
+			return result.data
+		})
+		showSuccessToast()
+	},
     onError: () => showErrorToast(),
   });
 }
