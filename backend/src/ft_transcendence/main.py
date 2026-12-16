@@ -26,6 +26,7 @@ from ft_transcendence.routers.bookmarks import post_bookmark_router
 import asyncio
 from ft_transcendence.SSE import hub
 from ft_transcendence.routers.events import events_router
+from ft_transcendence.routers.notifications import notification_router
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -55,6 +56,7 @@ app.include_router(friendship_router)
 # app.include_router(session_router)
 
 app.include_router(events_router)
+app.include_router(notification_router)
 
 
 def create_account():
