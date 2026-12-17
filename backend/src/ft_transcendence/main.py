@@ -43,7 +43,10 @@ def custom_generate_unique_id(route: APIRoute) -> str:
     return route.name
 
 
-app = FastAPI(generate_unique_id_function=custom_generate_unique_id)
+app = FastAPI(
+    lifespan=lifespan,
+    generate_unique_id_function=custom_generate_unique_id
+)
 
 origins = [
     "http://localhost:3000",
