@@ -13,3 +13,4 @@ from . import message
 from . import conversation
 from . import profile
 from . import session
+from . import uploadedFile
