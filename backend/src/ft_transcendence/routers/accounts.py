@@ -90,8 +90,9 @@ def create_account(
         session_location 
     )
 
-    print("-----------LOCATION IS HERE---------")
-    print(session_location.city, session_location.country , session_location.created_at)
+    print("---------------------------------")
+    print(session_location.country , session_location.city, session_location.status)
+    
     db.add(new_account)
     db.commit()
     db.refresh(new_account)
@@ -200,6 +201,7 @@ def delete_account(
     account_id: int,
     current_account: CurrentAccountDep,
     db: SessionDep,
+    request : Request
 ) -> None:
 
     if current_account.id != account_id:
@@ -208,7 +210,18 @@ def delete_account(
                 status_code=403,
                 detail="You cannot delete another account",
             )
+         
+    session_location = SessionLocation(
+        status=LocationStatus.deleted
+    ) 
 
+    client_ip = request.client.host
+    set_location(
+            client_ip,
+            db,
+            session_location 
+        )
+    
     db.delete(current_account)
     db.commit()
 

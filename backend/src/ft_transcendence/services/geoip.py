@@ -1,6 +1,8 @@
 import ipaddress
 import maxminddb
 from pathlib import Path
+from urllib.request import urlopen
+import requests
 
 DATABASE_PATH = Path(__file__).parent.parent  / "data/geoip/dbip-city-lite-2026-12.mmdb" 
 
@@ -24,10 +26,15 @@ def lookup_ip(reader, ip_address: str) -> dict | None:
     except ValueError:
         return None
 
-    result = reader.get(str(ip))
+    if ip.is_private:
+        try:
+            response = requests.get("https://api.ipify.org", timeout=5)
+            response.raise_for_status()
+            ip = ipaddress.ip_address(response.text.strip())
+        except (requests.RequestException, ValueError):
+            return None
 
-    if ip.is_private or ip.is_loopback:
-        return None
+    result = reader.get(str(ip))
 
     if result is None:
         return None

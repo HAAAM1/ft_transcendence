@@ -8,6 +8,7 @@ from ft_transcendence.utils import time_now
 class LocationStatus(StrEnum):
     logged = auto()
     created = auto()
+    deleted = auto()
 
 class SessionLocation(IdMixin, SQLModel, table=True):
     __tablename__ = "session_locations"

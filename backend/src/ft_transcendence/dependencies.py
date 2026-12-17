@@ -106,10 +106,6 @@ def set_location(
         except Exception:
             location = None
             
-        session_location = SessionLocation(
-            status=LocationStatus.logged
-        )
-
         if location is not None:
             session_location.country = location.get("country")
             session_location.country_code = location.get("country_code")
@@ -117,6 +113,7 @@ def set_location(
             session_location.latitude = location.get("latitude")
             session_location.longitude = location.get("longitude")
 
-        print(session_location.status , session_location.country , session_location.city)
         db.add(session_location)
         db.commit()
+        db.refresh(session_location)
+        print(session_location.status , session_location.country , session_location.city)
