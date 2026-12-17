@@ -8,14 +8,13 @@ import { z } from "zod"
 import { useTranslation } from "react-i18next";
 import img from '../assets/social_media.png'
 import { useCreateAccount } from "../hooks/accounts";
-import { AccountCreate } from "../client";
 
 function SignUp() {
     const { t } = useTranslation("signup");
-    const { mutate, isPending, isError, error } = useCreateAccount();
+    const { mutate: createAccount, isPending, isError, error } = useCreateAccount();
 
     const schema = z.object({
-        display_name: z
+        displayName: z
             .string().trim()
             .min(1, t("name_required_err"))
             .max(50, t("name_max_len_err")),
@@ -38,8 +37,12 @@ function SignUp() {
     } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
     })
-    const onSubmit = (data: AccountCreate) => {
-        mutate(data);
+    const onSubmit = (data: z.infer<typeof schema>) => {
+        createAccount({
+            display_name: data.displayName,
+            email: data.email,
+            password: data.password
+        });
     }
 
     return (
@@ -50,8 +53,8 @@ function SignUp() {
                 <form className="flex flex-col w-full" onSubmit={handleSubmit(onSubmit)}>
                     <label htmlFor="name" className="label">{t("name")}
                     </label>
-                    <input className="input" {...register("display_name")} type="text" id="name" autoFocus />
-                    <p className="form-err-msg">{errors.display_name?.message}</p>
+                    <input className="input" {...register("displayName")} type="text" id="name" autoFocus />
+                    <p className="form-err-msg">{errors.displayName?.message}</p>
                     <label htmlFor="email" className="label">{t("email")}</label>
                     <input className="input" {...register("email")} id="email" />
                     <p className="form-err-msg">{errors.email?.message}</p>

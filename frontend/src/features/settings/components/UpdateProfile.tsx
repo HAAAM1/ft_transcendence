@@ -7,18 +7,22 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import CharCounter from "../../../components/ui/CharCounter";
+import { useUpdateProfile } from "../../../hooks/profile";
+import { useCurrentAccount } from "../../../hooks/accounts";
 
 const BIO_MAX_CHARS = 160;
 const NAME_MAX_CHARS = 50;
 
 function UpdateProfile() {
     const { t } = useTranslation("update_profile")
-    const currentName = "alex"; // should be fetched from the api
-    const currentBio = "Music, science and reading."; // should be fetched from the api
+    const { data } = useCurrentAccount();
+    const { mutate: updateProfile, isPending } = useUpdateProfile();
+    const currentName = data.profile.display_name;
+    const currentBio = data.profile.bio;
 
     const schema = z
         .object({
-            name: z
+            displayName: z
                 .string().trim()
                 .min(1, t("name_required_err"))
                 .max(NAME_MAX_CHARS, t("name_max_len_err")),
@@ -27,7 +31,7 @@ function UpdateProfile() {
                 .max(BIO_MAX_CHARS, t("bio_max_len_err")),
         })
         .refine(
-            (data) => data.name !== currentName || data.bio !== currentBio,
+            (data) => data.displayName !== currentName || data.bio !== currentBio,
             {
                 error: t("no_changes_err"),
                 path: ["root"],
@@ -39,23 +43,30 @@ function UpdateProfile() {
         handleSubmit,
         watch,
         reset,
-        formState: { errors, isDirty, isValid, isSubmitting },
+        formState: { errors, isDirty, isValid },
     } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
         defaultValues: {
-            name: currentName,
+            displayName: currentName,
             bio: currentBio,
         },
     });
 
-    const nameValue = watch("name") || "";
+    const nameValue = watch("displayName") || "";
     const textValue = watch("bio") || "";
 
     const onSubmit = (data: z.infer<typeof schema>) => {
-        console.log("Valid form data:", data)
-
-        // reset(data); after send to api
+        if (data.displayName !== currentName && data.bio !== currentBio)
+            updateProfile({
+                display_name: data.displayName,
+                bio: data.bio
+            });
+        else if (data.displayName !== currentName)
+            updateProfile({ display_name: data.displayName });
+        else
+            updateProfile({bio: data.bio});
+        reset(data);
     };
 
     return (
@@ -74,9 +85,9 @@ function UpdateProfile() {
                 <div className="p-5">
                     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
                         <label htmlFor="name" className="label">{t("name")}</label>
-                        <input className="input mb-0" {...register("name")} type="text" id="name" maxLength={50} autoFocus />
+                        <input className="input mb-0" {...register("displayName")} type="text" id="name" maxLength={50} autoFocus />
                         <div className="flex">
-                            <p className="form-err-msg flex-1">{errors.name?.message}</p>
+                            <p className="form-err-msg flex-1">{errors.displayName?.message}</p>
                             <CharCounter len={nameValue.length} max_chars={NAME_MAX_CHARS} />
                         </div>
                         <label htmlFor="bio" className="label">{t("bio")}</label>
@@ -87,7 +98,7 @@ function UpdateProfile() {
                         </div>
                         <div className="flex items-center">
                             <p className="form-err-msg flex-1">{errors.root?.message}</p>
-                            <button disabled={!isDirty || !isValid || isSubmitting} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("Save profile")}</button>
+                            <button disabled={!isDirty || !isValid || isPending} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("Save profile")}</button>
                         </div>
                     </form>
                 </div>

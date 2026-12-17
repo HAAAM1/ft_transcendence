@@ -32,6 +32,7 @@ export default [
             route("email", "./features/settings/components/UpdateEmail.tsx"),
             route("password", "./features/settings/components/UpdatePassword.tsx"),
             route("language", "./features/settings/components/LanguageSwitcher.tsx"),
+            route("delete", "./features/settings/components/DeleteAccount.tsx")
         ]),
         route("/post/:id", "./features/posts/components/PostPage.tsx"),
     ]),

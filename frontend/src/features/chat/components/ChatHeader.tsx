@@ -12,7 +12,7 @@ function ChatHeader() {
                 <div className="flex items-center 2md:hidden">
                     <BackButton />
                 </div>
-                <div tabIndex={0} className="flex items-center min-w-0 gap-3 flex-1 ms-11 2md:ms-0">
+                <div tabIndex={0} className="flex items-center min-w-0 gap-3 flex-1 2md:ms-0">
                     <Avatar />
                     <div className="flex flex-col min-w-0">
                         <p className="h5 truncate">Name</p>

@@ -7,12 +7,11 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useLogin } from '../hooks/sessions';
-import { SessionCreate } from '../client';
 
 
 function LogIn() {
     const {t} = useTranslation("login");
-    const { mutate, isPending, isError, error } = useLogin();
+    const { mutate: login, isPending, isError, error } = useLogin();
     const schema = z
     .object({
         email: z
@@ -23,8 +22,8 @@ function LogIn() {
             .min(1, t("password_required_err"))
     })
 
-     const onSubmit = (data: SessionCreate) => {
-        mutate(data);
+     const onSubmit = (data: z.infer<typeof schema>) => {
+        login(data);
     };
 
     const {

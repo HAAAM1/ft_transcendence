@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import TopHeader from "../components/layout/TopHeader";
-import { CaretRightIcon as CaretRight, EnvelopeSimpleIcon as EnvelopeSimple, KeyIcon as Key, GlobeIcon as Globe, LaptopIcon as Laptop } from "@phosphor-icons/react";
+import { CaretRightIcon as CaretRight, EnvelopeSimpleIcon as EnvelopeSimple, KeyIcon as Key, GlobeIcon as Globe, LaptopIcon as Laptop, TrashIcon as Trash } from "@phosphor-icons/react";
 import { languages } from "../features/settings/components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 import Avatar from "../components/ui/Avatar";
@@ -15,7 +15,8 @@ function SettingsMenu() {
         { icon: EnvelopeSimple, title: t("email"), subtitle: "alex.morgan@westbridge.school", path: "email" },
         { icon: Key, title: t("password"), subtitle: t("change_password"), path: "password" },
         { icon: Globe, title: t("languages"), subtitle: language, path: "language" },
-        { icon: Laptop, title: t("active_sessions"), subtitle: `0  ${t("devices_count")}`, path: "sessions" } // 0 need to replaced later to be dynamic
+        { icon: Laptop, title: t("active_sessions"), subtitle: `0  ${t("devices_count")}`, path: "sessions" }, // 0 need to replaced later to be dynamic
+        { icon: Trash, title: "Delete you account", subtitle: "Find out how to delete your account", path: "delete" }
     ]
 
     return (
