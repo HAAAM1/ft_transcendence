@@ -3,10 +3,13 @@ import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useCurrentAccount, useUpdateEmail } from "../../../hooks/accounts";
 
 function UpdateEmail() {
     const { t } = useTranslation("update_email")
-    const currentEmail = "alex.morgan@westbridge.school"; // should be fetched from the api
+    const { data } = useCurrentAccount();
+    const { mutate : updateEmail, isPending } = useUpdateEmail();
+    const currentEmail = data.email;
     const schema = z
         .object({
             password: z
@@ -37,8 +40,8 @@ function UpdateEmail() {
     });
 
     const onSubmit = (data: z.infer<typeof schema>) => {
-        console.log("Valid form data:", data)
-        // reset(data); after send to api
+        updateEmail(data);
+        reset(data);
     };
 
     const isEmailDirty = Boolean(dirtyFields.email);
@@ -55,7 +58,7 @@ function UpdateEmail() {
                         <label htmlFor="email" className="label">{t("email")}</label>
                         <input className="input" {...register("email")} type="text" id="email" autoFocus />
                         <p className="form-err-msg">{errors.email?.message}</p>
-                        <button disabled={!isEmailDirty || !isValid || isSubmitting} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("save_email")}</button>
+                        <button disabled={!isEmailDirty || !isValid || isPending} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("save_email")}</button>
                     </form>
                 </div>
             </section>

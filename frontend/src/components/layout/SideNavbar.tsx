@@ -12,13 +12,19 @@ interface SideNavbarProps {
 	onOpenPopup: () => void;
 }
 
+export function logOut() {
+	const navigate = useNavigate();
+	const { mutate: logout} = useLogout();
+	logout();
+	navigate("/");
+}
+
 function SideNavbar({ onOpenPopup }: SideNavbarProps) {
 	const { pathname } = useLocation();
 	const isChat = pathname.startsWith("/chat");
 	const style = !isChat ? "xl:me-3" : "";
 	const { t } = useTranslation("sidenavbar")
 	const [isOpen, setIsOpen] = useState(false);
-	const navigate = useNavigate();
 	const menuItems: { name: string; icon: typeof House; path: string; activeWeight?: IconWeight }[] = [
 		{ name: t("Home"), icon: House, path: "/" },
 		{ name: t("Explore"), icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
@@ -28,11 +34,6 @@ function SideNavbar({ onOpenPopup }: SideNavbarProps) {
 		{ name: t("Profile"), icon: User, path: "/profile" },
 		{ name: t("Settings"), icon: Gear, path: "/settings" },
 	];
-
-	function logOut() {
-		useLogout();
-		navigate("/");
-	}
 
 	return (
 		<>

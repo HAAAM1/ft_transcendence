@@ -5,6 +5,7 @@ import Avatar from "../components/ui/Avatar";
 import { useTranslation } from "react-i18next";
 import BackButton from "../components/ui/BackButton";
 import { ChatCircleIcon as ChatCircle, UserPlusIcon as UserPlus, UserMinusIcon as UserMinus } from "@phosphor-icons/react";
+import { useGetProfile } from "../hooks/profile";
 
 interface ProfileProps {
     user?: unknown;
@@ -12,6 +13,7 @@ interface ProfileProps {
 
 function Profile({ user }: ProfileProps) {
     const { t } = useTranslation("profile")
+    
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">

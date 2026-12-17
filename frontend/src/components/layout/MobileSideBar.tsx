@@ -1,13 +1,15 @@
 import Avatar from "../ui/Avatar";
 import { Link } from "react-router";
 import { useTranslation } from 'react-i18next';
-import { XIcon as X, UserIcon as User, GearIcon as Gear } from "@phosphor-icons/react";
+import { XIcon as X, UserIcon as User, GearIcon as Gear, SignOutIcon as SignOut } from "@phosphor-icons/react";
+import { logOut } from "./SideNavbar";
 
 function MobileSideBar({ onCloseSideBar, isSidebarOpen }) {
     const { t } = useTranslation("sidenavbar")
     const menuItems: { name: string; icon: typeof User; path: string }[] = [
         { name: t("Profile"), icon: User, path: "/profile" },
         { name: t("Settings"), icon: Gear, path: "/settings" },
+        { name: "Logout", icon: SignOut, path: "/" },
     ];
 
     return (
@@ -23,12 +25,19 @@ function MobileSideBar({ onCloseSideBar, isSidebarOpen }) {
                 <ul>
                     {menuItems.map((item, index) => (
                         <li key={index}>
-                            <Link to={item.path} onClick={() => onCloseSideBar(false)} >
-                                <div className={`flex gap-3 items-center px-5 py-3 pill rounded-none`}>
+                            {item.path !== "/" ?
+                                <Link to={item.path} onClick={() => onCloseSideBar(false)} >
+                                    <div className="flex gap-3 items-center px-5 py-3 pill rounded-none">
+                                        <item.icon size={30} weight={"regular"} />
+                                        <span className="font-bold">{item.name}</span>
+                                    </div>
+                                </Link>
+                                :
+                                <button className="flex w-full gap-3 items-center px-5 py-3 pill rounded-none" onClick={logOut}>
                                     <item.icon size={30} weight={"regular"} />
                                     <span className="font-bold">{item.name}</span>
-                                </div>
-                            </Link>
+                                </button>
+                            }
                         </li>
                     ))}
                 </ul>

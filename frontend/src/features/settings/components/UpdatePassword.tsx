@@ -3,9 +3,11 @@ import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useUpdatePassword } from "../../../hooks/accounts";
 
 function UpdatePassword() {
     const { t } = useTranslation("update_password")
+    const { mutate: updatePassword, isPending } = useUpdatePassword();
     const schema = z
         .object({
             currentPassword: z
@@ -34,7 +36,7 @@ function UpdatePassword() {
         register,
         reset,
         handleSubmit,
-        formState: { errors, isValid, isSubmitting },
+        formState: { errors, isValid },
     } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
@@ -42,9 +44,11 @@ function UpdatePassword() {
     });
 
     const onSubmit = (data: z.infer<typeof schema>) => {
-        console.log("Valid form data:", data)
-
-        // reset(data); after send to api
+        updatePassword({
+            old_password: data.currentPassword,
+            new_password: data.newPassword
+        });
+        reset(data);
     };
 
     return (
@@ -62,7 +66,7 @@ function UpdatePassword() {
                         <label htmlFor="confirm-password" className="label">{t("confirm_password")}</label>
                         <input className="input" {...register("confirmPassword")} type="password" id="confirm-password" />
                         <p className="form-err-msg">{errors.confirmPassword?.message}</p>
-                        <button disabled={!isValid || isSubmitting} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("save_password")}</button>
+                        <button disabled={!isValid || isPending} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("save_password")}</button>
                     </form>
                 </div>
             </section>
