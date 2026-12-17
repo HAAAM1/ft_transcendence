@@ -38,7 +38,6 @@ export function useCurrentAccount() {
       });
       return result.data;
     },
-	staleTime:Infinity
   });
 }
 
@@ -67,13 +66,13 @@ export function useDeleteAccount() {
 export function useUpdateEmail() {
   const { showSuccessToast, showErrorToast } = useCustomToast();
   const queryClient = useQueryClient();
-  const id: number = queryClient.getQueryData<AccountRead>(["user"]).id;
+  const {data:currentAccount} = useCurrentAccount()
   return useMutation({
     mutationFn: (data: AccountUpdate) => {
       return AccountsService.updateAccount({
         body: data,
         path: {
-          account_id: id,
+          account_id: currentAccount.id,
         },
       });
     },

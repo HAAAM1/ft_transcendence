@@ -3,11 +3,12 @@ import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useUpdatePassword } from "../../../hooks/accounts";
+import { useCurrentAccount, useUpdatePassword } from "../../../hooks/accounts";
 
 function UpdatePassword() {
     const { t } = useTranslation("update_password")
     const { mutate: updatePassword, isPending } = useUpdatePassword();
+	const {isSuccess} = useCurrentAccount()
     const schema = z
         .object({
             currentPassword: z
@@ -50,7 +51,8 @@ function UpdatePassword() {
         });
         reset(data);
     };
-
+	if (!isSuccess)
+		<strong> temporary fix please protect this route</strong>
     return (
         <>
             <TopHeader title={t("title")} />

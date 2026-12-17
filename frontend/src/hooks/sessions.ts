@@ -3,10 +3,11 @@ import { createSessionRouteMutation } from "../client/@tanstack/react-query.gen"
 import { SessionCreate, SessionsService } from "../client";
 import { client } from "../client/client.gen";
 import useCustomToast from "./useCustomToast";
+import { useNavigate } from "react-router";
 
 export function useLogin() {
-  const { showSuccessToast, showErrorToast } = useCustomToast();
   const queryClient = useQueryClient();
+  const navigate = useNavigate()
   return useMutation({
     mutationFn: (credential: SessionCreate) => {
       return SessionsService.createSessionRoute({
@@ -16,6 +17,7 @@ export function useLogin() {
       });
     },
     onSuccess: () => {
+		navigate("/")
       queryClient.invalidateQueries({ queryKey: ["user"] });
     },
   });

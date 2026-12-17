@@ -15,7 +15,7 @@ const NAME_MAX_CHARS = 50;
 
 function UpdateProfile() {
     const { t } = useTranslation("update_profile")
-    const { data } = useCurrentAccount();
+    const { data, isSuccess } = useCurrentAccount();
     const { mutate: updateProfile, isPending } = useUpdateProfile();
     const currentName = data.profile.display_name;
     const currentBio = data.profile.bio;
@@ -68,7 +68,10 @@ function UpdateProfile() {
             updateProfile({bio: data.bio});
         reset(data);
     };
-
+	if (!isSuccess)
+	{
+		return <strong> temporary fix please protect this route </strong>
+	}
     return (
         <>
             <TopHeader title={t("title")} />

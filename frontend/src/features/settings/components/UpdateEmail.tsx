@@ -7,8 +7,9 @@ import { useCurrentAccount, useUpdateEmail } from "../../../hooks/accounts";
 
 function UpdateEmail() {
     const { t } = useTranslation("update_email")
-    const { data } = useCurrentAccount();
-    const { mutate : updateEmail, isPending } = useUpdateEmail();
+    const { data, isSuccess:ThereisAccount } = useCurrentAccount();
+    const { mutate : updateEmail, isPending, isSuccess} = useUpdateEmail();
+	
     const currentEmail = data.email;
     const schema = z
         .object({
@@ -45,7 +46,15 @@ function UpdateEmail() {
     };
 
     const isEmailDirty = Boolean(dirtyFields.email);
+	if (isPending)
+	{
+		return <strong> loading</strong>
 
+	}
+	if (!ThereisAccount)
+	{
+		return <strong> error</strong>
+	}
     return (
         <>
             <TopHeader title={t("title")} />
