@@ -29,7 +29,6 @@ from ft_transcendence.routers.test_file_upload import file_upload
 import asyncio
 from ft_transcendence.SSE import hub
 from ft_transcendence.routers.events import events_router
-from ft_transcendence.routers.test_file_upload import file_upload
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -80,7 +79,6 @@ app.include_router(file_upload)
 # app.include_router(session_router)
 
 app.include_router(events_router)
-app.include_router(file_upload)
 
 
 @app.get("/upload-test", include_in_schema=False)

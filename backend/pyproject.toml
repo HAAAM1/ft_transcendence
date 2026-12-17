@@ -10,7 +10,7 @@ requires-python = ">=3.14"
 dependencies = [
     "email-validator>=2.3.0",
     "fastapi[standard]>=0.115.0",
-    "filetype>=1.2.0",
+    "pillow",
     "psycopg[binary]>=3.3.6",
     "pwdlib[argon2]>=0.4.2",
     "pydantic-settings>=2.16.1",

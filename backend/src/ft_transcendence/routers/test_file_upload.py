@@ -1,38 +1,52 @@
+from os import SEEK_END
 
-from pathlib import Path
-
-from fastapi import APIRouter, HTTPException, UploadFile
+from fastapi import APIRouter, HTTPException, UploadFile, status
+from PIL import Image
 
 file_upload = APIRouter(prefix="/fileupload", tags=["fileupload"])
 
-# from typing import Annotated
-# import filetype
-# UPLOAD_DIR = Path("./uploads")
-# UPLOAD_DIR.mkdir(exist_ok=True)
-# MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+MAX_PIXELS = 16_000_000
+ALLOWED_FORMATS = ("PNG",)
 
-# ALLOWED_CONTENT_TYPE =[
-#     "image/png",
-# ]
-# @file_upload.post("")
 
-# def upload_file(file : UploadFile):
-#     print(file)
-#     print(file.content_type)
-#     if hasattr(file.headers, "content_type")  or file.content_type not in ALLOWED_CONTENT_TYPE:
-#         return {"you are now allowd"}
-#     header = file.file.read(261 * 8)
-#     result = filetype.guess(header)
-#     if not result or result.mime not in ALLOWED_CONTENT_TYPE:
-#         return {"7sltttiii"}
-#     print(result.mime)
-#     raw_bytes = file.file.read(MAX_UPLOAD_BYTES + 1)
-#     if len(raw_bytes) > MAX_UPLOAD_BYTES:
-#         raise HTTPException(status_code=413, detail="File too large (max 10 MB).")
+@file_upload.post("")
+def upload_image(file: UploadFile) -> dict[str, str | None]:
+    image_file = file.file
+    size_bytes = image_file.seek(0, SEEK_END)
+    image_file.seek(0)
+    if size_bytes > MAX_UPLOAD_BYTES:
+        raise HTTPException(
+            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+            detail="Image exceeds 10 MiB",
+        )
 
-#     try:
-#         clean_bytes, ext = await asyncio.to_thread(sanitize_image, raw_bytes)
-#     except ValueError as e:
-#         raise HTTPException(status_code=400, detail=str(e))
-#     return {"filename" : file.filename }
+    try:
+        with Image.open(image_file, formats=ALLOWED_FORMATS) as image:
+            if image.width * image.height > MAX_PIXELS:
+                raise HTTPException(
+                    status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+                    detail="Image has too many pixels",
+                )
+            if getattr(image, "is_animated", False):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Use a static PNG image",
+                )
+            image.verify()
 
+        image_file.seek(0)
+        with Image.open(image_file, formats=ALLOWED_FORMATS) as image:
+            image.load()
+    except Image.DecompressionBombError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+            detail="Image has too many pixels",
+        ) from exc
+    except (OSError, SyntaxError, ValueError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid PNG image",
+        ) from exc
+
+    return {"filename": file.filename}
