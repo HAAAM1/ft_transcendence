@@ -6,8 +6,10 @@ from ft_transcendence.config import get_settings
 from ft_transcendence.dependencies import (
     AuthenticatedSessionDep,
     SessionDep,
+    set_location
 )
 from ft_transcendence.models.account import Account 
+from ft_transcendence.models.session_location import SessionLocation , LocationStatus 
 from ft_transcendence.routers.accounts import decode_cursor, encode_cursor
 from ft_transcendence.models.session import AuthSession, SessionCreate, SessionRead , PaginatedSessionRead
 from ft_transcendence.utils import time_now
@@ -54,6 +56,13 @@ def create_session_route(
         samesite="lax",
         max_age=get_settings().auth_session_expire_minutes * 60,
     )
+
+
+    client_ip = request.client.host if request.client else None
+    session_location = SessionLocation(
+                status=LocationStatus.logged
+            )
+    set_location(client_ip, db , session_location)
     return auth_session
 
 

@@ -92,3 +92,29 @@ def require_permission(permission: str):
             )
 
     return permission_checker
+
+def set_location(
+        client_ip: str,
+        db : SessionDep,
+        session_location : SessionLocation
+    ) :
+    if client_ip is not None:
+        try:
+            location = geoip.lookup_ip(geoip.reader, client_ip)
+        except Exception:
+            location = None
+            
+        session_location = SessionLocation(
+            status=LocationStatus.logged
+        )
+
+        if location is not None:
+            session_location.country = location.get("country")
+            session_location.country_code = location.get("country_code")
+            session_location.city = location.get("city")
+            session_location.latitude = location.get("latitude")
+            session_location.longitude = location.get("longitude")
+
+        print(session_location.status , session_location.country , session_location.city)
+        db.add(session_location)
+        db.commit()

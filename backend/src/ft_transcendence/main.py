@@ -34,7 +34,12 @@ async def lifespan(_: FastAPI):
     create_tables()
     with get_session() as session:
         bootstrap_authorization(session)
-    yield
+
+    # geoip.open_geoip_database()
+    # try:
+        yield
+    # finally:
+    #     geoip.close_geoip_database()
 
 from fastapi.middleware.cors import CORSMiddleware
 
