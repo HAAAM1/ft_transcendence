@@ -98,7 +98,8 @@ def search_profiles(
 ) -> PaginatedProfiles:
     """Search profiles by display name across all accounts."""
     
-    statement  = select(Profile).where(Profile.display_name.ilike(f"%{q}%"))
+    statement  = select(Profile).where(
+        Profile.display_name.icontains(q,autoescape=True))
 
 
     statement = statement.offset(cursor).limit(limit + 1)
