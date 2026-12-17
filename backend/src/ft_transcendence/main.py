@@ -1,7 +1,8 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.routing import APIRoute
+from fastapi.responses import FileResponse
 
 from ft_transcendence.database import (
     bootstrap_authorization,

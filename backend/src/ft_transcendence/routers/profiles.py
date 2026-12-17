@@ -1,3 +1,4 @@
+from fastapi.responses import FileResponse
 from typing import Annotated
 from sqlmodel import Session, select, func, col
 from ft_transcendence.dependencies import SessionDep, require_permission , CurrentAccountDep
@@ -76,14 +77,45 @@ def update_profile(
     return existing_profile
     
 
+from ft_transcendence.utils.fileupload import AVATAR_DIR, save_avatar
+from ft_transcendence.models.uploadedFile import UploadedFile
 
 @profile_router.put("/avatar", response_model=ProfileRead)
 def update_avatar(
+    db : SessionDep,
     account_id: int,
+    current_account:CurrentAccountDep,
     avatar: Annotated[UploadFile, File(description="Profile image upload")],
 ) -> ProfileRead:
     """Replace the profile avatar for an account."""
-    pass
+    if current_account.id != account_id:
+        raise HTTPException(403, "You can only update your own avatar")
+    profile = db.get(Profile, account_id, with_for_update=True)
+    if profile is None:
+        raise HTTPException(404, "Profile not found")
+
+    attachment = profile.avatar
+    destination = save_avatar(avatar)
+    try:
+        if attachment is None:
+            profile.avatar = UploadedFile(owner=account_id, path=destination.name)
+        else:
+            attachment.path = destination.name
+            attachment.deleted = False
+        db.commit()
+    except Exception:
+        db.rollback()
+        destination.unlink(missing_ok=True)
+        raise
+    return ProfileRead.model_validate(profile)
+
+
+@profile_router.get("/avatar", response_class=FileResponse)
+def get_avatar(account_id: int, db: SessionDep) -> FileResponse:
+    profile = db.get(Profile, account_id)
+    if profile is None or profile.avatar is None or profile.avatar.deleted:
+        raise HTTPException(404, "Avatar not found")
+    return FileResponse(AVATAR_DIR / profile.avatar.path, media_type="image/png")
 
 
 search_profile_router = APIRouter(prefix="/profiles", tags=["profiles"])

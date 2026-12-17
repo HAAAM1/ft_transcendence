@@ -1,10 +1,15 @@
+from typing import TYPE_CHECKING, Optional
+
 from pydantic import field_validator
 
-from ft_transcendence.utils import time_now
 from ft_transcendence.config import get_settings
 from ft_transcendence.types import TrimmedStr
-# from ft_transcendence.models.account import Account
 from sqlmodel import Field, SQLModel, Relationship
+
+if TYPE_CHECKING:
+    from ft_transcendence.models.account import Account
+    from ft_transcendence.models.uploadedFile import UploadedFile
+
 
 class ProfileBase(SQLModel):
     display_name: TrimmedStr = Field(min_length=1, max_length=50)
@@ -29,7 +34,7 @@ class ProfileUpdate(SQLModel):
 
 class ProfileRead(ProfileBase):
     account_id: int
-    avatar_url: str
+    avatar_url: str | None
     bio: TrimmedStr | None = Field(max_length=150)
 
 
@@ -49,10 +54,13 @@ class Profile(ProfileBase, table=True):
         primary_key=True,
     )
     bio: TrimmedStr | None = Field(max_length=150)
-    account: "Account" = Relationship(
-    back_populates="profile"
+    account: "Account" = Relationship(back_populates="profile")
+    avatar: Optional["UploadedFile"] = Relationship(
+        back_populates="profile", sa_relationship_kwargs={"lazy": "selectin"}
     )
-    avatar_url: str = Field(
-        default_factory=lambda: get_settings().pr_avatar_default_url,
-        max_length=255,
-    )
+
+    @property
+    def avatar_url(self) -> str | None:
+        if self.avatar is None or self.avatar.deleted:
+            return None
+        return f"/accounts/{self.account_id}/profiles/avatar"
