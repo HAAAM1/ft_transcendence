@@ -1,3 +1,4 @@
+import { useMyProfilePath } from "../../../hooks/profile";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -7,6 +8,7 @@ import CharCounter from "../../../components/ui/CharCounter";
 
 const MAX_CHARS = 280;
 function CreatePostComment({ autoFocus = false }) {
+    const myProfilePath = useMyProfilePath();
     const schema = z
         .object({
             text: z
@@ -33,7 +35,7 @@ function CreatePostComment({ autoFocus = false }) {
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="p-3 flex flex-col gap-2 border-b border-inherit">
             <div className="flex gap-3 items-center">
-                <Link to={"/profile"} className="self-start flex">
+                <Link to={myProfilePath} className="self-start flex">
                     <Avatar />
                 </Link>
                 <textarea

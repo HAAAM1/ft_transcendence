@@ -1,9 +1,12 @@
-import BackButton from "../components/ui/BackButton";
+import { Form, useSearchParams } from "react-router";
+import { useSearchPost } from "../hooks/posts";
 import Post from "../features/posts/components/Post";
 import SearchBar from "../components/ui/SearchBar";
 import MobileNavTrigger from "../components/layout/MobileNavTrigger";
 
 function Explore() {
+    const [params] = useSearchParams();
+    const { data: posts, isError } = useSearchPost(params.get("search") ?? "");
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 border-x border-rule-light dark:border-rule-dim">
@@ -11,10 +14,12 @@ function Explore() {
                     <div className="sm:hidden">
                         <MobileNavTrigger />
                     </div>
-                    <SearchBar />
+                    <Form className="w-full" role="search">
+                        <SearchBar />
+                    </Form>
                 </header>
-                <Post />
-                <Post />
+                {isError && <p role="alert">Could not load posts.</p>}
+                {posts?.map(post => <Post key={post.id} post={post} />)}
             </div>
             <aside className="min-w-70 hidden 2md:block mx-3"></aside>
         </>

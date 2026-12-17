@@ -7,9 +7,9 @@ import { useCurrentAccount, useUpdateEmail } from "../../../hooks/accounts";
 
 function UpdateEmail() {
     const { t } = useTranslation("update_email")
-    const { data, isSuccess:ThereisAccount } = useCurrentAccount();
-    const { mutate : updateEmail, isPending, isSuccess} = useUpdateEmail();
-	
+    const { data, isSuccess: ThereisAccount } = useCurrentAccount();
+    const { mutate: updateEmail, isPending, isSuccess } = useUpdateEmail();
+
     const currentEmail = data.email;
     const schema = z
         .object({
@@ -46,27 +46,26 @@ function UpdateEmail() {
     };
 
     const isEmailDirty = Boolean(dirtyFields.email);
-	if (isPending)
-	{
-		return <strong> loading</strong>
+    if (isPending) {
+        return <strong> loading</strong>
 
-	}
-	if (!ThereisAccount)
-	{
-		return <strong> error</strong>
-	}
+    }
+    if (!ThereisAccount) {
+        return <strong> error</strong>
+    }
     return (
         <>
             <TopHeader title={t("title")} />
             <section tabIndex={0} className="border-inherit">
                 <div className="p-5">
                     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
-                        <label htmlFor="password" className="label">{t("password")}</label>
-                        <input className="input" {...register("password")} type="password" id="password" autoFocus />
-                        <p className="form-err-msg">{errors.password?.message}</p>
+
                         <label htmlFor="email" className="label">{t("email")}</label>
-                        <input className="input" {...register("email")} type="text" id="email" autoFocus />
+                        <input dir="auto" className="input" {...register("email")} type="text" id="email" autoFocus />
                         <p className="form-err-msg">{errors.email?.message}</p>
+                        <label htmlFor="password" className="label">{t("password")}</label>
+                        <input dir="auto" className="input" {...register("password")} type="password" id="password" autoFocus />
+                        <p className="form-err-msg">{errors.password?.message}</p>
                         <button disabled={!isEmailDirty || !isValid || isPending} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("save_email")}</button>
                     </form>
                 </div>

@@ -4,6 +4,7 @@ import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { PlusIcon as Plus, XIcon as X } from "@phosphor-icons/react";
 import CharCounter from "../../../components/ui/CharCounter";
+import { useCreatePost } from "../../../hooks/posts";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_TYPES = ["image/jpeg", "image/png"];
@@ -14,7 +15,8 @@ interface CreatePostProps {
 }
 
 function CreatePost({ onClosePopUp }: CreatePostProps) {
-    const { t } = useTranslation("create_post")
+    const { t } = useTranslation("create_post");
+    const { mutate: createPost, isPending } = useCreatePost();
 
     const schema = z
         .object({
@@ -47,7 +49,7 @@ function CreatePost({ onClosePopUp }: CreatePostProps) {
         handleSubmit,
         watch,
         resetField,
-        formState: { errors, isValid, isSubmitting },
+        formState: { errors, isValid },
     } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
@@ -63,10 +65,12 @@ function CreatePost({ onClosePopUp }: CreatePostProps) {
     };
 
     const onSubmit = (data: z.infer<typeof schema>) => {
-        console.log("Submitted:", {
-            file: data.document?.[0] || null,
-            text: data.text || "",
-        });
+        createPost({ content: data.text },
+            {
+                onSuccess: onClosePopUp,
+            }
+        );
+
     };
 
     return (
@@ -91,7 +95,7 @@ function CreatePost({ onClosePopUp }: CreatePostProps) {
                                     <input type="file" id="document" accept="image/png, image/jpeg" {...register("document")} className="sr-only" />
                                 </label>
                             </div>
-                            <button type="submit" disabled={!isValid || (textValue.length === 0 && !hasFile) || isSubmitting} className="btn py-2 disabled:opacity-50">{t("post_action")}</button>
+                            <button type="submit" disabled={!isValid || (textValue.length === 0 && !hasFile) || isPending} className="btn py-2 disabled:opacity-50">{t("post_action")}</button>
                         </div>
                         {(errors.document && <p className="err-msg">{errors.document.message}</p>) || <p className="info">{t("file_criteria")}</p>}
                         {selectedFile && (

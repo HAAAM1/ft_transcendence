@@ -1,13 +1,16 @@
+import { useMyProfilePath } from "../../hooks/profile";
 import Avatar from "../ui/Avatar";
 import { Link } from "react-router";
 import { useTranslation } from 'react-i18next';
 import { XIcon as X, UserIcon as User, GearIcon as Gear, SignOutIcon as SignOut } from "@phosphor-icons/react";
-import { logOut } from "./SideNavbar";
+import { useLogout } from "../../hooks/sessions";
 
 function MobileSideBar({ onCloseSideBar, isSidebarOpen }) {
+    const myProfilePath = useMyProfilePath();
+    const { mutate: logout } = useLogout();
     const { t } = useTranslation("sidenavbar")
     const menuItems: { name: string; icon: typeof User; path: string }[] = [
-        { name: t("Profile"), icon: User, path: "/profile" },
+        { name: t("Profile"), icon: User, path: myProfilePath },
         { name: t("Settings"), icon: Gear, path: "/settings" },
         { name: "Logout", icon: SignOut, path: "/" },
     ];
@@ -33,7 +36,7 @@ function MobileSideBar({ onCloseSideBar, isSidebarOpen }) {
                                     </div>
                                 </Link>
                                 :
-                                <button className="flex w-full gap-3 items-center px-5 py-3 pill rounded-none" onClick={logOut}>
+                                <button className="flex w-full gap-3 items-center px-5 py-3 pill rounded-none" onClick={() => logout()}>
                                     <item.icon size={30} weight={"regular"} />
                                     <span className="font-bold">{item.name}</span>
                                 </button>

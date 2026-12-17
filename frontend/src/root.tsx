@@ -41,16 +41,9 @@ export function Layout({
   );
 }
 
-import {
-    QueryClient,
-    QueryClientProvider
-} from "@tanstack/react-query";
-
+import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-
-
-const queryClient = new QueryClient();
-
+import { queryClient } from "./queryClient";
 
 // TypeScript only:
 declare global {
@@ -70,6 +63,12 @@ client.setConfig({
 	throwOnError:true
 	
 })
+
+import { LoadingSpinner } from "./components/ui/LoadingSpinner";
+
+export function HydrateFallback() {
+  return <LoadingSpinner />;
+}
 
 export default function Root() {
   return (

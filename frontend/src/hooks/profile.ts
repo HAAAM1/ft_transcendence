@@ -1,4 +1,5 @@
 import {
+  queryOptions,
   useInfiniteQuery,
   useMutation,
   useQuery,
@@ -10,19 +11,34 @@ import {
   ProfileUpdate,
   UpdateProfileData,
 } from "../client";
+import { useRouteLoaderData } from "react-router";
 import useCustomToast from "./useCustomToast";
 
-export function useGetProfile(id: number) {
-  return useQuery({
+export function useMyProfilePath() {
+  const id = useRouteLoaderData<number>("layouts/AppLayout");
+  if (id == null) throw new Error("Missing signed-in account ID");
+  return `/profile/${id}`;
+}
+
+export function profileQuery(id: number) {
+  return queryOptions({
     queryKey: ["profile", id],
-    queryFn: () => {
+    staleTime: 5 * 60_000,
+    retry: false,
+    queryFn: ({ signal }) => {
       return ProfilesService.getProfile({
+        signal,
+        throwOnError: true,
         path: {
           account_id: id,
         },
       });
     },
   });
+}
+
+export function useGetProfile(id: number) {
+  return useQuery(profileQuery(id));
 }
 
 export function useUpdateProfile() {
@@ -41,6 +57,7 @@ export function useUpdateProfile() {
       });
     },
     onSuccess: ({ data: profile }) => {
+      void queryClient.invalidateQueries({ queryKey: profileQuery(id).queryKey });
       queryClient.setQueryData<AccountRead>(["user"], (oldData) => {
         return { ...oldData, profile };
       });

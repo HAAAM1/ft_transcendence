@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+
+html {
+	scrollbar-gutter: stable;
+}
 /* @variant dark (false); */
 
 @theme {

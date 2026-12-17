@@ -5,14 +5,16 @@ import { languages } from "../features/settings/components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 import Avatar from "../components/ui/Avatar";
 import i18n from "../i18n";
+import { useCurrentAccount } from "../hooks/accounts";
 
 
 function SettingsMenu() {
-    const { t } = useTranslation("settings")
+    const { t } = useTranslation("settings");
+    const {data} = useCurrentAccount();
     const language = languages.find(lang => lang.code === i18n.language)?.label;
     const sections = [
-        { icon: Avatar, title: t("update_profile"), subtitle: "Alex", path: "profile" },
-        { icon: EnvelopeSimple, title: t("email"), subtitle: "alex.morgan@westbridge.school", path: "email" },
+        { icon: Avatar, title: t("update_profile"), subtitle: data.profile.display_name, path: "profile" },
+        { icon: EnvelopeSimple, title: t("email"), subtitle: data.email, path: "email" },
         { icon: Key, title: t("password"), subtitle: t("change_password"), path: "password" },
         { icon: Globe, title: t("languages"), subtitle: language, path: "language" },
         { icon: Laptop, title: t("active_sessions"), subtitle: `0  ${t("devices_count")}`, path: "sessions" }, // 0 need to replaced later to be dynamic

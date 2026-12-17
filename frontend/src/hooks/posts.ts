@@ -78,6 +78,7 @@ export function useSearchPost(q: string) {
       return data;
     },
     getNextPageParam: (page) => page.next_offset ?? undefined,
+    select: (result)=> result.pages.flatMap((page)=>page.posts)
   });
 }
 

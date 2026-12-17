@@ -1,5 +1,6 @@
+import { useMyProfilePath } from "../../hooks/profile";
 import defaultProfile from '../../assets/default_profile.png'
-import { NavLink, useNavigate } from "react-router";
+import { NavLink } from "react-router";
 import Logo from '../ui/Logo';
 import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -12,26 +13,21 @@ interface SideNavbarProps {
 	onOpenPopup: () => void;
 }
 
-export function logOut() {
-	const navigate = useNavigate();
-	const { mutate: logout} = useLogout();
-	logout();
-	navigate("/");
-}
-
 function SideNavbar({ onOpenPopup }: SideNavbarProps) {
+	const myProfilePath = useMyProfilePath();
+	const { mutate: logout } = useLogout();
 	const { pathname } = useLocation();
 	const isChat = pathname.startsWith("/chat");
 	const style = !isChat ? "xl:me-3" : "";
 	const { t } = useTranslation("sidenavbar")
 	const [isOpen, setIsOpen] = useState(false);
 	const menuItems: { name: string; icon: typeof House; path: string; activeWeight?: IconWeight }[] = [
-		{ name: t("Home"), icon: House, path: "/" },
+		{ name: t("Home"), icon: House, path: "/home" },
 		{ name: t("Explore"), icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
 		{ name: t("Notifications"), icon: Bell, path: "/notifications" },
 		{ name: t("Friends"), icon: Users, path: "/friends" },
 		{ name: t("Chat"), icon: ChatCircle, path: "/chat" },
-		{ name: t("Profile"), icon: User, path: "/profile" },
+		{ name: t("Profile"), icon: User, path: myProfilePath },
 		{ name: t("Settings"), icon: Gear, path: "/settings" },
 	];
 
@@ -46,7 +42,7 @@ function SideNavbar({ onOpenPopup }: SideNavbarProps) {
 						<ul className={`${!isChat ? "xl:w-full" : ""}`}>
 							{menuItems.map((item, index) => (
 								<li key={index} className="mb-1">
-									<NavLink key={item.path} to={item.path} end={item.path === "/"}>
+									<NavLink key={item.path} to={item.path} end={item.path === "/home"}>
 										{({ isActive }) => (
 											<div className={`flex items-center p-3 pill ${isActive ? "text-primary" : ""}`}>
 												<item.icon size={30} weight={isActive ? (item.activeWeight ?? "fill") : "regular"} className={style} />
@@ -67,7 +63,7 @@ function SideNavbar({ onOpenPopup }: SideNavbarProps) {
 						<div className={`hidden text-start ${!isChat ? "xl:block" : ""} min-w-0 flex-1`}>
 							<span className="h5 truncate">Name</span>
 						</div>
-						<div className={`justify-center absolute inset-s-0 -top-full card p-3 xl:w-full font-bold whitespace-pre ${isOpen ? "flex" : "hidden"}`} onClick={logOut}>
+						<div className={`justify-center absolute inset-s-0 -top-full card p-3 xl:w-full font-bold whitespace-pre ${isOpen ? "flex" : "hidden"}`} onClick={() => logout()}>
 							<SignOut size={25} className='me-3' />
 							Log out
 						</div>

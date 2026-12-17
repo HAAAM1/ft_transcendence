@@ -2,14 +2,17 @@ import Post from "../features/posts/components/Post"
 import SearchBar from "../components/ui/SearchBar";
 import { useTranslation } from "react-i18next";
 import NavMenu from "../components/layout/NavMenu";
-import Avatar from "../components/ui/Avatar";
 import Logo from "../components/ui/Logo";
 import { Link } from "react-router";
-import { GearIcon as Gear} from "@phosphor-icons/react";
+import { GearIcon as Gear } from "@phosphor-icons/react";
 import MobileNavTrigger from "../components/layout/MobileNavTrigger";
+import { useSearchPost } from "../hooks/posts";
+
+
 
 function Home() {
     const { t } = useTranslation("home")
+    const { data, isPending, isError } = useSearchPost("text");
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
@@ -23,8 +26,11 @@ function Home() {
                     </div>
                     <NavMenu items={[t('for_you'), t('following')]} />
                 </header>
-                <Post />
-                <Post />
+                {isError && <p role="alert">Could not load posts.</p>}
+                {isPending && <div>loading</div>}
+                {!isError && data?.map(post => (
+                    <Post key={post.id} post={post} />
+                ))}
             </div>
             <SearchBar />
         </>

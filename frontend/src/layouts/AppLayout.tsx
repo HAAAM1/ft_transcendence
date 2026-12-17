@@ -4,7 +4,38 @@ import { useLocation, useOutletContext } from 'react-router';
 import CreatePost from "../features/posts/components/CreatePost";
 import { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import MobileSideBar from "../components/layout/MobileSideBar";
-import { Outlet } from "react-router";
+import SearchBar from "../components/ui/SearchBar";
+import { LoadingSpinner } from "../components/ui/LoadingSpinner";
+import { Outlet, matchPath, useNavigation, replace, type ClientLoaderFunctionArgs } from "react-router";
+import { AccountsService } from "../client";
+import { queryClient } from "../queryClient";
+
+export function shouldRevalidate() {
+    return true;
+}
+
+export async function clientLoader({ request }: ClientLoaderFunctionArgs) {
+    const { response, data } = await AccountsService.readCurrentAccount({
+        credentials: "include",
+        signal: request.signal,
+        throwOnError: false,
+    });
+
+    if (response?.status === 401) {
+        queryClient.clear();
+        throw replace("/login");
+    }
+    if (!response?.ok || !data) {
+        throw new Error("Could not verify your session.");
+    }
+
+    queryClient.setQueryData(["user"], data);
+    const url = new URL(request.url);
+    if (matchPath("/profile", url.pathname)) {
+        throw replace(`/profile/${data.id}${url.search}`);
+    }
+    return data.id;
+}
 
 type LayoutContext = {
   onOpenSideBar: Dispatch<SetStateAction<boolean>>;
@@ -15,6 +46,9 @@ export function useLayoutContext() {
 }
 
 export default function AppLayout() {
+    const navigation = useNavigation();
+    const loadingProfile = navigation.state === "loading"
+        && matchPath("/profile/:id?", navigation.location.pathname);
     const { pathname } = useLocation();
     const [isOpen, setIsOpen] = useState(false);
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -70,7 +104,16 @@ export default function AppLayout() {
         <div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all font-sans`} >
             <SideNavbar onOpenPopup={handleOpenPopUp} />
             <main className={`flex w-full min-w-0 sm:w-fit ${style}`}>
-                <Outlet context={{ onOpenSideBar: setIsSidebarOpen } satisfies LayoutContext} />
+                {loadingProfile ? (
+                    <>
+                        <div className="w-full sm:w-150 max-w-full">
+                            <LoadingSpinner />
+                        </div>
+                        <SearchBar />
+                    </>
+                ) : (
+                    <Outlet context={{ onOpenSideBar: setIsSidebarOpen } satisfies LayoutContext} />
+                )}
             </main>
             <BottomNavbar onOpenPopup={handleOpenPopUp} />
             <MobileSideBar onCloseSideBar={setIsSidebarOpen} isSidebarOpen={isSidebarOpen} />

@@ -5,17 +5,20 @@ interface AvatarProps {
     user?: {
         avatar?: string;
     };
+    src?: string;
     size?: number;
     isFriend?: boolean
 }
 
-function Avatar({ user, size = 40, isFriend = false }: AvatarProps) {
-    const imgURL = user && user.avatar ? user.avatar : defaultProfile;
+function Avatar({ user, src, size = 40, isFriend = false }: AvatarProps) {
+    // const imgURL = user && user.avatar ? user.avatar : defaultProfile;
     const { pathname } = useLocation();
 
     return (
         <div className="relative shrink-0">
-            <img src={imgURL} width={size} className="rounded-full hover:brightness-90 transition-[filter] ease-in-out" alt="" />
+            <img src={src || defaultProfile} onError={event => {
+                if (event.currentTarget.getAttribute("src") !== defaultProfile) event.currentTarget.src = defaultProfile;
+            }} width={size} className="rounded-full hover:brightness-90 transition-[filter] ease-in-out" alt="" />
             {isFriend &&
                 (
                     size > 48 ?

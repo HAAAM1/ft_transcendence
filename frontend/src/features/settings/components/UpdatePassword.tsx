@@ -60,13 +60,13 @@ function UpdatePassword() {
                 <div className="p-5">
                     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
                         <label htmlFor="current-password" className="label">{t("current_password")}</label>
-                        <input className="input" {...register("currentPassword")} type="password" id="current-password" autoFocus />
+                        <input dir="auto" className="input" {...register("currentPassword")} type="password" id="current-password" autoFocus />
                         <p className="form-err-msg">{errors.currentPassword?.message}</p>
                         <label htmlFor="new-password" className="label">{t("new_password")}</label>
-                        <input className="input" {...register("newPassword")} type="password" id="new-password" />
+                        <input dir="auto" className="input" {...register("newPassword")} type="password" id="new-password" />
                         <p className="form-err-msg">{errors.newPassword?.message}</p>
                         <label htmlFor="confirm-password" className="label">{t("confirm_password")}</label>
-                        <input className="input" {...register("confirmPassword")} type="password" id="confirm-password" />
+                        <input dir="auto" className="input" {...register("confirmPassword")} type="password" id="confirm-password" />
                         <p className="form-err-msg">{errors.confirmPassword?.message}</p>
                         <button disabled={!isValid || isPending} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("save_password")}</button>
                     </form>

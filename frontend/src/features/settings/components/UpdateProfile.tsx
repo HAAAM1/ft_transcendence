@@ -88,13 +88,13 @@ function UpdateProfile() {
                 <div className="p-5">
                     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
                         <label htmlFor="name" className="label">{t("name")}</label>
-                        <input className="input mb-0" {...register("displayName")} type="text" id="name" maxLength={50} autoFocus />
+                        <input className="input mb-0" dir="auto" {...register("displayName")} type="text" id="name" maxLength={50} autoFocus />
                         <div className="flex">
                             <p className="form-err-msg flex-1">{errors.displayName?.message}</p>
                             <CharCounter len={nameValue.length} max_chars={NAME_MAX_CHARS} />
                         </div>
                         <label htmlFor="bio" className="label">{t("bio")}</label>
-                        <textarea id="bio" {...register("bio")} rows={3} maxLength={160} className="input  resize-none"></textarea>
+                        <textarea id="bio" dir="auto" {...register("bio")} rows={3} maxLength={160} className="input  resize-none"></textarea>
                         <div className="flex">
                             <p className="form-err-msg flex-1">{errors.bio?.message}</p>
                             <CharCounter len={textValue.length} max_chars={BIO_MAX_CHARS} />

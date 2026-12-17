@@ -1,13 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createSessionRouteMutation } from "../client/@tanstack/react-query.gen";
 import { SessionCreate, SessionsService } from "../client";
-import { client } from "../client/client.gen";
-import useCustomToast from "./useCustomToast";
 import { useNavigate } from "react-router";
 
 export function useLogin() {
   const queryClient = useQueryClient();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   return useMutation({
     mutationFn: (credential: SessionCreate) => {
       return SessionsService.createSessionRoute({
@@ -17,13 +14,14 @@ export function useLogin() {
       });
     },
     onSuccess: () => {
-		navigate("/")
+      navigate("/home", { replace: true });
       queryClient.invalidateQueries({ queryKey: ["user"] });
     },
   });
 }
 
 export function useLogout() {
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: () => {
@@ -33,7 +31,8 @@ export function useLogout() {
       });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["user"] });
+      queryClient.clear();
+      navigate("/login", { replace: true });
     },
   });
 }
