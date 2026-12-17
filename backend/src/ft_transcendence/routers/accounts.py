@@ -89,7 +89,9 @@ def create_account(
         db,
         session_location 
     )
-    
+
+    print("-----------LOCATION IS HERE---------")
+    print(session_location.city, session_location.country , session_location.created_at)
     db.add(new_account)
     db.commit()
     db.refresh(new_account)

@@ -12,6 +12,7 @@ from ft_transcendence.database import (
 from ft_transcendence.routers.permissions import permission_router
 from ft_transcendence.models.account import Account, AccountCreate
 from ft_transcendence.models.profile import Profile
+from ft_transcendence.services import geoip
 from ft_transcendence.routers.accounts import account_router
 from ft_transcendence.routers.comments import comment_router
 from ft_transcendence.routers.conversations import conversation_router
@@ -35,11 +36,11 @@ async def lifespan(_: FastAPI):
     with get_session() as session:
         bootstrap_authorization(session)
 
-    # geoip.open_geoip_database()
-    # try:
+    geoip.open_geoip_database()
+    try:
         yield
-    # finally:
-    #     geoip.close_geoip_database()
+    finally:
+        geoip.close_geoip_database()
 
 from fastapi.middleware.cors import CORSMiddleware
 

@@ -5,7 +5,9 @@ from fastapi import Cookie, Depends, HTTPException, status
 from sqlmodel import Session, select
 
 from ft_transcendence.database import database
+from ft_transcendence.services import geoip
 from ft_transcendence.models.account import Account
+from ft_transcendence.models.session_location import SessionLocation , LocationStatus
 from ft_transcendence.models.session import AuthSession
 from ft_transcendence.utils import time_now
 from ft_transcendence.utils.permissions import get_account_permissions
