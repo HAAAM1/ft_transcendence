@@ -34,7 +34,7 @@ class ProfileUpdate(SQLModel):
 
 class ProfileRead(ProfileBase):
     account_id: int
-    avatar_url: str
+    avatar_url: str | None
     bio: TrimmedStr | None = Field(max_length=150)
 
 
@@ -60,7 +60,7 @@ class Profile(ProfileBase, table=True):
     )
 
     @property
-    def avatar_url(self) -> str:
+    def avatar_url(self) -> str | None:
         if self.avatar is None or self.avatar.deleted:
-            return get_settings().pr_avatar_default_url
+            return None
         return f"/accounts/{self.account_id}/profiles/avatar"
