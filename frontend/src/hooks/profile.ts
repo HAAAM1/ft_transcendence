@@ -6,11 +6,14 @@ import {
 } from "@tanstack/react-query";
 import {
   AccountRead,
+  BodyUpdateAvatar,
   ProfilesService,
   ProfileUpdate,
+  UpdateAvatarData,
   UpdateProfileData,
 } from "../client";
 import useCustomToast from "./useCustomToast";
+import { useCurrentAccount } from "./accounts";
 
 export function useGetProfile(id: number) {
   return useQuery({
@@ -68,5 +71,36 @@ export function useGetProfiles(q: string, limit: number = 100) {
     select: (result) => result.pages.flatMap((page) => page.profiles),
     getNextPageParam: (lastpage) => lastpage.cursor,
     initialPageParam: 0,
+  });
+}
+
+export function useUpdateAvatar() {
+  const { data: account } = useCurrentAccount();
+  const { showErrorToast, showSuccessToast } = useCustomToast();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({
+      data,
+      signal,
+    }: {
+      data: BodyUpdateAvatar;
+      signal?: AbortSignal;
+    }) => {
+      const result = await ProfilesService.updateAvatar({
+        body: data,
+        path: {
+          account_id: account.id,
+        },
+		signal
+      });
+      return result.data;
+    },
+    onSuccess: (data) => {
+      queryClient.setQueryData<AccountRead>(["user"], (oldData) => {
+        return { ...oldData, profile: data };
+      });
+      showSuccessToast();
+    },
+    onError: () => showErrorToast(),
   });
 }

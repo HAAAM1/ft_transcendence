@@ -4,7 +4,7 @@ import { type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutation
 
 import { client } from '../client.gen';
 import { AccountsService, BookmarksService, CommentsService, EventsService, FriendshipsService, LikesService, type Options, PermissionsService, PostsService, ProfilesService, RepliesService, SessionsService } from '../sdk.gen';
-import type { AcceptFriendRequestData, AcceptFriendRequestError, AcceptFriendRequestResponse, BookmarkPostData, BookmarkPostError, BookmarkPostResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CreateAccountData, CreateAccountError, CreateAccountResponse, CreateCommentData, CreateCommentError, CreateCommentResponse, CreatePostData, CreatePostError, CreatePostResponse, CreateReplyData, CreateReplyError, CreateReplyResponse, CreateSessionRouteData, CreateSessionRouteError, CreateSessionRouteResponse, DeleteAccountData, DeleteAccountError, DeleteAccountResponse, DeleteCommentData, DeleteCommentError, DeleteCommentResponse, DeleteCurrentSessionData, DeleteCurrentSessionError, DeleteCurrentSessionResponse, DeleteFriendshipData, DeleteFriendshipError, DeleteFriendshipResponse, DeletePostData, DeletePostError, DeletePostResponse, DeleteReplyData, DeleteReplyError, DeleteReplyResponse, DeleteSessionData, DeleteSessionError, DeleteSessionResponse, GetAccountData, GetAccountError, GetAccountResponse, GetAccountsData, GetAccountsError, GetAccountsResponse, GetCommentData, GetCommentError, GetCommentResponse, GetCommentsData, GetCommentsError, GetCommentsResponse, GetCurrentSessionData, GetCurrentSessionError, GetCurrentSessionResponse, GetFriendshipsData, GetFriendshipsError, GetFriendshipsResponse, GetFriendsPostsData, GetFriendsPostsError, GetFriendsPostsResponse, GetLikedPostsData, GetLikedPostsError, GetLikedPostsResponse, GetPostData, GetPostError, GetPostResponse, GetPostsData, GetPostsError, GetPostsResponse, GetProfileData, GetProfileError, GetProfileResponse, GetReceivedRequestsData, GetReceivedRequestsError, GetReceivedRequestsResponse, GetRepliesData, GetRepliesError, GetRepliesResponse, GetReplyData, GetReplyError, GetReplyResponse, GetSentFriendRequestsData, GetSentFriendRequestsError, GetSentFriendRequestsResponse, GetSessionsData, GetSessionsError, GetSessionsResponse, LikePostData, LikePostError, LikePostResponse, ReadCurrentAccountData, ReadCurrentAccountError, ReadCurrentAccountResponse, ReadMyPermissionsData, ReadMyPermissionsError, ReadMyPermissionsResponse, SearchPostsData, SearchPostsError, SearchPostsResponse, SearchProfilesData, SearchProfilesError, SearchProfilesResponse, SendFriendRequestData, SendFriendRequestError, SendFriendRequestResponse, StreamEventsData, StreamEventsError, UnbookmarkPostData, UnbookmarkPostError, UnbookmarkPostResponse, UnlikePostData, UnlikePostError, UnlikePostResponse, UpdateAccountData, UpdateAccountError, UpdateAccountResponse, UpdateAvatarData, UpdateAvatarError, UpdateAvatarResponse, UpdateProfileData, UpdateProfileError, UpdateProfileResponse } from '../types.gen';
+import type { AcceptFriendRequestData, AcceptFriendRequestError, AcceptFriendRequestResponse, BookmarkPostData, BookmarkPostError, BookmarkPostResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CreateAccountData, CreateAccountError, CreateAccountResponse, CreateCommentData, CreateCommentError, CreateCommentResponse, CreatePostData, CreatePostError, CreatePostResponse, CreateReplyData, CreateReplyError, CreateReplyResponse, CreateSessionRouteData, CreateSessionRouteError, CreateSessionRouteResponse, DeleteAccountData, DeleteAccountError, DeleteAccountResponse, DeleteCommentData, DeleteCommentError, DeleteCommentResponse, DeleteCurrentSessionData, DeleteCurrentSessionError, DeleteCurrentSessionResponse, DeleteFriendshipData, DeleteFriendshipError, DeleteFriendshipResponse, DeletePostData, DeletePostError, DeletePostResponse, DeleteReplyData, DeleteReplyError, DeleteReplyResponse, DeleteSessionData, DeleteSessionError, DeleteSessionResponse, GetAccountData, GetAccountError, GetAccountResponse, GetAccountsData, GetAccountsError, GetAccountsResponse, GetAvatarData, GetAvatarError, GetCommentData, GetCommentError, GetCommentResponse, GetCommentsData, GetCommentsError, GetCommentsResponse, GetCurrentSessionData, GetCurrentSessionError, GetCurrentSessionResponse, GetFriendshipsData, GetFriendshipsError, GetFriendshipsResponse, GetFriendsPostsData, GetFriendsPostsError, GetFriendsPostsResponse, GetLikedPostsData, GetLikedPostsError, GetLikedPostsResponse, GetPostData, GetPostError, GetPostResponse, GetPostsData, GetPostsError, GetPostsResponse, GetProfileData, GetProfileError, GetProfileResponse, GetReceivedRequestsData, GetReceivedRequestsError, GetReceivedRequestsResponse, GetRepliesData, GetRepliesError, GetRepliesResponse, GetReplyData, GetReplyError, GetReplyResponse, GetSentFriendRequestsData, GetSentFriendRequestsError, GetSentFriendRequestsResponse, GetSessionsData, GetSessionsError, GetSessionsResponse, LikePostData, LikePostError, LikePostResponse, ReadCurrentAccountData, ReadCurrentAccountError, ReadCurrentAccountResponse, ReadMyPermissionsData, ReadMyPermissionsError, ReadMyPermissionsResponse, SearchPostsData, SearchPostsError, SearchPostsResponse, SearchProfilesData, SearchProfilesError, SearchProfilesResponse, SendFriendRequestData, SendFriendRequestError, SendFriendRequestResponse, StreamEventsData, StreamEventsError, UnbookmarkPostData, UnbookmarkPostError, UnbookmarkPostResponse, UnlikePostData, UnlikePostError, UnlikePostResponse, UpdateAccountData, UpdateAccountError, UpdateAccountResponse, UpdateAvatarData, UpdateAvatarError, UpdateAvatarResponse, UpdateProfileData, UpdateProfileError, UpdateProfileResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -258,6 +258,24 @@ export const updateProfileMutation = (options?: Partial<Options<UpdateProfileDat
     };
     return mutationOptions;
 };
+
+export const getAvatarQueryKey = (options: Options<GetAvatarData>) => createQueryKey('getAvatar', options);
+
+/**
+ * Get Avatar
+ */
+export const getAvatarOptions = (options: Options<GetAvatarData>) => queryOptions<unknown, GetAvatarError, unknown, ReturnType<typeof getAvatarQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await ProfilesService.getAvatar({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getAvatarQueryKey(options)
+});
 
 /**
  * Update Avatar
