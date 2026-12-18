@@ -4,6 +4,7 @@ from ft_transcendence.models.permission import Permission
 from ft_transcendence.models.account import Account
 from ft_transcendence.dependencies import  CurrentAccountDep , SessionDep
 from datetime import timedelta
+from sqlmodel import select
 from ft_transcendence.utils import time_now
 
 restriction_router = APIRouter(
@@ -61,3 +62,21 @@ def create_restriction(
         db.add(restriction)
 
     db.commit()
+
+
+@restriction_router.get("", response_model=list[PermissionRestriction])
+def get_restrictions(
+    current_account: CurrentAccountDep,
+    db: SessionDep,
+):
+    if current_account.role is None or current_account.role.name != "ADMIN":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only administrators can view restrictions",
+        )
+
+    statement = select(PermissionRestriction)
+
+    restrictions = db.exec(statement).all()
+
+    return restrictions

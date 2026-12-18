@@ -1,8 +1,14 @@
 from typing import Annotated
+from sqlmodel import select
+from ft_transcendence.models.permission import Permission
+from fastapi import APIRouter, Depends , HTTPException
 
-from fastapi import APIRouter, Depends
+from ft_transcendence.dependencies import (
+    get_current_account_permissions,
+    SessionDep,
+    CurrentAccountDep
+)
 
-from ft_transcendence.dependencies import get_current_account_permissions
 
 permission_router = APIRouter(
     prefix="/permissions",
@@ -18,3 +24,16 @@ def read_my_permissions(
     ],
 ) -> dict[str, list[str]]:
     return {"permissions": sorted(permissions)}
+
+@permission_router.get("", response_model=list[Permission])
+def get_permissions(
+    current_account: CurrentAccountDep,
+    db: SessionDep,
+):
+    if current_account.role is None or current_account.role.name != "ADMIN":
+        raise HTTPException(
+            status_code=403,
+            detail="Permission denied",
+        )
+
+    return db.exec(select(Permission)).all()
