@@ -5,6 +5,13 @@ from ft_transcendence.models.id import IdMixin
 from ft_transcendence.utils import time_now
 
 
+
+class PermissionRestrictionCreate(SQLModel):
+    account_id: int = Field(gt=0)
+    permission_ids: list[int] = Field(min_length=1)
+    reason: str = Field(min_length=1, max_length=1000)
+    duration_hours: int = Field(gt=0)
+    
 class PermissionRestriction(IdMixin, SQLModel, table=True):
     __tablename__ = "permission_restrictions"
 
