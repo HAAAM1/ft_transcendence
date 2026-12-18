@@ -24,7 +24,10 @@ class AccountRead(AccountBase):
     profile: ProfileRead
     role: RoleRead | None
 
+from sqlmodel import SQLModel
 
+class AccountDelete(SQLModel):
+    password: str
 
 class AccountUpdate(SQLModel):
     email: EmailStr = Field(max_length=255)
