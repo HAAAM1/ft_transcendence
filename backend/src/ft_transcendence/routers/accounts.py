@@ -2,7 +2,7 @@ import base64
 from datetime import datetime
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Query , Request
+from fastapi import APIRouter, HTTPException, Query , Request , status
 from sqlmodel import select
 
 from ft_transcendence.database import USER_ROLE_NAME
@@ -14,6 +14,7 @@ from ft_transcendence.models.account import (
     AccountUpdate,
     PaginatedAccounts,
     PasswordChange,
+    AccountDelete
 )
 from ft_transcendence.models.profile import Profile
 from ft_transcendence.models.session_location import SessionLocation , LocationStatus
@@ -89,9 +90,6 @@ def create_account(
         db,
         session_location 
     )
-
-    print("---------------------------------")
-    print(session_location.country , session_location.city, session_location.status)
     
     db.add(new_account)
     db.commit()
@@ -201,6 +199,7 @@ def delete_account(
     account_id: int,
     current_account: CurrentAccountDep,
     db: SessionDep,
+    data: AccountDelete, 
     request : Request
 ) -> None:
 
@@ -210,6 +209,12 @@ def delete_account(
                 status_code=403,
                 detail="You cannot delete another account",
             )
+        
+    if not verify_password(data.password, current_account.password_hash):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Incorrect password",
+        )
          
     session_location = SessionLocation(
         status=LocationStatus.deleted

@@ -40,6 +40,8 @@ class PasswordChange(SQLModel):
     old_password: str
     new_password: str = Field(min_length=12, max_length=128)
 
+class AccountDelete(SQLModel):
+    password: str  
 
 class Account(IdMixin, AccountBase, table=True):
     __tablename__ = "accounts"
