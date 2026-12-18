@@ -1,7 +1,10 @@
 from fastapi import APIRouter, HTTPException , status
 from ft_transcendence.models.permission_restriction import PermissionRestriction, PermissionRestrictionCreate
+from ft_transcendence.models.permission import Permission 
 from ft_transcendence.models.account import Account
 from ft_transcendence.dependencies import  CurrentAccountDep , SessionDep
+from datetime import timedelta
+from ft_transcendence.utils import time_now
 
 restriction_router = APIRouter(
     prefix="/restrictions",
@@ -28,4 +31,33 @@ def create_restriction(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Account not found",
         )
-    
+
+    for permission_id in data.permission_ids:
+        permission = db.get(Permission, permission_id)
+
+        if permission is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Permission not found",
+            )
+
+    created_at = time_now()
+    expires_at = created_at + timedelta(
+        hours=data.duration_hours
+    )
+
+    permission_ids = set(data.permission_ids)
+
+    for permission_id in permission_ids:
+        restriction = PermissionRestriction(
+            account_id=data.account_id,
+            permission_id=permission_id,
+            created_by=current_account.id,
+            reason=data.reason,
+            created_at=created_at,
+            expires_at=expires_at,
+        )
+
+        db.add(restriction)
+
+    db.commit()
