@@ -25,11 +25,9 @@ class UploadedFile(UploadedFileBase, table=True):
         ),
     )
 
-    owner: int = Field(foreign_key="accounts.id")
     path: str = Field(unique=True)
     deleted: bool = Field(default=False)
-    profile_id: int | None = Field(default=None, foreign_key="profiles.account_id", unique=True)
-    post_id: int | None = Field(default=None, foreign_key="posts.id", unique=True)
+    profile_id: int | None = Field(default=None, foreign_key="profiles.account_id", unique=True, ondelete="SET NULL")
+    post_id: int | None = Field(default=None, foreign_key="posts.id", unique=True, ondelete="SET NULL")
 
-    profile: Optional["Profile"] = Relationship(back_populates="avatar")
-    post: Optional["Post"] = Relationship(back_populates="attachment")
+    

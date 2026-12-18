@@ -316,7 +316,7 @@ export type PostAuthorRead = {
     /**
      * Avatar Url
      */
-    avatar_url: string;
+    avatar_url: string | null;
 };
 
 /**
@@ -326,7 +326,11 @@ export type PostCreate = {
     /**
      * Content
      */
-    content: string;
+    content?: string | null;
+    /**
+     * File
+     */
+    file?: Blob | File | null;
 };
 
 /**
@@ -350,7 +354,7 @@ export type PostRead = {
     /**
      * Content
      */
-    content: string;
+    content?: string | null;
     /**
      * Id
      */
@@ -372,6 +376,10 @@ export type PostRead = {
      * Liked By Me
      */
     liked_by_me: boolean;
+    /**
+     * Attachment Url
+     */
+    attachment_url: string | null;
     /**
      * Bookmarked By Me
      */
@@ -407,7 +415,7 @@ export type ProfileRead = {
     /**
      * Avatar Url
      */
-    avatar_url: string;
+    avatar_url: string | null;
     /**
      * Bio
      */

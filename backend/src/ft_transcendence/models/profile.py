@@ -56,7 +56,7 @@ class Profile(ProfileBase, table=True):
     bio: TrimmedStr | None = Field(max_length=150)
     account: "Account" = Relationship(back_populates="profile")
     avatar: Optional["UploadedFile"] = Relationship(
-        back_populates="profile", sa_relationship_kwargs={"lazy": "selectin"}
+        sa_relationship_kwargs={"lazy": "selectin"}
     )
 
     @property

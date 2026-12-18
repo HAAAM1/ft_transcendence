@@ -220,10 +220,11 @@ export class PostsService {
      */
     public static createPost<ThrowOnError extends boolean = false>(options: Options<CreatePostData, ThrowOnError>): RequestResult<CreatePostResponses, CreatePostErrors, ThrowOnError> {
         return (options.client ?? client).post<CreatePostResponses, CreatePostErrors, ThrowOnError>({
+            ...formDataBodySerializer,
             url: '/accounts/{account_id}/posts',
             ...options,
             headers: {
-                'Content-Type': 'application/json',
+                'Content-Type': null,
                 ...options.headers
             }
         });
