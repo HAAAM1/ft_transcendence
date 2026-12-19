@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { AcceptFriendRequestData, AcceptFriendRequestErrors, AcceptFriendRequestResponses, BookmarkPostData, BookmarkPostErrors, BookmarkPostResponses, ChangePasswordData, ChangePasswordErrors, ChangePasswordResponses, CreateAccountData, CreateAccountErrors, CreateAccountResponses, CreateCommentData, CreateCommentErrors, CreateCommentResponses, CreatePostData, CreatePostErrors, CreatePostResponses, CreateReplyData, CreateReplyErrors, CreateReplyResponses, CreateSessionRouteData, CreateSessionRouteErrors, CreateSessionRouteResponses, DeleteAccountData, DeleteAccountErrors, DeleteAccountResponses, DeleteCommentData, DeleteCommentErrors, DeleteCommentResponses, DeleteCurrentSessionData, DeleteCurrentSessionErrors, DeleteCurrentSessionResponses, DeleteFriendshipData, DeleteFriendshipErrors, DeleteFriendshipResponses, DeletePostData, DeletePostErrors, DeletePostResponses, DeleteReplyData, DeleteReplyErrors, DeleteReplyResponses, DeleteSessionData, DeleteSessionErrors, DeleteSessionResponses, GetAccountData, GetAccountErrors, GetAccountResponses, GetAccountsData, GetAccountsErrors, GetAccountsResponses, GetAvatarData, GetAvatarErrors, GetAvatarResponses, GetCommentData, GetCommentErrors, GetCommentResponses, GetCommentsData, GetCommentsErrors, GetCommentsResponses, GetCurrentSessionData, GetCurrentSessionErrors, GetCurrentSessionResponses, GetFriendshipsData, GetFriendshipsErrors, GetFriendshipsResponses, GetFriendsPostsData, GetFriendsPostsErrors, GetFriendsPostsResponses, GetLikedPostsData, GetLikedPostsErrors, GetLikedPostsResponses, GetPostData, GetPostErrors, GetPostResponses, GetPostsData, GetPostsErrors, GetPostsResponses, GetProfileData, GetProfileErrors, GetProfileResponses, GetReceivedRequestsData, GetReceivedRequestsErrors, GetReceivedRequestsResponses, GetRepliesData, GetRepliesErrors, GetRepliesResponses, GetReplyData, GetReplyErrors, GetReplyResponses, GetSentFriendRequestsData, GetSentFriendRequestsErrors, GetSentFriendRequestsResponses, GetSessionsData, GetSessionsErrors, GetSessionsResponses, LikePostData, LikePostErrors, LikePostResponses, ReadCurrentAccountData, ReadCurrentAccountErrors, ReadCurrentAccountResponses, ReadMyPermissionsData, ReadMyPermissionsErrors, ReadMyPermissionsResponses, SearchPostsData, SearchPostsErrors, SearchPostsResponses, SearchProfilesData, SearchProfilesErrors, SearchProfilesResponses, SendFriendRequestData, SendFriendRequestErrors, SendFriendRequestResponses, StreamEventsData, StreamEventsErrors, StreamEventsResponses, UnbookmarkPostData, UnbookmarkPostErrors, UnbookmarkPostResponses, UnlikePostData, UnlikePostErrors, UnlikePostResponses, UpdateAccountData, UpdateAccountErrors, UpdateAccountResponses, UpdateAvatarData, UpdateAvatarErrors, UpdateAvatarResponses, UpdateProfileData, UpdateProfileErrors, UpdateProfileResponses } from './types.gen';
+import type { AcceptFriendRequestData, AcceptFriendRequestErrors, AcceptFriendRequestResponses, BookmarkPostData, BookmarkPostErrors, BookmarkPostResponses, ChangePasswordData, ChangePasswordErrors, ChangePasswordResponses, CreateAccountData, CreateAccountErrors, CreateAccountResponses, CreateCommentData, CreateCommentErrors, CreateCommentResponses, CreatePostData, CreatePostErrors, CreatePostResponses, CreateReplyData, CreateReplyErrors, CreateReplyResponses, CreateSessionRouteData, CreateSessionRouteErrors, CreateSessionRouteResponses, DeleteAccountData, DeleteAccountErrors, DeleteAccountResponses, DeleteCommentData, DeleteCommentErrors, DeleteCommentResponses, DeleteCurrentSessionData, DeleteCurrentSessionErrors, DeleteCurrentSessionResponses, DeleteFriendshipData, DeleteFriendshipErrors, DeleteFriendshipResponses, DeletePostData, DeletePostErrors, DeletePostResponses, DeleteReplyData, DeleteReplyErrors, DeleteReplyResponses, DeleteSessionData, DeleteSessionErrors, DeleteSessionResponses, GetAccountData, GetAccountErrors, GetAccountResponses, GetAccountsData, GetAccountsErrors, GetAccountsResponses, GetAvatarData, GetAvatarErrors, GetAvatarResponses, GetBookmarkedPostsData, GetBookmarkedPostsErrors, GetBookmarkedPostsResponses, GetCommentData, GetCommentErrors, GetCommentResponses, GetCommentsData, GetCommentsErrors, GetCommentsResponses, GetCurrentSessionData, GetCurrentSessionErrors, GetCurrentSessionResponses, GetFriendshipsData, GetFriendshipsErrors, GetFriendshipsResponses, GetFriendsPostsData, GetFriendsPostsErrors, GetFriendsPostsResponses, GetLikedPostsData, GetLikedPostsErrors, GetLikedPostsResponses, GetPostData, GetPostErrors, GetPostResponses, GetPostsData, GetPostsErrors, GetPostsResponses, GetProfileData, GetProfileErrors, GetProfileResponses, GetReceivedRequestsData, GetReceivedRequestsErrors, GetReceivedRequestsResponses, GetRepliesData, GetRepliesErrors, GetRepliesResponses, GetReplyData, GetReplyErrors, GetReplyResponses, GetSentFriendRequestsData, GetSentFriendRequestsErrors, GetSentFriendRequestsResponses, GetSessionsData, GetSessionsErrors, GetSessionsResponses, GetTrendingPostsData, GetTrendingPostsErrors, GetTrendingPostsResponses, LikePostData, LikePostErrors, LikePostResponses, ReadCurrentAccountData, ReadCurrentAccountErrors, ReadCurrentAccountResponses, ReadMyPermissionsData, ReadMyPermissionsErrors, ReadMyPermissionsResponses, SearchPostsData, SearchPostsErrors, SearchPostsResponses, SearchProfilesData, SearchProfilesErrors, SearchProfilesResponses, SendFriendRequestData, SendFriendRequestErrors, SendFriendRequestResponses, StreamEventsData, StreamEventsErrors, StreamEventsResponses, StreamPostAttachmentData, StreamPostAttachmentErrors, StreamPostAttachmentResponses, UnbookmarkPostData, UnbookmarkPostErrors, UnbookmarkPostResponses, UnlikePostData, UnlikePostErrors, UnlikePostResponses, UpdateAccountData, UpdateAccountErrors, UpdateAccountResponses, UpdateAvatarData, UpdateAvatarErrors, UpdateAvatarResponses, UpdateProfileData, UpdateProfileErrors, UpdateProfileResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -240,32 +240,6 @@ export class PostsService {
     }
     
     /**
-     * Get Friends Posts
-     *
-     * List posts created by accepted friends of the authenticated account.
-     *
-     * Friendships are considered in either direction. Pending requests and posts
-     * from unrelated accounts are excluded. Results are ordered newest first and
-     * paginated using the returned cursor.
-     */
-    public static getFriendsPosts<ThrowOnError extends boolean = false>(options?: Options<GetFriendsPostsData, ThrowOnError>): RequestResult<GetFriendsPostsResponses, GetFriendsPostsErrors, ThrowOnError> {
-        return (options?.client ?? client).get<GetFriendsPostsResponses, GetFriendsPostsErrors, ThrowOnError>({ url: '/posts/friends', ...options });
-    }
-    
-    /**
-     * Get Liked Posts
-     *
-     * List posts liked by the authenticated account.
-     *
-     * Each returned post has ``liked_by_me`` set to true. Results are ordered by
-     * the post creation date, newest first, and paginated using the returned
-     * cursor. Posts the account has unliked are excluded.
-     */
-    public static getLikedPosts<ThrowOnError extends boolean = false>(options?: Options<GetLikedPostsData, ThrowOnError>): RequestResult<GetLikedPostsResponses, GetLikedPostsErrors, ThrowOnError> {
-        return (options?.client ?? client).get<GetLikedPostsResponses, GetLikedPostsErrors, ThrowOnError>({ url: '/posts/liked', ...options });
-    }
-    
-    /**
      * Delete Post
      *
      * Delete a post.
@@ -282,13 +256,41 @@ export class PostsService {
     public static getPost<ThrowOnError extends boolean = false>(options: Options<GetPostData, ThrowOnError>): RequestResult<GetPostResponses, GetPostErrors, ThrowOnError> {
         return (options.client ?? client).get<GetPostResponses, GetPostErrors, ThrowOnError>({ url: '/posts/{post_id}', ...options });
     }
+    
+    /**
+     * Stream Post Attachment
+     */
+    public static streamPostAttachment<ThrowOnError extends boolean = false>(options: Options<StreamPostAttachmentData, ThrowOnError>): RequestResult<StreamPostAttachmentResponses, StreamPostAttachmentErrors, ThrowOnError> {
+        return (options.client ?? client).get<StreamPostAttachmentResponses, StreamPostAttachmentErrors, ThrowOnError>({ url: '/posts/{post_id}/attachement', ...options });
+    }
+}
+
+export class FeedService {
+    /**
+     * Get Friends Posts
+     */
+    public static getFriendsPosts<ThrowOnError extends boolean = false>(options?: Options<GetFriendsPostsData, ThrowOnError>): RequestResult<GetFriendsPostsResponses, GetFriendsPostsErrors, ThrowOnError> {
+        return (options?.client ?? client).get<GetFriendsPostsResponses, GetFriendsPostsErrors, ThrowOnError>({ url: '/feed/friends', ...options });
+    }
+    
+    /**
+     * Get Trending Posts
+     */
+    public static getTrendingPosts<ThrowOnError extends boolean = false>(options?: Options<GetTrendingPostsData, ThrowOnError>): RequestResult<GetTrendingPostsResponses, GetTrendingPostsErrors, ThrowOnError> {
+        return (options?.client ?? client).get<GetTrendingPostsResponses, GetTrendingPostsErrors, ThrowOnError>({ url: '/feed/trending', ...options });
+    }
 }
 
 export class LikesService {
     /**
+     * Get Liked Posts
+     */
+    public static getLikedPosts<ThrowOnError extends boolean = false>(options: Options<GetLikedPostsData, ThrowOnError>): RequestResult<GetLikedPostsResponses, GetLikedPostsErrors, ThrowOnError> {
+        return (options.client ?? client).get<GetLikedPostsResponses, GetLikedPostsErrors, ThrowOnError>({ url: '/accounts/{account_id}/posts/liked', ...options });
+    }
+    
+    /**
      * Unlike Post
-     *
-     * Remove a like from a post.
      */
     public static unlikePost<ThrowOnError extends boolean = false>(options: Options<UnlikePostData, ThrowOnError>): RequestResult<UnlikePostResponses, UnlikePostErrors, ThrowOnError> {
         return (options.client ?? client).delete<UnlikePostResponses, UnlikePostErrors, ThrowOnError>({ url: '/posts/{post_id}/likes', ...options });
@@ -296,8 +298,6 @@ export class LikesService {
     
     /**
      * Like Post
-     *
-     * Like a post. The liker is the authenticated user.
      */
     public static likePost<ThrowOnError extends boolean = false>(options: Options<LikePostData, ThrowOnError>): RequestResult<LikePostResponses, LikePostErrors, ThrowOnError> {
         return (options.client ?? client).post<LikePostResponses, LikePostErrors, ThrowOnError>({ url: '/posts/{post_id}/likes', ...options });
@@ -397,8 +397,6 @@ export class RepliesService {
 export class BookmarksService {
     /**
      * Unbookmark Post
-     *
-     * Remove a post from the authenticated user's bookmarks.
      */
     public static unbookmarkPost<ThrowOnError extends boolean = false>(options: Options<UnbookmarkPostData, ThrowOnError>): RequestResult<UnbookmarkPostResponses, UnbookmarkPostErrors, ThrowOnError> {
         return (options.client ?? client).delete<UnbookmarkPostResponses, UnbookmarkPostErrors, ThrowOnError>({ url: '/posts/{post_id}/bookmarks', ...options });
@@ -406,11 +404,16 @@ export class BookmarksService {
     
     /**
      * Bookmark Post
-     *
-     * Save a post to the authenticated user's bookmarks.
      */
     public static bookmarkPost<ThrowOnError extends boolean = false>(options: Options<BookmarkPostData, ThrowOnError>): RequestResult<BookmarkPostResponses, BookmarkPostErrors, ThrowOnError> {
         return (options.client ?? client).post<BookmarkPostResponses, BookmarkPostErrors, ThrowOnError>({ url: '/posts/{post_id}/bookmarks', ...options });
+    }
+    
+    /**
+     * Get Bookmarked Posts
+     */
+    public static getBookmarkedPosts<ThrowOnError extends boolean = false>(options?: Options<GetBookmarkedPostsData, ThrowOnError>): RequestResult<GetBookmarkedPostsResponses, GetBookmarkedPostsErrors, ThrowOnError> {
+        return (options?.client ?? client).get<GetBookmarkedPostsResponses, GetBookmarkedPostsErrors, ThrowOnError>({ url: '/bookmarks', ...options });
     }
 }
 

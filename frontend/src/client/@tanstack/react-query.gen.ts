@@ -3,8 +3,8 @@
 import { type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { AccountsService, BookmarksService, CommentsService, EventsService, FriendshipsService, LikesService, type Options, PermissionsService, PostsService, ProfilesService, RepliesService, SessionsService } from '../sdk.gen';
-import type { AcceptFriendRequestData, AcceptFriendRequestError, AcceptFriendRequestResponse, BookmarkPostData, BookmarkPostError, BookmarkPostResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CreateAccountData, CreateAccountError, CreateAccountResponse, CreateCommentData, CreateCommentError, CreateCommentResponse, CreatePostData, CreatePostError, CreatePostResponse, CreateReplyData, CreateReplyError, CreateReplyResponse, CreateSessionRouteData, CreateSessionRouteError, CreateSessionRouteResponse, DeleteAccountData, DeleteAccountError, DeleteAccountResponse, DeleteCommentData, DeleteCommentError, DeleteCommentResponse, DeleteCurrentSessionData, DeleteCurrentSessionError, DeleteCurrentSessionResponse, DeleteFriendshipData, DeleteFriendshipError, DeleteFriendshipResponse, DeletePostData, DeletePostError, DeletePostResponse, DeleteReplyData, DeleteReplyError, DeleteReplyResponse, DeleteSessionData, DeleteSessionError, DeleteSessionResponse, GetAccountData, GetAccountError, GetAccountResponse, GetAccountsData, GetAccountsError, GetAccountsResponse, GetAvatarData, GetAvatarError, GetCommentData, GetCommentError, GetCommentResponse, GetCommentsData, GetCommentsError, GetCommentsResponse, GetCurrentSessionData, GetCurrentSessionError, GetCurrentSessionResponse, GetFriendshipsData, GetFriendshipsError, GetFriendshipsResponse, GetFriendsPostsData, GetFriendsPostsError, GetFriendsPostsResponse, GetLikedPostsData, GetLikedPostsError, GetLikedPostsResponse, GetPostData, GetPostError, GetPostResponse, GetPostsData, GetPostsError, GetPostsResponse, GetProfileData, GetProfileError, GetProfileResponse, GetReceivedRequestsData, GetReceivedRequestsError, GetReceivedRequestsResponse, GetRepliesData, GetRepliesError, GetRepliesResponse, GetReplyData, GetReplyError, GetReplyResponse, GetSentFriendRequestsData, GetSentFriendRequestsError, GetSentFriendRequestsResponse, GetSessionsData, GetSessionsError, GetSessionsResponse, LikePostData, LikePostError, LikePostResponse, ReadCurrentAccountData, ReadCurrentAccountError, ReadCurrentAccountResponse, ReadMyPermissionsData, ReadMyPermissionsError, ReadMyPermissionsResponse, SearchPostsData, SearchPostsError, SearchPostsResponse, SearchProfilesData, SearchProfilesError, SearchProfilesResponse, SendFriendRequestData, SendFriendRequestError, SendFriendRequestResponse, StreamEventsData, StreamEventsError, UnbookmarkPostData, UnbookmarkPostError, UnbookmarkPostResponse, UnlikePostData, UnlikePostError, UnlikePostResponse, UpdateAccountData, UpdateAccountError, UpdateAccountResponse, UpdateAvatarData, UpdateAvatarError, UpdateAvatarResponse, UpdateProfileData, UpdateProfileError, UpdateProfileResponse } from '../types.gen';
+import { AccountsService, BookmarksService, CommentsService, EventsService, FeedService, FriendshipsService, LikesService, type Options, PermissionsService, PostsService, ProfilesService, RepliesService, SessionsService } from '../sdk.gen';
+import type { AcceptFriendRequestData, AcceptFriendRequestError, AcceptFriendRequestResponse, BookmarkPostData, BookmarkPostError, BookmarkPostResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CreateAccountData, CreateAccountError, CreateAccountResponse, CreateCommentData, CreateCommentError, CreateCommentResponse, CreatePostData, CreatePostError, CreatePostResponse, CreateReplyData, CreateReplyError, CreateReplyResponse, CreateSessionRouteData, CreateSessionRouteError, CreateSessionRouteResponse, DeleteAccountData, DeleteAccountError, DeleteAccountResponse, DeleteCommentData, DeleteCommentError, DeleteCommentResponse, DeleteCurrentSessionData, DeleteCurrentSessionError, DeleteCurrentSessionResponse, DeleteFriendshipData, DeleteFriendshipError, DeleteFriendshipResponse, DeletePostData, DeletePostError, DeletePostResponse, DeleteReplyData, DeleteReplyError, DeleteReplyResponse, DeleteSessionData, DeleteSessionError, DeleteSessionResponse, GetAccountData, GetAccountError, GetAccountResponse, GetAccountsData, GetAccountsError, GetAccountsResponse, GetAvatarData, GetAvatarError, GetBookmarkedPostsData, GetBookmarkedPostsError, GetBookmarkedPostsResponse, GetCommentData, GetCommentError, GetCommentResponse, GetCommentsData, GetCommentsError, GetCommentsResponse, GetCurrentSessionData, GetCurrentSessionError, GetCurrentSessionResponse, GetFriendshipsData, GetFriendshipsError, GetFriendshipsResponse, GetFriendsPostsData, GetFriendsPostsError, GetFriendsPostsResponse, GetLikedPostsData, GetLikedPostsError, GetLikedPostsResponse, GetPostData, GetPostError, GetPostResponse, GetPostsData, GetPostsError, GetPostsResponse, GetProfileData, GetProfileError, GetProfileResponse, GetReceivedRequestsData, GetReceivedRequestsError, GetReceivedRequestsResponse, GetRepliesData, GetRepliesError, GetRepliesResponse, GetReplyData, GetReplyError, GetReplyResponse, GetSentFriendRequestsData, GetSentFriendRequestsError, GetSentFriendRequestsResponse, GetSessionsData, GetSessionsError, GetSessionsResponse, GetTrendingPostsData, GetTrendingPostsError, GetTrendingPostsResponse, LikePostData, LikePostError, LikePostResponse, ReadCurrentAccountData, ReadCurrentAccountError, ReadCurrentAccountResponse, ReadMyPermissionsData, ReadMyPermissionsError, ReadMyPermissionsResponse, SearchPostsData, SearchPostsError, SearchPostsResponse, SearchProfilesData, SearchProfilesError, SearchProfilesResponse, SendFriendRequestData, SendFriendRequestError, SendFriendRequestResponse, StreamEventsData, StreamEventsError, StreamPostAttachmentData, StreamPostAttachmentError, UnbookmarkPostData, UnbookmarkPostError, UnbookmarkPostResponse, UnlikePostData, UnlikePostError, UnlikePostResponse, UpdateAccountData, UpdateAccountError, UpdateAccountResponse, UpdateAvatarData, UpdateAvatarError, UpdateAvatarResponse, UpdateProfileData, UpdateProfileError, UpdateProfileResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -554,6 +554,150 @@ export const createPostMutation = (options?: Partial<Options<CreatePostData>>): 
     return mutationOptions;
 };
 
+export const getFriendsPostsQueryKey = (options?: Options<GetFriendsPostsData>) => createQueryKey('getFriendsPosts', options);
+
+/**
+ * Get Friends Posts
+ */
+export const getFriendsPostsOptions = (options?: Options<GetFriendsPostsData>) => queryOptions<GetFriendsPostsResponse, GetFriendsPostsError, GetFriendsPostsResponse, ReturnType<typeof getFriendsPostsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await FeedService.getFriendsPosts({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getFriendsPostsQueryKey(options)
+});
+
+export const getFriendsPostsInfiniteQueryKey = (options?: Options<GetFriendsPostsData>): QueryKey<Options<GetFriendsPostsData>> => createQueryKey('getFriendsPosts', options, true);
+
+/**
+ * Get Friends Posts
+ */
+export const getFriendsPostsInfiniteOptions = (options?: Options<GetFriendsPostsData>) => {
+    const opts = infiniteQueryOptions<GetFriendsPostsResponse, GetFriendsPostsError, InfiniteData<GetFriendsPostsResponse>, QueryKey<Options<GetFriendsPostsData>>, string | null | Pick<QueryKey<Options<GetFriendsPostsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<GetFriendsPostsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await FeedService.getFriendsPosts({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: getFriendsPostsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+export const getTrendingPostsQueryKey = (options?: Options<GetTrendingPostsData>) => createQueryKey('getTrendingPosts', options);
+
+/**
+ * Get Trending Posts
+ */
+export const getTrendingPostsOptions = (options?: Options<GetTrendingPostsData>) => queryOptions<GetTrendingPostsResponse, GetTrendingPostsError, GetTrendingPostsResponse, ReturnType<typeof getTrendingPostsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await FeedService.getTrendingPosts({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getTrendingPostsQueryKey(options)
+});
+
+export const getTrendingPostsInfiniteQueryKey = (options?: Options<GetTrendingPostsData>): QueryKey<Options<GetTrendingPostsData>> => createQueryKey('getTrendingPosts', options, true);
+
+/**
+ * Get Trending Posts
+ */
+export const getTrendingPostsInfiniteOptions = (options?: Options<GetTrendingPostsData>) => {
+    const opts = infiniteQueryOptions<GetTrendingPostsResponse, GetTrendingPostsError, InfiniteData<GetTrendingPostsResponse>, QueryKey<Options<GetTrendingPostsData>>, string | null | Pick<QueryKey<Options<GetTrendingPostsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<GetTrendingPostsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await FeedService.getTrendingPosts({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: getTrendingPostsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+export const getLikedPostsQueryKey = (options: Options<GetLikedPostsData>) => createQueryKey('getLikedPosts', options);
+
+/**
+ * Get Liked Posts
+ */
+export const getLikedPostsOptions = (options: Options<GetLikedPostsData>) => queryOptions<GetLikedPostsResponse, GetLikedPostsError, GetLikedPostsResponse, ReturnType<typeof getLikedPostsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await LikesService.getLikedPosts({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getLikedPostsQueryKey(options)
+});
+
+export const getLikedPostsInfiniteQueryKey = (options: Options<GetLikedPostsData>): QueryKey<Options<GetLikedPostsData>> => createQueryKey('getLikedPosts', options, true);
+
+/**
+ * Get Liked Posts
+ */
+export const getLikedPostsInfiniteOptions = (options: Options<GetLikedPostsData>) => {
+    const opts = infiniteQueryOptions<GetLikedPostsResponse, GetLikedPostsError, InfiniteData<GetLikedPostsResponse>, QueryKey<Options<GetLikedPostsData>>, string | null | Pick<QueryKey<Options<GetLikedPostsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<GetLikedPostsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await LikesService.getLikedPosts({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: getLikedPostsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
 export const searchPostsQueryKey = (options: Options<SearchPostsData>) => createQueryKey('searchPosts', options);
 
 /**
@@ -606,126 +750,6 @@ export const searchPostsInfiniteOptions = (options: Options<SearchPostsData>) =>
     return opts as Omit<typeof opts, 'initialData'>;
 };
 
-export const getFriendsPostsQueryKey = (options?: Options<GetFriendsPostsData>) => createQueryKey('getFriendsPosts', options);
-
-/**
- * Get Friends Posts
- *
- * List posts created by accepted friends of the authenticated account.
- *
- * Friendships are considered in either direction. Pending requests and posts
- * from unrelated accounts are excluded. Results are ordered newest first and
- * paginated using the returned cursor.
- */
-export const getFriendsPostsOptions = (options?: Options<GetFriendsPostsData>) => queryOptions<GetFriendsPostsResponse, GetFriendsPostsError, GetFriendsPostsResponse, ReturnType<typeof getFriendsPostsQueryKey>>({
-    queryFn: async ({ queryKey, signal }) => {
-        const { data } = await PostsService.getFriendsPosts({
-            ...options,
-            ...queryKey[0],
-            signal,
-            throwOnError: true
-        });
-        return data;
-    },
-    queryKey: getFriendsPostsQueryKey(options)
-});
-
-export const getFriendsPostsInfiniteQueryKey = (options?: Options<GetFriendsPostsData>): QueryKey<Options<GetFriendsPostsData>> => createQueryKey('getFriendsPosts', options, true);
-
-/**
- * Get Friends Posts
- *
- * List posts created by accepted friends of the authenticated account.
- *
- * Friendships are considered in either direction. Pending requests and posts
- * from unrelated accounts are excluded. Results are ordered newest first and
- * paginated using the returned cursor.
- */
-export const getFriendsPostsInfiniteOptions = (options?: Options<GetFriendsPostsData>) => {
-    const opts = infiniteQueryOptions<GetFriendsPostsResponse, GetFriendsPostsError, InfiniteData<GetFriendsPostsResponse>, QueryKey<Options<GetFriendsPostsData>>, string | null | Pick<QueryKey<Options<GetFriendsPostsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
-    // @ts-ignore
-    {
-        queryFn: async ({ pageParam, queryKey, signal }) => {
-            // @ts-ignore
-            const page: Pick<QueryKey<Options<GetFriendsPostsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
-                query: {
-                    cursor: pageParam
-                }
-            };
-            const params = createInfiniteParams(queryKey, page);
-            const { data } = await PostsService.getFriendsPosts({
-                ...options,
-                ...params,
-                signal,
-                throwOnError: true
-            });
-            return data;
-        },
-        queryKey: getFriendsPostsInfiniteQueryKey(options)
-    });
-    return opts as Omit<typeof opts, 'initialData'>;
-};
-
-export const getLikedPostsQueryKey = (options?: Options<GetLikedPostsData>) => createQueryKey('getLikedPosts', options);
-
-/**
- * Get Liked Posts
- *
- * List posts liked by the authenticated account.
- *
- * Each returned post has ``liked_by_me`` set to true. Results are ordered by
- * the post creation date, newest first, and paginated using the returned
- * cursor. Posts the account has unliked are excluded.
- */
-export const getLikedPostsOptions = (options?: Options<GetLikedPostsData>) => queryOptions<GetLikedPostsResponse, GetLikedPostsError, GetLikedPostsResponse, ReturnType<typeof getLikedPostsQueryKey>>({
-    queryFn: async ({ queryKey, signal }) => {
-        const { data } = await PostsService.getLikedPosts({
-            ...options,
-            ...queryKey[0],
-            signal,
-            throwOnError: true
-        });
-        return data;
-    },
-    queryKey: getLikedPostsQueryKey(options)
-});
-
-export const getLikedPostsInfiniteQueryKey = (options?: Options<GetLikedPostsData>): QueryKey<Options<GetLikedPostsData>> => createQueryKey('getLikedPosts', options, true);
-
-/**
- * Get Liked Posts
- *
- * List posts liked by the authenticated account.
- *
- * Each returned post has ``liked_by_me`` set to true. Results are ordered by
- * the post creation date, newest first, and paginated using the returned
- * cursor. Posts the account has unliked are excluded.
- */
-export const getLikedPostsInfiniteOptions = (options?: Options<GetLikedPostsData>) => {
-    const opts = infiniteQueryOptions<GetLikedPostsResponse, GetLikedPostsError, InfiniteData<GetLikedPostsResponse>, QueryKey<Options<GetLikedPostsData>>, string | null | Pick<QueryKey<Options<GetLikedPostsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
-    // @ts-ignore
-    {
-        queryFn: async ({ pageParam, queryKey, signal }) => {
-            // @ts-ignore
-            const page: Pick<QueryKey<Options<GetLikedPostsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
-                query: {
-                    cursor: pageParam
-                }
-            };
-            const params = createInfiniteParams(queryKey, page);
-            const { data } = await PostsService.getLikedPosts({
-                ...options,
-                ...params,
-                signal,
-                throwOnError: true
-            });
-            return data;
-        },
-        queryKey: getLikedPostsInfiniteQueryKey(options)
-    });
-    return opts as Omit<typeof opts, 'initialData'>;
-};
-
 /**
  * Delete Post
  *
@@ -765,10 +789,26 @@ export const getPostOptions = (options: Options<GetPostData>) => queryOptions<Ge
     queryKey: getPostQueryKey(options)
 });
 
+export const streamPostAttachmentQueryKey = (options: Options<StreamPostAttachmentData>) => createQueryKey('streamPostAttachment', options);
+
+/**
+ * Stream Post Attachment
+ */
+export const streamPostAttachmentOptions = (options: Options<StreamPostAttachmentData>) => queryOptions<unknown, StreamPostAttachmentError, unknown, ReturnType<typeof streamPostAttachmentQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await PostsService.streamPostAttachment({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: streamPostAttachmentQueryKey(options)
+});
+
 /**
  * Unlike Post
- *
- * Remove a like from a post.
  */
 export const unlikePostMutation = (options?: Partial<Options<UnlikePostData>>): UseMutationOptions<UnlikePostResponse, UnlikePostError, Options<UnlikePostData>> => {
     const mutationOptions: UseMutationOptions<UnlikePostResponse, UnlikePostError, Options<UnlikePostData>> = {
@@ -786,8 +826,6 @@ export const unlikePostMutation = (options?: Partial<Options<UnlikePostData>>): 
 
 /**
  * Like Post
- *
- * Like a post. The liker is the authenticated user.
  */
 export const likePostMutation = (options?: Partial<Options<LikePostData>>): UseMutationOptions<LikePostResponse, LikePostError, Options<LikePostData>> => {
     const mutationOptions: UseMutationOptions<LikePostResponse, LikePostError, Options<LikePostData>> = {
@@ -1025,8 +1063,6 @@ export const getReplyOptions = (options: Options<GetReplyData>) => queryOptions<
 
 /**
  * Unbookmark Post
- *
- * Remove a post from the authenticated user's bookmarks.
  */
 export const unbookmarkPostMutation = (options?: Partial<Options<UnbookmarkPostData>>): UseMutationOptions<UnbookmarkPostResponse, UnbookmarkPostError, Options<UnbookmarkPostData>> => {
     const mutationOptions: UseMutationOptions<UnbookmarkPostResponse, UnbookmarkPostError, Options<UnbookmarkPostData>> = {
@@ -1044,8 +1080,6 @@ export const unbookmarkPostMutation = (options?: Partial<Options<UnbookmarkPostD
 
 /**
  * Bookmark Post
- *
- * Save a post to the authenticated user's bookmarks.
  */
 export const bookmarkPostMutation = (options?: Partial<Options<BookmarkPostData>>): UseMutationOptions<BookmarkPostResponse, BookmarkPostError, Options<BookmarkPostData>> => {
     const mutationOptions: UseMutationOptions<BookmarkPostResponse, BookmarkPostError, Options<BookmarkPostData>> = {
@@ -1059,6 +1093,54 @@ export const bookmarkPostMutation = (options?: Partial<Options<BookmarkPostData>
         }
     };
     return mutationOptions;
+};
+
+export const getBookmarkedPostsQueryKey = (options?: Options<GetBookmarkedPostsData>) => createQueryKey('getBookmarkedPosts', options);
+
+/**
+ * Get Bookmarked Posts
+ */
+export const getBookmarkedPostsOptions = (options?: Options<GetBookmarkedPostsData>) => queryOptions<GetBookmarkedPostsResponse, GetBookmarkedPostsError, GetBookmarkedPostsResponse, ReturnType<typeof getBookmarkedPostsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await BookmarksService.getBookmarkedPosts({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getBookmarkedPostsQueryKey(options)
+});
+
+export const getBookmarkedPostsInfiniteQueryKey = (options?: Options<GetBookmarkedPostsData>): QueryKey<Options<GetBookmarkedPostsData>> => createQueryKey('getBookmarkedPosts', options, true);
+
+/**
+ * Get Bookmarked Posts
+ */
+export const getBookmarkedPostsInfiniteOptions = (options?: Options<GetBookmarkedPostsData>) => {
+    const opts = infiniteQueryOptions<GetBookmarkedPostsResponse, GetBookmarkedPostsError, InfiniteData<GetBookmarkedPostsResponse>, QueryKey<Options<GetBookmarkedPostsData>>, string | null | Pick<QueryKey<Options<GetBookmarkedPostsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<GetBookmarkedPostsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await BookmarksService.getBookmarkedPosts({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: getBookmarkedPostsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
 };
 
 export const getFriendshipsQueryKey = (options?: Options<GetFriendshipsData>) => createQueryKey('getFriendships', options);

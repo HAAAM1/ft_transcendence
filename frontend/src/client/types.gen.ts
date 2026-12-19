@@ -1166,6 +1166,113 @@ export type CreatePostResponses = {
 
 export type CreatePostResponse = CreatePostResponses[keyof CreatePostResponses];
 
+export type GetFriendsPostsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/feed/friends';
+};
+
+export type GetFriendsPostsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetFriendsPostsError = GetFriendsPostsErrors[keyof GetFriendsPostsErrors];
+
+export type GetFriendsPostsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedPosts;
+};
+
+export type GetFriendsPostsResponse = GetFriendsPostsResponses[keyof GetFriendsPostsResponses];
+
+export type GetTrendingPostsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/feed/trending';
+};
+
+export type GetTrendingPostsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetTrendingPostsError = GetTrendingPostsErrors[keyof GetTrendingPostsErrors];
+
+export type GetTrendingPostsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedPosts;
+};
+
+export type GetTrendingPostsResponse = GetTrendingPostsResponses[keyof GetTrendingPostsResponses];
+
+export type GetLikedPostsData = {
+    body?: never;
+    path: {
+        /**
+         * Account Id
+         */
+        account_id: number;
+    };
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/accounts/{account_id}/posts/liked';
+};
+
+export type GetLikedPostsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetLikedPostsError = GetLikedPostsErrors[keyof GetLikedPostsErrors];
+
+export type GetLikedPostsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedPosts;
+};
+
+export type GetLikedPostsResponse = GetLikedPostsResponses[keyof GetLikedPostsResponses];
+
 export type SearchPostsData = {
     body?: never;
     path?: never;
@@ -1199,74 +1306,6 @@ export type SearchPostsResponses = {
 };
 
 export type SearchPostsResponse = SearchPostsResponses[keyof SearchPostsResponses];
-
-export type GetFriendsPostsData = {
-    body?: never;
-    path?: never;
-    query?: {
-        /**
-         * Cursor
-         */
-        cursor?: string | null;
-        /**
-         * Limit
-         */
-        limit?: number;
-    };
-    url: '/posts/friends';
-};
-
-export type GetFriendsPostsErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type GetFriendsPostsError = GetFriendsPostsErrors[keyof GetFriendsPostsErrors];
-
-export type GetFriendsPostsResponses = {
-    /**
-     * Successful Response
-     */
-    200: PaginatedPosts;
-};
-
-export type GetFriendsPostsResponse = GetFriendsPostsResponses[keyof GetFriendsPostsResponses];
-
-export type GetLikedPostsData = {
-    body?: never;
-    path?: never;
-    query?: {
-        /**
-         * Cursor
-         */
-        cursor?: string | null;
-        /**
-         * Limit
-         */
-        limit?: number;
-    };
-    url: '/posts/liked';
-};
-
-export type GetLikedPostsErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type GetLikedPostsError = GetLikedPostsErrors[keyof GetLikedPostsErrors];
-
-export type GetLikedPostsResponses = {
-    /**
-     * Successful Response
-     */
-    200: PaginatedPosts;
-};
-
-export type GetLikedPostsResponse = GetLikedPostsResponses[keyof GetLikedPostsResponses];
 
 export type DeletePostData = {
     body?: never;
@@ -1327,6 +1366,34 @@ export type GetPostResponses = {
 };
 
 export type GetPostResponse = GetPostResponses[keyof GetPostResponses];
+
+export type StreamPostAttachmentData = {
+    body?: never;
+    path: {
+        /**
+         * Post Id
+         */
+        post_id: number;
+    };
+    query?: never;
+    url: '/posts/{post_id}/attachement';
+};
+
+export type StreamPostAttachmentErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type StreamPostAttachmentError = StreamPostAttachmentErrors[keyof StreamPostAttachmentErrors];
+
+export type StreamPostAttachmentResponses = {
+    /**
+     * Successful Response
+     */
+    200: unknown;
+};
 
 export type UnlikePostData = {
     body?: never;
@@ -1721,6 +1788,40 @@ export type BookmarkPostResponses = {
 };
 
 export type BookmarkPostResponse = BookmarkPostResponses[keyof BookmarkPostResponses];
+
+export type GetBookmarkedPostsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/bookmarks';
+};
+
+export type GetBookmarkedPostsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetBookmarkedPostsError = GetBookmarkedPostsErrors[keyof GetBookmarkedPostsErrors];
+
+export type GetBookmarkedPostsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedPosts;
+};
+
+export type GetBookmarkedPostsResponse = GetBookmarkedPostsResponses[keyof GetBookmarkedPostsResponses];
 
 export type GetFriendshipsData = {
     body?: never;

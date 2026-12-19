@@ -10,6 +10,14 @@ import { createAccountMutation } from "../client/@tanstack/react-query.gen";
 import { data } from "react-router";
 import useCustomToast from "./useCustomToast";
 
+export class NoCurrentAccountError extends Error
+{
+  constructor()
+  {
+    super();
+  }
+}
+
 export const createAccountMutationKey = ["create-account"] as const;
 
 export function useCreateAccount() {
