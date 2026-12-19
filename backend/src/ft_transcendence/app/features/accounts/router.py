@@ -34,9 +34,19 @@ def read_current_account(
 @account_router.get("", response_model=PaginatedAccounts)
 def get_accounts(
     db: SessionDep,
+    current_account: CurrentAccountDep,
     cursor: str | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 10,
 ) -> PaginatedAccounts:
+
+    is_admin = current_account.role is not None and current_account.role.name == "ADMIN"
+
+    if not is_admin:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only the administrator can perform this action",
+        )
+        
     statement = select(Account).order_by(
         Account.created_at,
         Account.id,
