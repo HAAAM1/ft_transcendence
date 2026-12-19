@@ -1,5 +1,9 @@
-from fastapi import status
+from io import BytesIO
+
 import pytest
+from fastapi import status
+from PIL import Image
+
 
 def assert_profile(client, account_id, expected):
 
@@ -125,3 +129,25 @@ def test_search_profiles_cursor_pagination(client, create_account, sign_as_xnash
     assert len(last_ids) == 1
     assert set(first_ids + last_ids) == matching_ids
     assert last_page["cursor"] is None
+
+
+def test_upload_and_replace_avatar(client, sign_as_xnash, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    _, account = sign_as_xnash
+    url = f"/accounts/{account['id']}/profiles/avatar"
+    assert client.get(url).status_code == 404
+
+    for color in ((255, 0, 0), (0, 0, 255)):
+        image = BytesIO()
+        Image.new("RGB", (16, 16), color).save(image, "PNG")
+        response = client.put(
+            url, files={"avatar": ("avatar.png", image.getvalue(), "image/png")}
+        )
+        assert response.status_code == 200
+        assert response.json()["avatar_url"] == url
+
+        avatar = client.get(url)
+        assert avatar.status_code == 200
+        assert avatar.headers["content-type"] == "image/png"
+        with Image.open(BytesIO(avatar.content)) as saved:
+            assert saved.convert("RGB").getpixel((0, 0)) == color

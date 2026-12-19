@@ -1,10 +1,13 @@
-from typing import Optional
+from typing import TYPE_CHECKING
 
 from sqlmodel import Field, Relationship
 
 from ft_transcendence.app.common.types import TrimmedStr
-from ft_transcendence.app.features.uploads.model import UploadedFile
 from ft_transcendence.app.features.profiles.schema import ProfileBase
+from ft_transcendence.app.features.uploads.model import UploadedFile
+
+if TYPE_CHECKING:
+    from ft_transcendence.app.features.accounts.model import Account
 
 
 class Profile(ProfileBase, table=True):
@@ -17,8 +20,8 @@ class Profile(ProfileBase, table=True):
         primary_key=True,
     )
     bio: TrimmedStr | None = Field(max_length=150)
-    account: "Account" = Relationship(back_populates="profile")
-    avatar: Optional["UploadedFile"] = Relationship(
+    account: Account = Relationship(back_populates="profile")
+    avatar: UploadedFile | None = Relationship(
         sa_relationship_kwargs={"lazy": "selectin"}
     )
 
