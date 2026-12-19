@@ -29,5 +29,3 @@ class PermissionRestriction(IdMixin, SQLModel, table=True):
 
     created_at: datetime = Field(default_factory=time_now)
     expires_at: datetime
-
-    lifted_at: datetime | None = Field(default=None)

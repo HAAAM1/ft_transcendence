@@ -66,9 +66,9 @@ def create_restriction(
 
     db.commit()
 
-
-@restriction_router.get("", response_model=list[PermissionRestriction])
+@restriction_router.get("/{account_id}", response_model=list[PermissionRestriction])
 def get_restrictions(
+    account_id: int,
     current_account: CurrentAccountDep,
     db: SessionDep,
 ):
@@ -78,7 +78,9 @@ def get_restrictions(
             detail="Only administrators can view restrictions",
         )
 
-    statement = select(PermissionRestriction)
+    statement = select(PermissionRestriction).where(
+        PermissionRestriction.account_id == account_id
+    )
 
     restrictions = db.exec(statement).all()
 
@@ -101,13 +103,13 @@ def update_restriction(
 
     if restriction is None:
         raise HTTPException(
-            status_code=404,
+            status_code=status.HTTP_404_NOT_FOUND,
             detail="Restriction not found",
         )
 
     if restriction.lifted_at is not None or restriction.expires_at <= time_now():
         raise HTTPException(
-            status_code=409,
+            status_code=status.HTTP_409_CONFLICT,
             detail="Restriction is no longer active",
         )
 
@@ -120,3 +122,26 @@ def update_restriction(
     db.refresh(restriction)
 
     return restriction
+
+@restriction_router.delete("/{restriction_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_restriction(
+    restriction_id: int,
+    current_account: CurrentAccountDep,
+    db: SessionDep,
+):
+    if current_account.role is None or current_account.role.name != "ADMIN":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only administrators can delete restrictions",
+        )
+
+    restriction = db.get(PermissionRestriction, restriction_id)
+
+    if restriction is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Restriction not found",
+        )
+
+    db.delete(restriction)
+    db.commit()

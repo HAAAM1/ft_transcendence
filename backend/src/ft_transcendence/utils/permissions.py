@@ -35,7 +35,6 @@ def get_account_permissions(
         .where(
             PermissionRestriction.account_id == account.id,
             PermissionRestriction.expires_at > time_now(),
-            PermissionRestriction.lifted_at == None
         )
     )
 
