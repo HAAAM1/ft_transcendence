@@ -1,0 +1,37 @@
+from fastapi import HTTPException, status
+from sqlmodel import Session
+
+from ft_transcendence.app.common.utils import time_now
+from ft_transcendence.app.features.messages import repository
+from ft_transcendence.app.features.messages.model import Conversation
+from ft_transcendence.app.features.messages.model import Message
+from ft_transcendence.app.features.messages.schema import MessageCreate
+
+
+def send_message(db: Session, sender_id: int, payload: MessageCreate) -> Message:
+    recipient = repository.get_account(db, payload.recipient_id)
+    if recipient is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Recipient not found",
+        )
+    if payload.recipient_id == sender_id:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Cannot send a message to yourself",
+        )
+
+    user1_id = min(sender_id, recipient.id)
+    user2_id = max(sender_id, recipient.id)
+    conversation = repository.get_conversation(db, user1_id, user2_id)
+    if conversation is None:
+        conversation = Conversation(user1_id=user1_id, user2_id=user2_id)
+        repository.add_conversation(db, conversation)
+
+    message = Message(
+        conversation_id=conversation.id,
+        sender_id=sender_id,
+        content=payload.content,
+    )
+    conversation.updated_at = time_now()
+    return repository.save_message(db, message)

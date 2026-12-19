@@ -7,15 +7,12 @@ from sqlalchemy.engine import URL
 from sqlalchemy.orm import sessionmaker
 from sqlmodel import SQLModel, Session
 
-# Replace these imports with your actual app modules
-from ft_transcendence.main import app
-from ft_transcendence.database import database as db_module
-from ft_transcendence.database.database import get_session
+from ft_transcendence.app.main import app
+import ft_transcendence.app.core.database as db_module
+from ft_transcendence.app.core.database import get_session
 
-from ft_transcendence.dependencies import get_db
-from ft_transcendence.models.account import AccountCreate
-# Optional: import any module that executed `from ft_transcendence.database.database import engine`
-# from ft_transcendence.routers import auth as auth_router
+from ft_transcendence.app.core.dependencies import get_db
+from ft_transcendence.app.features.accounts.schema import AccountCreate
 
 TEST_DB_NAME = "ft_transcendence_test"
 
@@ -75,7 +72,7 @@ def pg_test_engine():
 def patched_engine(pg_test_engine):
 
     engine_patcher = patch(
-        "ft_transcendence.database.database.engine",
+        "ft_transcendence.app.core.database.engine",
         pg_test_engine,
     )
     engine_patcher.start()

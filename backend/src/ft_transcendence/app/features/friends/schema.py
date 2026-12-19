@@ -1,0 +1,26 @@
+from datetime import datetime
+from enum import StrEnum, auto
+
+from sqlmodel import SQLModel
+
+
+class FriendshipStatus(StrEnum):
+    pending = auto()
+    accepted = auto()
+
+
+class FriendshipCreate(SQLModel):
+    addressee_id: int
+
+
+class FriendshipRead(SQLModel):
+    id: int
+    requester_id: int
+    addressee_id: int
+    status: FriendshipStatus
+    created_at: datetime
+
+
+class PaginatedFriendships(SQLModel):
+    friendships: list[FriendshipRead]
+    next_cursor: str | None
