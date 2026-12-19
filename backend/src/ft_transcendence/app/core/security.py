@@ -17,10 +17,10 @@ def hash_password(password: str) -> str:
 def verify_password(password: str, password_hash: str) -> bool:
     return password_hasher.verify(password, password_hash)
 
-def generate_session_token() -> str:
+def generate_secure_token() -> str:
     return secrets.token_urlsafe(32)
 
-def hash_session_token(token: str) -> str:
+def hash_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 def create_session(
@@ -30,8 +30,8 @@ def create_session(
     user_agent: str | None = None,
 ) -> tuple[AuthSession, str]:
 
-    token = generate_session_token()
-    token_hash = hash_session_token(token)
+    token = generate_secure_token()
+    token_hash = hash_token(token)
     now = time_now()
 
     expires_at = now + timedelta(

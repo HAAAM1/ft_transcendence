@@ -8,7 +8,7 @@ from fastapi.responses import StreamingResponse
 from ft_transcendence.app.core.database import get_session
 from ft_transcendence.app.features.auth.model import AuthSession
 from ft_transcendence.app.common.utils import time_now
-from ft_transcendence.app.core.security import hash_session_token
+from ft_transcendence.app.core.security import hash_token
 from ft_transcendence.app.features.events import hub
 
 HEARTBEAT_SECONDS = 15
@@ -24,7 +24,7 @@ def get_stream_user_id(
     with get_session() as db:
         auth_session = db.exec(
             select(AuthSession).where(
-                AuthSession.token_hash == hash_session_token(session_token)
+                AuthSession.token_hash == hash_token(session_token)
             )
         ).first()
         if auth_session is None:

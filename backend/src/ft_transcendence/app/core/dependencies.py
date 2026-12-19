@@ -8,7 +8,7 @@ from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.auth.model import AuthSession
 from ft_transcendence.app.common.utils import time_now
 from ft_transcendence.app.common.permissions import get_account_permissions
-from ft_transcendence.app.core.security import hash_session_token
+from ft_transcendence.app.core.security import hash_token
 
 from ft_transcendence.app.core.database import get_session
 def get_db() -> Generator[Session]:
@@ -30,7 +30,7 @@ def get_current_session(
             detail="Not authenticated",
         )
 
-    token_hash = hash_session_token(session_token)
+    token_hash = hash_token(session_token)
     statement = select(AuthSession).where(AuthSession.token_hash == token_hash)
     auth_session = db.exec(statement).first()
     if auth_session is None:

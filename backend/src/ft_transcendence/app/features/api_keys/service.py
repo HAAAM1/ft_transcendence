@@ -1,16 +1,10 @@
-import hashlib
-import secrets
-
 from fastapi import HTTPException, status
 from sqlmodel import Session
 
+from ft_transcendence.app.core.security import generate_secure_token, hash_token
 from ft_transcendence.app.features.api_keys import repository
 from ft_transcendence.app.features.api_keys.model import APIKey
 from ft_transcendence.app.features.api_keys.schema import APIKeyCreate, APIKeyCreated
-
-
-def hash_api_key(key: str) -> str:
-    return hashlib.sha256(key.encode()).hexdigest()
 
 
 def create_api_key(
@@ -18,12 +12,12 @@ def create_api_key(
     account_id: int,
     payload: APIKeyCreate,
 ) -> APIKeyCreated:
-    raw_key = secrets.token_urlsafe(32)
+    raw_key = generate_secure_token()
     record = repository.save(
         db,
         APIKey(
             name=payload.name.strip(),
-            key_hash=hash_api_key(raw_key),
+            key_hash=hash_token(raw_key),
             account_id=account_id,
         ),
     )
@@ -42,7 +36,7 @@ def authenticate_api_key(db: Session, raw_key: str | None) -> APIKey:
             detail="A valid X-API-Key header is required",
         )
 
-    record = repository.get_by_hash(db, hash_api_key(raw_key))
+    record = repository.get_by_hash(db, hash_token(raw_key))
     if record is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
