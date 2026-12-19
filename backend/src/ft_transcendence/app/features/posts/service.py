@@ -8,7 +8,6 @@ from ft_transcendence.app.common.pagination import decode_cursor, encode_cursor
 from ft_transcendence.app.features.posts import repository
 from ft_transcendence.app.features.posts.schema import PaginatedPosts, PostAuthorRead, PostRead
 from ft_transcendence.app.features.posts.model import Post
-from ft_transcendence.app.features.profiles.model import Profile
 
 
 def build_post_reads(

@@ -13,3 +13,4 @@ from ft_transcendence.app.features.friends import model as follows
 from ft_transcendence.app.features.messages import model as messages
 from ft_transcendence.app.features.notifications import model as notifications
 from ft_transcendence.app.features.uploads import model as uploads
+from ft_transcendence.app.features.api_keys import model as api_keys

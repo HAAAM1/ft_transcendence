@@ -35,6 +35,8 @@ from ft_transcendence.app.features.bookmarks.router import (
     bookmark_router,
     post_bookmark_router,
 )
+from ft_transcendence.app.features.api_keys.router import api_key_router
+from ft_transcendence.app.features.public_api.router import public_api_router
 
 import asyncio
 from ft_transcendence.app.features.events.hub import hub
@@ -90,6 +92,8 @@ app.include_router(reply_router)
 app.include_router(post_bookmark_router)
 app.include_router(bookmark_router)
 app.include_router(friendship_router)
+app.include_router(api_key_router)
+app.include_router(public_api_router)
 
 app.include_router(events_router)
 
