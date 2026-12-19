@@ -65,7 +65,7 @@ Create a post, like it, or add comments, then try `GET /feed/trending`. You can 
 
 The versioned Posts API uses API keys in the `X-API-Key` header. In `/docs`, create a key with `POST /api-keys` while signed in, then click **Authorize** and paste the returned key. The raw key is returned only once; the database stores its SHA-256 hash. Use `DELETE /api-keys/{key_id}` while signed in to revoke a key.
 
-Each key can access only posts owned by the account that created it. The API is limited to 60 requests per key per minute. The limiter is in memory, so counts reset when the API process restarts and are not shared across multiple workers.
+Each key can access only posts owned by the account that created it. SlowAPI applies a shared limit of 60 requests per key per minute across the five Posts endpoints. Its in-memory storage resets when the API process restarts and is not shared across multiple workers.
 
 | Method | Endpoint | Description |
 |---|---|---|

@@ -2,7 +2,10 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.routing import APIRoute
 from fastapi.responses import FileResponse
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
 
 from ft_transcendence.app.core.database import (
     bootstrap_authorization,
@@ -37,6 +40,7 @@ from ft_transcendence.app.features.bookmarks.router import (
 )
 from ft_transcendence.app.features.api_keys.router import api_key_router
 from ft_transcendence.app.features.public_api.router import public_api_router
+from ft_transcendence.app.common.rate_limit import limiter
 
 import asyncio
 from ft_transcendence.app.features.events.hub import hub
@@ -61,6 +65,8 @@ app = FastAPI(
     lifespan=lifespan,
     generate_unique_id_function=custom_generate_unique_id
 )
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 origins = [
     "http://localhost:3000",
