@@ -14,7 +14,8 @@ export function Layout({
   children,
 }: {
   children: React.ReactNode;
-}) {
+})
+{
   return (
     <html lang="en">
       <head>
@@ -53,7 +54,8 @@ declare global {
         .QueryClient
   }
 }
-if (typeof window !== "undefined") {
+if (typeof window !== "undefined")
+{
   window.__TANSTACK_QUERY_CLIENT__ = queryClient;
 }
 import { client } from "./client/client.gen";
@@ -66,11 +68,13 @@ client.setConfig({
 
 import { LoadingSpinner } from "./components/ui/LoadingSpinner";
 
-export function HydrateFallback() {
+export function HydrateFallback()
+{
   return <LoadingSpinner />;
 }
 
-export default function Root() {
+export default function Root()
+{
   return (
     <StrictMode>
       <IconContext.Provider value={{ "aria-hidden": true }}>

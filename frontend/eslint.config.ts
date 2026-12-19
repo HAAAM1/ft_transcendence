@@ -26,4 +26,19 @@ export default defineConfig([
       '@typescript-eslint/no-deprecated': 'error',
     },
   },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/client/**'],
+    rules: {
+      curly: ['error', 'all'],
+      'brace-style': ['error', 'allman', { allowSingleLine: false }],
+      indent: ['error', 2, { SwitchCase: 1 }],
+      'no-trailing-spaces': 'error',
+      'object-curly-spacing': ['error', 'always'],
+      'key-spacing': 'error',
+      'padded-blocks': ['error', 'never'],
+      'no-multiple-empty-lines': ['error', { max: 1, maxBOF: 0, maxEOF: 0 }],
+      'eol-last': ['error', 'always'],
+    },
+  },
 ])

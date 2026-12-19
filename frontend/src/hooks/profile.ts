@@ -17,18 +17,24 @@ import { useRouteLoaderData } from "react-router";
 import useCustomToast from "./useCustomToast";
 import { useCurrentAccount } from "./accounts";
 
-export function useMyProfilePath() {
+export function useMyProfilePath()
+{
   const id = useRouteLoaderData<number>("layouts/AppLayout");
-  if (id == null) throw new Error("Missing signed-in account ID");
+  if (id == null)
+  {
+    throw new Error("Missing signed-in account ID");
+  }
   return `/profile/${id}`;
 }
 
-export function profileQuery(id: number) {
+export function profileQuery(id: number)
+{
   return queryOptions({
     queryKey: ["profile", id],
     staleTime: 5 * 60_000,
     retry: false,
-    queryFn: ({ signal }) => {
+    queryFn: ({ signal }) =>
+    {
       return ProfilesService.getProfile({
         signal,
         throwOnError: true,
@@ -40,16 +46,19 @@ export function profileQuery(id: number) {
   });
 }
 
-export function useGetProfile(id: number) {
+export function useGetProfile(id: number)
+{
   return useQuery(profileQuery(id));
 }
 
-export function useUpdateProfile() {
+export function useUpdateProfile()
+{
   const queryClient = useQueryClient();
   const { showErrorToast, showSuccessToast } = useCustomToast();
   const id = queryClient.getQueryData<AccountRead>(["user"]).id;
   return useMutation({
-    mutationFn: (data: ProfileUpdate) => {
+    mutationFn: (data: ProfileUpdate) =>
+    {
       return ProfilesService.updateProfile({
         body: {
           ...data,
@@ -59,23 +68,28 @@ export function useUpdateProfile() {
         },
       });
     },
-    onSuccess: ({ data: profile }) => {
+    onSuccess: ({ data: profile }) =>
+    {
       void queryClient.invalidateQueries({ queryKey: profileQuery(id).queryKey });
-      queryClient.setQueryData<AccountRead>(["user"], (oldData) => {
+      queryClient.setQueryData<AccountRead>(["user"], (oldData) =>
+      {
         return { ...oldData, profile };
       });
       showSuccessToast();
     },
-    onError: () => {
+    onError: () =>
+    {
       showErrorToast();
     },
   });
 }
 
-export function useGetProfiles(q: string, limit: number = 100) {
+export function useGetProfiles(q: string, limit: number = 100)
+{
   return useInfiniteQuery({
     queryKey: ["profiles", q, limit],
-    queryFn: async ({ pageParam }) => {
+    queryFn: async ({ pageParam }) =>
+    {
       const { data } = await ProfilesService.searchProfiles({
         query: {
           q,
@@ -91,7 +105,8 @@ export function useGetProfiles(q: string, limit: number = 100) {
   });
 }
 
-export function useUpdateAvatar() {
+export function useUpdateAvatar()
+{
   const { data: account } = useCurrentAccount();
   const { showErrorToast, showSuccessToast } = useCustomToast();
   const queryClient = useQueryClient();
@@ -102,7 +117,8 @@ export function useUpdateAvatar() {
     }: {
       data: BodyUpdateAvatar;
       signal?: AbortSignal;
-    }) => {
+    }) =>
+    {
       const result = await ProfilesService.updateAvatar({
         body: data,
         path: {
@@ -112,8 +128,10 @@ export function useUpdateAvatar() {
       });
       return result.data;
     },
-    onSuccess: (data) => {
-      queryClient.setQueryData<AccountRead>(["user"], (oldData) => {
+    onSuccess: (data) =>
+    {
+      queryClient.setQueryData<AccountRead>(["user"], (oldData) =>
+      {
         return { ...oldData, profile: data };
       });
       showSuccessToast();

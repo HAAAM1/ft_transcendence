@@ -23,6 +23,16 @@ export type AccountCreate = {
 };
 
 /**
+ * AccountDelete
+ */
+export type AccountDelete = {
+    /**
+     * Password
+     */
+    password: string | null;
+};
+
+/**
  * AccountRead
  */
 export type AccountRead = {
@@ -654,7 +664,7 @@ export type ReadCurrentAccountResponses = {
 export type ReadCurrentAccountResponse = ReadCurrentAccountResponses[keyof ReadCurrentAccountResponses];
 
 export type DeleteAccountData = {
-    body?: never;
+    body: AccountDelete;
     path: {
         /**
          * Account Id

@@ -6,7 +6,8 @@ import '../i18n'
 export default function LanguageProvider({children})
 {
     const {i18n}  = useTranslation()
-    useEffect(()=>{
+    useEffect(()=>
+    {
         const dir:string = i18n.dir(i18n.language)
         document.documentElement.dir = dir;
         document.documentElement.lang = i18n.language;

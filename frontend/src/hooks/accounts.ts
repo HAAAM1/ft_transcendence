@@ -6,9 +6,9 @@ import {
   AccountUpdate,
   PasswordChange,
 } from "../client";
-import { createAccountMutation } from "../client/@tanstack/react-query.gen";
-import { data } from "react-router";
+import { useNavigate } from "react-router";
 import useCustomToast from "./useCustomToast";
+import { accountKeys } from "./keys";
 
 export class NoCurrentAccountError extends Error
 {
@@ -18,29 +18,31 @@ export class NoCurrentAccountError extends Error
   }
 }
 
-export const createAccountMutationKey = ["create-account"] as const;
-
-export function useCreateAccount() {
+export function useCreateAccount()
+{
   const { showSuccessToast, showErrorToast } = useCustomToast();
-  const r = useMutation({
-    mutationKey: createAccountMutationKey,
-    mutationFn: async (data: AccountCreate) => {
+
+  return useMutation({
+    mutationFn: (data: AccountCreate) =>
+    {
       return AccountsService.createAccount({
         body: data,
       });
     },
-    onSuccess: (data) => {
+    onSuccess: () =>
+    {
       showSuccessToast();
     },
     onError: () => showErrorToast(),
   });
-  return r;
 }
 
-export function useCurrentAccount() {
+export function useCurrentAccount()
+{
   return useQuery({
-    queryKey: ["user"],
-    queryFn: async () => {
+    queryKey: accountKeys.current,
+    queryFn: async () =>
+    {
       const result = await AccountsService.readCurrentAccount({
         throwOnError: false,
       });
@@ -49,34 +51,68 @@ export function useCurrentAccount() {
   });
 }
 
-export function useDeleteAccount() {
+export function useDeleteAccount()
+{
   const queryClient = useQueryClient();
   const { showSuccessToast, showErrorToast } = useCustomToast();
+  const { data: account } = useCurrentAccount();
+  const navigate = useNavigate();
+
   return useMutation({
-    mutationFn: (account_id: number) => {
+    mutationFn: ({
+      account_id,
+      password = undefined,
+    }: {
+      account_id: number;
+      password?: string | undefined;
+    }) =>
+    {
       return AccountsService.deleteAccount({
         path: {
           account_id,
         },
-        throwOnError: true,
+        body: { password },
       });
     },
-    onSuccess: () => {
-      //   queryClient.invalidateQueries({ queryKey: [""] });
-      queryClient.resetQueries();
-	  queryClient.invalidateQueries({queryKey:["user"]})
+
+    onSuccess: (_, _variables) =>
+    {
+      const id = account?.id;
+      if (id === undefined || id === null)
+      {
+        return;
+      }
+
       showSuccessToast();
+      if (account.id != _variables.account_id)
+      {
+        queryClient.invalidateQueries({ queryKey: accountKeys.all });
+        return ;
+      }
+
+      queryClient.clear();
+      navigate("/login");
     },
+
     onError: () => showErrorToast(),
   });
 }
 
-export function useUpdateEmail() {
+export function useUpdateEmail()
+{
   const { showSuccessToast, showErrorToast } = useCustomToast();
   const queryClient = useQueryClient();
-  const {data:currentAccount} = useCurrentAccount()
+  const navigate = useNavigate();
+  const { data: currentAccount } = useCurrentAccount();
+
   return useMutation({
-    mutationFn: (data: AccountUpdate) => {
+    mutationFn: (data: AccountUpdate) =>
+    {
+      if (!currentAccount)
+      {
+        throw new NoCurrentAccountError();
+      }
+
       return AccountsService.updateAccount({
         body: data,
         path: {
@@ -84,22 +120,42 @@ export function useUpdateEmail() {
         },
       });
     },
-    onSuccess: (result) => {
-		queryClient.setQueryData(["user"], ()=>{
-			return result.data
-		})
-		showSuccessToast()
-	},
-    onError: () => showErrorToast(),
+
+    onSuccess: (result) =>
+    {
+      queryClient.setQueryData(accountKeys.current, result.data);
+      showSuccessToast();
+    },
+
+    onError: (error) =>
+    {
+      if (error instanceof NoCurrentAccountError)
+      {
+        navigate("/login");
+        return;
+      }
+      showErrorToast();
+    },
   });
 }
 
-export function useUpdatePassword() {
+export function useUpdatePassword()
+{
   const { showSuccessToast, showErrorToast } = useCustomToast();
   const queryClient = useQueryClient();
-  const id: number = queryClient.getQueryData<AccountRead>(["user"]).id;
+  const navigate = useNavigate();
+
   return useMutation({
-    mutationFn: (data: PasswordChange) => {
+    mutationFn: (data: PasswordChange) =>
+    {
+      const id: number | undefined = queryClient.getQueryData<AccountRead>(
+        accountKeys.current,
+      )?.id;
+      if (id === undefined)
+      {
+        throw new NoCurrentAccountError();
+      }
+
       return AccountsService.changePassword({
         body: {
           ...data,
@@ -110,6 +166,15 @@ export function useUpdatePassword() {
       });
     },
     onSuccess: () => showSuccessToast(),
-    onError: () => showErrorToast(),
+    onError: (error) =>
+    {
+      if (error instanceof NoCurrentAccountError)
+      {
+        navigate("/login");
+        return;
+      }
+
+      showErrorToast();
+    },
   });
 }
