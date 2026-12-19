@@ -26,7 +26,7 @@ class ProfileUpdate(SQLModel):
 
 class ProfileRead(ProfileBase):
     account_id: int
-    avatar_url: str
+    avatar_url: str | None
     bio: TrimmedStr | None = Field(max_length=150)
 
 

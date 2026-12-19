@@ -41,6 +41,7 @@ def build_post_reads(
                 id=post.id,
                 content=post.content,
                 created_at=post.created_at,
+                attachment_url=post.attachment_url,
                 author=PostAuthorRead(
                     account_id=profile.account_id,
                     display_name=profile.display_name,

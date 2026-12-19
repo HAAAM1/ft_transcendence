@@ -46,6 +46,7 @@ def unlike_post(db: Session, post_id: int, account_id: int) -> None:
 def get_liked_posts(
     db: Session,
     account_id: int,
+    current_account_id: int,
     cursor: str | None,
     limit: int,
 ) -> PaginatedPosts:
@@ -54,4 +55,4 @@ def get_liked_posts(
         .join(PostLike, PostLike.post_id == Post.id)
         .where(PostLike.account_id == account_id)
     )
-    return paginate_posts(db, statement, account_id, cursor, limit)
+    return paginate_posts(db, statement, current_account_id, cursor, limit)

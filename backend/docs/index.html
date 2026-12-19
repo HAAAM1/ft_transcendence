@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A beginner’s guide to every line of ft_transcendence’s fileupload.py, with a crop comparison, frame viewer, upload limit calculator and local examples.">
+<title>How image uploads work · fileupload.py · ft_transcendence</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#162c30;--body:#2b4145;--muted:#586d70;--paper:#fffefa;--rail:#f3f5ef;--line:#d9e2da;
+  --pine:#086451;--bright:#ae481f;--tint:#e3f1e9;--mono:"SFMono-Regular","Fira Code",Consolas,"Liberation Mono",monospace;
+  --display:Georgia,"Liberation Serif","Times New Roman",serif;--sidebar:clamp(245px,20vw,300px);
+  --header:62px;scroll-padding-top:calc(var(--header) + 22px);
+}
+body{margin:0;background:var(--paper);color:var(--body);font:17.5px/1.64 "Lato","Segoe UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+::selection{color:#112d28;background:#bce5d5}
+a{color:var(--pine);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+strong,h1,h2,h3,h4{color:var(--ink)}
+button,select,input{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button{background:none;border:0;line-height:1.4}
+:focus-visible{outline:3px solid #d47841;outline-offset:3px}
+button svg,a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.js{display:none!important}
+.enhanced .js{display:inline-flex!important}
+#icons{position:absolute;width:0;height:0}
+.skip{position:fixed;z-index:10;top:-200px;left:18px;background:var(--ink);color:white;padding:12px}
+.skip:focus{top:8px}
+#rail{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--rail);border-right:1px solid var(--line);
+  overflow-y:auto;z-index:4;padding:0 17px 24px;scrollbar-width:thin}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:800;font-size:17px;
+  letter-spacing:-.35px;line-height:1.2;padding:26px 8px 23px;border-bottom:1px solid var(--line)}
+.brand svg{height:35px;width:35px;stroke:none}
+.brand small{display:block;font-size:12px;color:var(--muted);letter-spacing:.35px;font-weight:500;margin-top:4px}
+nav .group,.eyebrow,.tag{font:600 11.3px/1.45 var(--mono);letter-spacing:1.3px;text-transform:uppercase}
+nav .group{color:#506568;margin:26px 11px 8px}
+nav a{display:flex;gap:13px;align-items:baseline;text-decoration:none;color:#344e50;font-size:14.5px;font-weight:600;
+  letter-spacing:.02px;border-radius:6px;padding:8px 11px;margin:1px 0;line-height:1.4}
+nav a span{font:400 12px/1.4 var(--mono);color:#6b7b78}
+nav a:hover{background:#e8eee6}
+nav a[aria-current]{background:#d9ebe0;color:#055b48;box-shadow:inset 3px 0 var(--pine)}
+nav a[aria-current] span{color:var(--pine)}
+.rail-end{margin:22px 10px 0;padding-top:17px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--muted)}
+header,main,footer{margin-left:var(--sidebar)}
+header{background:var(--paper);position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+.bar,.wrap{width:min(856px,calc(100% - 96px));margin-inline:auto}
+.bar{height:var(--header);display:flex;align-items:center;gap:16px}
+.crumb{display:flex;gap:12px;align-items:center;white-space:nowrap;font:13px var(--mono);color:var(--muted)}
+.crumb em{font-style:normal;color:#87978d}
+.crumb strong{font-weight:600}
+.actions,form.jump,.tool{display:flex;align-items:center}
+.actions{gap:8px;margin-left:auto}
+.jump,.tool{gap:7px;font:600 13px "Lato",system-ui,sans-serif;line-height:1.5}
+.tool{border-radius:6px;padding:8px 10px;color:#345855;text-decoration:none}
+.tool:hover,.jump button:hover{background:var(--rail);color:var(--pine)}
+.jump{font-weight:500;position:relative}
+.jump input{width:65px;height:32px;border:1px solid #c7d6cc;border-radius:6px;padding:4px 6px;background:transparent;font:13px var(--mono)}
+.jump button{display:flex;align-items:center;justify-content:center;width:26px;height:32px;padding:0}
+#progress{position:absolute;inset:auto 0 -1px;height:2px;transform-origin:left;transform:scaleX(0);background:var(--pine)}
+#menu,#shade{display:none!important}
+section{padding:62px 0 56px;border-bottom:1px solid var(--line)}
+section:last-of-type{border:0}
+#start{padding-top:57px}
+.eyebrow{color:var(--pine);display:flex;align-items:center;gap:11px}
+.eyebrow i{display:inline-block;width:26px;height:1px;background:currentColor;opacity:.65}
+h1,h2,h3,h4,p,ul,ol,figure,dl{margin:0}
+h1,h2{font-family:var(--display);font-weight:500;text-wrap:balance}
+h1{font-size:clamp(47px,5vw,68px);line-height:1.07;letter-spacing:-.048em;margin:17px 0 20px}
+h2{font-size:clamp(37px,3.6vw,49px);line-height:1.11;letter-spacing:-.036em;margin:14px 0 18px}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.5px;font-weight:800;margin:36px 0 12px}
+h4{font-size:18px;margin:18px 0 7px}
+p+p,p+ul,p+ol,ul+p,ol+p{margin-top:14px}
+li+li{margin-top:8px}
+li::marker{color:var(--pine);font-weight:750}
+ol,ul{padding-left:25px}
+.lead{font-size:21px;line-height:1.52;max-width:40em;color:#40575a}
+code,kbd,pre,samp{font-family:var(--mono);font-variant-ligatures:none}
+:not(pre)>code,samp,kbd{font-size:.865em;border-radius:4px;background:#edf2ed;color:#15584a;padding:.06em .28em}
+h3 code{font-size:.85em}
+pre{margin:0;overflow-x:auto;tab-size:4;line-height:1.75;font-size:14px;word-break:normal;overflow-wrap:normal;
+  scrollbar-color:#8aaca7 transparent;scrollbar-width:thin}
+pre:focus-visible{outline-offset:-3px}
+.codebox{margin:21px 0 18px;border-radius:12px;background:#162e32;overflow:hidden;color:#e7f3ed;border:1px solid #19373a}
+.codebox figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;
+  padding:6px 16px;font:12.5px/1.4 var(--mono);background:#1d393d;color:#c2dcd4;border-bottom:1px solid #355053}
+.copy{color:#e7f5ec;align-items:center;gap:6px;padding:4px 6px;border-radius:5px;font:600 12.5px "Lato",system-ui,sans-serif}
+.copy svg{width:14px;height:14px}
+.copy:hover{background:#426366}
+.codebox pre{padding:16px 0 18px}
+pre>code{display:block;width:max-content;min-width:100%}
+.ln{display:inline-block;min-width:100%;padding-right:22px}
+.ln::before{content:attr(data-n);display:inline-block;width:3.3em;text-align:right;margin-right:1.5em;color:#89a8a5;user-select:none}
+.ln:target{background:#735028;box-shadow:inset 4px 0 #ffbb79}
+.ln:target::before{color:#ffdda9}
+.example pre>code{padding-inline:20px}
+pre .k,pre .kn,pre .kc,pre .ow,pre .kd,pre .kt{color:#ffbb9c}
+pre .n,pre .nn{color:#e8f4f3}
+pre .nb,pre .nf,pre .nc,pre .ne,pre .bp{color:#8ae0d2}
+pre .s,pre .s1,pre .s2,pre .sd,pre .sa,pre .se,pre .si,pre .sh{color:#f4da91}
+pre .mi,pre .mf,pre .mb,pre .m{color:#dec6ff}
+pre .c,pre .c1,pre .cm{color:#a4bcb6;font-style:italic}
+pre .o{color:#bfdbfa}
+pre .p{color:#d2e1de}
+.explain{display:grid;grid-template-columns:74px minmax(0,1fr);gap:13px;margin:17px 0}
+.explain>a{margin-top:.33em;color:var(--pine);font:600 13px/1.6 var(--mono);text-decoration:none;justify-self:start;align-self:start;border-bottom:1px dashed #8bb7ab}
+.explain>a:hover{border-color:var(--pine)}
+.note,.caution{border-inline-start:3.5px solid var(--pine);background:#edf5ee;padding:17px 21px;margin:24px 0;border-radius:0 8px 8px 0;font-size:16.5px}
+.caution{background:#fff3e6;border-color:#c46330}
+.note strong:first-child{color:#095f4b}
+.caution strong:first-child{color:#934018}
+.refs{font-size:14.5px;margin-top:25px;color:var(--muted)}
+.tablewrap{border:1px solid var(--line);overflow:auto;margin:20px 0;border-radius:10px;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.52;overflow-wrap:normal}
+th{background:#edf2ec;text-align:left;font-weight:750;color:#304d48}
+th,td{padding:12px 16px;vertical-align:top;border-bottom:1px solid var(--line)}
+td:first-child{color:var(--ink);font-weight:600}
+tbody tr:last-child td{border:0}
+td code{overflow-wrap:anywhere}
+table caption{font-weight:bold;text-align:left;padding:14px 16px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin:23px 0}
+.flow>div{padding-top:14px;border-top:2px solid #94bbab}
+.flow small,.flow strong{display:block}
+.flow small{font:12px var(--mono);color:var(--pine);margin-bottom:8px}
+.flow p{font-size:16px;line-height:1.53;margin-top:4px}
+.panel{background:#f0f4ec;border:1px solid #d3dfd1;border-radius:15px;margin:24px 0;padding:24px}
+.hero{margin:32px 0 26px;padding:24px 28px 20px}
+.panel-top,.panel-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel-top strong{font-size:19px;letter-spacing:-.4px;line-height:1.2}
+.picker{display:inline-flex;background:var(--paper);border-radius:8px;border:1px solid #cad9cb;padding:3px;gap:3px}
+.picker button,.smallbutton{padding:7px 16px;font-size:14px;font-weight:700;border-radius:6px}
+.picker [aria-pressed=true],.smallbutton{background:var(--pine);color:white}
+.picker [aria-pressed=false]:hover{background:#e6eee5}
+.smallbutton:hover{background:#114f44}
+.viz{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:16px;margin:22px 0 17px}
+.viz>div{text-align:center;min-width:0}
+.viz .art{display:block;width:100%;height:clamp(127px,14vw,182px);margin:0 auto 12px;overflow:visible}
+.art>use{overflow:hidden}
+.viz .arrow{stroke:var(--pine);fill:none;stroke-width:2.4;width:100%;margin-top:-31px}
+.viz b{font:500 13px var(--mono);color:#304e48}
+.hero figcaption{font-size:16px;line-height:1.45;color:#34514c;border-top:1px solid #cfddcf;padding:15px 0 0}
+.hero code{background:#dceade}
+footer{background:#f1f5ee;border-top:1px solid var(--line)}
+footer .wrap{padding:26px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:15px}
+footer a{white-space:nowrap}
+.frameview{display:grid;grid-template-columns:1fr 1fr;gap:23px;align-items:center;margin:18px 0}
+.frameview svg{display:block;width:100%;border-radius:9px}
+.frameview div{font-size:15px}
+.frameview p+p{margin-top:7px}
+.frameview code{font-size:.94em;background:#e0eae0}
+.slices{display:flex;gap:3px;margin:12px 0}
+.slices button{padding:11px 8px;border-radius:5px;text-align:left;background:#d5e4d8;color:#32554b;
+  font:600 13px/1.4 var(--mono);min-width:61px}
+.slices button[aria-pressed=true]{background:#116252;color:#fff}
+.slices span{display:block}
+.small{font-size:14px;line-height:1.48;color:#4b605c}
+.panel-bottom{margin-top:15px}
+.calc-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.calc-fields label{font-size:14px;color:var(--ink);font-weight:700;min-width:0}
+.calc-fields input,.calc-fields select,.presets{display:block;width:100%;background:var(--paper);border:1px solid #b7cabc;border-radius:6px;color:var(--ink);
+  font-size:16px;padding:8px 10px;min-height:41px;font-weight:500}
+.presets{width:auto;max-width:100%;font-size:14px}
+.result{margin-top:18px;background:#fffefa;border:1px solid #d2ded3;border-left:4px solid var(--pine);border-radius:8px;padding:16px}
+.result[data-failure=true]{border-left-color:var(--bright)}
+.result strong{display:block;font-size:18px;color:var(--pine)}
+.result[data-failure=true] strong{color:#933b1c}
+.result p{font-size:16px;margin-top:4px}
+.result samp{display:block;padding:0;background:none;margin-top:10px;font-size:14px}
+details{border-top:1px solid var(--line);padding-block:16px}
+summary{font-weight:700;line-height:1.45;color:var(--ink)}
+summary::marker{color:var(--pine)}
+details p{margin-top:12px}
+.smallprint{font-size:14px;color:var(--muted);margin-top:22px}
+[hidden]{display:none!important}
+@media(max-height:850px) and (min-width:961px){
+  .brand{padding-block:19px}nav a{padding-block:6px}nav .group{margin-top:18px}
+}
+@media(max-width:1100px){
+  .bar,.wrap{width:calc(100% - 64px)}
+  .crumb{gap:8px}.actions{gap:3px}
+}
+@media(max-width:960px){
+  :root{--header:55px}
+  #rail{position:static;width:100%;border:0;max-height:none}
+  header,main,footer{margin:0}
+  .enhanced #rail{position:fixed;width:min(335px,85%);transform:translateX(-102%);visibility:hidden}
+  .enhanced #rail.open{visibility:visible;transform:translateX(0)}
+  .enhanced #menu{display:inline-flex!important}
+  .enhanced #shade.open{display:block!important;position:fixed;inset:0;z-index:3;background:#102b3280}
+  .bar,.wrap{width:min(790px,calc(100% - 54px))}
+  .bar{gap:10px}.crumb span,.crumb em{display:none}
+  .hero .viz .art{height:clamp(110px,20vw,175px)}
+}
+@media(max-width:620px){
+  body{font-size:16.4px;line-height:1.6}
+  .bar,.wrap{width:calc(100% - 36px)}
+  .bar{gap:5px}.tool{padding:7px 5px}
+  .tool span,.jump label span,#print{display:none!important}
+  .enhanced #print{display:none!important}
+  .jump input{width:60px}
+  #start{padding-top:35px}
+  section{padding:40px 0}
+  .eyebrow{font-size:10.6px;letter-spacing:.9px;gap:8px}
+  h1{font-size:clamp(43px,10.6vw,53px);letter-spacing:-1.6px}
+  .lead{font-size:18.5px}
+  h2{font-size:34px}
+  h3{font-size:21px;margin-top:27px}
+  .hero,.panel{padding:17px 14px;border-radius:12px}
+  .panel-top{gap:9px}
+  .panel-top strong{font-size:17px}
+  .picker button{padding:6px 10px}
+  .viz{grid-template-columns:1fr 23px 1fr;gap:6px;margin:17px 0 10px}
+  .hero .viz .art{height:clamp(76px,25vw,130px);margin-bottom:5px}
+  .viz b{font-size:10.7px;display:block;line-height:1.5}
+  .viz .arrow{margin-top:-25px}
+  .hero figcaption{font-size:15px}
+  .flow{grid-template-columns:1fr;gap:13px}
+  .flow>div{padding-top:9px}
+  .flow small,.flow strong{display:inline;margin-right:5px}
+  .explain{display:block}
+  .explain>a{display:inline-block;margin-bottom:5px}
+  pre{font-size:12.8px}
+  .ln::before{width:2.35em;margin-right:1.1em}
+  .codebox figcaption{padding-inline:12px;font-size:11.5px}
+  .codebox{border-radius:8px}
+  .example pre>code{padding-inline:13px}
+  .note,.caution{font-size:15.8px;padding:13px 16px}
+  .calc-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .frameview{grid-template-columns:1fr;gap:14px}
+  .frameview svg{max-width:320px;margin:auto}
+  th,td{padding:10px 12px;font-size:14.8px}
+  table{min-width:385px}
+  footer .wrap{align-items:start;flex-direction:column}
+}
+@media print{
+  @page{margin:16mm 14mm}
+  :root{--paper:white;--body:#171e1c}
+  body{font-size:10.6pt;line-height:1.46}
+  header,#rail,.skip,#shade,.copy,.js,.enhanced .js,.smallbutton,.picker,footer{display:none!important}
+  main{margin:0}.wrap{width:100%}section,#start{padding:19px 0;border:0}
+  h1{font-size:34pt}h2{font-size:23pt}h3{font-size:15pt}.lead{font-size:12pt}
+  h1,h2,h3,h4,.eyebrow,summary{break-after:avoid}
+  table{min-width:0}
+  pre,table .small,th,td,.note,.caution,.hero figcaption,.flow p,.refs{font-size:9.4pt}
+  .flow{display:grid;grid-template-columns:repeat(3,1fr)}
+  .frameview{grid-template-columns:1fr 1fr}
+  .calc-fields{grid-template-columns:repeat(3,1fr)}
+  .panel,.codebox,.note,.caution,.flow,.explain,tr,details{break-inside:avoid}
+  .explain{display:block;margin:10px 0}
+  .explain>a{font-size:9pt;margin-right:8px}
+  .explain>div{display:inline}
+  .panel{margin:12px 0;padding:15px}
+  .hero .viz .art{height:116px}
+  .codebox,.codebox figcaption{background:#f5f7f6;color:var(--ink);border-color:#bcc8c3}
+  .codebox figcaption{min-height:24px;padding:5px 10px;font-size:8pt}
+  .codebox pre{font-size:8pt;padding:9px 0;white-space:pre-wrap;overflow:visible}
+  .codebox .ln{width:100%;padding-right:0}
+  pre>code{width:100%}pre span{color:var(--ink)!important}
+  .tablewrap{overflow:visible}
+  .ln::before{color:#445652}
+  .ln:target{background:none;box-shadow:none}
+  .panel,.hero,.slices button{print-color-adjust:exact}
+  details>*{display:block!important}
+  a{text-decoration:none}
+}
+#numbers{white-space:pre-line}
+.calc-fields input:invalid{border-color:#ae481f;box-shadow:0 0 0 1px #ae481f}
+@media(max-width:620px){
+ .jump label{padding-right:5px;text-transform:capitalize}
+ .jump{gap:0}
+ #start>.eyebrow{font-size:9.8px;letter-spacing:.65px;gap:7px}
+}
+
+.jump input{-moz-appearance:textfield;appearance:textfield}
+.jump input::-webkit-inner-spin-button,.jump input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media(max-width:380px){
+ .jump label{display:none}
+ #start>.eyebrow i{display:none}
+ #start>.eyebrow{font-size:9.3px;letter-spacing:.15px;justify-content:space-between}
+}
+@media(min-width:961px) and (max-height:910px){
+ .rail-end{margin-top:12px;padding-top:11px}
+ #rail{padding-bottom:14px}
+}
+@media(max-width:460px){
+ .tablewrap table{min-width:0}
+ td,th{padding:9px;font-size:14px;overflow-wrap:anywhere}
+}
+
+</style>
+</head>
+<body>
+<a href="#start" class="skip">Skip to guide</a>
+<svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></symbol>
+<linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8dcac5"/><stop offset=".74" stop-color="#ffe6b1"/></linearGradient>
+<linearGradient id="water" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#a6d6c2"/><stop offset="1" stop-color="#3c9a90"/></linearGradient>
+<g id="pine"><path d="M-3 0v-90h6V0zM0-125l-18 43h8l-20 38h12l-22 36h80L18-44h12L10-82h8Z"/></g>
+<clipPath id="picture-bounds"><rect width="900" height="600"/></clipPath>
+<g id="coast" clip-path="url(#picture-bounds)">
+  <path fill="url(#sky)" d="M0 0h900v400H0z"/>
+  <circle fill="#ff7542" cx="554" cy="185" r="84"/>
+  <path fill="#fff4cf" d="M55 130q21-31 64-30 35-74 114-44 32 11 48 52 40-5 64 22ZM583 205q12-16 42-14 32-39 75-16 47-67 107-12 22 12 27 26 28 0 49 16Z"/>
+  <path fill="#719e91" d="M0 259 83 170l46 43 69-37 60 57 49-19 37 30 73-43 67 72 94-32 89 43 71-86 120 50 42-16v183H0Z"/>
+  <path fill="#407f76" d="M0 200q80 45 130 55 36 7 98 38l80-21 56-6 90 43 52 47-506 8zm900 4-122 38-71 52-36 13-66 48 295 20z"/>
+  <path fill="url(#water)" d="M0 350h900v250H0z"/>
+  <path fill="#fce8ab" d="M476 355h160l-60 9 51 8-127 3 36-8zm52 33h71l-22 8 35 6-149 8 87-16zm-18 47 110-14-58 16 47 8-127 5zm-4 38 97-11-65 18zm-20 33 92-9-43 12z"/>
+  <path d="M20 418h153m3-22h165m-36 64h91m237-83h111M437 527h49m146-27h121m-63-18h55M140 541h171" stroke="#c4e6d4" stroke-width="6" stroke-linecap="round"/>
+  <path fill="#235c55" d="M0 279q128 17 199 41l123 52 86 12H0Zm900-1-101 27-54 51-84 38h239Z"/>
+  <path fill="#164f46" d="M0 380h133l133 76 137 28-6 48 97 68H0Z"/>
+  <path fill="#0c3937" d="M0 412l119 26 59 80 86 1 97 58 60 23H0Zm900-35-81 55-91 86-91 19-82 63h345Z"/>
+  <g fill="#164f46"><use href="#pine" transform="translate(198,441) scale(1.6)"/><use href="#pine" transform="translate(285,467) scale(1.06)"/><use href="#pine" transform="translate(838,423) scale(1.7)"/></g>
+  <g fill="#0c3937"><use href="#pine" transform="translate(47,458) scale(2.42)"/><use href="#pine" transform="translate(132,508) scale(1.63)"/><use href="#pine" transform="translate(764,530) scale(1.1)"/><use href="#pine" transform="translate(670,565) scale(.87)"/></g>
+  <path d="M365 116q16 0 23 15 9-13 26-11m-86 37q11-1 16 9 4-10 14-10m66-69q9-3 14 5 6-9 18-9" stroke="#204d49" fill="none" stroke-width="6" stroke-linecap="round"/>
+  <path fill="#fff3ca" d="M447 376v46h-29zm7 8 22 38h-22z"/>
+  <path fill="#193d3b" d="M410 426h73l-14 9h-47z"/>
+</g>
+</defs>
+</svg>
+<aside id="rail" aria-label="Guide sidebar">
+  <a class="brand" href="#start"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#0d594b" rx="9"/><circle cx="24" cy="11" r="4" fill="#f2b880"/><path fill="#d5edcf" d="m5 25 9-13 6 9 4-5 7 9Z"/><rect x="6" y="27" width="24" height="1.5" fill="#76baa4"/></svg><span>ft_transcendence<small>Backend guide</small></span></a>
+  <nav aria-label="Chapters">
+<div class="group">Start here</div>
+<a href="#start"><span>00</span>The big picture</a>
+<a href="#basics"><span>01</span>Bytes, pixels &amp; frames</a>
+<a href="#python"><span>02</span>Reading Python</a>
+<div class="group">Inside fileupload.py</div>
+<a href="#imports"><span>03</span>Imports &amp; settings</a>
+<a href="#entry"><span>04</span>Two starting points</a>
+<a href="#stream"><span>05</span>Opening a file</a>
+<a href="#limits"><span>06</span>Checking the limits</a>
+<a href="#frames"><span>07</span>Frames &amp; the canvas</a>
+<a href="#privacy"><span>08</span>Privacy &amp; color</a>
+<a href="#formats"><span>09</span>Saving each format</a>
+<a href="#disk"><span>10</span>Writing to disk</a>
+<a href="#errors"><span>11</span>When uploads fail</a>
+<div class="group">Put it together</div>
+<a href="#routes"><span>12</span>Routes &amp; database</a>
+<a href="#practice"><span>13</span>Try it locally</a>
+<a href="#review"><span>14</span>Quick review</a>
+
+  </nav>
+  <div class="rail-end">Python 3.14 · Pillow 13<br>Source snapshot · 111 lines</div>
+</aside>
+<button id="shade" aria-label="Close chapters" type="button" tabindex="-1"></button>
+<header>
+  <div class="bar">
+    <button type="button" id="menu" class="tool js" aria-label="Show chapters" aria-expanded="false" aria-controls="rail"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="crumb"><span>backend</span><em>/</em><span>utils</span><em>/</em><strong>fileupload.py</strong></div>
+    <div class="actions">
+      <form class="jump js" aria-label="Find a line in the guide">
+        <label for="line"><span>Go to </span>line</label><input type="number" inputmode="numeric" id="line" min="1" max="111" placeholder="1–111" aria-label="Line number from 1 to 111" required>
+        <button type="submit" aria-label="Go to line"><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
+      </form>
+      <a class="tool" href="../src/ft_transcendence/utils/fileupload.py" aria-label="Open the local Python source" title="Open fileupload.py"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg><span>Source</span></a>
+      <button type="button" class="tool js" id="print"><svg viewBox="0 0 24 24"><path d="M5 17H2V9h20v8h-3M6 9V3h12v6M6 14h12v7H6zm12-2h1"/></svg><span>Print</span></button>
+    </div>
+  </div>
+  <div id="progress" aria-hidden="true"></div>
+</header>
+<main>
+<div class="wrap">
+<section id="start" aria-labelledby="title">
+<div class="eyebrow">Python from first principles<i></i>Image handling</div>
+<h1 id="title">How image uploads work</h1>
+<p class="lead">You pick a photo. How does the backend turn it into a square avatar or a full-size post? Follow one file from the first byte to the path Python returns.</p>
+<figure class="panel hero">
+  <div class="panel-top">
+    <strong>One photo, two uses</strong>
+    <div class="picker js" role="group" aria-label="Compare how a photo is saved">
+      <button type="button" data-mode="avatar" aria-pressed="true">Avatar</button>
+      <button type="button" data-mode="post" aria-pressed="false">Post</button>
+    </div>
+  </div>
+  <div class="viz">
+    <div>
+      <svg class="art" role="img" aria-label="A wide landscape. The square in the middle marks the avatar crop." viewBox="0 0 900 600">
+        <use href="#coast"/>
+        <g id="crop"><path d="M0 0h150v600H0zM750 0h150v600H750z" fill="#081f23" opacity=".53"/>
+        <path d="M150 0v600M750 0v600" stroke="white" stroke-width="5" stroke-dasharray="15 12"/>
+        <path d="M150 57V5h55m490 0h55v52M150 543v52h55m490 0h55v-52" fill="none" stroke="white" stroke-width="10"/></g>
+      </svg>
+      <b>900 × 600 · JPEG</b>
+    </div>
+    <svg class="arrow" viewBox="0 0 50 30" aria-hidden="true"><path d="M2 15h43M33 3l12 12-12 12"/></svg>
+    <div>
+      <svg class="art" role="img" aria-label="The middle square of the landscape becomes a small avatar." viewBox="0 0 900 600" id="after">
+        <svg id="square" x="150" width="600" height="600" viewBox="150 0 600 600" overflow="hidden"><use href="#coast"/></svg>
+        <use href="#coast" id="full" style="display:none"/>
+      </svg>
+      <b id="dimensions">256 × 256 · PNG</b>
+    </div>
+  </div>
+  <figcaption id="crop-text" aria-live="polite"><code>save_avatar()</code> takes the center square, then scales it down. The shaded strips fall outside the crop. A post keeps the full landscape.</figcaption>
+</figure>
+<p>Start at the top if you’re new to Python. The numbers next to code match the actual <a href="../src/ft_transcendence/utils/fileupload.py">fileupload.py</a> in this project. Enter a number in the line box at the top or select a green line number beside an explanation. Blank gaps between excerpts lead to the next statement. We’ll start with the functions a caller uses, then trace their instructions. On small screens you can scroll code sideways.</p>
+<h3>What does this file do?</h3>
+<p>A <strong>server</strong> is a program that receives requests and sends replies. The part of this project that runs on the server is called the <strong>backend</strong>. Here it receives an image, checks it and writes a new file. An <strong>avatar</strong> is the small picture that represents an account. A <strong>post image</strong> is a picture attached to a post.</p>
+<div class="flow">
+<div><small>01 / INPUT</small><strong>Receive a file</strong><p>FastAPI gives Python an object that holds the upload. The user’s filename might be <code>coast.jpg</code>.</p></div>
+<div><small>02 / PROCESS</small><strong>Read the picture</strong><p>Pillow checks the image, reads its pixels and helps the code remove private information.</p></div>
+<div><small>03 / OUTPUT</small><strong>Return a path</strong><p>Python writes a file with a new name and gives the caller its location. The caller decides what to do next.</p></div>
+</div>
+<div class="note"><strong>You can read this entire guide offline.</strong> The examples on this page use drawings and numbers. No photos leave your device. Only the <a href="#practice">optional Python exercise</a> needs a working backend Python environment.</div>
+<p class="smallprint">Scope · <code>src/ft_transcendence/utils/fileupload.py</code> as of 18 December 2026. The module is usable on its own. The <a href="#routes">integration chapter</a> identifies unfinished work in the application programming interface (API), the set of actions the server offers to other programs.</p>
+</section>
+
+<section id="basics" aria-labelledby="h1">
+<div class="eyebrow">Chapter 01<i></i>Bytes, pixels &amp; frames</div>
+<h2 id="h1">What’s inside a picture?</h2>
+<p>Suppose you send the landscape above. On disk, it’s a sequence of numbers. On screen, it’s a grid of colors. A program has to translate between the two.</p>
+<h3>Bits, bytes and file formats</h3>
+<p>A <strong>bit</strong> is a 0 or a 1. Eight bits make one <strong>byte</strong>. A byte has 256 possible patterns, which we can number from 0 through 255. A file is an ordered sequence of bytes. Its <strong>length</strong> counts those bytes.</p>
+<p>A <strong>format</strong> specifies how to interpret those bytes. JPEG is common for photos. PNG can keep sharp edges and transparency. GIF can play a sequence of pictures. WebP supports both stills and animations. A filename ending such as <code>.jpg</code> is an <strong>extension</strong>. Changing it changes the name. To change formats, a program has to read the encoded picture and write it using the rules of another format.</p>
+<h3>Pixels and color channels</h3>
+<p>A <strong>pixel</strong> is one point in the grid. The width counts columns and the height counts rows. The landscape has 900 columns and 600 rows, so one frame contains <strong>900 × 600 = 540,000 pixels</strong>. The convention in Pillow is width first.</p>
+<div class="panel">
+<div class="frameview">
+<svg viewBox="0 0 320 178" role="img" aria-label="A four-column, three-row image with a highlighted pixel at column two and row one, counting from zero.">
+<g text-anchor="middle" fill="#325e56" font-family="monospace" font-size="13">
+<text x="94" y="19">0</text><text x="139" y="19">1</text><text x="184" y="19">2</text><text x="229" y="19">3</text>
+<text x="55" y="56">0</text><text x="55" y="101">1</text><text x="55" y="146">2</text></g>
+<g stroke="#f0f4ec" stroke-width="3">
+<path fill="#a0d9cf" d="M72 29h180v45H72z"/><path fill="#ffdfa1" d="M72 74h180v45H72z"/><path fill="#27655d" d="M72 119h180v45H72z"/>
+<path fill="#68aea5" d="M72 74h45v45H72zM207 74h45v45h-45z"/>
+<path d="M117 29v135m45-135v135m45-135v135" fill="none"/>
+</g>
+<rect x="163.5" y="75.5" width="42" height="42" stroke="#173833" stroke-width="3" fill="rgb(241,107,51)"/>
+<path d="M185 96h80l18-18" fill="none" stroke="#173833" stroke-width="1.7"/><circle cx="185" cy="96" r="3" fill="#173833"/>
+<text x="284" y="71" text-anchor="middle" font-family="monospace" font-size="12" fill="#173833">(2, 1)</text>
+</svg>
+<div><strong>Four columns, three rows</strong>
+<p>That’s 12 pixels. Starting at zero, the orange pixel is in column 2 and row 1. Its position is <code>(2, 1)</code>.</p>
+<p>Its color is <code>(241, 107, 51, 255)</code>. The last number makes the pixel completely opaque, so nothing behind it shows through.</p></div>
+</div>
+</div>
+<p>Each color component is a <strong>channel</strong>. In the common 8-bit <strong>RGB</strong> mode, a pixel has one byte each for red, green and blue. <strong>RGBA</strong> adds alpha, a fourth byte that describes opacity. Alpha 0 is fully transparent, 255 is opaque and 128 is about half opaque.</p>
+<h3>Why can a small file take a lot of memory?</h3>
+<p><strong>Compression</strong> stores a picture more compactly. A <strong>decoder</strong> turns the stored bytes back into pixels in the computer’s working memory, called RAM. An <strong>encoder</strong> does the reverse. Each round of saving can change a picture. A lossless encoder preserves the pixel data it receives. A lossy encoder can discard some detail to reduce size.</p>
+<p>The landscape in RGBA takes 540,000 × 4 = 2,160,000 bytes for the pixel values alone. Its compressed file could be much smaller. An animation has several pictures called <strong>frames</strong> that appear one after another. A hundred full frames of that size would need roughly 216 million bytes of RGBA data. That is why this module checks several limits.</p>
+<div class="tablewrap"><table><thead><tr><th>Quantity</th><th>What it measures</th><th>Example</th></tr></thead><tbody>
+<tr><td>File length</td><td>Encoded bytes received</td><td>180,000 bytes</td></tr>
+<tr><td>Canvas size</td><td>Width and height of the display area</td><td>900 × 600</td></tr>
+<tr><td>Pixels per frame</td><td>Width multiplied by height</td><td>540,000</td></tr>
+<tr><td>Frame count</td><td>How many images the decoder reports</td><td>1 for a still photo</td></tr>
+<tr><td>Duration</td><td>Time a frame is displayed</td><td>100 ms = 0.1 seconds</td></tr>
+</tbody></table></div>
+<p>There may also be <strong>metadata</strong>, extra information such as the camera model, the time a photo was taken, its location or how long to display a frame. We’ll separate private details from the values needed to play an animation.</p>
+</section>
+
+<section id="python" aria-labelledby="h2">
+<div class="eyebrow">Chapter 02<i></i>Reading Python</div>
+<h2 id="h2">How to read a Python line</h2>
+<p>A <strong>program</strong> is a set of instructions. Python is the language used to write these instructions. A Python interpreter is the program that runs them. A <code>.py</code> file is a text file containing Python code. When another file loads it with <code>import</code>, we call it a <strong>module</strong>.</p>
+<h3>Names, values and types</h3>
+<p>A <strong>value</strong> is a piece of data. Each value has a <strong>type</strong> that determines what you can do with it. A <strong>variable</strong> is a name for a value. Read the right side of an assignment first. For example, <code>width = 900</code> gives the name <code>width</code> to the integer 900. A single equals sign assigns. Two equals signs compare.</p>
+<figure class="codebox example">
+<figcaption><span>Practice · Values and containers</span><button type="button" class="copy js" aria-label="Copy Practice · Values and containers"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="Practice · Values and containers"><code><span class="n">width</span> <span class="o">=</span> <span class="mi">900</span>
+<span class="n">height</span> <span class="o">=</span> <span class="mi">600</span>
+<span class="n">fmt</span> <span class="o">=</span> <span class="s2">&quot;JPEG&quot;</span>
+<span class="n">avatar</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">canvas</span> <span class="o">=</span> <span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
+<span class="n">frames</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;first&quot;</span><span class="p">,</span> <span class="s2">&quot;second&quot;</span><span class="p">]</span>
+<span class="n">info</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;duration&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;loop&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span></code></pre>
+</figure>
+<div class="tablewrap"><table><thead><tr><th>Type</th><th>How to read it</th></tr></thead><tbody>
+<tr><td><code>int</code></td><td>A whole number. <code>width * height</code> multiplies the numbers to give 540000.</td></tr>
+<tr><td><code>str</code></td><td>A string of text. Quotes mark its boundaries. <code>"JPEG"</code> is text, while <code>fmt</code> is a name referring to that text.</td></tr>
+<tr><td><code>bool</code></td><td>A choice between <code>True</code> and <code>False</code>. The expression <code>fmt == "JPEG"</code> evaluates to <code>True</code> here.</td></tr>
+<tr><td><code>None</code></td><td>A special value representing absence. <code>None</code>, zero and an empty string are different values.</td></tr>
+<tr><td><code>tuple</code></td><td>An ordered group whose positions are fixed. <code>canvas</code> is the pair <code>(900, 600)</code>. The comma separates the two values.</td></tr>
+<tr><td><code>list</code></td><td>An ordered collection you can change. <code>frames[0]</code> is the first item. <code>frames.append("third")</code> adds one item to the end. <code>len(frames)</code> then gives 3.</td></tr>
+<tr><td><code>dict</code></td><td>A dictionary pairs keys with values. <code>info["duration"]</code> looks up the text key and gives 100. <code>{}</code> is an empty dictionary. <code>[]</code> is an empty list.</td></tr>
+</tbody></table></div>
+<p>The two strings in the practice list stand in for pictures. The real <code>frames</code> list holds Pillow image objects. An <strong>object</strong> is a value whose type defines the data and operations available on it. A <strong>class</strong> describes a kind of object. One particular object of that class is an <strong>instance</strong>.</p>
+<h3>Functions take inputs and can return a result</h3>
+<figure class="codebox example">
+<figcaption><span>Practice · Define a function, then call it</span><button type="button" class="copy js" aria-label="Copy Practice · Define a function, then call it"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="Practice · Define a function, then call it"><code><span class="k">def</span><span class="w"> </span><span class="nf">pixel_count</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">width</span> <span class="o">*</span> <span class="n">height</span>
+
+<span class="n">area</span> <span class="o">=</span> <span class="n">pixel_count</span><span class="p">(</span><span class="mi">900</span><span class="p">,</span> <span class="mi">600</span><span class="p">)</span></code></pre>
+</figure>
+<ol>
+<li><code>def</code> defines a reusable group of instructions called a <strong>function</strong>. Its name is <code>pixel_count</code>. The parentheses list the input names, called <strong>parameters</strong>.</li>
+<li><code>: int</code> tells the reader that an input should be an integer. <code>-&gt; int</code> describes the expected result. These <strong>type hints</strong> help people and tools. Ordinary Python calls do not automatically enforce them.</li>
+<li>The final <code>:</code> begins a block. The four spaces before <code>return</code> show that the line belongs to the function. That spacing is called <strong>indentation</strong>.</li>
+<li>Python records the definition and waits for a call. <code>pixel_count(900, 600)</code> calls it with two <strong>arguments</strong>, the actual input values. They become <code>width</code> and <code>height</code> during this call.</li>
+<li><code>return</code> ends the call and supplies its result. Python assigns 540000 to <code>area</code>. The unindented line belongs to the surrounding code.</li>
+</ol>
+<h3>The dot, parentheses and square brackets</h3>
+<p><code>image.width</code> reads an <strong>attribute</strong>, a named value belonging to the object. <code>image.verify()</code> calls a <strong>method</strong>, a function provided by the object. The empty parentheses mean the caller supplies no arguments. <code>frames[0]</code> selects an item by its index, a position counted from zero. In a type hint such as <code>list[str]</code>, the brackets instead describe the type of each item.</p>
+<h3>Choices and repetition</h3>
+<figure class="codebox example">
+<figcaption><span>Practice · Read the condition out loud</span><button type="button" class="copy js" aria-label="Copy Practice · Read the condition out loud"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="Practice · Read the condition out loud"><code><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;avatar&quot;</span><span class="p">,</span> <span class="s2">&quot;post&quot;</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;avatar&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;square&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;original shape&quot;</span><span class="p">)</span></code></pre>
+</figure>
+<p><code>for</code> takes each item in order, gives it the name <code>name</code> and runs the indented block. <code>if</code> runs its block when a condition is true. <code>else</code> handles the other case. <code>print()</code> writes text to the terminal. The first pass prints <code>square</code> and the second prints <code>original shape</code>.</p>
+<p><code>and</code> requires both tests to pass. <code>or</code> requires at least one. <code>in</code> tests membership in a collection, or the presence of a key in a dictionary. <code>not in</code> reverses that test. <code>!=</code> means the two values differ. <code>is None</code> checks specifically for the absence marker.</p>
+<p>In the source below, a line starting with <code>#</code> is a comment for the reader. Blank lines separate ideas. Lines inside open parentheses or braces can continue onto the next line. A trailing comma in a call is allowed.</p>
+<p class="refs">For more examples, see the Python tutorial on <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">defining functions</a> and <a href="https://docs.python.org/3/tutorial/controlflow.html#special-parameters">special parameters</a>.</p>
+</section>
+
+
+<section id="imports" aria-labelledby="h3">
+<div class="eyebrow">Chapter 03<i></i>Imports &amp; settings</div>
+<h2 id="h3">What gets loaded first?</h2>
+<p>The file starts with imports and settings. When Python first imports this module, it runs those statements and records the six function definitions. No upload is processed until another piece of code calls a function.</p>
+<figure class="codebox source">
+<figcaption><span>fileupload.py   /   Lines 1–6</span><button type="button" class="copy js" aria-label="Copy fileupload.py   /   Lines 1–6"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="fileupload.py   /   Lines 1–6"><code><span id="L1" class="ln" data-n="1"><span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">SEEK_END</span></span>
+<span id="L2" class="ln" data-n="2"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span></span>
+<span id="L3" class="ln" data-n="3"><span class="kn">from</span><span class="w"> </span><span class="nn">uuid</span><span class="w"> </span><span class="kn">import</span> <span class="n">uuid7</span></span>
+<span id="L4" class="ln" data-n="4"></span>
+<span id="L5" class="ln" data-n="5"><span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPException</span><span class="p">,</span> <span class="n">UploadFile</span></span>
+<span id="L6" class="ln" data-n="6"><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">ImageOps</span><span class="p">,</span> <span class="n">ImageSequence</span></span></code></pre>
+</figure>
+<div class="explain"><a href="#L1" aria-label="Source line 1">L1–3</a><div><code>from … import …</code> makes a name from another module available here. <code>os</code> supplies the setting for measuring from the end of a file. <code>pathlib</code> supplies objects that represent file and folder locations. <code>uuid</code> supplies a function that generates an identifier for each saved file.</div></div>
+<div class="explain"><a href="#L5" aria-label="Source line 5">L5</a><div><strong>FastAPI</strong> is the Python library that handles web requests in this project. <code>UploadFile</code> wraps an incoming file. <code>HTTPException</code> lets the code stop a request with a status number and a message.</div></div>
+<div class="explain"><a href="#L6" aria-label="Source line 6">L6</a><div><strong>Pillow</strong> is the image library. Python imports it under the historical name <code>PIL</code>. <code>Image</code> opens and represents pictures. <code>ImageOps</code> provides operations such as rotation and cropping. <code>ImageSequence</code> lets us walk through frames.</div></div>
+<p>The first three modules are part of Python’s <strong>standard library</strong>, which comes with Python. FastAPI and Pillow are additional packages the backend lists in <a href="../pyproject.toml">pyproject.toml</a>. A library is reusable code that saves us from writing operations like JPEG decoding ourselves.</p>
+<figure class="codebox source">
+<figcaption><span>fileupload.py   /   Lines 8–16</span><button type="button" class="copy js" aria-label="Copy fileupload.py   /   Lines 8–16"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="fileupload.py   /   Lines 8–16"><code><span id="L8" class="ln" data-n="8"><span class="n">AVATAR_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;uploads&quot;</span><span class="p">)</span></span>
+<span id="L9" class="ln" data-n="9"><span class="n">POST_IMAGE_DIR</span> <span class="o">=</span> <span class="n">AVATAR_DIR</span> <span class="o">/</span> <span class="s2">&quot;posts&quot;</span></span>
+<span id="L10" class="ln" data-n="10"><span class="n">AVATAR_FORMATS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;PNG&quot;</span><span class="p">,</span> <span class="s2">&quot;JPEG&quot;</span><span class="p">,</span> <span class="s2">&quot;WEBP&quot;</span><span class="p">)</span></span>
+<span id="L11" class="ln" data-n="11"><span class="n">POST_FORMATS</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">AVATAR_FORMATS</span><span class="p">,</span> <span class="s2">&quot;GIF&quot;</span><span class="p">)</span></span>
+<span id="L12" class="ln" data-n="12"><span class="n">PLAYBACK_FIELDS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;duration&quot;</span><span class="p">,</span> <span class="s2">&quot;loop&quot;</span><span class="p">,</span> <span class="s2">&quot;default_image&quot;</span><span class="p">)</span></span>
+<span id="L13" class="ln" data-n="13"><span class="n">MAX_UPLOAD_BYTES</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span></span>
+<span id="L14" class="ln" data-n="14"><span class="n">MAX_PIXELS</span> <span class="o">=</span> <span class="mi">16_000_000</span></span>
+<span id="L15" class="ln" data-n="15"><span class="n">MAX_ANIMATION_PIXELS</span> <span class="o">=</span> <span class="mi">32_000_000</span></span>
+<span id="L16" class="ln" data-n="16"><span class="n">MAX_FRAMES</span> <span class="o">=</span> <span class="mi">300</span></span></code></pre>
+</figure>
+<div class="explain"><a href="#L8" aria-label="Source line 8">L8–9</a><div>A <code>Path</code> represents a location. <code>Path("uploads")</code> describes a folder without creating it. When the left side is a path, <code>/</code> joins parts of a path. <code>AVATAR_DIR / "posts"</code> becomes <code>uploads/posts</code>. These paths start in the process’s <strong>current working directory</strong>, the folder it is using when it runs.</div></div>
+<div class="explain"><a href="#L10" aria-label="Source line 10">L10–11</a><div>The tuple of allowed avatar formats contains three names. The star in <code>(*AVATAR_FORMATS, "GIF")</code> expands those names into the new tuple. The post tuple contains four strings, with no tuple nested inside.</div></div>
+<div class="explain"><a href="#L12" aria-label="Source line 12">L12</a><div>The three strings name the entries permitted to survive in a cleaned frame’s information dictionary. <code>duration</code> holds a delay, <code>loop</code> a repeat setting, and <code>default_image</code> can indicate a separate cover image in an animated PNG.</div></div>
+<div class="explain"><a href="#L13" aria-label="Source line 13">L13</a><div>One <strong>mebibyte</strong> (MiB) is 1,024 × 1,024 bytes. Ten MiB is 10,485,760 bytes. This limit applies to the file received, before the helper re-encodes it.</div></div>
+<div class="explain"><a href="#L14" aria-label="Source line 14">L14–16</a><div>The underscores make large integers easier to read. <code>16_000_000</code> has the same value as <code>16000000</code>. One frame may use up to 16 million pixels. The combined budget is 32 million pixels, with at most 300 frames.</div></div>
+<p>Capital letters indicate a <strong>constant</strong>, a name the programmer intends to keep fixed. Python still permits a reassignment. These limits are choices made by this project.</p>
+<h3>What does the star mean here?</h3>
+<div class="tablewrap"><table><thead><tr><th>Expression</th><th>What Python does</th></tr></thead><tbody>
+<tr><td><a href="#L11"><code>(*AVATAR_FORMATS, "GIF")</code></a></td><td>Spreads the three existing items into a new tuple.</td></tr>
+<tr><td><a href="#L13"><code>10 * 1024</code></a></td><td>Multiplies two numbers.</td></tr>
+<tr><td><a href="#L28"><code>upload, *, avatar</code></a></td><td>Requires the caller to name the argument after the bare star.</td></tr>
+<tr><td><a href="#L85"><code>first, *rest = frames</code></a></td><td>Takes the first item and collects all remaining items into a list.</td></tr>
+<tr><td><a href="#L91"><code>**_save_options(...)</code></a></td><td>Turns each dictionary entry into a named argument in a call. The dots here stand for the arguments shown later.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="entry" aria-labelledby="h4">
+<div class="eyebrow">Chapter 04<i></i>Two starting points</div>
+<h2 id="h4">Where does an upload start?</h2>
+<p>Open the bottom of the module. These two functions are the ones other parts of the project are meant to call. A leading underscore in names like <code>_read_image</code> signals an internal helper. This is a convention, so Python still allows you to call the helper directly.</p>
+<figure class="codebox source">
+<figcaption><span>fileupload.py   /   Lines 101–111</span><button type="button" class="copy js" aria-label="Copy fileupload.py   /   Lines 101–111"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="fileupload.py   /   Lines 101–111"><code><span id="L101" class="ln" data-n="101"><span class="k">def</span><span class="w"> </span><span class="nf">save_avatar</span><span class="p">(</span><span class="n">file_avatar</span><span class="p">:</span> <span class="n">UploadFile</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span></span>
+<span id="L102" class="ln" data-n="102">    <span class="n">_</span><span class="p">,</span> <span class="n">frames</span> <span class="o">=</span> <span class="n">_read_image</span><span class="p">(</span><span class="n">file_avatar</span><span class="p">,</span> <span class="n">avatar</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></span>
+<span id="L103" class="ln" data-n="103">    <span class="n">avatar</span> <span class="o">=</span> <span class="n">ImageOps</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span></span>
+<span id="L104" class="ln" data-n="104">        <span class="n">frames</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;RGBA&quot;</span><span class="p">),</span> <span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">256</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="n">Image</span><span class="o">.</span><span class="n">Resampling</span><span class="o">.</span><span class="n">LANCZOS</span></span>
+<span id="L105" class="ln" data-n="105">    <span class="p">)</span></span>
+<span id="L106" class="ln" data-n="106">    <span class="k">return</span> <span class="n">_save</span><span class="p">(</span><span class="n">AVATAR_DIR</span><span class="p">,</span> <span class="s2">&quot;PNG&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">avatar</span><span class="p">])</span></span>
+<span id="L107" class="ln" data-n="107"></span>
+<span id="L108" class="ln" data-n="108"></span>
+<span id="L109" class="ln" data-n="109"><span class="k">def</span><span class="w"> </span><span class="nf">save_post_image</span><span class="p">(</span><span class="n">upload</span><span class="p">:</span> <span class="n">UploadFile</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span></span>
+<span id="L110" class="ln" data-n="110">    <span class="n">fmt</span><span class="p">,</span> <span class="n">frames</span> <span class="o">=</span> <span class="n">_read_image</span><span class="p">(</span><span class="n">upload</span><span class="p">,</span> <span class="n">avatar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span>
+<span id="L111" class="ln" data-n="111">    <span class="k">return</span> <span class="n">_save</span><span class="p">(</span><span class="n">POST_IMAGE_DIR</span><span class="p">,</span> <span class="n">fmt</span><span class="p">,</span> <span class="n">frames</span><span class="p">)</span></span></code></pre>
+</figure>
+<div class="explain"><a href="#L101" aria-label="Source line 101">L101</a><div><code>save_avatar</code> accepts one uploaded file. Its result will be a <code>Path</code>. A successful call writes an actual image on disk before it returns the path.</div></div>
+<div class="explain"><a href="#L102" aria-label="Source line 102">L102</a><div><code>_read_image</code> returns a pair containing the detected format and a list of cleaned frames. Python <strong>unpacks</strong> the pair into two names. The name <code>_</code> means “we won’t use this value.” It still receives the format. The avatar will always be saved as PNG.</div></div>
+<div class="explain"><a href="#L103" aria-label="Source line 103">L103–105</a><div><code>frames[0]</code> gets the first picture. The earlier checks ensure an avatar has just one. <code>convert("RGBA")</code> gives it four color channels. <code>ImageOps.fit</code> crops and resizes it to exactly 256 × 256 pixels while preserving the proportions of the subject.</div></div>
+<div class="explain"><a href="#L104" aria-label="Source line 104">L104</a><div><code>method=Image.Resampling.LANCZOS</code> selects how Pillow computes each new pixel from nearby source pixels. This calculation is called <strong>resampling</strong>. Lanczos is a filter that helps retain detail when shrinking a picture.</div></div>
+<div class="explain"><a href="#L106" aria-label="Source line 106">L106</a><div><code>[avatar]</code> creates a list with one item. That lets the same <code>_save</code> function handle stills and animations. The function returns the resulting PNG path to its caller.</div></div>
+<div class="explain"><a href="#L109" aria-label="Source line 109">L109–111</a><div><code>save_post_image</code> chooses post rules by passing <code>avatar=False</code>. Here both results matter. <code>fmt</code> holds a format name, like <code>"JPEG"</code>. The full frame list goes to <code>_save</code> without a square crop.</div></div>
+<h3>Work out the crop by hand</h3>
+<p>Start with the 900 × 600 landscape. A square using the full height measures 600 × 600. There are 900 − 600 = 300 extra columns. The default centered crop takes 150 columns off each side. It then rescales the square by 256 ÷ 600, or about 43% of the cropped width and height. A narrow portrait would lose part of the top and bottom instead.</p>
+<p>An avatar can also start smaller than the target. A 128 × 128 picture expands to 256 × 256. More output pixels don’t restore detail missing from the original.</p>
+<div class="tablewrap"><table><thead><tr><th>Step</th><th>Avatar call</th><th>Post call</th></tr></thead><tbody>
+<tr><td>Incoming picture</td><td>900 × 600 JPEG</td><td>900 × 600 JPEG</td></tr>
+<tr><td>After reading</td><td>One cleaned frame</td><td>One cleaned frame</td></tr>
+<tr><td>After fitting</td><td>256 × 256</td><td>No crop or resize</td></tr>
+<tr><td>Saved example</td><td><code>uploads/…png</code></td><td><code>uploads/posts/…jpg</code></td></tr>
+</tbody></table></div>
+<p>The dots stand for a generated name. A post keeps the original format and display proportions. The file may have different bytes or a different size after writing. Applying a rotation can also swap width and height.</p>
+<p class="refs"><a href="https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.fit">Pillow’s guide to fitting a picture to a target size</a></p>
+</section>
+
+
+<section id="stream" aria-labelledby="h5">
+<div class="eyebrow">Chapter 05<i></i>Opening a file</div>
+<h2 id="h5">From uploaded bytes to an image</h2>
+<p>When someone sends a file from a web form, the browser can put file bytes and text fields into separate parts of one request. This convention is called <code>multipart/form-data</code>. FastAPI reads those parts and gives the route an <code>UploadFile</code> for each uploaded file. The route is the Python function that handles a particular web address and action.</p>
+<p>The wrapper can tell us the supplied filename, the claimed file type and where to read the bytes. The helper uses the last of these. It examines the content even if a user calls a file <code>beach.jpg</code>.</p>
+<figure class="codebox source">
+<figcaption><span>fileupload.py   /   Lines 28–33</span><button type="button" class="copy js" aria-label="Copy fileupload.py   /   Lines 28–33"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="fileupload.py   /   Lines 28–33"><code><span id="L28" class="ln" data-n="28"><span class="k">def</span><span class="w"> </span><span class="nf">_read_image</span><span class="p">(</span><span class="n">upload</span><span class="p">:</span> <span class="n">UploadFile</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">avatar</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">]]:</span></span>
+<span id="L29" class="ln" data-n="29">    <span class="n">stream</span> <span class="o">=</span> <span class="n">upload</span><span class="o">.</span><span class="n">file</span></span>
+<span id="L30" class="ln" data-n="30">    <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">SEEK_END</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_UPLOAD_BYTES</span><span class="p">:</span></span>
+<span id="L31" class="ln" data-n="31">        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">413</span><span class="p">,</span> <span class="s2">&quot;Image exceeds 10 MiB&quot;</span><span class="p">)</span></span>
+<span id="L32" class="ln" data-n="32"></span>
+<span id="L33" class="ln" data-n="33">    <span class="n">formats</span> <span class="o">=</span> <span class="n">AVATAR_FORMATS</span> <span class="k">if</span> <span class="n">avatar</span> <span class="k">else</span> <span class="n">POST_FORMATS</span></span></code></pre>
+</figure>
+<div class="explain"><a href="#L28" aria-label="Source line 28">L28</a><div>The input <code>upload</code> is the wrapper. <code>avatar</code> is a Boolean switch. The bare <code>*</code> makes it <strong>keyword-only</strong>, so use <code>_read_image(file, avatar=True)</code>. A call like <code>_read_image(file, True)</code> raises <code>TypeError</code> because the second input was supplied by position. There is no default, so omitting it also raises <code>TypeError</code>.</div></div>
+<div class="explain"><a href="#L28" aria-label="Source line 28">L28</a><div>Read <code>tuple[str, list[Image.Image]]</code> from the outside in. Expect a pair. Its first item is a string. The second is a list of Pillow image objects. In <code>Image.Image</code>, the first name is the module and the second is the class inside it.</div></div>
+<div class="explain"><a href="#L29" aria-label="Source line 29">L29</a><div><code>upload.file</code> is a binary <strong>stream</strong>, a file-like object you can read from and move through. It may hold the upload in memory or use temporary storage on disk. Assigning it to <code>stream</code> creates a shorter name for the same object.</div></div>
+<div class="explain"><a href="#L30" aria-label="Source line 30">L30–31</a><div>A stream keeps a current position, like a bookmark between bytes. <code>seek(offset, origin)</code> moves it and returns its new byte position. <code>SEEK_END</code> chooses the end as the origin. Moving zero bytes from the end gives the total length. If it is greater than the limit, <code>raise</code> interrupts the call with status 413, meaning the content is too large.</div></div>
+<div class="explain"><a href="#L33" aria-label="Source line 33">L33</a><div>This is a conditional expression. Python checks <code>avatar</code>, then chooses one value to assign to <code>formats</code>. Its longer spelling appears below.</div></div>
+<figure class="codebox example">
+<figcaption><span>Equivalent choice · Line 33</span><button type="button" class="copy js" aria-label="Copy Equivalent choice · Line 33"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="Equivalent choice · Line 33"><code><span class="k">if</span> <span class="n">avatar</span><span class="p">:</span>
+    <span class="n">formats</span> <span class="o">=</span> <span class="n">AVATAR_FORMATS</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">formats</span> <span class="o">=</span> <span class="n">POST_FORMATS</span></code></pre>
+</figure>
+<h3>How can zero tell us the size?</h3>
+<p>Imagine a stream containing just four bytes. Each letter below uses one byte in this example. The marker at the end is at position 4, one place after the final byte. The number 0 in the call is the distance to move <em>from that position</em>.</p>
+<figure class="panel">
+<svg viewBox="0 0 580 137" role="img" aria-label="Four bytes A B C D. The five positions from zero to four lie between them. SEEK_END points to the last position, four." style="display:block;width:100%;max-width:610px;margin:auto">
+<g font-family="monospace" font-size="18" text-anchor="middle">
+<g fill="#425e56"><text x="80" y="23">0</text><text x="170" y="23">1</text><text x="260" y="23">2</text><text x="350" y="23">3</text><text fill="#a7471c" x="440" y="23">4</text></g>
+<path d="M80 34h360v61H80Z" fill="#d4e8dc"/><path d="M80 29v71m90-71v71m90-71v71m90-71v71" fill="none" stroke="#679687" stroke-width="2"/>
+<g fill="#084d42" font-size="23"><text x="125" y="72">A</text><text x="215" y="72">B</text><text x="305" y="72">C</text><text x="395" y="72">D</text></g>
+<path stroke="#b55226" stroke-width="3" d="M440 28v74"/><path fill="#b55226" d="M440 100l-8 11h16Z"/>
+<text x="80" y="129" fill="#425e56">start</text><text x="440" y="131" fill="#943f1d">SEEK_END</text>
+</g></svg>
+<figcaption class="small">Positions are measured from the beginning. <code>stream.seek(0, SEEK_END)</code> returns 4 here. <code>stream.seek(0)</code> would move back to the beginning.</figcaption>
+</figure>
+<h3>Why does the code open the same stream twice?</h3>
+<figure class="codebox source">
+<figcaption><span>fileupload.py   /   Lines 34–41</span><button type="button" class="copy js" aria-label="Copy fileupload.py   /   Lines 34–41"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="fileupload.py   /   Lines 34–41"><code><span id="L34" class="ln" data-n="34">    <span class="k">try</span><span class="p">:</span></span>
+<span id="L35" class="ln" data-n="35">        <span class="k">with</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="n">formats</span><span class="p">)</span> <span class="k">as</span> <span class="n">image</span><span class="p">:</span></span>
+<span id="L36" class="ln" data-n="36">            <span class="n">image</span><span class="o">.</span><span class="n">verify</span><span class="p">()</span></span>
+<span id="L37" class="ln" data-n="37"></span>
+<span id="L38" class="ln" data-n="38">        <span class="c1"># Pillow requires reopening the image after verify().</span></span>
+<span id="L39" class="ln" data-n="39">        <span class="k">with</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="n">formats</span><span class="p">)</span> <span class="k">as</span> <span class="n">image</span><span class="p">:</span></span>
+<span id="L40" class="ln" data-n="40">            <span class="k">if</span> <span class="n">image</span><span class="o">.</span><span class="n">format</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">image</span><span class="o">.</span><span class="n">format</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">formats</span><span class="p">:</span></span>
+<span id="L41" class="ln" data-n="41">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Unsupported image format&quot;</span><span class="p">)</span></span></code></pre>
+</figure>
+<div class="explain"><a href="#L34" aria-label="Source line 34">L34</a><div><code>try</code> marks a block where Python will look for matching error handlers if something goes wrong. A failure jumps out of the normal path. We’ll read the handlers in <a href="#errors">chapter 11</a>.</div></div>
+<div class="explain"><a href="#L35" aria-label="Source line 35">L35–36</a><div><code>Image.open</code> seeks back to the start of this stream and reads enough to identify the picture. <code>formats=formats</code> passes the local tuple on the right to Pillow’s parameter named <code>formats</code> on the left. Pillow tries only those formats. Opening usually delays the work of decoding pixels.</div></div>
+<div class="explain"><a href="#L35" aria-label="Source line 35">L35</a><div><code>with … as image</code> gives the opened Pillow object the local name <code>image</code>. When Python leaves the indented block, even on error, the object’s context manager handles cleanup. The caller still owns the uploaded stream.</div></div>
+<div class="explain"><a href="#L36" aria-label="Source line 36">L36–39</a><div><code>verify()</code> checks file structure where supported by the format. It can catch damage, but it cannot prove that all pixels will decode. Pillow requires a fresh open before further processing. Each open rewinds this seekable stream. The second call gives us an object we can use for the frames.</div></div>
+<div class="explain"><a href="#L40" aria-label="Source line 40">L40–41</a><div>If there’s no recognized name, or if the name falls outside the allowed tuple, the code raises a <code>ValueError</code>. The surrounding handler turns this into a 400 response. An unreadable format will often fail earlier, during <code>Image.open</code>.</div></div>
+<div class="note"><strong>Three things named “file” can coexist.</strong> FastAPI’s <code>UploadFile</code> holds information about the incoming upload. Its <code>.file</code> supplies raw bytes. The object returned by <code>Image.open</code> interprets those bytes as a picture.</div>
+<p class="refs">Read further in <a href="https://fastapi.tiangolo.com/tutorial/request-files/#uploadfile">FastAPI’s UploadFile guide</a>, <a href="https://docs.python.org/3/library/io.html#io.IOBase.seek">Python’s stream positioning reference</a> and Pillow’s documentation for <a href="https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.open">open</a> and <a href="https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.verify">verify</a>.</p>
+</section>
+
+
+<section id="limits" aria-labelledby="h6">
+<div class="eyebrow">Chapter 06<i></i>Checking the limits</div>
+<h2 id="h6">Which images get through?</h2>
+<p>All the conditions use values from the received bytes or the decoder. Follow them from top to bottom. The first failed check ends the call.</p>
+<figure class="codebox source">
+<figcaption><span>fileupload.py   /   Lines 42–50</span><button type="button" class="copy js" aria-label="Copy fileupload.py   /   Lines 42–50"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="fileupload.py   /   Lines 42–50"><code><span id="L42" class="ln" data-n="42">            <span class="n">canvas</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">size</span></span>
+<span id="L43" class="ln" data-n="43">            <span class="n">pixels</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="n">image</span><span class="o">.</span><span class="n">height</span></span>
+<span id="L44" class="ln" data-n="44">            <span class="n">count</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="s2">&quot;n_frames&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span>
+<span id="L45" class="ln" data-n="45">            <span class="k">if</span> <span class="n">pixels</span> <span class="o">&gt;</span> <span class="n">MAX_PIXELS</span><span class="p">:</span></span>
+<span id="L46" class="ln" data-n="46">                <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">413</span><span class="p">,</span> <span class="s2">&quot;Image has too many pixels&quot;</span><span class="p">)</span></span>
+<span id="L47" class="ln" data-n="47">            <span class="k">if</span> <span class="n">avatar</span> <span class="ow">and</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span></span>
+<span id="L48" class="ln" data-n="48">                <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="s2">&quot;Use a static PNG, JPEG, or WebP image&quot;</span><span class="p">)</span></span>
+<span id="L49" class="ln" data-n="49">            <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="n">MAX_FRAMES</span> <span class="ow">or</span> <span class="n">pixels</span> <span class="o">*</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="n">MAX_ANIMATION_PIXELS</span><span class="p">:</span></span>
+<span id="L50" class="ln" data-n="50">                <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">413</span><span class="p">,</span> <span class="s2">&quot;Animation is too large&quot;</span><span class="p">)</span></span></code></pre>
+</figure>
+<div class="explain"><a href="#L42" aria-label="Source line 42">L42</a><div><code>image.size</code> gives the pair <code>(width, height)</code>. The programmer names that pair <code>canvas</code> to remember the dimensions the frames should share. Assigning this tuple does not draw anything or allocate a second picture.</div></div>
+<div class="explain"><a href="#L43" aria-label="Source line 43">L43</a><div>Multiplying the two dimensions gives a single number of pixels. A 4,000 × 4,000 image lands exactly on 16 million pixels.</div></div>
+<div class="explain"><a href="#L44" aria-label="Source line 44">L44</a><div><code>getattr(image, "n_frames", 1)</code> asks the object for its <code>n_frames</code> attribute. If that attribute is missing, Python uses 1, the natural count for a still image. If the attribute exists, its actual value wins. This does not replace zero or <code>None</code> with 1.</div></div>
+<div class="explain"><a href="#L45" aria-label="Source line 45">L45–46</a><div>A canvas above 16 million pixels triggers 413. The comparison <code>&gt;</code> means strictly greater, so exactly 16 million passes this check.</div></div>
+<div class="explain"><a href="#L47" aria-label="Source line 47">L47–48</a><div><code>avatar and count &gt; 1</code> requires both conditions. An animated WebP avatar reaches this check and receives 400. Any GIF avatar already fails the earlier format restriction, even if the GIF has just one frame.</div></div>
+<div class="explain"><a href="#L49" aria-label="Source line 49">L49–50</a><div>Either more than 300 frames <em>or</em> more than 32 million total canvas pixels triggers 413. A short animation can exceed the pixel budget even with very few frames.</div></div>
+<h3>Try the checks yourself</h3>
+<p>Start with a 400 × 400 post. At 200 frames it reaches exactly 32,000,000 pixels. Increase the frame count to 201 and see which check stops the upload.</p>
+<form class="panel" id="calculator" aria-label="Simulate the upload limits" autocomplete="off">
+<div class="panel-top"><strong>Upload rules</strong>
+<select class="presets" id="preset" aria-label="Try a preset">
+<option value="edge">Exactly at the limit</option><option value="over">Over the pixel budget</option><option value="static">Landscape avatar</option><option value="animated">Animated avatar</option><option value="gif">Still GIF avatar</option><option value="large">File over 10 MiB</option><option value="count">301 tiny frames</option><option value="custom">Custom values</option>
+</select></div>
+<div class="calc-fields">
+<label>Use<select id="purpose"><option value="post">Post</option><option value="avatar">Avatar</option></select></label>
+<label>Format<select id="format"><option>WEBP</option><option>PNG</option><option>JPEG</option><option>GIF</option><option>BMP</option></select></label>
+<label>File bytes<input type="number" id="bytes" min="1" max="1000000000000" value="850000" required></label>
+<label>Width in pixels<input type="number" id="width" min="1" max="1000000" value="400" required></label>
+<label>Height in pixels<input type="number" id="height" min="1" max="1000000" value="400" required></label>
+<label>Frames<input type="number" id="count" min="1" max="1000" value="200" required></label>
+</div>
+<div class="result" role="status" aria-live="polite" aria-atomic="true">
+<strong id="verdict">Passes these checks</strong><p id="reason">The post can continue to frame processing.</p>
+<samp id="numbers">400 × 400 = 160,000 pixels per frame<br>160,000 × 200 = 32,000,000 total pixels</samp>
+</div>
+<div class="panel-bottom"><span class="small">A calculation only. It assumes a decodable file and valid frames.</span><button type="reset" class="smallbutton js">Reset</button></div>
+<noscript>Enable JavaScript to try different values. The examples below work without it.</noscript>
+</form>
+<div class="tablewrap"><table><thead><tr><th>Example</th><th>Arithmetic</th><th>Decision</th></tr></thead><tbody>
+<tr><td>Still JPEG, 4,000 × 4,000</td><td>16,000,000 × 1</td><td>Within both pixel limits</td></tr>
+<tr><td>Post WebP, 400 × 400, 201 frames</td><td>160,000 × 201 = 32,160,000</td><td>413 at line 50</td></tr>
+<tr><td>Post GIF, 2 × 2, 301 frames</td><td>4 × 301 = 1,204</td><td>413 at line 50 because the frame count exceeds 300</td></tr>
+<tr><td>Animated PNG avatar, 2 frames</td><td>2 &gt; 1</td><td>400 at line 48</td></tr>
+</tbody></table></div>
+<p>A 10 MiB file can still fail a pixel test. An image with fewer than 10 MiB of encoded bytes can expand into 32 million RGBA pixels, about 128 million bytes of pixel data. Actual memory use also includes Python objects, decoder state and temporary copies. These input checks do not set the size of the saved output or an exact memory ceiling.</p>
+</section>
+
+
+<section id="frames" aria-labelledby="h7">
+<div class="eyebrow">Chapter 07<i></i>Frames &amp; the canvas</div>
+<h2 id="h7">How does Python step through frames?</h2>
+<p>A <strong>canvas</strong> is the rectangular area in which the picture appears. In a 320 × 180 animation, a moving object might cover only 20 pixels across. The display area is still 320 pixels wide. Some formats can store only the rectangle that changed between frames. Pillow can combine it with the previous picture to show the full frame.</p>
+<h3>One method name, two different units</h3>
+<div class="tablewrap"><table><thead><tr><th>Expression</th><th>Object on the left</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>stream.seek(2)</code></td><td>Binary stream</td><td>Move two bytes from the beginning.</td></tr>
+<tr><td><code>image.seek(2)</code></td><td>Pillow image</td><td>Select the third frame, if it exists. The frame indexes start at 0.</td></tr>
+</tbody></table></div>
+<p>A method belongs to its object. Python looks at what comes before the dot to decide which <code>seek</code> to use. Frame 2 could be thousands of bytes into a file. Pillow handles finding and decoding it. For a still image, trying to select a second frame normally raises <code>EOFError</code>, which means we reached the end of the sequence.</p>
+<figure class="panel" id="frame-lab">
+<div class="panel-top"><strong>Three frames on one canvas</strong><button type="button" class="smallbutton js" id="play">Play once</button></div>
+<div class="frameview">
+<svg role="img" aria-label="An orange sun at one of three positions on the same 320 by 180 landscape." viewBox="0 0 320 180">
+<rect width="320" height="180" fill="#cbe5db"/>
+<path d="M0 0v180M40 0v180M80 0v180M120 0v180M160 0v180M200 0v180M240 0v180M280 0v180M0 40h320M0 80h320M0 120h320M0 160h320" stroke="#afd4c9" fill="none"/>
+<path d="M54 83Q160-19 266 83" stroke="#4c8376" fill="none" stroke-width="1.4" stroke-dasharray="3 4"/>
+<circle id="sun" cx="54" cy="83" r="21" fill="#f27639"/>
+<path d="M0 115l56-16 42 10 72-36 55 36 43-3 52 24v50H0Z" fill="#5f9c86"/>
+<path d="M0 140l65-25 58 22 43-7 67-22 87 12v60H0Z" fill="#296e60"/>
+<path d="M0 135l45-3 39 18 74-11 54 15 66-19 42 8v37H0Z" fill="#114e46"/>
+<g fill="#fff" font-family="monospace" font-size="11"><text x="12" y="168">320 × 180</text><text x="307" y="168" text-anchor="end" id="svg-index">index 0</text></g>
+</svg>
+<div id="frame-report" aria-live="polite" aria-atomic="true">
+<strong id="frame-label">First frame · index 0</strong>
+<p>Display time <code id="frame-time">0–100 ms</code></p>
+<p>Canvas <code>image.size == (320, 180)</code></p>
+<p>Duration <code id="frame-duration">100 ms</code></p>
+<p>After appending <code id="frame-list">frames = [A]</code></p>
+</div>
+</div>
+<div class="slices" role="group" aria-label="Choose a frame">
+<button type="button" style="flex:1" data-index="0" aria-pressed="true">A<span>100 ms</span></button>
+<button type="button" style="flex:2" data-index="1" aria-pressed="false">B<span>200 ms</span></button>
+<button type="button" style="flex:5" data-index="2" aria-pressed="false">C<span>500 ms</span></button>
+</div>
+<figcaption class="small">Choose A, B or C to inspect a frame. The sun moves but the canvas stays the same. One pass lasts 100 + 200 + 500 = 800 milliseconds, or 0.8 seconds. The preview illustrates the timing in your browser.</figcaption>
+</figure>
+<figure class="codebox source">
+<figcaption><span>fileupload.py   /   Lines 52–59</span><button type="button" class="copy js" aria-label="Copy fileupload.py   /   Lines 52–59"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="fileupload.py   /   Lines 52–59"><code><span id="L52" class="ln" data-n="52">            <span class="n">frames</span> <span class="o">=</span> <span class="p">[]</span></span>
+<span id="L53" class="ln" data-n="53">            <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">ImageSequence</span><span class="o">.</span><span class="n">Iterator</span><span class="p">(</span><span class="n">image</span><span class="p">):</span></span>
+<span id="L54" class="ln" data-n="54">                <span class="k">if</span> <span class="n">frame</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">canvas</span><span class="p">:</span></span>
+<span id="L55" class="ln" data-n="55">                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Frame exceeds the declared canvas&quot;</span><span class="p">)</span></span>
+<span id="L56" class="ln" data-n="56">                <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_clean_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">))</span></span>
+<span id="L57" class="ln" data-n="57">            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span> <span class="o">!=</span> <span class="n">count</span><span class="p">:</span></span>
+<span id="L58" class="ln" data-n="58">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Incomplete animation&quot;</span><span class="p">)</span></span>
+<span id="L59" class="ln" data-n="59">            <span class="k">return</span> <span class="n">image</span><span class="o">.</span><span class="n">format</span><span class="p">,</span> <span class="n">frames</span></span></code></pre>
+</figure>
+<div class="explain"><a href="#L52" aria-label="Source line 52">L52</a><div><code>frames = []</code> creates an empty list. We need an independent, cleaned picture for every position in the sequence.</div></div>
+<div class="explain"><a href="#L53" aria-label="Source line 53">L53</a><div>An <strong>iterator</strong> supplies the next item each time the loop asks. <code>ImageSequence.Iterator(image)</code> handles the frame index and calls Pillow’s image seek operation internally. It starts at frame zero for these formats. The same loop also works once for a JPEG.</div></div>
+<div class="explain"><a href="#L54" aria-label="Source line 54">L54–55</a><div>The original tuple from line 42 still holds the initial dimensions. A different size in either direction is rejected. The error says “exceeds,” but <code>!=</code> also catches a smaller size. This compares the decoder’s canvas before any rotation.</div></div>
+<div class="explain"><a href="#L56" aria-label="Source line 56">L56</a><div>Python finishes the inner call <code>_clean_frame(frame)</code> first, then <code>append</code> adds that returned object. Pillow’s iterator reuses its image as it moves. Keeping a separate copy stops earlier items from following it to the next frame.</div></div>
+<div class="explain"><a href="#L57" aria-label="Source line 57">L57–58</a><div>Once the loop ends, the number of cleaned frames should match the decoder’s reported count. A mismatch can mean the image ended sooner than expected. The code rejects it instead of saving a partial animation.</div></div>
+<div class="explain"><a href="#L59" aria-label="Source line 59">L59</a><div>A comma after <code>image.format</code> constructs a tuple with two items. For the three-frame example, imagine <code>("WEBP", [A, B, C])</code>. The letters stand for image objects. Control goes back to line 102 or 110, where the caller unpacks the pair.</div></div>
+<h3>What the iterator saves you from writing</h3>
+<figure class="codebox example">
+<figcaption><span>Equivalent idea · A manual walk through a three-frame image</span><button type="button" class="copy js" aria-label="Copy Equivalent idea · A manual walk through a three-frame image"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="Equivalent idea · A manual walk through a three-frame image"><code><span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">image</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">image</span><span class="o">.</span><span class="n">size</span><span class="p">)</span></code></pre>
+</figure>
+<p><code>range(3)</code> supplies 0, 1 and 2. Each call changes which frame is current. The actual module uses the iterator instead of writing these steps. It still checks the frame count because it must enforce the limits before building a large list.</p>
+<p class="refs">See Pillow’s <a href="https://pillow.readthedocs.io/en/stable/reference/ImageSequence.html#PIL.ImageSequence.Iterator">frame iterator</a> and <a href="https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.seek">image seek method</a>.</p>
+</section>
+
+<section id="privacy" aria-labelledby="h8">
+<div class="eyebrow">Chapter 08<i></i>Privacy &amp; color</div>
+<h2 id="h8">What stays when metadata goes?</h2>
+<p>When the loop reaches line 56, the next statement to run is inside <code>_clean_frame</code>. That definition appears earlier in the file. This is why reading a program often involves jumping between a function call and its definition.</p>
+<figure class="codebox source">
+<figcaption><span>fileupload.py   /   Lines 19–25</span><button type="button" class="copy js" aria-label="Copy fileupload.py   /   Lines 19–25"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="fileupload.py   /   Lines 19–25"><code><span id="L19" class="ln" data-n="19"><span class="k">def</span><span class="w"> </span><span class="nf">_clean_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">:</span> <span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">:</span></span>
+<span id="L20" class="ln" data-n="20"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply orientation and transparency before dropping private metadata.&quot;&quot;&quot;</span></span>
+<span id="L21" class="ln" data-n="21">    <span class="n">clean</span> <span class="o">=</span> <span class="n">ImageOps</span><span class="o">.</span><span class="n">exif_transpose</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span></span>
+<span id="L22" class="ln" data-n="22">    <span class="k">if</span> <span class="n">frame</span><span class="o">.</span><span class="n">format</span> <span class="o">==</span> <span class="s2">&quot;GIF&quot;</span> <span class="ow">or</span> <span class="s2">&quot;transparency&quot;</span> <span class="ow">in</span> <span class="n">clean</span><span class="o">.</span><span class="n">info</span><span class="p">:</span></span>
+<span id="L23" class="ln" data-n="23">        <span class="n">clean</span> <span class="o">=</span> <span class="n">clean</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;RGBA&quot;</span><span class="p">)</span></span>
+<span id="L24" class="ln" data-n="24">    <span class="n">clean</span><span class="o">.</span><span class="n">info</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">clean</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">PLAYBACK_FIELDS</span> <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">clean</span><span class="o">.</span><span class="n">info</span><span class="p">}</span></span>
+<span id="L25" class="ln" data-n="25">    <span class="k">return</span> <span class="n">clean</span></span></code></pre>
+</figure>
+<div class="explain"><a href="#L19" aria-label="Source line 19">L19</a><div>The input is the currently selected Pillow picture. The function returns a separate Pillow picture. It can work on a still photo or one frame of an animation.</div></div>
+<div class="explain"><a href="#L20" aria-label="Source line 20">L20</a><div>The text between triple quotes is a <strong>docstring</strong>. Python saves this short description with the function so tools and readers can see its purpose.</div></div>
+<div class="explain"><a href="#L21" aria-label="Source line 21">L21</a><div><strong>EXIF</strong> (Exchangeable Image File Format) is a set of descriptive fields commonly written by cameras. A phone may store a sideways grid of pixels and a tag telling the viewer to rotate it. <code>exif_transpose</code> applies that instruction to the pixels, then removes the orientation flag it applied. With no rotation to apply, it still returns a copy.</div></div>
+<div class="explain"><a href="#L22" aria-label="Source line 22">L22–23</a><div>A GIF can use a palette, a numbered table of colors. An entry called <code>transparency</code> can tell a viewer which color index should disappear. Converting to RGBA moves that information into the pixels before the dictionary is replaced. This also happens for a different format with a transparency key.</div></div>
+<div class="explain"><a href="#L24" aria-label="Source line 24">L24</a><div><code>clean.info</code> is a dictionary. A <strong>dictionary comprehension</strong> builds a new dictionary from selected entries. The assignment replaces the old dictionary on the copy. The original object can still be used to read the next frame.</div></div>
+<div class="explain"><a href="#L25" aria-label="Source line 25">L25</a><div>Return the copy. Execution resumes inside <code>frames.append(...)</code> on line 56.</div></div>
+<h3>Read the comprehension as a loop</h3>
+<figure class="codebox example">
+<figcaption><span>Same operation as line 24, expanded</span><button type="button" class="copy js" aria-label="Copy Same operation as line 24, expanded"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="Same operation as line 24, expanded"><code><span class="n">kept</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">PLAYBACK_FIELDS</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">clean</span><span class="o">.</span><span class="n">info</span><span class="p">:</span>
+        <span class="n">kept</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">clean</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+<span class="n">clean</span><span class="o">.</span><span class="n">info</span> <span class="o">=</span> <span class="n">kept</span></code></pre>
+</figure>
+<p>Start empty. For each allowed key, check whether the original dictionary contains it. When it does, the expression on the right looks up its value and the expression on the left writes an entry. The membership test prevents a missing key from raising <code>KeyError</code>. The replacement happens after the loop.</p>
+<div class="tablewrap"><table><thead><tr><th>Possible input key</th><th>Meaning</th><th>After line 24</th></tr></thead><tbody>
+<tr><td><code>exif</code></td><td>Camera details, time or location coordinates</td><td>Removed</td></tr>
+<tr><td><code>xmp</code> or <code>comment</code></td><td>Descriptive text, authorship or editing details</td><td>Removed</td></tr>
+<tr><td><code>icc_profile</code></td><td>Instructions for interpreting colors</td><td>Removed, so color rendering can change</td></tr>
+<tr><td><code>duration</code></td><td>Time to display this frame in milliseconds</td><td>Kept if present</td></tr>
+<tr><td><code>loop</code></td><td>How playback repeats</td><td>Kept if present, including 0</td></tr>
+<tr><td><code>default_image</code></td><td>Whether an animated PNG has a separate cover picture</td><td>Kept if present</td></tr>
+</tbody></table></div>
+<p>For example, a frame containing <code>{"comment": "home", "duration": 200, "loop": 0}</code> becomes <code>{"duration": 200, "loop": 0}</code>. A still photo with no playback keys gets an empty dictionary. Keeping only named fields is called using an <strong>allowlist</strong>.</p>
+<div class="caution"><strong>What privacy cleanup can do.</strong> This code removes the other entries from the copied frame’s information dictionary and re-encodes it. A street address visible in the picture remains visible. An encoder may also write technical fields of its own. The original file on the user’s device stays unchanged.</div>
+<p class="refs"><a href="https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose">How Pillow handles EXIF orientation</a></p>
+</section>
+
+
+<section id="formats" aria-labelledby="h9">
+<div class="eyebrow">Chapter 09<i></i>Saving each format</div>
+<h2 id="h9">What does each encoder need?</h2>
+<p>After reading and cleaning come the decisions about saving. An <strong>encoder</strong> takes images in memory and produces bytes in a particular file format. The next function collects the extra settings that Pillow needs for that job.</p>
+<figure class="codebox source">
+<figcaption><span>fileupload.py   /   Lines 66–78</span><button type="button" class="copy js" aria-label="Copy fileupload.py   /   Lines 66–78"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="fileupload.py   /   Lines 66–78"><code><span id="L66" class="ln" data-n="66"><span class="k">def</span><span class="w"> </span><span class="nf">_save_options</span><span class="p">(</span><span class="n">fmt</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">frames</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span></span>
+<span id="L67" class="ln" data-n="67">    <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">&quot;JPEG&quot;</span><span class="p">:</span></span>
+<span id="L68" class="ln" data-n="68">        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;quality&quot;</span><span class="p">:</span> <span class="mi">95</span><span class="p">}</span></span>
+<span id="L69" class="ln" data-n="69">    <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">&quot;WEBP&quot;</span><span class="p">:</span></span>
+<span id="L70" class="ln" data-n="70">        <span class="c1"># WebP needs explicit timing. GIF and PNG read it from each frame.</span></span>
+<span id="L71" class="ln" data-n="71">        <span class="k">return</span> <span class="p">{</span></span>
+<span id="L72" class="ln" data-n="72">            <span class="s2">&quot;lossless&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span></span>
+<span id="L73" class="ln" data-n="73">            <span class="s2">&quot;loop&quot;</span><span class="p">:</span> <span class="n">frames</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;loop&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span></span>
+<span id="L74" class="ln" data-n="74">            <span class="s2">&quot;duration&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">frame</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;duration&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">],</span></span>
+<span id="L75" class="ln" data-n="75">        <span class="p">}</span></span>
+<span id="L76" class="ln" data-n="76">    <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">&quot;GIF&quot;</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span></span>
+<span id="L77" class="ln" data-n="77">        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;disposal&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>  <span class="c1"># Clear the canvas between frames.</span></span>
+<span id="L78" class="ln" data-n="78">    <span class="k">return</span> <span class="p">{}</span></span></code></pre>
+</figure>
+<div class="explain"><a href="#L66" aria-label="Source line 66">L66</a><div><code>fmt</code> is a short name for format. <code>frames</code> contains cleaned pictures. The result type <code>dict[str, object]</code> describes a dictionary with string keys. Its values can be of different types, such as numbers, Booleans and lists.</div></div>
+<div class="explain"><a href="#L67" aria-label="Source line 67">L67–68</a><div>JPEG returns a quality setting of 95. The number controls how Pillow compresses the photo. It does not mean 95 percent of the original file survives. Even a high setting can change some pixel values.</div></div>
+<div class="explain"><a href="#L69" aria-label="Source line 69">L69–72</a><div>WebP gets <code>lossless=True</code>. The encoder avoids an additional lossy compression step. This can produce larger files, and it cannot recover detail already lost in the incoming image.</div></div>
+<div class="explain"><a href="#L73" aria-label="Source line 73">L73</a><div><code>frames[0].info.get("loop", 0)</code> reads the first frame’s repeat setting. For animated WebP, 0 means repeat indefinitely. A missing key also gets 0 here. The original WebP loop value is passed through when present.</div></div>
+<div class="explain"><a href="#L74" aria-label="Source line 74">L74</a><div>A <strong>list comprehension</strong> builds one list by evaluating the expression before <code>for</code> for each frame. For A, B and C it produces <code>[100, 200, 500]</code>. Each missing duration contributes 0. The encoder receives a complete list because each delay may differ.</div></div>
+<div class="explain"><a href="#L75" aria-label="Source line 75">L75</a><div>The closing brace ends the WebP dictionary. The earlier <code>return</code> gives that dictionary to the caller immediately. The GIF check is skipped.</div></div>
+<div class="explain"><a href="#L76" aria-label="Source line 76">L76–77</a><div>A GIF with multiple frames gets <code>disposal=2</code>. This asks the viewer to restore the previous frame’s display area to the background before the next one is drawn. It helps avoid trails when the subject moves across transparent areas.</div></div>
+<div class="explain"><a href="#L78" aria-label="Source line 78">L78</a><div>An empty dictionary supplies no extra options for the other cases, including PNG and a still GIF. The shared save function still passes its own arguments.</div></div>
+<h3>Two kinds of fallback</h3>
+<div class="tablewrap"><table><thead><tr><th>Operation</th><th>What can be missing?</th><th>What comes back?</th></tr></thead><tbody>
+<tr><td><code>getattr(image, "n_frames", 1)</code></td><td>An attribute on an object</td><td>1 if missing</td></tr>
+<tr><td><code>frame.info.get("duration", 0)</code></td><td>A key in a dictionary</td><td>0 if missing</td></tr>
+</tbody></table></div>
+<p>Without a fallback, <code>image.n_frames</code> can raise <code>AttributeError</code>. The lookup <code>frame.info["duration"]</code> can raise <code>KeyError</code>. A fallback lets the function continue when that particular piece of data is optional.</p>
+<figure class="codebox example">
+<figcaption><span>Same operation as line 74, expanded</span><button type="button" class="copy js" aria-label="Copy Same operation as line 74, expanded"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="Same operation as line 74, expanded"><code><span class="n">durations</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">:</span>
+    <span class="n">delay</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;duration&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">durations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">delay</span><span class="p">)</span></code></pre>
+</figure>
+<h3>Where do the other animations get their timing?</h3>
+<p>For GIF and animated PNG, Pillow can read the timing stored in each cleaned frame’s <code>info</code> dictionary. An <strong>APNG</strong> is an animated PNG. It can include a still cover that appears in a viewer without animation support. Pillow counts that cover as an image, even though the animation itself starts after it. Keeping <code>default_image</code> tells the PNG writer how to treat that first picture.</p>
+<p>Encoders have their own constraints. For instance, GIF records delays in hundredths of a second and uses a limited color palette. Encoders may also combine identical consecutive frames. Preserving playback settings does not promise a byte-for-byte copy.</p>
+<p class="refs">Pillow documents the available writer options for <a href="https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#jpeg">JPEG</a>, <a href="https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#webp">WebP</a>, <a href="https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#gif">GIF</a> and <a href="https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#png">PNG</a>.</p>
+</section>
+
+<section id="disk" aria-labelledby="h10">
+<div class="eyebrow">Chapter 10<i></i>Writing to disk</div>
+<h2 id="h10">How does a picture become a file?</h2>
+<p>Both entry points call <code>_save</code>. They pass the destination directory, the output format and the list of pictures. At this point the avatar has already been fitted to its square. A post still has all its frames.</p>
+<figure class="codebox source">
+<figcaption><span>fileupload.py   /   Lines 81–92</span><button type="button" class="copy js" aria-label="Copy fileupload.py   /   Lines 81–92"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="fileupload.py   /   Lines 81–92"><code><span id="L81" class="ln" data-n="81"><span class="k">def</span><span class="w"> </span><span class="nf">_save</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">fmt</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">frames</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span></span>
+<span id="L82" class="ln" data-n="82">    <span class="n">directory</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></span>
+<span id="L83" class="ln" data-n="83">    <span class="n">extension</span> <span class="o">=</span> <span class="s2">&quot;jpg&quot;</span> <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">&quot;JPEG&quot;</span> <span class="k">else</span> <span class="n">fmt</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></span>
+<span id="L84" class="ln" data-n="84">    <span class="n">destination</span> <span class="o">=</span> <span class="n">directory</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">uuid7</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">extension</span><span class="si">}</span><span class="s2">&quot;</span></span>
+<span id="L85" class="ln" data-n="85">    <span class="n">first</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span> <span class="o">=</span> <span class="n">frames</span></span>
+<span id="L86" class="ln" data-n="86">    <span class="k">try</span><span class="p">:</span></span>
+<span id="L87" class="ln" data-n="87">        <span class="n">first</span><span class="o">.</span><span class="n">save</span><span class="p">(</span></span>
+<span id="L88" class="ln" data-n="88">            <span class="n">destination</span><span class="p">,</span></span>
+<span id="L89" class="ln" data-n="89">            <span class="n">save_all</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">rest</span><span class="p">),</span></span>
+<span id="L90" class="ln" data-n="90">            <span class="n">append_images</span><span class="o">=</span><span class="n">rest</span><span class="p">,</span></span>
+<span id="L91" class="ln" data-n="91">            <span class="o">**</span><span class="n">_save_options</span><span class="p">(</span><span class="n">fmt</span><span class="p">,</span> <span class="n">frames</span><span class="p">),</span></span>
+<span id="L92" class="ln" data-n="92">        <span class="p">)</span></span></code></pre>
+</figure>
+<div class="explain"><a href="#L81" aria-label="Source line 81">L81</a><div>The first argument is a directory, a folder that will contain the saved image. The result is a path to one file inside that folder.</div></div>
+<div class="explain"><a href="#L82" aria-label="Source line 82">L82</a><div><code>mkdir</code> creates the folder. <code>parents=True</code> creates missing folders above it, so the first post can create both <code>uploads</code> and <code>posts</code>. <code>exist_ok=True</code> allows an existing directory. Permission problems can still interrupt the call.</div></div>
+<div class="explain"><a href="#L83" aria-label="Source line 83">L83</a><div>The text after the final dot is the file extension. JPEG gets <code>jpg</code>. For the others <code>lower()</code> converts the uppercase format to lowercase, for example <code>"WEBP"</code> becomes <code>"webp"</code>.</div></div>
+<div class="explain"><a href="#L84" aria-label="Source line 84">L84</a><div><code>uuid7()</code> generates a version 7 universally unique identifier. It combines a time component with other values to make collisions extremely unlikely. <code>.hex</code> expresses it as 32 characters using digits 0–9 and letters a–f. Python 3.14 supplies this function.</div></div>
+<div class="explain"><a href="#L84" aria-label="Source line 84">L84</a><div>A string beginning with <code>f</code> is a formatted string. Python evaluates the expressions between braces and inserts their values. The dot between the expressions is an ordinary character. The path’s <code>/</code> operator joins the directory and the resulting filename. The user’s original filename is never used here.</div></div>
+<div class="explain"><a href="#L85" aria-label="Source line 85">L85</a><div>In <code>first, *rest = frames</code>, the first picture goes into <code>first</code>. Everything left goes into the new list <code>rest</code>. A single picture produces an empty remainder. An empty input list could not be unpacked this way, so the reader must produce at least one picture.</div></div>
+<div class="explain"><a href="#L86" aria-label="Source line 86">L86–88</a><div>The <code>try</code> block begins. The first image provides Pillow’s <code>save</code> method. <code>destination</code> is the path it should write. Pillow uses the path’s extension to select the encoder because this call omits the <code>format</code> argument.</div></div>
+<div class="explain"><a href="#L89" aria-label="Source line 89">L89</a><div><code>bool(rest)</code> converts the list to a Boolean. An empty list becomes <code>False</code> and a nonempty list becomes <code>True</code>. <code>save_all</code> asks Pillow to write a sequence when there are additional pictures.</div></div>
+<div class="explain"><a href="#L90" aria-label="Source line 90">L90</a><div><code>append_images=rest</code> supplies the other pictures in order. The first picture is already the object receiving the call. Passing the whole list here would include the first picture twice.</div></div>
+<div class="explain"><a href="#L91" aria-label="Source line 91">L91–92</a><div>The double star unpacks the options dictionary into named arguments. Python evaluates <code>_save_options(fmt, frames)</code> before calling <code>save</code>. Each key becomes an argument name. The closing parenthesis completes the call.</div></div>
+<h3>Expand the call for a real sequence</h3>
+<p>Assume an animated WebP has three pictures represented by the variables <code>A</code>, <code>B</code> and <code>C</code>. Their durations are 100, 200 and 500 milliseconds. The repeat value is 0. Once Python unpacks all the values, line 87 has the following effect.</p>
+<figure class="codebox example">
+<figcaption><span>Expanded example · Three-frame WebP</span><button type="button" class="copy js" aria-label="Copy Expanded example · Three-frame WebP"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="Expanded example · Three-frame WebP"><code><span class="n">A</span><span class="o">.</span><span class="n">save</span><span class="p">(</span>
+    <span class="n">destination</span><span class="p">,</span>
+    <span class="n">save_all</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">append_images</span><span class="o">=</span><span class="p">[</span><span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">],</span>
+    <span class="n">lossless</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">loop</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">duration</span><span class="o">=</span><span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">500</span><span class="p">],</span>
+<span class="p">)</span></code></pre>
+</figure>
+<p>For an avatar, there is one fitted picture in the list. The result is equivalent to <code>avatar.save(destination, save_all=False, append_images=[])</code>. Its filename ends in <code>.png</code>, so the PNG writer is used.</p>
+<figure class="codebox source">
+<figcaption><span>fileupload.py   /   Lines 93–98</span><button type="button" class="copy js" aria-label="Copy fileupload.py   /   Lines 93–98"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="fileupload.py   /   Lines 93–98"><code><span id="L93" class="ln" data-n="93">    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span></span>
+<span id="L94" class="ln" data-n="94">        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="s2">&quot;Invalid or unsupported image&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span></span>
+<span id="L95" class="ln" data-n="95">    <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span></span>
+<span id="L96" class="ln" data-n="96">        <span class="n">destination</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></span>
+<span id="L97" class="ln" data-n="97">        <span class="k">raise</span></span>
+<span id="L98" class="ln" data-n="98">    <span class="k">return</span> <span class="n">destination</span></span></code></pre>
+</figure>
+<div class="explain"><a href="#L93" aria-label="Source line 93">L93–94</a><div>A <code>ValueError</code> during this save block becomes an HTTP 400 error. <code>as exc</code> gives the original exception a local name. <code>from exc</code> records how the two errors are related for debugging.</div></div>
+<div class="explain"><a href="#L95" aria-label="Source line 95">L95–97</a><div>An <code>OSError</code> can mean a disk write failed. <code>unlink</code> removes the destination if it was partially written. <code>missing_ok=True</code> allows the file to be absent. A bare <code>raise</code> sends the original error back up to the caller if cleanup succeeds.</div></div>
+<div class="explain"><a href="#L98" aria-label="Source line 98">L98</a><div>The success path returns a <code>Path</code>. The bytes are now on the filesystem. This function does not create a database record or send an image to a browser.</div></div>
+<p class="note"><strong>Example return value</strong><br><code>uploads/posts/019b9a8a2e987ad490818e2654aaa6bc.webp</code><br>The folder and extension are predictable. The identifier changes with every save. A generated name alone does not control who may retrieve the file.</p>
+<p class="refs">Reference pages for <a href="https://docs.python.org/3/library/pathlib.html#pathlib.Path.mkdir">path operations</a>, <a href="https://docs.python.org/3/library/uuid.html#uuid.uuid7">UUID version 7</a> and <a href="https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.save">Pillow’s save method</a>.</p>
+</section>
+
+
+<section id="errors" aria-labelledby="h11">
+<div class="eyebrow">Chapter 11<i></i>When uploads fail</div>
+<h2 id="h11">Why did the upload stop?</h2>
+<p>An <strong>exception</strong> reports a problem and interrupts the normal sequence of instructions. A matching <code>except</code> block can handle it. If no block handles it, Python goes back to the function that made the call and continues looking there.</p>
+<p><strong>HTTP</strong> is the set of rules browsers and servers use to exchange requests and responses. A response includes a numerical status code. In a running FastAPI route, raising <code>HTTPException</code> lets FastAPI produce an error response. In a direct Python call it is still an exception, so the exercise below catches it explicitly.</p>
+<figure class="codebox source">
+<figcaption><span>fileupload.py   /   Lines 60–63</span><button type="button" class="copy js" aria-label="Copy fileupload.py   /   Lines 60–63"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="fileupload.py   /   Lines 60–63"><code><span id="L60" class="ln" data-n="60">    <span class="k">except</span> <span class="n">Image</span><span class="o">.</span><span class="n">DecompressionBombError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span></span>
+<span id="L61" class="ln" data-n="61">        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">413</span><span class="p">,</span> <span class="s2">&quot;Image has too many pixels&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span></span>
+<span id="L62" class="ln" data-n="62">    <span class="k">except</span> <span class="p">(</span><span class="ne">EOFError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">SyntaxError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span></span>
+<span id="L63" class="ln" data-n="63">        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="s2">&quot;Invalid or unsupported image&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span></span></code></pre>
+</figure>
+<div class="explain"><a href="#L60" aria-label="Source line 60">L60–61</a><div>Pillow may raise <code>DecompressionBombError</code> if an image declares an extremely large number of pixels. Decoding it could require excessive memory. This handler sends the same 413 status used by the project’s own pixel check. These are separate checks.</div></div>
+<div class="explain"><a href="#L62" aria-label="Source line 62">L62–63</a><div>A tuple lists several exception types. If the failure matches any of them, the helper maps it to one public message. The original cause remains attached via <code>from exc</code>. A 413 or 400 already raised as an <code>HTTPException</code> passes through these handlers.</div></div>
+<div class="tablewrap"><table><thead><tr><th>Exception or status</th><th>Why it might happen</th><th>What the helper does</th></tr></thead><tbody>
+<tr><td><code>EOFError</code></td><td>The decoder unexpectedly runs out of input. Normal iteration ending is handled by the iterator.</td><td>400 while reading</td></tr>
+<tr><td><code>OSError</code></td><td>Pillow cannot recognize or read the input, or the filesystem cannot write a file.</td><td>400 inside the read block. During saving, line 95 attempts cleanup and raises the error again.</td></tr>
+<tr><td><code>SyntaxError</code></td><td>A decoder encounters a badly formed image structure.</td><td>400 while reading</td></tr>
+<tr><td><code>ValueError</code></td><td>A value is unacceptable, such as a mismatched frame size.</td><td>400 in the read or save block</td></tr>
+<tr><td><code>IndexError</code></td><td>Decoding tries to access an item outside an expected sequence.</td><td>400 while reading</td></tr>
+<tr><td>413</td><td>File length, dimensions, frame count or combined pixel budget is too large.</td><td>Stop before writing the output.</td></tr>
+</tbody></table></div>
+<p>Look at the indentation when deciding which errors are caught. For example, <a href="#L82">directory creation</a> happens before the <code>try</code> on line 86. If the folder cannot be created, the error goes to the caller directly. A <code>ValueError</code> on line 93 follows a different path from a disk error on line 95.</p>
+<h3>Follow one failure from beginning to end</h3>
+<ol>
+<li>Someone uses a two-frame WebP as an avatar. <code>save_avatar</code> calls <code>_read_image</code> with <code>avatar=True</code>.</li>
+<li>The file is small and WebP is allowed. The decoder reports <code>count = 2</code>.</li>
+<li>Line 47 checks <code>True and 2 &gt; 1</code>. The condition succeeds, so line 48 raises <code>HTTPException(400, ...)</code>.</li>
+<li>The <code>with</code> block exits. Neither handler on lines 60 and 62 matches that exception. The call on line 102 has no result to unpack.</li>
+<li>The crop and save never run. There is no new avatar file to delete. The caller receives the reason <code>Use a static PNG, JPEG, or WebP image</code>.</li>
+</ol>
+<p>Even if you removed the check on line 47, the avatar function still selects only <code>frames[0]</code>. Supporting animated avatars would also require changing how it crops and saves the sequence.</p>
+</section>
+
+<section id="routes" aria-labelledby="h12">
+<div class="eyebrow">Chapter 12<i></i>Routes &amp; database</div>
+<h2 id="h12">From a path to a profile picture</h2>
+<p>The helper’s job ends with a path. A web application still has to associate that file with an account and provide a way to fetch it later. This chapter follows the surrounding code as written, with the unfinished pieces called out below.</p>
+<div class="tablewrap"><table><thead><tr><th>Name</th><th>What it represents</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>UploadFile</code></td><td>FastAPI’s temporary view of the incoming file</td><td>The object named <code>avatar</code> in the route</td></tr>
+<tr><td><code>Path</code></td><td>Where the backend wrote the cleaned picture</td><td><code>uploads/abc.png</code></td></tr>
+<tr><td><code>UploadedFile</code></td><td>A database record with an owner, stored name and relationship to a profile or post</td><td><code>owner=7, path="abc.png"</code></td></tr>
+<tr><td><code>avatar_url</code></td><td>A web address a browser can request</td><td><code>/accounts/7/profiles/avatar</code></td></tr>
+</tbody></table></div>
+<p>The filename <code>abc.png</code> is shortened for this example. A <strong>database</strong> stores organized information in tables. A row represents one record. A <strong>foreign key</strong> is a value linking a row to a specific record in another table. Here the disk holds the pixels and the row holds information about the file.</p>
+<h3>How the avatar route uses the helper</h3>
+<p>In <a href="../src/ft_transcendence/routers/profiles.py">routers/profiles.py</a>, read lines 83–118. A line starting with <code>@</code> above a function is a <strong>decorator</strong>. FastAPI uses one to register which function handles which HTTP method and address. The <code>PUT</code> method here replaces an avatar. The <code>GET</code> method retrieves it.</p>
+<ol>
+<li><strong>Check ownership.</strong> For <code>PUT /accounts/7/profiles/avatar</code>, the route compares the logged-in account with account 7. A mismatch raises 403, meaning forbidden. A missing profile raises 404, meaning not found. The database lookup requests a lock while updating the profile.</li>
+<li><strong>Save the image.</strong> The route calls <code>save_avatar(avatar)</code>. The returned <code>destination</code> is a path. Its <code>.name</code> is just the last component, such as <code>abc.png</code>.</li>
+<li><strong>Record the name.</strong> If there is no existing attachment, the route assigns a new <code>UploadedFile</code> to <code>profile.avatar</code>. Otherwise it updates the existing row’s path and resets its deletion flag.</li>
+<li><strong>Commit or undo.</strong> <code>db.commit()</code> makes the database changes permanent. If the database operation fails, <code>db.rollback()</code> undoes pending database work. The route separately removes the newly written file because database rollback cannot undo a filesystem write.</li>
+<li><strong>Read the picture.</strong> The <a href="../src/ft_transcendence/models/profile.py">profile model</a> computes its avatar URL, returning <code>None</code> for a missing or deleted attachment. A subsequent GET uses <code>FileResponse</code> to send the bytes at <code>AVATAR_DIR / profile.avatar.path</code> with the content type <code>image/png</code>.</li>
+</ol>
+<p>Replacing a picture changes the row’s filename. The shown success path does not delete the old file. The explicit deletion in the error handler concerns the <em>new</em> file after a failed database operation.</p>
+<h3>What the database relationship means</h3>
+<p>In <a href="../src/ft_transcendence/models/uploadedFile.py">models/uploadedFile.py</a>, <code>profile_id</code> and <code>post_id</code> can be empty. SQL calls that absence <code>NULL</code>. Each field is unique when populated, so two files cannot reference the same profile or the same post through those fields. The check <code>profile_id IS NULL OR post_id IS NULL</code> permits either link or neither link. It rejects a row linked to both.</p>
+<p>Each link uses <code>ON DELETE SET NULL</code>. Deleting a referenced parent can clear the matching column. A database rule cannot delete bytes from the uploads folder. The separate <code>owner</code> column still points to an account and has its own constraint.</p>
+<h3>Where a post image would enter</h3>
+<p>A <strong>model</strong> describes the fields and rules for a kind of record. The <a href="../src/ft_transcendence/models/post.py">PostCreate input model</a> accepts text, a file, or both. A <strong>validator</strong> checks the submitted values. If both are absent it rejects the request. The following snippet illustrates the call that could be made after validating the request and checking permission.</p>
+<figure class="codebox example">
+<figcaption><span>Illustrative call · The current route is unfinished</span><button type="button" class="copy js" aria-label="Copy Illustrative call · The current route is unfinished"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="Illustrative call · The current route is unfinished"><code><span class="k">if</span> <span class="n">post</span><span class="o">.</span><span class="n">file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">destination</span> <span class="o">=</span> <span class="n">save_post_image</span><span class="p">(</span><span class="n">post</span><span class="o">.</span><span class="n">file</span><span class="p">)</span></code></pre>
+</figure>
+<p><code>is not None</code> means a file object was supplied. The assignment only happens inside the condition. This snippet writes the file. The route still needs to associate the result with the post, clean up on failure and provide a way to retrieve it.</p>
+<div class="caution"><strong>Current project snapshot.</strong> The helper can run independently. <a href="../src/ft_transcendence/routers/posts.py">routers/posts.py</a> has inconsistent indentation and an unfinished assignment at lines 210–211. The <code>Post.account_id</code> declaration asks the database to set a non-nullable integer to <code>NULL</code>, which currently stops model imports. The <code>back_populates</code> names used by the profile and post also expect links back to them called <code>UploadedFile.profile</code> and <code>UploadedFile.post</code>. Those attributes are missing. These integration issues prevent a successful end-to-end run of the route as shown.</div>
+</section>
+
+
+<section id="practice" aria-labelledby="h13">
+<div class="eyebrow">Chapter 13<i></i>Try it locally</div>
+<h2 id="h13">Run the helper without a server</h2>
+<p>This exercise makes two tiny images in memory. It calls the same two functions as the guide, examines the saved files, and removes the temporary folder automatically. You don’t need a real photograph, an account, an API server, or a running database.</p>
+<h3>Prepare the terminal</h3>
+<p>A <strong>terminal</strong> is a window where you type instructions for your computer. The commands below use Bash, the command interpreter in this project’s Linux environment. Open the <code>backend</code> folder in your editor and start a terminal there. If you are in the main <code>ft_transcendence</code> folder, use <code>cd backend</code> to move into its backend folder. You can use <code>pwd</code> to print the current folder and <code>ls</code> to list its contents. Look for <code>pyproject.toml</code>, <code>uv.lock</code> and <code>src</code>.</p>
+<p>The project uses Python 3.14. A <strong>virtual environment</strong> is a folder containing the Python interpreter and packages selected for a project. This one is named <code>.venv</code>. If it is missing and you have the project’s <code>uv</code> package manager, run <code>uv sync --frozen</code> in <code>backend</code> to install the versions recorded in <code>uv.lock</code>. This setup can need internet access. If the environment is already installed, skip that step.</p>
+<p>Copy the entire block including the first and last lines. Paste it into the terminal and press Enter. <code>PYTHONPATH=src</code> tells Python where to look for the project. <code>.venv/bin/python</code> selects its interpreter. The dash asks Python to read instructions from the terminal input. The shell sends the lines between <code>&lt;&lt;'PY'</code> and the final <code>PY</code> to Python. The two markers belong to the shell.</p>
+<figure class="codebox example">
+<figcaption><span>Run in backend · Bash and Python</span><button type="button" class="copy js" aria-label="Copy Run in backend · Bash and Python"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy</span></button></figcaption>
+<pre tabindex="0" aria-label="Run in backend · Bash and Python"><code>PYTHONPATH=src .venv/bin/python - &lt;&lt;&#x27;PY&#x27;
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">chdir</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">io</span><span class="w"> </span><span class="kn">import</span> <span class="n">BytesIO</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPException</span><span class="p">,</span> <span class="n">UploadFile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ft_transcendence.utils.fileupload</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_avatar</span><span class="p">,</span> <span class="n">save_post_image</span>
+
+<span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">,</span> <span class="n">chdir</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
+    <span class="n">photo</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">&quot;RGB&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">900</span><span class="p">,</span> <span class="mi">600</span><span class="p">),</span> <span class="s2">&quot;teal&quot;</span><span class="p">)</span>
+    <span class="n">buffer</span> <span class="o">=</span> <span class="n">BytesIO</span><span class="p">()</span>
+    <span class="n">photo</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;JPEG&quot;</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="sa">b</span><span class="s2">&quot;private note&quot;</span><span class="p">)</span>
+    <span class="n">buffer</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">upload</span> <span class="o">=</span> <span class="n">UploadFile</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s2">&quot;coast.jpg&quot;</span><span class="p">)</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">save_avatar</span><span class="p">(</span><span class="n">upload</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">saved</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Avatar&quot;</span><span class="p">,</span> <span class="n">saved</span><span class="o">.</span><span class="n">format</span><span class="p">,</span> <span class="n">saved</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Comment present&quot;</span><span class="p">,</span> <span class="s2">&quot;comment&quot;</span> <span class="ow">in</span> <span class="n">saved</span><span class="o">.</span><span class="n">info</span><span class="p">)</span>
+
+    <span class="n">first</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">&quot;RGB&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">180</span><span class="p">),</span> <span class="s2">&quot;red&quot;</span><span class="p">)</span>
+    <span class="n">second</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">&quot;RGB&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">180</span><span class="p">),</span> <span class="s2">&quot;blue&quot;</span><span class="p">)</span>
+    <span class="n">animation</span> <span class="o">=</span> <span class="n">BytesIO</span><span class="p">()</span>
+    <span class="n">first</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">animation</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;WEBP&quot;</span><span class="p">,</span> <span class="n">save_all</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+               <span class="n">append_images</span><span class="o">=</span><span class="p">[</span><span class="n">second</span><span class="p">],</span> <span class="n">duration</span><span class="o">=</span><span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">],</span> <span class="n">loop</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">animation</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">upload</span> <span class="o">=</span> <span class="n">UploadFile</span><span class="p">(</span><span class="n">animation</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s2">&quot;demo.webp&quot;</span><span class="p">)</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">save_post_image</span><span class="p">(</span><span class="n">upload</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">saved</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Post&quot;</span><span class="p">,</span> <span class="n">saved</span><span class="o">.</span><span class="n">format</span><span class="p">,</span> <span class="n">saved</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">saved</span><span class="o">.</span><span class="n">n_frames</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">save_avatar</span><span class="p">(</span><span class="n">upload</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">HTTPException</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Avatar rejected&quot;</span><span class="p">,</span> <span class="n">error</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">error</span><span class="o">.</span><span class="n">detail</span><span class="p">)</span>
+PY</code></pre>
+</figure>
+<h3>What you should see</h3>
+<figure class="codebox example"><figcaption>Expected terminal output</figcaption><pre tabindex="0" aria-label="Expected terminal output"><code>Avatar PNG (256, 256)
+Comment present False
+Post WEBP (320, 180) 2
+Avatar rejected 400 Use a static PNG, JPEG, or WebP image</code></pre></figure>
+<h3>Walk through the exercise</h3>
+<ol>
+<li><code>TemporaryDirectory()</code> creates a new temporary folder. <code>chdir(folder)</code> makes it the current directory for this Python block. On exit Python restores the previous location, then deletes the temporary folder. All generated uploads stay inside it. If you want to inspect a filename, add <code>print(path)</code> after either save call, indented the same amount.</li>
+<li><code>Image.new</code> builds a solid-colored grid. <code>BytesIO()</code> creates a stream in memory. Saving the teal picture to it makes real JPEG bytes. The <code>b</code> prefix in <code>b"private note"</code> creates a sequence of bytes for the JPEG comment.</li>
+<li>Writing leaves the stream position at the end. <code>buffer.seek(0)</code> moves it back to the start. The <code>UploadFile</code> constructor wraps the stream the way the helper expects. This lets us exercise the file-handling code without making a web request.</li>
+<li>Opening the returned avatar path lets us inspect what was actually written. We expect a 256 × 256 PNG. The membership check for <code>"comment"</code> should be false. This demonstrates the fate of that one field.</li>
+<li>The next image has a red frame for 100 ms and a blue one for 200 ms. Passing the second frame in a list creates a WebP sequence. <code>save_post_image</code> writes a new WebP file with two frames.</li>
+<li>The last call uses the same upload as an avatar. The reader measures and reopens it, detects two frames, and raises 400. The <code>except</code> block prints the status and explanation. Seeing this line means the rejection worked.</li>
+</ol>
+<p class="note"><strong>Try a small change.</strong> Change <code>(900, 600)</code> to <code>(600, 900)</code> and run the block again. Predict the avatar size first. Then replace <code>save_avatar(upload)</code> in the first assignment with <code>save_post_image(upload)</code>. Now the first output line, still labeled “Avatar” by the example, should report a 600 × 900 JPEG.</p>
+<h3>If the exercise stops early</h3>
+<div class="tablewrap"><table><thead><tr><th>Message</th><th>First thing to check</th></tr></thead><tbody>
+<tr><td><code>No such file or directory</code> for Python</td><td>Check the current folder and whether <code>.venv/bin/python</code> exists. This command uses the Linux layout.</td></tr>
+<tr><td><code>ModuleNotFoundError</code></td><td>For <code>ft_transcendence</code>, check <code>PYTHONPATH=src</code> and the working directory. For <code>PIL</code> or <code>fastapi</code>, check that the project dependencies are installed.</td></tr>
+<tr><td><code>cannot import name 'uuid7'</code></td><td>Run <code>.venv/bin/python --version</code>. The project requires Python 3.14 or newer.</td></tr>
+<tr><td><code>IndentationError</code> or a waiting prompt</td><td>Copy the complete block again, preserving the spaces. The final <code>PY</code> must be alone on its line with no leading spaces.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="review" aria-labelledby="h14">
+<div class="eyebrow">Chapter 14<i></i>Quick review</div>
+<h2 id="h14">Can you predict the result?</h2>
+<p>Try to answer before opening each explanation. The links take you back to the line where the decision happens.</p>
+<details><summary>Why can a 500 KiB upload be rejected as too large?</summary><p>The compressed bytes are only one measurement. A 5,000 × 4,000 image contains 20 million pixels, exceeding the 16 million limit at <a href="#L45">line 45</a>. One KiB is 1,024 bytes.</p></details>
+<details><summary>Why is <code>_read_image(file, True)</code> invalid?</summary><p>The bare star at <a href="#L28">line 28</a> makes <code>avatar</code> keyword-only. Write <code>_read_image(file, avatar=True)</code> so the call identifies what the Boolean controls.</p></details>
+<details><summary>What happens when a JPEG has no <code>n_frames</code> attribute?</summary><p><a href="#L44">Line 44</a> supplies the fallback of 1. The iterator visits one image. The assignment on <a href="#L85">line 85</a> puts that picture in <code>first</code> and an empty list in <code>rest</code>.</p></details>
+<details><summary>What’s the difference between a canvas and a frame?</summary><p>The canvas gives the width and height of the display area. A frame supplies the picture shown at one point in time. A hundred different pictures can occupy the same 320 × 180 canvas. <a href="#frames">Inspect three examples.</a></p></details>
+<details><summary>How many times does the image loop when the WebP setting is zero?</summary><p>Zero means continuous repetition for animated WebP. <a href="#L73">Line 73</a> passes that value to the writer. A missing loop key also gives zero in this helper.</p></details>
+<details><summary>Why does a still GIF fail as an avatar?</summary><p>The avatar format tuple at <a href="#L10">line 10</a> excludes GIF entirely. Checking frame count is a separate decision that happens later.</p></details>
+<details><summary>What does <code>first, *rest = [A, B, C]</code> produce?</summary><p><code>first</code> refers to A. <code>rest</code> is the list <code>[B, C]</code>. Pillow receives those last two pictures through <a href="#L90">append_images</a>.</p></details>
+<details><summary>Does saving a post image create a post in the database?</summary><p>No. <a href="#L111">Line 111</a> returns a path after a file write. The caller is responsible for the post row, its connection to the uploaded file and any later cleanup.</p></details>
+<h3>Find a function again</h3>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Input</th><th>Result on success</th></tr></thead><tbody>
+<tr><td><a href="#L101"><code>save_avatar</code></a></td><td>Uploaded file</td><td>Path to a 256 × 256 PNG</td></tr>
+<tr><td><a href="#L109"><code>save_post_image</code></a></td><td>Uploaded file</td><td>Path to a re-encoded post image</td></tr>
+<tr><td><a href="#L28"><code>_read_image</code></a></td><td>Upload and avatar flag</td><td>Format and list of cleaned frames</td></tr>
+<tr><td><a href="#L19"><code>_clean_frame</code></a></td><td>One frame</td><td>Independent image with selected playback data</td></tr>
+<tr><td><a href="#L66"><code>_save_options</code></a></td><td>Format and frames</td><td>Additional settings for the encoder</td></tr>
+<tr><td><a href="#L81"><code>_save</code></a></td><td>Directory, format and frames</td><td>Path to the written image</td></tr>
+</tbody></table></div>
+<p>For another pass through the code, choose a photo and predict the values of <code>fmt</code>, <code>canvas</code>, <code>count</code>, <code>first</code> and <code>rest</code>. Then start with <a href="#L101">save_avatar</a> or <a href="#L109">save_post_image</a> and trace the calls.</p>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><span>ft_transcendence · Backend · Image uploads</span><a href="#start">Back to the top ↑</a></div></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const all = selector => Array.from(document.querySelectorAll(selector));
+document.documentElement.classList.add("enhanced");
+
+// The chapter links still work without scripts.
+const chapterLinks = all("nav a");
+const chapters = chapterLinks.map(link => $(link.hash.slice(1)));
+let current = -1;
+function markChapter() {
+  const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+  $("progress").style.transform = "scaleX(" + Math.min(1, window.scrollY / maxScroll) + ")";
+  let index = 0;
+  chapters.forEach((chapter, i) => {
+    if (chapter.getBoundingClientRect().top <= 150) index = i;
+  });
+  if (index === current) return;
+  if (current >= 0) chapterLinks[current].removeAttribute("aria-current");
+  current = index;
+  const active = chapterLinks[index];
+  active.setAttribute("aria-current", "location");
+  const rail = $("rail");
+  if (active.offsetTop < rail.scrollTop || active.offsetTop + active.offsetHeight > rail.scrollTop + rail.clientHeight)
+    rail.scrollTop = active.offsetTop - rail.clientHeight / 2;
+}
+window.addEventListener("scroll",markChapter,{passive:true});
+window.addEventListener("resize",markChapter);
+markChapter();
+
+function menu(open) {
+  $("rail").classList.toggle("open", open);
+  $("shade").classList.toggle("open", open);
+  $("menu").setAttribute("aria-expanded",String(open));
+  if (open) ($("rail").querySelector("[aria-current]") || chapterLinks[0]).focus();
+}
+$("menu").onclick = () => menu(true);
+$("shade").onclick = () => menu(false);
+$("rail").addEventListener("click", e => { if (e.target.closest("a")) menu(false); });
+document.addEventListener("keydown",e => {
+  if (e.key === "Escape" && $("rail").classList.contains("open")) {
+    menu(false);
+    $("menu").focus();
+  }
+});
+$("rail").addEventListener("focusout",e => {
+  if (e.relatedTarget && !$("rail").contains(e.relatedTarget)) menu(false);
+});
+
+document.querySelector(".jump").addEventListener("submit", e => {
+  e.preventDefault();
+  let n = $("line").valueAsNumber;
+  // Blank lines between excerpts take you to the next statement.
+  while (n <= 111 && !$("L"+n)) n++;
+  if (!$("L"+n)) return;
+  location.hash = "L"+n;
+  $("L"+n).scrollIntoView({block:"center",inline:"nearest"});
+  $("line").blur();
+});
+all(".copy").forEach(button => {
+  button.onclick = async () => {
+    const code = button.closest("figure").querySelector("code");
+    const status = button.querySelector("span");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = "Copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      status.textContent = "Selected · copy now";
+    }
+    setTimeout(() => { status.textContent = "Copy"; },2200);
+  };
+});
+let folded = [];
+window.addEventListener("beforeprint", () => {
+  folded = all("details:not([open])");
+  folded.forEach(item => { item.open = true; });
+});
+window.addEventListener("afterprint", () => folded.forEach(item => { item.open = false; }));
+$("print").onclick = () => window.print();
+
+const modes = all("[data-mode]");
+modes.forEach(button => button.onclick = () => {
+  const avatar = button.dataset.mode === "avatar";
+  modes.forEach(item => item.setAttribute("aria-pressed",String(item === button)));
+  $("crop").style.display = $("square").style.display = avatar ? "" : "none";
+  $("full").style.display = avatar ? "none" : "";
+  $("dimensions").textContent = avatar ? "256 × 256 · PNG" : "900 × 600 · JPEG";
+  $("crop").parentNode.setAttribute("aria-label",avatar ? "The marked center square of the original landscape." : "The original wide landscape.");
+  $("after").setAttribute("aria-label",avatar ? "A square avatar after cropping." : "The whole landscape after saving.");
+  $("crop-text").innerHTML = avatar
+    ? "<code>save_avatar()</code> takes the center square, then scales it down. The shaded strips fall outside the crop. A post keeps the full landscape."
+    : "<code>save_post_image()</code> keeps the full 900 × 600 picture. Pillow writes a new JPEG at quality 95, so the file size can change.";
+});
+
+const presets = {
+  edge:["post","WEBP",850000,400,400,200],
+  over:["post","WEBP",850000,400,400,201],
+  static:["avatar","JPEG",180000,900,600,1],
+  animated:["avatar","WEBP",46000,320,180,2],
+  gif:["avatar","GIF",46000,320,180,1],
+  large:["post","PNG",10485761,2048,2048,1],
+  count:["post","GIF",8000,2,2,301]
+};
+const fields = ["purpose","format","bytes","width","height","count"].map($);
+const number = n => n.toLocaleString("en-US");
+function calculate() {
+  const [purpose,format] = fields.map(field => field.value);
+  const [bytes,w,h,count] = fields.slice(2).map(field => field.valueAsNumber);
+  const area = w*h;
+  const avatar = purpose==="avatar";
+  const result = $("verdict").parentElement;
+  const show = (heading,reason,fail=true) => {
+    $("verdict").textContent = heading;
+    $("reason").textContent = reason;
+    result.dataset.failure = String(fail);
+  };
+  if (fields.some(f=>!f.validity.valid)) {
+    $("numbers").textContent="";
+    return show("Check the highlighted inputs","Use positive whole numbers within the example ranges.");
+  }
+  $("numbers").textContent = number(w)+" × "+number(h)+" = "+number(area)+" pixels per frame\n"+
+    number(area)+" × "+number(count)+" = "+number(area*count)+" total pixels";
+  if (bytes>10485760) return show("413 · Line 31","The file exceeds 10,485,760 bytes.");
+  if (format==="BMP" || (avatar && format==="GIF"))
+    return show("400 · Lines 33–36 and 63",format+" is outside the formats allowed for this upload.");
+  if (format==="JPEG" && count!==1)
+    return show("Choose one JPEG frame","For this example, use GIF, PNG or WebP to model animation.");
+  if (area>16000000) return show("413 · Line 46","A single frame exceeds 16,000,000 pixels.");
+  if (avatar && count>1) return show("400 · Line 48","An avatar must be a still image.");
+  if (count>300) return show("413 · Line 50","The decoder reports over 300 frames.");
+  if (area*count>32000000) return show("413 · Line 50","The frames exceed 32,000,000 total pixels.");
+  show("Passes these checks",avatar?"The avatar can continue to the 256 × 256 PNG crop.":"The post can continue to frame processing.",false);
+}
+$("preset").onchange = () => {
+  const values = presets[$("preset").value];
+  if (values) fields.forEach((input,i)=>{input.value=values[i];});
+  calculate();
+};
+fields.forEach(field => field.addEventListener("input",()=>{ $("preset").value="custom"; calculate(); }));
+$("calculator").onreset = () => requestAnimationFrame(calculate);
+$("calculator").onsubmit = e => { e.preventDefault(); calculate(); };
+calculate();
+
+const frameButtons = all("[data-index]");
+const durations = [100,200,500];
+const elapsed = [0,100,300,800];
+function selectFrame(i) {
+  frameButtons.forEach((button,n)=>button.setAttribute("aria-pressed",String(i===n)));
+  $("sun").setAttribute("cx",[54,160,266][i]);
+  $("sun").setAttribute("cy",[83,32,83][i]);
+  $("svg-index").textContent="index "+i;
+  $("frame-label").textContent=["First","Second","Third"][i]+" frame · index "+i;
+  $("frame-time").textContent=elapsed[i]+"–"+elapsed[i+1]+" ms";
+  $("frame-duration").textContent=durations[i]+" ms";
+  $("frame-list").textContent="frames = ["+["A","B","C"].slice(0,i+1).join(", ")+"]";
+}
+let timer;
+function stopPreview(){
+  clearTimeout(timer);
+  $("play").textContent="Play once";
+  timer=undefined;
+}
+frameButtons.forEach((button,i)=>button.onclick = () => {stopPreview(); selectFrame(i);});
+$("play").onclick = () => {
+  if (timer!==undefined) return stopPreview();
+  $("play").textContent="Stop";
+  function step(i) {
+    if (i===durations.length) return stopPreview();
+    selectFrame(i);
+    timer=setTimeout(()=>step(i+1),durations[i]);
+  }
+  step(0);
+};
+
+
+</script>
+</body>
+</html>

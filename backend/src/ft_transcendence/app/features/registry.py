@@ -12,3 +12,4 @@ from ft_transcendence.app.features.bookmarks import model as bookmarks
 from ft_transcendence.app.features.friends import model as follows
 from ft_transcendence.app.features.messages import model as messages
 from ft_transcendence.app.features.notifications import model as notifications
+from ft_transcendence.app.features.uploads import model as uploads

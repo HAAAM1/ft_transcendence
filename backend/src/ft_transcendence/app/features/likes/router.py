@@ -16,7 +16,7 @@ from ft_transcendence.app.features.likes.service import (
 )
 
 post_like_router = APIRouter(prefix="/posts/{post_id}", tags=["likes"])
-liked_posts_router = APIRouter(prefix="/posts", tags=["likes"])
+liked_posts_router = APIRouter(prefix="/accounts/{account_id}/posts", tags=["likes"])
 
 
 @post_like_router.post("/likes", response_model=PostLikeStatus, status_code=201)
@@ -41,10 +41,11 @@ def unlike_post(
 
 @liked_posts_router.get("/liked", response_model=PaginatedPosts)
 def get_liked_posts(
+    account_id: int,
     current_account: CurrentAccountDep,
     db: SessionDep,
     _: Annotated[None, Depends(require_permission("posts.read"))],
     cursor: str | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PaginatedPosts:
-    return get_liked_posts_service(db, current_account.id, cursor, limit)
+    return get_liked_posts_service(db, account_id, current_account.id, cursor, limit)
