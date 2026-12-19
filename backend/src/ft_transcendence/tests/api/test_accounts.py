@@ -2,14 +2,15 @@ from fastapi.testclient import TestClient
 from fastapi import status
 import httpx2
 
-from ft_transcendence.models.account import AccountRead, Account
-from ft_transcendence.database import USER_ROLE_NAME
-from ft_transcendence.models.session import AuthSession
-from ft_transcendence.utils.utils import time_now
+from ft_transcendence.app.features.accounts.schema import AccountRead
+from ft_transcendence.app.features.accounts.model import Account
+from ft_transcendence.app.core.database import USER_ROLE_NAME
+from ft_transcendence.app.features.auth.model import AuthSession
+from ft_transcendence.app.common.utils import time_now
 
-from ft_transcendence.dependencies import SessionDep
+from ft_transcendence.app.core.dependencies import SessionDep
 from sqlalchemy import select
-from ft_transcendence.utils.security import verify_password
+from ft_transcendence.app.core.security import verify_password
 
 
 

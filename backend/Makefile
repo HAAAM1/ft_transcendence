@@ -6,14 +6,14 @@ all: .env clean install-hooks
 	sleep 3
 	uv sync
 	uv run start-db
-	uv run fastapi dev src/ft_transcendence/main.py --port 9000
+	uv run fastapi dev src/ft_transcendence/app/main.py --port 9000
 
 test:
 	uv run pytest -v --tb=no --show-capture=no --disable-warnings || exit 0
 
 check-fastapi:
 	uv run --frozen python -m compileall -q src/ft_transcendence
-	uv run --frozen python -c "from ft_transcendence.main import app"
+	uv run --frozen python -c "from ft_transcendence.app.main import app"
 
 install-hooks:
 	git config core.hooksPath .githooks

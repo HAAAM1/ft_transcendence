@@ -39,14 +39,14 @@ dev: .env install-hooks
 	docker compose up -d database
 	cd backend && uv sync
 	$(LOAD_ENV) && export DB_HOST=localhost && cd backend && uv run start-db
-	$(LOAD_ENV) && export DB_HOST=localhost && cd backend && uv run fastapi dev src/ft_transcendence/main.py
+	$(LOAD_ENV) && export DB_HOST=localhost && cd backend && uv run fastapi dev src/ft_transcendence/app/main.py
 
 test: .env
 	$(LOAD_ENV) && export DB_HOST=localhost && cd backend && uv run pytest -v --tb=no --show-capture=no --disable-warnings || exit 0
 
 check-fastapi: .env
 	$(LOAD_ENV) && cd backend && uv run --frozen python -m compileall -q src/ft_transcendence
-	$(LOAD_ENV) && cd backend && uv run --frozen python -c "from ft_transcendence.main import app"
+	$(LOAD_ENV) && cd backend && uv run --frozen python -c "from ft_transcendence.app.main import app"
 
 install-hooks:
 	git config core.hooksPath .githooks
