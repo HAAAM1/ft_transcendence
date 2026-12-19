@@ -139,7 +139,7 @@ def delete_account(
                 status_code=403,
                 detail="You cannot delete another account",
             )
-        
+
     if not is_admin:
         if data is None or not verify_password(data.password, current_account.password_hash):
             raise HTTPException(
@@ -152,6 +152,12 @@ def delete_account(
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail= "Account not found"
+        )
+    
+    if  is_admin and current_account.id == account_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="The administrator cannot delete their own account",
         )
     
     db.delete(account)
