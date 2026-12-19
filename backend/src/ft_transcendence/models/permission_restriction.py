@@ -11,7 +11,10 @@ class PermissionRestrictionCreate(SQLModel):
     permission_ids: list[int] = Field(min_length=1)
     reason: str = Field(min_length=1, max_length=1000)
     duration_hours: int = Field(gt=0)
-    
+
+class PermissionRestrictionUpdate(SQLModel):
+    duration_hours: int = Field(gt=0)
+
 class PermissionRestriction(IdMixin, SQLModel, table=True):
     __tablename__ = "permission_restrictions"
 
@@ -22,11 +25,9 @@ class PermissionRestriction(IdMixin, SQLModel, table=True):
         index=True,
     )
 
-    created_by: int
     reason: str = Field(max_length=1000)
 
     created_at: datetime = Field(default_factory=time_now)
     expires_at: datetime
 
     lifted_at: datetime | None = Field(default=None)
-    lifted_by: int | None = Field(default=None)

@@ -1,5 +1,9 @@
 from fastapi import APIRouter, HTTPException , status
-from ft_transcendence.models.permission_restriction import PermissionRestriction, PermissionRestrictionCreate
+from ft_transcendence.models.permission_restriction import (
+    PermissionRestriction, 
+    PermissionRestrictionCreate,
+    PermissionRestrictionUpdate
+)
 from ft_transcendence.models.permission import Permission 
 from ft_transcendence.models.account import Account
 from ft_transcendence.dependencies import  CurrentAccountDep , SessionDep
@@ -53,7 +57,6 @@ def create_restriction(
         restriction = PermissionRestriction(
             account_id=data.account_id,
             permission_id=permission_id,
-            created_by=current_account.id,
             reason=data.reason,
             created_at=created_at,
             expires_at=expires_at,
@@ -80,3 +83,40 @@ def get_restrictions(
     restrictions = db.exec(statement).all()
 
     return restrictions
+
+@restriction_router.patch( "/{restriction_id}", response_model=PermissionRestriction,)
+def update_restriction(
+    restriction_id: int,
+    data: PermissionRestrictionUpdate,
+    current_account: CurrentAccountDep,
+    db: SessionDep,
+):
+    if current_account.role is None or current_account.role.name != "ADMIN":
+        raise HTTPException(
+            status_code=403,
+            detail="Permission denied",
+        )
+
+    restriction = db.get(PermissionRestriction, restriction_id)
+
+    if restriction is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Restriction not found",
+        )
+
+    if restriction.lifted_at is not None or restriction.expires_at <= time_now():
+        raise HTTPException(
+            status_code=409,
+            detail="Restriction is no longer active",
+        )
+
+    restriction.expires_at = restriction.created_at + timedelta(
+        hours=data.duration_hours 
+    )
+
+    db.add(restriction) 
+    db.commit()
+    db.refresh(restriction)
+
+    return restriction
