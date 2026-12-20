@@ -13,6 +13,7 @@ export const postKeys = {
   search: (term: string) => [...posts, "search", term] as const,
   liked: (accountId: number, limit: number) =>
     [...posts, "liked", accountId, limit] as const,
+  bookmarks: (accountId?: number) => [...posts, "bookmarks", accountId] as const,
   trending: [...posts, "trending"] as const,
   friends: [...posts, "friends"] as const,
 };

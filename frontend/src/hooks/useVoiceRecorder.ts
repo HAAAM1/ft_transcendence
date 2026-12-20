@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { formatVoiceTime } from "../features/chat/components/formatVoiceTime";
 
 const MAX_SECONDS = 300;
 
@@ -61,7 +62,6 @@ export function useVoiceRecorder() {
         return () => clearInterval(timer);
     }, [recorder, failed]);
 
-    const minutes = Math.floor(seconds / 60);
-    const time = minutes + ":" + String(seconds % 60).padStart(2, "0");
+    const time = formatVoiceTime(seconds);
     return { recorder, clip, time, failed };
 }

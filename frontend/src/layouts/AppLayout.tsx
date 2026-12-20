@@ -1,6 +1,6 @@
 import BottomNavbar from "../components/layout/BottomNavbar"
 import SideNavbar from "../components/layout/SideNavbar"
-import { useLocation, useOutletContext, useRevalidator } from 'react-router';
+import { useLocation, useNavigate, useOutletContext, useRevalidator } from 'react-router';
 import CreatePost from "../features/posts/components/CreatePost";
 import { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import MobileSideBar from "../components/layout/MobileSideBar";
@@ -47,6 +47,7 @@ export function useLayoutContext() {
 
 export default function AppLayout() {
     const navigation = useNavigation();
+    const navigate = useNavigate();
     const loadingProfile = navigation.state === "loading"
         && matchPath("/profile/:id?", navigation.location.pathname);
     const { pathname } = useLocation();
@@ -57,6 +58,11 @@ export default function AppLayout() {
     const handleOpenPopUp = () => {
         window.history.pushState({ popupOpen: true }, '');
         setIsOpen(true);
+    };
+
+    const handlePostCreated = (postId: number) => {
+        setIsOpen(false);
+        navigate(`/post/${postId}`, { replace: !!window.history.state?.popupOpen });
     };
 
     const handleClosePopup = () => {
@@ -117,7 +123,7 @@ export default function AppLayout() {
             </main>
             <BottomNavbar onOpenPopup={handleOpenPopUp} />
             <MobileSideBar onCloseSideBar={setIsSidebarOpen} isSidebarOpen={isSidebarOpen} />
-            {isOpen && <CreatePost onClosePopUp={handleClosePopup} />}
+            {isOpen && <CreatePost onClosePopUp={handleClosePopup} onCreated={handlePostCreated} />}
             {isSidebarOpen && <div className="fixed top-0 w-full h-full z-12 bg-overlay"></div>}
         </div>
     )

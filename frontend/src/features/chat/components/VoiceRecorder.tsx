@@ -1,4 +1,4 @@
-import { useVoiceRecorder } from "./useVoiceRecorder";
+import { useVoiceRecorder } from "../../../hooks/useVoiceRecorder";
 import { ArrowUpIcon, StopIcon, TrashIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 import VoicePlayer from "./VoicePlayer";

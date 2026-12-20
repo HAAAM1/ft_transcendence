@@ -17,6 +17,7 @@ export default [
     ]),
     layout("./layouts/AppLayout.tsx", [
         index("./pages/Home.tsx"),
+        route("/bookmarks", "./pages/Bookmarks.tsx"),
         route("/explore", "./pages/Explore.tsx"),
         route("/notifications", "./pages/Notification.tsx"),
         route("/friends", "./pages/Friends.tsx"),

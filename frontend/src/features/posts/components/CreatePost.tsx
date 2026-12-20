@@ -13,9 +13,10 @@ const MAX_CHARS = 280;
 
 interface CreatePostProps {
     onClosePopUp: () => void;
+    onCreated: (postId: number) => void;
 }
 
-function CreatePost({ onClosePopUp }: CreatePostProps) {
+function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
     const { t } = useTranslation("create_post");
     const { mutate: createPost, isPending } = useCreatePost();
 
@@ -75,7 +76,7 @@ function CreatePost({ onClosePopUp }: CreatePostProps) {
     const onSubmit = (data: z.infer<typeof schema>) => {
         createPost({ content: data.text, file: data.document?.[0] },
             {
-                onSuccess: onClosePopUp,
+                onSuccess: ({ data: post }) => onCreated(post.id),
             }
         );
 
