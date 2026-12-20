@@ -40,6 +40,7 @@ from ft_transcendence.app.features.bookmarks.router import (
 )
 from ft_transcendence.app.features.api_keys.router import api_key_router
 from ft_transcendence.app.features.public_api.router import public_api_router
+from ft_transcendence.app.features.societies.router import society_router
 from ft_transcendence.app.common.rate_limit import limiter
 
 import asyncio
@@ -100,6 +101,7 @@ app.include_router(bookmark_router)
 app.include_router(friendship_router)
 app.include_router(api_key_router)
 app.include_router(public_api_router)
+app.include_router(society_router)
 
 app.include_router(events_router)
 
