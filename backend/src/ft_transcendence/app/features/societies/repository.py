@@ -62,8 +62,11 @@ def get_societies_page(
     q: str | None,
     cursor_clause,
     limit: int,
+    public_only: bool = False,
 ) -> tuple[list[Society], bool]:
     statement = select(Society)
+    if public_only:
+        statement = statement.where(Society.is_public.is_(True))
     if q:
         escaped_q = q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         statement = statement.where(Society.name.ilike(f"%{escaped_q}%", escape="\\"))

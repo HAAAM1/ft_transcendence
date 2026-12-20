@@ -253,9 +253,16 @@ def list_societies(
     q: str | None,
     cursor: str | None,
     limit: int,
+    public_only: bool = False,
 ) -> PaginatedSocieties:
     cursor_clause = _build_cursor_clause(cursor, Society.created_at, Society.id)
-    societies, has_next = repository.get_societies_page(db, q, cursor_clause, limit)
+    societies, has_next = repository.get_societies_page(
+        db,
+        q,
+        cursor_clause,
+        limit,
+        public_only,
+    )
     return PaginatedSocieties(
         societies=_build_society_reads(db, societies, current_account_id),
         cursor=_encode_next_cursor(societies, has_next, "created_at"),
@@ -287,6 +294,11 @@ def get_society(
     current_account_id: int,
 ) -> SocietyRead:
     society = _require_society(db, society_id)
+    if not society.is_public and repository.get_member(db, society_id, current_account_id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You must be a member of this private society to view it",
+        )
     return _build_society_reads(db, [society], current_account_id)[0]
 
 
