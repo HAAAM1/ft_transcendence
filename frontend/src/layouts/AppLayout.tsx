@@ -1,6 +1,6 @@
 import BottomNavbar from "../components/layout/BottomNavbar"
 import SideNavbar from "../components/layout/SideNavbar"
-import { useLocation, useOutletContext } from 'react-router';
+import { useLocation, useOutletContext, useRevalidator } from 'react-router';
 import CreatePost from "../features/posts/components/CreatePost";
 import { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import MobileSideBar from "../components/layout/MobileSideBar";
@@ -15,10 +15,10 @@ export function shouldRevalidate() {
 }
 
 export async function clientLoader({ request }: ClientLoaderFunctionArgs) {
+
     const { response, data } = await AccountsService.readCurrentAccount({
         credentials: "include",
-        signal: request.signal,
-        throwOnError: false,
+        throwOnError: false
     });
 
     if (response?.status === 401) {
@@ -32,7 +32,7 @@ export async function clientLoader({ request }: ClientLoaderFunctionArgs) {
     queryClient.setQueryData(["user"], data);
     const url = new URL(request.url);
     if (matchPath("/profile", url.pathname)) {
-        throw replace(`/profile/${data.id}${url.search}`);
+        throw replace(`/profile/${data.id}`);
     }
     return data.id;
 }
@@ -121,4 +121,24 @@ export default function AppLayout() {
             {isSidebarOpen && <div className="fixed top-0 w-full h-full z-12 bg-overlay"></div>}
         </div>
     )
+}
+
+export function ErrorBoundary({error}) {
+    const { revalidate, state } = useRevalidator();
+    return (
+        <>
+            <section className="w-full">
+                {state === "loading" ? (
+                    <LoadingSpinner />
+                ) : (
+                    <div className="p-6 text-center">
+                        <p role="alert">{error.message}</p>
+                        <button className="btn mt-3" disabled={state !== "idle"} onClick={() => revalidate()}>
+                            Try again
+                        </button>
+                    </div>
+                )}
+            </section>
+        </>
+    );
 }

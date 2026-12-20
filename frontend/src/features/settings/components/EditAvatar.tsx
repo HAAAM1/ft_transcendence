@@ -4,12 +4,16 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
+import { useUpdateAvatar } from "../../../hooks/profile";
+import { useCurrentAccount } from "../../../hooks/accounts";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_TYPES = ["image/jpeg", "image/png"];
 
 function EditAvatar() {
     const {t}  = useTranslation("edit_avatar")
+    const { data: account } = useCurrentAccount();
+    const { mutate: updateAvatar, isPending } = useUpdateAvatar();
     const schema = z
     .object({
         file: z
@@ -38,9 +42,7 @@ function EditAvatar() {
     });
 
     const onSubmit = (data: z.infer<typeof schema>) => {
-        console.log("Submitted:", {
-            file: data.file?.[0] || null,
-        });
+        updateAvatar({data: {avatar:data.file[0]}});
     };
 
     const watchedFiles = watch("file");
@@ -52,7 +54,7 @@ function EditAvatar() {
             <section className="p-4 flex flex-col text-sm border-b border-inherit">
                 <form onSubmit={handleSubmit(onSubmit)} className="border-inherit">
                     <div className="flex items-center mb-4 sm:mb-0">
-                        <Avatar size={100} />
+                        <Avatar size={100} src={account.profile.avatar_url} />
                         <div className="flex flex-col items-start ms-4">
                             <label htmlFor="file" className="btn-outline" >
                                 <span>{t("choose_file")}</span>
@@ -63,7 +65,7 @@ function EditAvatar() {
                     </div>
                     <div className="flex items-center justify-end w-full border-inherit">
                         <button type="button" className="flex-1 sm:flex-none pill border-2 border-inherit font-bold me-2">{t("cancel")}</button>
-                        <button type="submit" disabled={!hasFile || !isValid} className="flex-1 sm:flex-none btn py-2 disabled:opacity-50">{t("save")}</button>
+                        <button type="submit" disabled={!hasFile || !isValid || isPending} className="flex-1 sm:flex-none btn py-2 disabled:opacity-50">{t("save")}</button>
                     </div>
                 </form>
             </section>

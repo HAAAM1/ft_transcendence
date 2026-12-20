@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -7,7 +8,7 @@ import CharCounter from "../../../components/ui/CharCounter";
 import { useCreatePost } from "../../../hooks/posts";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
-const ACCEPTED_TYPES = ["image/jpeg", "image/png"];
+const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/gif"];
 const MAX_CHARS = 280;
 
 interface CreatePostProps {
@@ -60,12 +61,19 @@ function CreatePost({ onClosePopUp }: CreatePostProps) {
     const hasFile = Boolean(watchedFiles && watchedFiles.length > 0);
     const selectedFile = watchedFiles?.[0];
 
+    const previewRef = useCallback((image: HTMLImageElement | null) => {
+        if (!image || !selectedFile) return;
+        const url = URL.createObjectURL(selectedFile);
+        image.src = url;
+        return () => URL.revokeObjectURL(url);
+    }, [selectedFile]);
+
     const handleRemove = () => {
         resetField('document');
     };
 
     const onSubmit = (data: z.infer<typeof schema>) => {
-        createPost({ content: data.text },
+        createPost({ content: data.text, file: data.document?.[0] },
             {
                 onSuccess: onClosePopUp,
             }
@@ -76,7 +84,7 @@ function CreatePost({ onClosePopUp }: CreatePostProps) {
     return (
         <div className="flex w-full h-screen justify-center fixed top-0 inset-s-0 z-11 bg-overlay">
             <div className="flex w-full h-full fixed sm:top-20 justify-center sm:px-5">
-                <div className="flex flex-col p-5 h-full max-w-150 sm:h-fit w-full top-0 bg-light-bg dark:bg-dark-bg sm:rounded-3xl">
+                <div className="flex flex-col p-5 h-full overflow-y-auto max-w-150 sm:h-fit sm:max-h-[calc(100dvh-6rem)] w-full top-0 bg-light-bg dark:bg-dark-bg sm:rounded-3xl">
                     <button onClick={onClosePopUp} className="self-end pill p-3">
                         <X size={18} weight="bold" />
                     </button>
@@ -87,25 +95,38 @@ function CreatePost({ onClosePopUp }: CreatePostProps) {
                         resize-none max-h-60 w-full focus:outline-none placeholder-ink-gray placeholder:text-lg dark:placeholder-ink-slate" ></textarea>
                             <CharCounter len={textValue.length} max_chars={MAX_CHARS} isSubtle={false} />
                         </div>
+                        {selectedFile && (
+                            <div className="relative mx-auto mt-3 w-fit max-w-full">
+                                {ACCEPTED_TYPES.includes(selectedFile.type) && selectedFile.size <= MAX_FILE_SIZE ? (
+                                    <img
+                                        ref={previewRef}
+                                        alt={selectedFile.name}
+                                        className="max-h-[35dvh] max-w-full rounded-xl"
+                                    />
+                                ) : (
+                                    <p className="err-msg flex min-h-12 items-center pe-12">{errors.document?.message}</p>
+                                )}
+                                <button
+                                    type="button"
+                                    aria-label={t("remove_media")}
+                                    onClick={handleRemove}
+                                    className="absolute inset-e-2 top-2 grid size-8 cursor-pointer place-items-center rounded-full bg-black/70 text-white hover:bg-black/90"
+                                >
+                                    <X size={16} weight="bold" />
+                                </button>
+                            </div>
+                        )}
                         <div className="flex justify-between items-center pt-2 text-sm">
                             <div>
                                 <label htmlFor="document" className="btn-outline flex items-center" >
                                     <Plus size={15} weight="bold" className="me-1" />
                                     <span>{t("add_media")}</span>
-                                    <input type="file" id="document" accept="image/png, image/jpeg" {...register("document")} className="sr-only" />
+                                    <input type="file" id="document" accept={ACCEPTED_TYPES.join(",")} {...register("document")} className="sr-only" />
                                 </label>
                             </div>
                             <button type="submit" disabled={!isValid || (textValue.length === 0 && !hasFile) || isPending} className="btn py-2 disabled:opacity-50">{t("post_action")}</button>
                         </div>
-                        {(errors.document && <p className="err-msg">{errors.document.message}</p>) || <p className="info">{t("file_criteria")}</p>}
-                        {selectedFile && (
-                            <div className="flex mt-1">
-                                <button type="button" onClick={handleRemove} className="pill p-1 px-2 me-1">
-                                    <X size={15} weight="bold" />
-                                </button>
-                                <span>{selectedFile.name}</span>
-                            </div>
-                        )}
+                        <p className="info">{t("file_criteria")}</p>
                     </form>
                 </div>
             </div>

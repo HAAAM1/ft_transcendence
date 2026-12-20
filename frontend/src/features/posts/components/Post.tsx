@@ -94,6 +94,7 @@ function Post({ post }: { post: PostRead }) {
                     </button>
                 </div>
                 <p dir="auto" className="whitespace-pre-wrap">{post.content}</p>
+                {post.attachment_url && <img src={`http://localhost:8000${post.attachment_url}`} className="mt-2  rounded-2xl" />}
                 <div className="flex justify-between items-center py-1 text-ink-gray dark:text-ink-slate">
                     {items.map((item) => (
                         <button key={item.name} aria-pressed={item.active} onClick={() => handleBtnClick(item.name)} title={item.name} className="flex items-center p-2 rounded-full cursor-pointer hover:bg-slate-200 focus:bg-slate-200 \

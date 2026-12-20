@@ -22,7 +22,7 @@ function SideNavbar({ onOpenPopup }: SideNavbarProps) {
 	const { t } = useTranslation("sidenavbar")
 	const [isOpen, setIsOpen] = useState(false);
 	const menuItems: { name: string; icon: typeof House; path: string; activeWeight?: IconWeight }[] = [
-		{ name: t("Home"), icon: House, path: "/home" },
+		{ name: t("Home"), icon: House, path: "/" },
 		{ name: t("Explore"), icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
 		{ name: t("Notifications"), icon: Bell, path: "/notifications" },
 		{ name: t("Friends"), icon: Users, path: "/friends" },
@@ -42,7 +42,7 @@ function SideNavbar({ onOpenPopup }: SideNavbarProps) {
 						<ul className={`${!isChat ? "xl:w-full" : ""}`}>
 							{menuItems.map((item, index) => (
 								<li key={index} className="mb-1">
-									<NavLink key={item.path} to={item.path} end={item.path === "/home"}>
+									<NavLink key={item.path} to={item.path} end={item.path === "/"}>
 										{({ isActive }) => (
 											<div className={`flex items-center p-3 pill ${isActive ? "text-primary" : ""}`}>
 												<item.icon size={30} weight={isActive ? (item.activeWeight ?? "fill") : "regular"} className={style} />

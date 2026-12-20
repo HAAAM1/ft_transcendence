@@ -17,7 +17,7 @@ export function useLogin()
     },
     onSuccess: () =>
     {
-      navigate("/home", { replace: true });
+      navigate("/", { replace: true });
       queryClient.invalidateQueries({ queryKey: ["user"] });
     },
   });

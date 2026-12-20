@@ -11,9 +11,9 @@ import NavMenu from "../components/layout/NavMenu";
 import Avatar from "../components/ui/Avatar";
 import { useTranslation } from "react-i18next";
 import { ChatCircleIcon as ChatCircle } from "@phosphor-icons/react";
+import { useState } from "react";
 
 export async function clientLoader({ params }: ClientLoaderFunctionArgs) {
-    // AppLayout redirects the old /profile URL after checking the session.
     if (!params.id) return null;
 
     const id = Number(params.id);
@@ -21,7 +21,7 @@ export async function clientLoader({ params }: ClientLoaderFunctionArgs) {
         throw new Response("Invalid profile ID", { status: 404 });
     }
 
-    const { data } = await queryClient.fetchQuery(profileQuery(id));
+    const { data } = await queryClient.query(profileQuery(id));
     return data;
 }
 
@@ -33,7 +33,6 @@ export default function Profile({ loaderData }: { loaderData: ProfileRead | null
 function ProfileContent({ profile }: { profile: ProfileRead }) {
     const { data: posts, isError } = useGetProfilePosts(profile.account_id);
     const { t } = useTranslation("profile");
-
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
@@ -47,11 +46,8 @@ function ProfileContent({ profile }: { profile: ProfileRead }) {
                 <div className="p-4 flex flex-col text-sm border-inherit" >
                     <div className="flex items-center mb-4 sm:mb-0">
                         <Avatar size={100} src={profile.avatar_url} />
-                        <div className="flex flex-col ms-4">
+                        <div className="ms-4">
                             <h1 className="h1 mb-1">{profile.display_name}</h1>
-                            <p className="flex font-bold text-sm text-ink-gray dark:text-ink-slate">
-                                <span className="text-sm">Location</span>
-                            </p>
                         </div>
                     </div>
                     <div className="flex gap-2 justify-end w-full border-inherit">
@@ -89,16 +85,21 @@ function ProfileContent({ profile }: { profile: ProfileRead }) {
     );
 }
 
-export function ErrorBoundary() {
+export function ErrorBoundary({ error }) {
     const { revalidate, state } = useRevalidator();
-    if (state === "loading") return <LoadingSpinner />;
     return (
         <>
-            <section className="w-full sm:w-150 p-6 text-center  border-x border-rule-light dark:border-rule-dim">
-                <p role="alert">Could not load this profile.</p>
-                <button className="btn mt-3" disabled={state !== "idle"} onClick={() => revalidate()}>
-                    Try again
-                </button>
+            <section className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
+                {state === "loading" ? (
+                    <LoadingSpinner />
+                ) : (
+                    <div className="p-6 text-center">
+                        <p role="alert">{error.message}</p>
+                        <button className="btn mt-3" disabled={state !== "idle"} onClick={() => revalidate()}>
+                            Try again
+                        </button>
+                    </div>
+                )}
             </section>
             <SearchBar />
         </>

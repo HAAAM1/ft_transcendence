@@ -16,9 +16,7 @@ function Avatar({ user, src, size = 40, isFriend = false }: AvatarProps) {
 
     return (
         <div className="relative shrink-0">
-            <img src={src || defaultProfile} onError={event => {
-                if (event.currentTarget.getAttribute("src") !== defaultProfile) event.currentTarget.src = defaultProfile;
-            }} width={size} className="rounded-full hover:brightness-90 transition-[filter] ease-in-out" alt="" />
+            <img src={src?`http://localhost:8000${src}`: defaultProfile}  width={size} className="rounded-full hover:brightness-90 transition-[filter] ease-in-out" alt="" />
             {isFriend &&
                 (
                     size > 48 ?

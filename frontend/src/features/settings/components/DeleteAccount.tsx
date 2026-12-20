@@ -3,14 +3,14 @@ import TopHeader from "../../../components/layout/TopHeader";
 import { useCurrentAccount, useDeleteAccount } from "../../../hooks/accounts";
 
 function DeleteAccount() {
+    const navigate = useNavigate();
     const { mutate: deleteAccount, isPending } = useDeleteAccount();
     const { data } = useCurrentAccount();
 
     function deleteAcc() {
-        const navigate = useNavigate();
         deleteAccount(data.profile.account_id, {
             onSuccess: () => {
-                navigate("/");
+                navigate("/login", { replace: true });
             },
         });
     }
