@@ -13,7 +13,7 @@ from ft_transcendence.app.features.posts.schema import (
     PostCreate,
     PostRead,
 )
-from ft_transcendence.app.features.societies import service
+from ft_transcendence.app.features.societies import members, messages, posts, service
 from ft_transcendence.app.features.societies.schema import (
     PaginatedSocieties,
     PaginatedSocietyMembers,
@@ -110,7 +110,7 @@ def join_society(
     _: Annotated[None, Depends(require_permission("societies.read"))],
 ) -> SocietyMemberRead:
     """Join a public society as a regular member."""
-    return service.join_society(db, society_id, current_account.id)
+    return members.join_society(db, society_id, current_account.id)
 
 
 @society_router.delete("/{society_id}/leave", status_code=204)
@@ -121,7 +121,7 @@ def leave_society(
     _: Annotated[None, Depends(require_permission("societies.read"))],
 ) -> None:
     """Leave a society."""
-    service.leave_society(db, society_id, current_account.id)
+    members.leave_society(db, society_id, current_account.id)
 
 
 @society_router.get("/{society_id}/members", response_model=PaginatedSocietyMembers)
@@ -134,7 +134,7 @@ def list_society_members(
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PaginatedSocietyMembers:
     """List members and their society roles."""
-    return service.list_members(db, society_id, current_account.id, cursor, limit)
+    return members.list_members(db, society_id, current_account.id, cursor, limit)
 
 
 @society_router.post("/{society_id}/members", response_model=SocietyMemberRead, status_code=201)
@@ -146,7 +146,7 @@ def add_society_member(
     _: Annotated[None, Depends(require_permission("societies.update"))],
 ) -> SocietyMemberRead:
     """Add a user to a society (owner or moderator)."""
-    return service.add_member(db, society_id, current_account.id, payload)
+    return members.add_member(db, society_id, current_account.id, payload)
 
 
 @society_router.patch("/{society_id}/members/{account_id}", response_model=SocietyMemberRead)
@@ -159,7 +159,7 @@ def update_society_member_role(
     _: Annotated[None, Depends(require_permission("societies.update"))],
 ) -> SocietyMemberRead:
     """Promote, demote, or transfer ownership to a society member (owner only)."""
-    return service.update_member_role(
+    return members.update_member_role(
         db,
         society_id,
         account_id,
@@ -177,7 +177,7 @@ def remove_society_member(
     _: Annotated[None, Depends(require_permission("societies.update"))],
 ) -> None:
     """Remove a member from a society (owner or moderator)."""
-    service.remove_member(db, society_id, account_id, current_account.id)
+    members.remove_member(db, society_id, account_id, current_account.id)
 
 
 @society_router.post("/{society_id}/posts", response_model=PostRead, status_code=201)
@@ -189,7 +189,7 @@ def create_society_post(
     _: Annotated[None, Depends(require_permission("posts.create"))],
 ) -> PostRead:
     """Create a post inside a society (members only)."""
-    return service.create_society_post(db, society_id, current_account.id, payload)
+    return posts.create_society_post(db, society_id, current_account.id, payload)
 
 
 @society_router.get("/{society_id}/posts", response_model=PaginatedPosts)
@@ -202,7 +202,7 @@ def list_society_posts(
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PaginatedPosts:
     """List posts inside a society."""
-    return service.list_society_posts(db, society_id, current_account.id, cursor, limit)
+    return posts.list_society_posts(db, society_id, current_account.id, cursor, limit)
 
 
 @society_router.patch("/{society_id}/posts/{post_id}", response_model=PostRead)
@@ -215,7 +215,7 @@ def update_society_post(
     _: Annotated[None, Depends(require_permission("posts.create"))],
 ) -> PostRead:
     """Update a society post's content (author or society owner/moderator)."""
-    return service.update_society_post(
+    return posts.update_society_post(
         db,
         society_id,
         post_id,
@@ -233,7 +233,7 @@ def delete_society_post(
     _: Annotated[None, Depends(require_permission("posts.delete"))],
 ) -> None:
     """Delete a society post (author, society owner/moderator, or site admin)."""
-    service.delete_society_post(db, society_id, post_id, current_account)
+    posts.delete_society_post(db, society_id, post_id, current_account)
 
 
 @society_router.post("/{society_id}/chat", response_model=SocietyMessageRead, status_code=201)
@@ -245,7 +245,7 @@ def send_society_chat_message(
     _: Annotated[None, Depends(require_permission("societies.read"))],
 ) -> SocietyMessageRead:
     """Send a message to the society chat (members only)."""
-    return service.send_chat_message(db, society_id, current_account.id, payload)
+    return messages.send_chat_message(db, society_id, current_account.id, payload)
 
 
 @society_router.get("/{society_id}/chat", response_model=PaginatedSocietyMessages)
@@ -258,7 +258,7 @@ def list_society_chat_messages(
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> PaginatedSocietyMessages:
     """Retrieve society chat messages newest first (members only)."""
-    return service.list_chat_messages(db, society_id, current_account.id, cursor, limit)
+    return messages.list_chat_messages(db, society_id, current_account.id, cursor, limit)
 
 
 @society_router.delete("/{society_id}/chat/{message_id}", status_code=204)
@@ -270,4 +270,4 @@ def delete_society_chat_message(
     _: Annotated[None, Depends(require_permission("societies.read"))],
 ) -> None:
     """Delete a society chat message (sender or society owner/moderator)."""
-    service.delete_chat_message(db, society_id, message_id, current_account.id)
+    messages.delete_chat_message(db, society_id, message_id, current_account.id)
