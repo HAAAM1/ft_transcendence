@@ -17,7 +17,7 @@ function Avatar({ src, size = 40, isFriend = false }: AvatarProps) {
 
     return (
         <div className="relative shrink-0">
-            <img src={src? `${client.getConfig().baseUrl ?? ""}${src}`: defaultProfile}  width={size} className="rounded-full hover:brightness-90 transition-[filter] ease-in-out" alt="" />
+            <img src={src? `${client.getConfig().baseUrl ?? ""}${src}`: defaultProfile}  width={size} className="rounded-full hover:brightness-90 transition-[filter] ease-in-out object-cover" alt="avatar" />
             {isFriend &&
                 (
                     size > 48 ?

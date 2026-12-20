@@ -4,9 +4,11 @@ import { Link } from "react-router";
 import { useTranslation } from 'react-i18next';
 import { XIcon as X, UserIcon as User, BookmarkSimpleIcon as Bookmark, GearIcon as Gear, SignOutIcon as SignOut } from "@phosphor-icons/react";
 import { useLogout } from "../../hooks/sessions";
+import { useCurrentAccount } from "../../hooks/accounts";
 
 function MobileSideBar({ onCloseSideBar, isSidebarOpen }) {
     const myProfilePath = useMyProfilePath();
+    const { data } = useCurrentAccount();
     const { mutate: logout } = useLogout();
     const { t } = useTranslation("sidenavbar")
     const menuItems: { name: string; icon: typeof User; path: string }[] = [
@@ -19,7 +21,7 @@ function MobileSideBar({ onCloseSideBar, isSidebarOpen }) {
     return (
         <div className={`fixed top-0 inset-s-0 z-13 w-[70%] h-screen bg-light-bg dark:bg-dark-bg ${isSidebarOpen ? "translate-x-0" : "-translate-x-full rtl:translate-x-full"} transition-transform duration-300 sm:hidden`}>
             <div className="p-5">
-                <Avatar size={48} />
+                <Avatar size={48} src={data?.profile?.avatar_url} />
                 <h3 className="h2 mt-3">John Doe</h3>
                 <div className="absolute top-3 inset-e-3 pill p-3" onClick={() => onCloseSideBar(false)}>
                     <X weight="bold" size={20} />

@@ -9,7 +9,7 @@ interface FormSwitchProps {
 function FormSwitch({ text, link, name }: FormSwitchProps) {
     return (
         <div className="m-3">
-            <p className="text-ink-gray dark:text-ink-slate">{text} <Link to={link} className="link">{name}</Link></p>
+            <p className="text-ink-gray dark:text-ink-slate font-semibold">{text} <Link to={link} className="link">{name}</Link></p>
         </div>
     );
 }

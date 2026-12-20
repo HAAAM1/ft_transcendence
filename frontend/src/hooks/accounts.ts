@@ -61,13 +61,14 @@ export function useDeleteAccount()
   return useMutation({
     mutationFn: ({
       account_id,
-      password = undefined,
+      password,
     }: {
       account_id: number;
-      password?: string | undefined;
+      password: string;
     }) =>
     {
       return AccountsService.deleteAccount({
+        throwOnError: true,
         path: {
           account_id,
         },
@@ -91,7 +92,7 @@ export function useDeleteAccount()
       }
 
       queryClient.clear();
-      navigate("/login");
+      navigate("/login", { replace: true });
     },
 
     onError: () => showErrorToast(),

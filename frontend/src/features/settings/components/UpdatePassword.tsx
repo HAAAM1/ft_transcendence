@@ -3,12 +3,11 @@ import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useCurrentAccount, useUpdatePassword } from "../../../hooks/accounts";
+import { useUpdatePassword } from "../../../hooks/accounts";
 
 function UpdatePassword() {
     const { t } = useTranslation("update_password")
     const { mutate: updatePassword, isPending } = useUpdatePassword();
-	const {isSuccess} = useCurrentAccount()
     const schema = z
         .object({
             currentPassword: z
@@ -41,32 +40,33 @@ function UpdatePassword() {
     } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
-        defaultValues: { currentPassword: "" },
+        defaultValues: {
+            currentPassword: "",
+            newPassword: "",
+            confirmPassword: "",
+        },
     });
 
     const onSubmit = (data: z.infer<typeof schema>) => {
         updatePassword({
             old_password: data.currentPassword,
             new_password: data.newPassword
-        });
-        reset(data);
+        }, { onSuccess: () => reset() });
     };
-	if (!isSuccess)
-		<strong> temporary fix please protect this route</strong>
     return (
         <>
-            <TopHeader title={t("title")} />
+            <TopHeader title={t("title")} isSettings={true} />
             <section tabIndex={0} className="border-inherit">
                 <div className="p-5">
                     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
                         <label htmlFor="current-password" className="label">{t("current_password")}</label>
-                        <input dir="auto" className="input" {...register("currentPassword")} type="password" id="current-password" autoFocus />
+                        <input dir="auto" className="input" {...register("currentPassword")} type="password" id="current-password" readOnly={isPending} autoFocus />
                         <p className="form-err-msg">{errors.currentPassword?.message}</p>
                         <label htmlFor="new-password" className="label">{t("new_password")}</label>
-                        <input dir="auto" className="input" {...register("newPassword")} type="password" id="new-password" />
+                        <input dir="auto" className="input" {...register("newPassword")} type="password" id="new-password" readOnly={isPending} />
                         <p className="form-err-msg">{errors.newPassword?.message}</p>
                         <label htmlFor="confirm-password" className="label">{t("confirm_password")}</label>
-                        <input dir="auto" className="input" {...register("confirmPassword")} type="password" id="confirm-password" />
+                        <input dir="auto" className="input" {...register("confirmPassword")} type="password" id="confirm-password" readOnly={isPending} />
                         <p className="form-err-msg">{errors.confirmPassword?.message}</p>
                         <button disabled={!isValid || isPending} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("save_password")}</button>
                     </form>

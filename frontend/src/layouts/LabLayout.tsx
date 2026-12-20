@@ -1,9 +1,8 @@
-import { useQueryClient } from "@tanstack/react-query";
 import { useState, type SubmitEvent } from "react";
-import { Outlet } from "react-router";
+import { Link, Outlet } from "react-router";
 
 import type { ProfileRead } from "../client";
-import { useCreateAccount, useCurrentAccount, useDeleteAccount } from "../hooks/accounts";
+import { useCreateAccount, useCurrentAccount } from "../hooks/accounts";
 import { useGetProfile, useGetProfiles } from "../hooks/profile";
 import { useLogin, useLogout } from "../hooks/sessions";
 
@@ -57,31 +56,10 @@ function CreateAccountForm() {
 }
 
 function MyProfile() {
-  const queryClient = useQueryClient();
   const { data, isFetching, isError, refetch } = useCurrentAccount();
-  const deleteAccount = useDeleteAccount();
   const logout = useLogout();
-  const account = isError ? undefined : data?.data;
-  let message = "";
-  if (deleteAccount.isSuccess && !account) {
-    message = "Account deleted.";
-  } else if (data?.response?.status === 401) {
-    message = "Log in to view your account.";
-  } else if (isError || (data && !data.response?.ok)) {
-    message = "Could not load your account.";
-  }
-
-  async function deleteCurrentAccount(accountId: number) {
-    if (!window.confirm("Permanently delete your account?")) return;
-
-    try {
-      await deleteAccount.mutateAsync(accountId);
-    } catch {
-      return; // The delete hook shows the request error.
-    }
-
-    await queryClient.resetQueries({ queryKey: ["user"], exact: true });
-  }
+  const account = isError ? undefined : data;
+  const message = isError ? "Could not load your account." : "";
 
   return (
     <div className="grid max-w-sm gap-4">
@@ -100,18 +78,16 @@ function MyProfile() {
               <dt>Role</dt><dd>{account.role?.name ?? "Unassigned"}</dd>
               <dt>Joined</dt><dd><time dateTime={account.created_at}>{new Date(account.created_at).toLocaleDateString()}</time></dd>
             </dl>
-            <button
-              type="button"
-              className="mt-4 rounded px-3 py-2 font-semibold text-red-700 dark:text-red-300 disabled:opacity-60"
-              disabled={isFetching || deleteAccount.isPending || logout.isPending}
-              onClick={() => void deleteCurrentAccount(account.id)}
+            <Link
+              to="/settings/delete"
+              className="mt-4 inline-block rounded px-3 py-2 font-semibold text-red-700 dark:text-red-300"
             >
-              {deleteAccount.isPending ? "Deleting account…" : "Delete account"}
-            </button>
+              Delete account
+            </Link>
             <button
               type="button"
               className="mt-4 rounded px-3 py-2 font-semibold disabled:opacity-60"
-              disabled={isFetching || deleteAccount.isPending || logout.isPending}
+              disabled={isFetching || logout.isPending}
               onClick={() => logout.mutate(undefined, { onSuccess: () => void refetch() })}
             >
               {logout.isPending ? "Logging out…" : "Log out"}

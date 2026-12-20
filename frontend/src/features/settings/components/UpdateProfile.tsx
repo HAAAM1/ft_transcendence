@@ -15,10 +15,10 @@ const NAME_MAX_CHARS = 50;
 
 function UpdateProfile() {
     const { t } = useTranslation("update_profile")
-    const { data, isSuccess } = useCurrentAccount();
+    const { data } = useCurrentAccount();
     const { mutate: updateProfile, isPending } = useUpdateProfile();
-    const currentName = data.profile.display_name;
-    const currentBio = data.profile.bio;
+    const currentName = data?.profile?.display_name ?? "";
+    const currentBio = data?.profile?.bio ?? "";
 
     const schema = z
         .object({
@@ -42,12 +42,11 @@ function UpdateProfile() {
         register,
         handleSubmit,
         watch,
-        reset,
         formState: { errors, isDirty, isValid },
     } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
-        defaultValues: {
+        values: {
             displayName: currentName,
             bio: currentBio,
         },
@@ -57,28 +56,18 @@ function UpdateProfile() {
     const textValue = watch("bio") || "";
 
     const onSubmit = (data: z.infer<typeof schema>) => {
-        if (data.displayName !== currentName && data.bio !== currentBio)
-            updateProfile({
-                display_name: data.displayName,
-                bio: data.bio
-            });
-        else if (data.displayName !== currentName)
-            updateProfile({ display_name: data.displayName });
-        else
-            updateProfile({bio: data.bio});
-        reset(data);
+        updateProfile({
+            ...(data.displayName !== currentName && { display_name: data.displayName }),
+            ...(data.bio !== currentBio && { bio: data.bio }),
+        });
     };
-	if (!isSuccess)
-	{
-		return <strong> temporary fix please protect this route </strong>
-	}
     return (
         <>
-            <TopHeader title={t("title")} />
+            <TopHeader title={t("title")} isSettings={true} />
             <section tabIndex={0} className="border-inherit">
                 <Link to={"avatar"} className="block p-5 pill rounded-none border-b border-inherit">
                     <div className="flex w-full items-center gap-3">
-                        <Avatar size={48} />
+                        <Avatar size={48} src={data?.profile?.avatar_url} />
                         <div className="min-w-0 flex-1">
                             <h3 className="h3">{t("edit_avatar")}</h3>
                         </div>
@@ -88,13 +77,13 @@ function UpdateProfile() {
                 <div className="p-5">
                     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
                         <label htmlFor="name" className="label">{t("name")}</label>
-                        <input className="input mb-0" dir="auto" {...register("displayName")} type="text" id="name" maxLength={50} autoFocus />
+                        <input readOnly={isPending} className="input mb-0" dir="auto" {...register("displayName")} type="text" id="name" maxLength={50} autoFocus />
                         <div className="flex">
                             <p className="form-err-msg flex-1">{errors.displayName?.message}</p>
                             <CharCounter len={nameValue.length} max_chars={NAME_MAX_CHARS} />
                         </div>
                         <label htmlFor="bio" className="label">{t("bio")}</label>
-                        <textarea id="bio" dir="auto" {...register("bio")} rows={3} maxLength={160} className="input  resize-none"></textarea>
+                        <textarea readOnly={isPending} id="bio" dir="auto" {...register("bio")} rows={3} maxLength={160} className="input  resize-none"></textarea>
                         <div className="flex">
                             <p className="form-err-msg flex-1">{errors.bio?.message}</p>
                             <CharCounter len={textValue.length} max_chars={BIO_MAX_CHARS} />

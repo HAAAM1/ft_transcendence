@@ -23,7 +23,7 @@ function SettingsMenu() {
 
     return (
         <>
-            <TopHeader title={t("title")} />
+            <TopHeader title={t("title")} isSettings={true} />
             {sections.map((item, index) => (
                 <section key={index} className="border-inherit">
                     <Link
@@ -33,7 +33,7 @@ function SettingsMenu() {
                         <div className="flex w-full items-center gap-3">
                             <div className="flex justify-center min-w-12">
                                 {item.path === "profile" ? (
-                                    <item.icon size={48} />
+                                    <item.icon size={48} src={data?.profile?.avatar_url} />
                                 ) : (
                                     <item.icon size={30} />
                                 )}

@@ -11,7 +11,6 @@ import NavMenu from "../components/layout/NavMenu";
 import Avatar from "../components/ui/Avatar";
 import { useTranslation } from "react-i18next";
 import { ChatCircleIcon as ChatCircle } from "@phosphor-icons/react";
-import { useState } from "react";
 
 export async function clientLoader({ params }: ClientLoaderFunctionArgs) {
     if (!params.id) return null;

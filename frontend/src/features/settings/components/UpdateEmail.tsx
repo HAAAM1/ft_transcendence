@@ -7,10 +7,10 @@ import { useCurrentAccount, useUpdateEmail } from "../../../hooks/accounts";
 
 function UpdateEmail() {
     const { t } = useTranslation("update_email")
-    const { data, isSuccess: ThereisAccount } = useCurrentAccount();
-    const { mutate: updateEmail, isPending, isSuccess } = useUpdateEmail();
+    const { data } = useCurrentAccount();
+    const { mutate: updateEmail, isPending } = useUpdateEmail();
 
-    const currentEmail = data.email;
+    const currentEmail = data?.email ?? "";
     const schema = z
         .object({
             password: z
@@ -28,13 +28,12 @@ function UpdateEmail() {
 
     const {
         register,
-        reset,
         handleSubmit,
-        formState: { errors, dirtyFields, isValid, isSubmitting },
+        formState: { errors, dirtyFields, isValid },
     } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         mode: "onChange",
-        defaultValues: {
+        values: {
             password: "",
             email: currentEmail
         },
@@ -42,29 +41,21 @@ function UpdateEmail() {
 
     const onSubmit = (data: z.infer<typeof schema>) => {
         updateEmail(data);
-        reset(data);
     };
 
     const isEmailDirty = Boolean(dirtyFields.email);
-    if (isPending) {
-        return <strong> loading</strong>
-
-    }
-    if (!ThereisAccount) {
-        return <strong> error</strong>
-    }
     return (
         <>
-            <TopHeader title={t("title")} />
+            <TopHeader title={t("title")} isSettings={true} />
             <section tabIndex={0} className="border-inherit">
                 <div className="p-5">
                     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
 
                         <label htmlFor="email" className="label">{t("email")}</label>
-                        <input dir="auto" className="input" {...register("email")} type="text" id="email" autoFocus />
+                        <input readOnly={isPending} dir="auto" className="input" {...register("email")} type="text" id="email" autoFocus />
                         <p className="form-err-msg">{errors.email?.message}</p>
                         <label htmlFor="password" className="label">{t("password")}</label>
-                        <input dir="auto" className="input" {...register("password")} type="password" id="password" autoFocus />
+                        <input readOnly={isPending} dir="auto" className="input" {...register("password")} type="password" id="password" />
                         <p className="form-err-msg">{errors.password?.message}</p>
                         <button disabled={!isEmailDirty || !isValid || isPending} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("save_email")}</button>
                     </form>

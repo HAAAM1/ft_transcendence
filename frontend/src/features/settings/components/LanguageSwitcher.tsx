@@ -17,7 +17,7 @@ function LanguageSwitcher() {
     const { t , i18n } = useTranslation("change_lang");
     return (
         <>
-            <TopHeader title={t("title")} />
+            <TopHeader title={t("title")} isSettings={true} />
             <section className="flex justify-between items-center p-4 border-b border-inherit">
                 <label htmlFor="language-selector" className="h3">{t("select_language")}</label>
                 <div className="relative border-inherit">

@@ -13,9 +13,10 @@ import {
   UpdateAvatarData,
   UpdateProfileData,
 } from "../client";
-import { useRouteLoaderData } from "react-router";
+import { useNavigate, useRouteLoaderData } from "react-router";
 import useCustomToast from "./useCustomToast";
-import { useCurrentAccount } from "./accounts";
+import { NoCurrentAccountError, useCurrentAccount } from "./accounts";
+import { accountKeys } from "./keys";
 
 export function useMyProfilePath()
 {
@@ -55,10 +56,15 @@ export function useUpdateProfile()
 {
   const queryClient = useQueryClient();
   const { showErrorToast, showSuccessToast } = useCustomToast();
-  const id = queryClient.getQueryData<AccountRead>(["user"]).id;
+  const navigate = useNavigate();
   return useMutation({
     mutationFn: (data: ProfileUpdate) =>
     {
+      const id = queryClient.getQueryData<AccountRead>(accountKeys.current)?.id;
+      if (id === undefined)
+      {
+        throw new NoCurrentAccountError();
+      }
       return ProfilesService.updateProfile({
         body: {
           ...data,
@@ -70,15 +76,24 @@ export function useUpdateProfile()
     },
     onSuccess: ({ data: profile }) =>
     {
-      void queryClient.invalidateQueries({ queryKey: profileQuery(id).queryKey });
-      queryClient.setQueryData<AccountRead>(["user"], (oldData) =>
+      void queryClient.invalidateQueries({ queryKey: profileQuery(profile.account_id).queryKey });
+      queryClient.setQueryData<AccountRead>(accountKeys.current, (oldData) =>
       {
+        if (oldData?.id !== profile.account_id)
+        {
+          return oldData;
+        }
         return { ...oldData, profile };
       });
       showSuccessToast();
     },
-    onError: () =>
+    onError: (error) =>
     {
+      if (error instanceof NoCurrentAccountError)
+      {
+        navigate("/login");
+        return;
+      }
       showErrorToast();
     },
   });

@@ -1,0 +1,13 @@
+{
+    "title": "Supprimer le compte",
+    "warning": "La suppression de votre compte est définitive. Votre profil, vos publications et vos données personnelles seront immédiatement effacés. Les messages privés envoyés à d’autres personnes peuvent rester visibles dans leur boîte de réception.",
+    "delete": "Supprimer mon compte",
+    "confirm_title": "Supprimer définitivement votre compte ?",
+    "password": "Saisissez votre mot de passe actuel pour confirmer.",
+    "cancel": "Annuler",
+    "confirm": "Supprimer",
+    "deleting": "Suppression…",
+    "delete_error": "Impossible de supprimer votre compte. Veuillez réessayer.",
+    "password_required_err": "Le mot de passe ne peut pas être vide.",
+    "incorrect_password": "Le mot de passe est incorrect. Réessayez."
+}
