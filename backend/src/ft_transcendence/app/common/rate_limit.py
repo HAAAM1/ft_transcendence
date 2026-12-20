@@ -1,4 +1,4 @@
-"""Use Redis in production to share rate-limit state across workers."""
+"""We must use Redis in production to share rate-limit state across workers."""
 
 from fastapi import Request
 from slowapi import Limiter
