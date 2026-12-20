@@ -2,7 +2,7 @@ import { useMyProfilePath } from "../../hooks/profile";
 import Avatar from "../ui/Avatar";
 import { Link } from "react-router";
 import { useTranslation } from 'react-i18next';
-import { XIcon as X, UserIcon as User, GearIcon as Gear, SignOutIcon as SignOut } from "@phosphor-icons/react";
+import { XIcon as X, UserIcon as User, BookmarkSimpleIcon as Bookmark, GearIcon as Gear, SignOutIcon as SignOut } from "@phosphor-icons/react";
 import { useLogout } from "../../hooks/sessions";
 
 function MobileSideBar({ onCloseSideBar, isSidebarOpen }) {
@@ -10,6 +10,7 @@ function MobileSideBar({ onCloseSideBar, isSidebarOpen }) {
     const { mutate: logout } = useLogout();
     const { t } = useTranslation("sidenavbar")
     const menuItems: { name: string; icon: typeof User; path: string }[] = [
+        { name: t("Bookmarks"), icon: Bookmark, path: "/bookmarks" },
         { name: t("Profile"), icon: User, path: myProfilePath },
         { name: t("Settings"), icon: Gear, path: "/settings" },
         { name: "Logout", icon: SignOut, path: "/" },

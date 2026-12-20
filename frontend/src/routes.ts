@@ -7,7 +7,7 @@ import {
 
 export default [
     layout("./layouts/AuthLayout.tsx", [
-        index("./pages/Signup.tsx"),
+        route("/signup", "./pages/Signup.tsx"),
         route("/login", "./pages/LogIn.tsx"),
 
     ]),
@@ -16,7 +16,8 @@ export default [
 
     ]),
     layout("./layouts/AppLayout.tsx", [
-        route("/home", "./pages/Home.tsx"),
+        index("./pages/Home.tsx"),
+        route("/bookmarks", "./pages/Bookmarks.tsx"),
         route("/explore", "./pages/Explore.tsx"),
         route("/notifications", "./pages/Notification.tsx"),
         route("/friends", "./pages/Friends.tsx"),
@@ -27,7 +28,7 @@ export default [
         route("/profile/:id?", "./pages/Profile.tsx"),
         route("/settings", "./pages/Settings.tsx", [
             index("./pages/SettingsMenu.tsx"),
-            route("profile/:id", "./features/settings/components/UpdateProfile.tsx"),
+            route("profile", "./features/settings/components/UpdateProfile.tsx"),
             route("profile/avatar", "./features/settings/components/EditAvatar.tsx"),
             route("email", "./features/settings/components/UpdateEmail.tsx"),
             route("password", "./features/settings/components/UpdatePassword.tsx"),

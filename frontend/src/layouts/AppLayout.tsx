@@ -1,6 +1,6 @@
 import BottomNavbar from "../components/layout/BottomNavbar"
 import SideNavbar from "../components/layout/SideNavbar"
-import { useLocation, useOutletContext } from 'react-router';
+import { useLocation, useNavigate, useOutletContext, useRevalidator } from 'react-router';
 import CreatePost from "../features/posts/components/CreatePost";
 import { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import MobileSideBar from "../components/layout/MobileSideBar";
@@ -15,10 +15,10 @@ export function shouldRevalidate() {
 }
 
 export async function clientLoader({ request }: ClientLoaderFunctionArgs) {
+
     const { response, data } = await AccountsService.readCurrentAccount({
         credentials: "include",
-        signal: request.signal,
-        throwOnError: false,
+        throwOnError: false
     });
 
     if (response?.status === 401) {
@@ -32,7 +32,7 @@ export async function clientLoader({ request }: ClientLoaderFunctionArgs) {
     queryClient.setQueryData(["user"], data);
     const url = new URL(request.url);
     if (matchPath("/profile", url.pathname)) {
-        throw replace(`/profile/${data.id}${url.search}`);
+        throw replace(`/profile/${data.id}`);
     }
     return data.id;
 }
@@ -47,6 +47,7 @@ export function useLayoutContext() {
 
 export default function AppLayout() {
     const navigation = useNavigation();
+    const navigate = useNavigate();
     const loadingProfile = navigation.state === "loading"
         && matchPath("/profile/:id?", navigation.location.pathname);
     const { pathname } = useLocation();
@@ -57,6 +58,11 @@ export default function AppLayout() {
     const handleOpenPopUp = () => {
         window.history.pushState({ popupOpen: true }, '');
         setIsOpen(true);
+    };
+
+    const handlePostCreated = (postId: number) => {
+        setIsOpen(false);
+        navigate(`/post/${postId}`, { replace: !!window.history.state?.popupOpen });
     };
 
     const handleClosePopup = () => {
@@ -117,8 +123,28 @@ export default function AppLayout() {
             </main>
             <BottomNavbar onOpenPopup={handleOpenPopUp} />
             <MobileSideBar onCloseSideBar={setIsSidebarOpen} isSidebarOpen={isSidebarOpen} />
-            {isOpen && <CreatePost onClosePopUp={handleClosePopup} />}
+            {isOpen && <CreatePost onClosePopUp={handleClosePopup} onCreated={handlePostCreated} />}
             {isSidebarOpen && <div className="fixed top-0 w-full h-full z-12 bg-overlay"></div>}
         </div>
     )
+}
+
+export function ErrorBoundary({error}) {
+    const { revalidate, state } = useRevalidator();
+    return (
+        <>
+            <section className="w-full">
+                {state === "loading" ? (
+                    <LoadingSpinner />
+                ) : (
+                    <div className="p-6 text-center">
+                        <p role="alert">{error.message}</p>
+                        <button className="btn mt-3" disabled={state !== "idle"} onClick={() => revalidate()}>
+                            Try again
+                        </button>
+                    </div>
+                )}
+            </section>
+        </>
+    );
 }

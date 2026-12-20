@@ -1,3 +1,15 @@
 {
-    "placeholder": "Écrire un message"
+    "placeholder": "Écrire un message",
+    "record": "Enregistrer un message vocal",
+    "stop": "Arrêter et préécouter le message",
+    "voice": "Message vocal",
+    "discard": "Annuler",
+    "waiting": "Accès au micro…",
+    "error": "Vérifiez l’accès au micro ou essayez un autre navigateur.",
+    "local": "Mode local. Aucun envoi ni sauvegarde.",
+    "send": "Envoyer le message vocal",
+    "play": "Lire le message vocal",
+    "pause": "Mettre le message vocal en pause",
+    "seek": "Position de lecture",
+    "playbackError": "Impossible de lire ce message vocal."
 }

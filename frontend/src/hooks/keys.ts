@@ -14,6 +14,7 @@ export const postKeys = {
   likedBy: (accountId: number) => [...posts, "liked", accountId] as const,
   liked: (accountId: number, limit: number) =>
     [...postKeys.likedBy(accountId), limit] as const,
+  bookmarks: (accountId?: number) => [...posts, "bookmarks", accountId] as const,
   trending: [...posts, "trending"] as const,
   friends: [...posts, "friends"] as const,
 };

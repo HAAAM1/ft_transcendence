@@ -3,6 +3,8 @@ import TimeAgo from "react-timeago";
 import Avatar from '../../../components/ui/Avatar';
 import { ChatCircleIcon as ChatCircle, DotsThreeIcon as DotsThree, HeartIcon as Heart, BookmarkSimpleIcon as BookmarkSimple, PaperPlaneTiltIcon as PaperPlaneTilt } from "@phosphor-icons/react";
 import { useNavigate, Link } from "react-router";
+import { client } from "../../../client/client.gen";
+import { useBookmarkPost, useLikePost, useUnbookmarkPost, useUnlikePost } from "../../../hooks/posts";
 import type { PostRead } from '../../../client';
 
 function formatPostTime(timestamp: number, locale: string) {
@@ -32,10 +34,14 @@ function Post({ post }: { post: PostRead }) {
     const locale = i18n.language;
     const postPath = `/post/${post.id}`;
     const navigate = useNavigate();
+    const like = useLikePost();
+    const unlike = useUnlikePost();
+    const bookmark = useBookmarkPost();
+    const unbookmark = useUnbookmarkPost();
     const items = [
         { name: "Reply", icon: ChatCircle, count: post.comment_count },
-        { name: "Like", icon: Heart, count: post.like_count, active: post.liked_by_me },
-        { name: "Bookmark", icon: BookmarkSimple, active: post.bookmarked_by_me },
+        { name: "Like", icon: Heart, count: post.like_count, active: post.liked_by_me, pending: like.isPending || unlike.isPending, color: "text-ink-red" },
+        { name: "Bookmark", icon: BookmarkSimple, active: post.bookmarked_by_me, pending: bookmark.isPending || unbookmark.isPending, color: "text-primary" },
         { name: "Share", icon: PaperPlaneTilt }
     ];
 
@@ -49,7 +55,7 @@ function Post({ post }: { post: PostRead }) {
         navigate(postPath);
     };
 
-    const handleBtnClick = (action: string) => {
+    const handleBtnClick = (action: string, button: HTMLButtonElement) => {
         switch (action) {
             case "Reply":
                 navigate(postPath, {
@@ -57,10 +63,20 @@ function Post({ post }: { post: PostRead }) {
                 });
                 break;
             case "Like":
-                console.log("Liked post");
+                button.querySelector("svg")?.animate(
+                    [{ transform: "scale(1)" }, { transform: post.liked_by_me ? "scale(0.75)" : "scale(1.35)" }, { transform: "scale(1)" }],
+                    { duration: 2800, easing: "ease-out" }
+                );
+                if (post.liked_by_me)
+                    unlike.mutate(post.id);
+                else
+                    like.mutate(post.id);
                 break;
             case "Bookmark":
-                console.log("Bookmarked post");
+                if (post.bookmarked_by_me)
+                    unbookmark.mutate(post.id);
+                else
+                    bookmark.mutate(post.id);
                 break;
             case "Share":
                 console.log("Shared post");
@@ -94,12 +110,17 @@ function Post({ post }: { post: PostRead }) {
                     </button>
                 </div>
                 <p dir="auto" className="whitespace-pre-wrap">{post.content}</p>
-                <div className="flex justify-between items-center py-1 text-ink-gray dark:text-ink-slate">
+                {post.attachment_url && <img src={`${client.getConfig().baseUrl ?? ""}${post.attachment_url}`} className="mt-2  rounded-2xl" />}
+                <div className="grid grid-cols-[repeat(3,minmax(0,1fr))_auto] justify-items-start items-center py-1 text-ink-gray dark:text-ink-slate">
                     {items.map((item) => (
-                        <button key={item.name} aria-pressed={item.active} onClick={() => handleBtnClick(item.name)} title={item.name} className="flex items-center p-2 rounded-full cursor-pointer hover:bg-slate-200 focus:bg-slate-200 \
-                            dark:hover:bg-slate-800 dark:focus:bg-slate-800 transition-colors">
+                        <button type="button" key={item.name}
+                            disabled={item.pending}
+                            aria-label={item.name} aria-pressed={item.active}
+                            onClick={(event) => handleBtnClick(item.name, event.currentTarget)}
+                            title={item.name} className={`flex items-center p-2 rounded-full cursor-pointer hover:bg-slate-200 focus:bg-slate-200 \
+                            dark:hover:bg-slate-800 dark:focus:bg-slate-800 transition-colors ${item.active ? item.color : ""}`}>
                             <item.icon weight={item.active ? "fill" : "regular"} size={20} className="cursor-pointer" />
-                            {item.count !== undefined && <span className="ms-1">{item.count}</span>}
+                            {item.count !== undefined && <span className="ms-1 tabular-nums">{item.count}</span>}
                         </button>
                     ))}
                 </div>

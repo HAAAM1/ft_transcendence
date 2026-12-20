@@ -9,7 +9,7 @@ interface BottomNavbarProps {
 
 function BottomNavbar({ onOpenPopup }: BottomNavbarProps) {
 	const menuItems: { icon: typeof House; path: string; activeWeight?: IconWeight }[] = [
-		{ icon: House, path: "/home" },
+		{ icon: House, path: "/" },
 		{ icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
 		{ icon: Bell, path: "/notifications" },
 		{ icon: Users, path: "/friends" },
@@ -24,7 +24,7 @@ function BottomNavbar({ onOpenPopup }: BottomNavbarProps) {
 			<ul className="flex justify-around items-center">
 				{menuItems.map((item, index) => (
 					<li key={index}>
-						<NavLink key={item.path} to={item.path} end={item.path === "/home"}>
+						<NavLink key={item.path} to={item.path} end={item.path === "/"}>
 							{({ isActive }) => (
 								<div className={`p-3 pill ${isActive ? "text-primary" : ""}`}>
 									<item.icon size={30} weight={isActive ? (item.activeWeight ?? "fill") : "regular"} />
