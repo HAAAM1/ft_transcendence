@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import and_, or_
-from sqlmodel import select
+from sqlmodel import select , func
 
 from ft_transcendence.app.core.dependencies import (
     CurrentAccountDep,
@@ -140,6 +140,7 @@ def get_received_requests(
             Friendship.status == FriendshipStatus.pending,
         )
     )
+
     if cursor is not None:
         cursor_created_at, cursor_id = decode_cursor(cursor)
 
@@ -152,6 +153,7 @@ def get_received_requests(
                 ),
             )
         )
+        
     statement = statement.order_by(Friendship.created_at, Friendship.id)
     friendships = db.exec(statement.limit(limit + 1)).all()
     has_next = len(friendships) > limit
@@ -219,3 +221,22 @@ def delete_friendship(
         )
     db.delete(friendship)
     db.commit()
+
+@router.get("/count")
+def get_friends_count(
+    current_account: CurrentAccountDep,
+    db: SessionDep,
+    _: Annotated[None, Depends(require_permission("friendships.read"))],
+) -> dict[str, int]:
+
+    friends_count = db.exec(
+        select(func.count(Friendship.id)).where(
+            or_(
+                Friendship.requester_id == current_account.id,
+                Friendship.addressee_id == current_account.id,
+            ),
+            Friendship.status == FriendshipStatus.accepted,
+        )
+    ).one()
+
+    return {"friends_count": friends_count}
