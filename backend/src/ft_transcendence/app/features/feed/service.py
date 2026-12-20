@@ -22,7 +22,10 @@ def get_friends_posts(
     friend_ids = repository.get_accepted_friend_ids(db, account_id)
     if not friend_ids:
         return PaginatedPosts(posts=[], cursor=None)
-    statement = select(Post).where(Post.account_id.in_(friend_ids))
+    statement = select(Post).where(
+        Post.account_id.in_(friend_ids),
+        Post.society_id.is_(None),
+    )
     return paginate_posts(db, statement, account_id, cursor, limit)
 
 

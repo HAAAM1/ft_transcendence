@@ -42,8 +42,8 @@ class PostRead(PostBase):
     comment_count: int
     liked_by_me: bool
     attachment_url: Optional[str]
-    # True when the currently authenticated user has bookmarked this post.
     bookmarked_by_me: bool = False
+    society_id: Optional[int] = None
 
 
 class PaginatedPosts(SQLModel):

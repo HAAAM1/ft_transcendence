@@ -58,7 +58,7 @@ def get_trending_page(
         select(Post, engagement_score.label("engagement_score"))
         .outerjoin(like_counts, like_counts.c.post_id == Post.id)
         .outerjoin(comment_counts, comment_counts.c.post_id == Post.id)
-        .where(engagement_score > 0)
+        .where(Post.society_id.is_(None), engagement_score > 0)
     )
 
     if cursor is not None:

@@ -50,6 +50,7 @@ def build_post_reads(
                 comment_count=comment_counts.get(post.id, 0),
                 liked_by_me=post.id in liked_post_ids,
                 bookmarked_by_me=post.id in bookmarked_post_ids,
+                society_id=post.society_id,
             )
         )
     return results

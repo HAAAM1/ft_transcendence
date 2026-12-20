@@ -14,6 +14,7 @@ from ft_transcendence.app.core.dependencies import (
     require_permission,
 )
 from ft_transcendence.app.features.accounts.model import Account
+from ft_transcendence.app.features.societies.model import Society, SocietyMember
 from ft_transcendence.app.features.posts.schema import PaginatedPosts, PostAuthorRead, PostCreate, PostRead, PostSearchResult
 from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.profiles.model import Profile
@@ -102,7 +103,10 @@ def get_posts(
             detail="Account not found",
         )
 
-    statement = select(Post).where(Post.account_id == account_id)
+    statement = select(Post).where(
+        Post.account_id == account_id,
+        Post.society_id.is_(None),
+    )
 
     return _paginate_posts(db, statement, current_account.id, cursor, limit)
 
@@ -122,7 +126,10 @@ def search_posts(
     # Escape SQL LIKE wildcards (\, %, _) in the search query so characters like "%" match literally.
     escaped_q = q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
     # Build a case-insensitive substring filter (`ILIKE '%keyword%'` in PostgreSQL).
-    statement = select(Post).where(Post.content.ilike(f"%{escaped_q}%", escape="\\"))
+    statement = select(Post).where(
+        Post.society_id.is_(None),
+        Post.content.ilike(f"%{escaped_q}%", escape="\\"),
+    )
 
     # Fetch one extra row to tell whether another page exists.
     posts = db.exec(
@@ -154,6 +161,20 @@ def get_post(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Post not found",
         )
+    if post.society_id is not None:
+        society = db.get(Society, post.society_id)
+        if society is not None and not society.is_public:
+            membership = db.exec(
+                select(SocietyMember).where(
+                    SocietyMember.society_id == society.id,
+                    SocietyMember.account_id == current_account.id,
+                )
+            ).first()
+            if membership is None:
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="You must be a member of this private society to view its posts",
+                )
 
     return _build_post_reads(db, [post], current_account.id)[0]
 
