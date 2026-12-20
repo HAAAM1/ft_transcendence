@@ -65,7 +65,7 @@ Create a post, like it, or add comments, then try `GET /feed/trending`. You can 
 
 The versioned Posts API uses API keys in the `X-API-Key` header. In `/docs`, create a key with `POST /api-keys` while signed in, then click **Authorize** and paste the returned key. The raw key is returned only once; the database stores its SHA-256 hash. Use `DELETE /api-keys/{key_id}` while signed in to revoke a key.
 
-Each key can access only posts owned by the account that created it. SlowAPI applies a shared limit of 60 requests per key per minute across the five Posts endpoints. Its in-memory storage resets when the API process restarts and is not shared across multiple workers.
+Each key acts as the account that created it and cannot exceed that account's Society roles or permissions. Private societies are only listed to members by the key-authenticated API. SlowAPI applies a shared limit of 60 requests per key per minute across the public API endpoints. Its in-memory storage resets when the API process restarts and is not shared across multiple workers.
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -74,3 +74,24 @@ Each key can access only posts owned by the account that created it. SlowAPI app
 | `POST` | `/api/v1/posts` | Create a post for the key owner's account |
 | `PUT` | `/api/v1/posts/{post_id}` | Replace a post's content |
 | `DELETE` | `/api/v1/posts/{post_id}` | Delete one of the key owner's posts |
+
+The same key can manage societies and their content:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/v1/societies` | Search public societies |
+| `GET` | `/api/v1/me/societies` | List societies the account belongs to |
+| `GET` | `/api/v1/societies/{society_id}` | Read a society the account can access |
+| `POST` | `/api/v1/societies` | Create a society; the account becomes its owner |
+| `PUT` | `/api/v1/societies/{society_id}` | Update a society according to the account's role |
+| `DELETE` | `/api/v1/societies/{society_id}` | Delete a society as its owner or as a site admin |
+| `GET` | `/api/v1/societies/{society_id}/members` | List society members |
+| `POST` | `/api/v1/societies/{society_id}/join` | Join a public society |
+| `DELETE` | `/api/v1/societies/{society_id}/membership` | Leave a society |
+| `POST` | `/api/v1/societies/{society_id}/members` | Add a member as an owner or moderator |
+| `PUT` | `/api/v1/societies/{society_id}/members/{account_id}` | Change a member's role or transfer ownership |
+| `DELETE` | `/api/v1/societies/{society_id}/members/{account_id}` | Remove a member as an owner or moderator |
+| `GET` | `/api/v1/societies/{society_id}/posts` | List society posts |
+| `POST` | `/api/v1/societies/{society_id}/posts` | Publish a society post |
+| `PUT` | `/api/v1/societies/{society_id}/posts/{post_id}` | Edit a society post |
+| `DELETE` | `/api/v1/societies/{society_id}/posts/{post_id}` | Delete a society post |
