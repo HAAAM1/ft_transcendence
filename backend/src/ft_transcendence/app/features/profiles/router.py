@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile, status
 from fastapi.responses import FileResponse
-from sqlmodel import select , or_ , and_
+from sqlmodel import select , or_ , and_ , func
 
 from ft_transcendence.app.common.types import TrimmedStr
 from ft_transcendence.app.core.dependencies import CurrentAccountDep, SessionDep
@@ -58,14 +58,25 @@ def get_profile(
             friendship_direction = "sent"
         else:
             friendship_direction = "received"
-    
+
+    friends_count = db.exec(
+        select(func.count(Friendship.id)).where(
+            or_(
+                Friendship.requester_id == account_id,
+                Friendship.addressee_id == account_id,
+            ),
+            Friendship.status == FriendshipStatus.accepted,
+        )
+    ).one()
+
     return ProfileRead(
         account_id=profile.account_id,
         display_name=profile.display_name,
         avatar_url=profile.avatar_url,
         bio=profile.bio,
         friendship_status=friendship.status if friendship else None,
-        friendship_direction=friendship_direction,  
+        friendship_direction=friendship_direction,
+        friends_count=friends_count  
     )
 
 @profile_router.patch("", response_model=ProfileRead)

@@ -32,6 +32,7 @@ class ProfileRead(ProfileBase):
 
     friendship_status: FriendshipStatus | None = None
     friendship_direction: str | None = None
+    friends_count: int = 0
 
 
 class PaginatedProfiles(SQLModel):
