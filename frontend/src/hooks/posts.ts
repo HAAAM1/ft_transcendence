@@ -82,12 +82,29 @@ export function useCreatePost()
   });
 }
 
-function usePostAction<T>(action: (post_id: number) => Promise<T>)
+function usePostFeedback()
 {
   const { showErrorToast, showSuccessToast } = useCustomToast();
-  const { data: account } = useCurrentAccount();
   const { t } = useTranslation();
   const navigate = useNavigate();
+
+  function onError(error: Error)
+  {
+    if (error instanceof NoCurrentAccountError)
+    {
+      navigate("/login");
+      return;
+    }
+    showErrorToast(t(error?.message ?? ""));
+  }
+
+  return { onError, showSuccessToast };
+}
+
+export function useLikePost()
+{
+  const { data: account } = useCurrentAccount();
+  const { onError, showSuccessToast } = usePostFeedback();
 
   return useMutation({
     mutationFn: (post_id: number) =>
@@ -96,44 +113,92 @@ function usePostAction<T>(action: (post_id: number) => Promise<T>)
       {
         throw new NoCurrentAccountError();
       }
-
-      return action(post_id);
+      return LikesService.likePost({ path: { post_id } });
     },
-    onError: (error) =>
+    onError,
+    onSuccess: (_, post_id) =>
     {
-      if (error instanceof NoCurrentAccountError)
+      queryClient.invalidateQueries({ queryKey: postKeys.detail(post_id) });
+      if (account)
       {
-        navigate("/login");
-        return;
+        queryClient.invalidateQueries({ queryKey: postKeys.likedBy(account.id) });
       }
-      showErrorToast(t(error?.message ?? ""));
-    },
-    onSuccess: () =>
-    {
-      queryClient.invalidateQueries({ queryKey: postKeys.all });
       showSuccessToast();
     },
   });
 }
 
-export function useLikePost()
-{
-  return usePostAction((post_id) => LikesService.likePost({ path: { post_id } }));
-}
-
 export function useUnlikePost()
 {
-  return usePostAction((post_id) => LikesService.unlikePost({ path: { post_id } }));
+  const { data: account } = useCurrentAccount();
+  const { onError, showSuccessToast } = usePostFeedback();
+
+  return useMutation({
+    mutationFn: (post_id: number) =>
+    {
+      if (!account)
+      {
+        throw new NoCurrentAccountError();
+      }
+      return LikesService.unlikePost({ path: { post_id } });
+    },
+    onError,
+    onSuccess: (_, post_id) =>
+    {
+      queryClient.invalidateQueries({ queryKey: postKeys.detail(post_id) });
+      if (account)
+      {
+        queryClient.invalidateQueries({ queryKey: postKeys.likedBy(account.id) });
+      }
+      showSuccessToast();
+    },
+  });
 }
 
 export function useBookmarkPost()
 {
-  return usePostAction((post_id) => BookmarksService.bookmarkPost({ path: { post_id } }));
+  const { data: account } = useCurrentAccount();
+  const { onError, showSuccessToast } = usePostFeedback();
+
+  return useMutation({
+    mutationFn: (post_id: number) =>
+    {
+      if (!account)
+      {
+        throw new NoCurrentAccountError();
+      }
+      return BookmarksService.bookmarkPost({ path: { post_id } });
+    },
+    onError,
+    onSuccess: (_, post_id) =>
+    {
+      queryClient.invalidateQueries({ queryKey: postKeys.detail(post_id) });
+      showSuccessToast();
+    },
+  });
 }
 
 export function useUnbookmarkPost()
 {
-  return usePostAction((post_id) => BookmarksService.unbookmarkPost({ path: { post_id } }));
+  const { data: account } = useCurrentAccount();
+  const { onError, showSuccessToast } = usePostFeedback();
+
+  return useMutation({
+    mutationFn: (post_id: number) =>
+    {
+      if (!account)
+      {
+        throw new NoCurrentAccountError();
+      }
+      return BookmarksService.unbookmarkPost({ path: { post_id } });
+    },
+    onError,
+    onSuccess: (_, post_id) =>
+    {
+      queryClient.invalidateQueries({ queryKey: postKeys.detail(post_id) });
+      showSuccessToast();
+    },
+  });
 }
 
 export function useGetProfilePosts(account_id: number)
@@ -277,7 +342,5 @@ export function useGetPost(post_id : number)
       });
       return data;
     },
-
-
   });
 }
