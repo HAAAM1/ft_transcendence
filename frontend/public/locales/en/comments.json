@@ -1,0 +1,13 @@
+{
+  "post": "Post",
+  "postError": "Could not load this post.",
+  "placeholder": "Post your reply",
+  "reply": "Reply",
+  "comments": "Comments",
+  "error": "Could not load comments.",
+  "retry": "Try again",
+  "more": "Load more comments",
+  "options": "Comment options",
+  "delete": "Delete comment",
+  "confirmDelete": "Delete this comment? This cannot be undone."
+}

@@ -1,4 +1,5 @@
 import defaultProfile from '../../assets/default_profile.png'
+import { client } from "../../client/client.gen";
 import { useLocation } from 'react-router';
 
 interface AvatarProps {
@@ -10,13 +11,13 @@ interface AvatarProps {
     isFriend?: boolean
 }
 
-function Avatar({ user, src, size = 40, isFriend = false }: AvatarProps) {
+function Avatar({ src, size = 40, isFriend = false }: AvatarProps) {
     // const imgURL = user && user.avatar ? user.avatar : defaultProfile;
     const { pathname } = useLocation();
 
     return (
         <div className="relative shrink-0">
-            <img src={src?`http://localhost:8000${src}`: defaultProfile}  width={size} className="rounded-full hover:brightness-90 transition-[filter] ease-in-out" alt="" />
+            <img src={src? `${client.getConfig().baseUrl ?? ""}${src}`: defaultProfile}  width={size} className="rounded-full hover:brightness-90 transition-[filter] ease-in-out" alt="" />
             {isFriend &&
                 (
                     size > 48 ?

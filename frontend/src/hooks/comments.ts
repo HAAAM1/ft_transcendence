@@ -92,7 +92,7 @@ export function useCreateComment(post_id: number)
     onSuccess: () =>
     {
       queryClient.invalidateQueries({ queryKey: commentKeys.list(post_id) });
-      queryClient.invalidateQueries({ queryKey: postKeys.detail(post_id) });
+      queryClient.invalidateQueries({ queryKey: postKeys.all });
       showSuccessToast();
     },
   });
@@ -110,14 +110,14 @@ export function useDeleteComment(post_id: number)
       {
         throw new NoCurrentAccountError();
       }
-      return CommentsService.deleteComment({ path: { post_id, comment_id } });
+      return CommentsService.deleteComment({ path: { post_id, comment_id }, throwOnError: true });
     },
     onError,
     onSuccess: (_, comment_id) =>
     {
       queryClient.removeQueries({ queryKey: commentKeys.detail(post_id, comment_id) });
       queryClient.invalidateQueries({ queryKey: commentKeys.list(post_id) });
-      queryClient.invalidateQueries({ queryKey: postKeys.detail(post_id) });
+      queryClient.invalidateQueries({ queryKey: postKeys.all });
       showSuccessToast();
     },
   });

@@ -281,3 +281,26 @@ html {
 .sidebar-scroll::-webkit-scrollbar-thumb:hover {
 	background-color: var(--color-primary);
 }
+
+.comment-menu, .logout-menu {
+	margin: auto;
+}
+
+@supports (position-area: bottom) {
+	.comment-menu, .logout-menu {
+		inset: auto;
+		margin: 0;
+		position-try-fallbacks: flip-block;
+	}
+
+	.logout-menu {
+		position-area: block-start span-inline-end;
+		justify-self: start;
+		min-width: anchor-size(width);
+	}
+
+	.comment-menu {
+		position-area: block-end span-inline-start;
+		justify-self: end;
+	}
+}
