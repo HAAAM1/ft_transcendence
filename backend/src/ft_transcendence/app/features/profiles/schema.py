@@ -2,6 +2,7 @@ from pydantic import field_validator
 from sqlmodel import Field, SQLModel
 
 from ft_transcendence.app.common.types import TrimmedStr
+from ft_transcendence.app.features.friends.schema import FriendshipStatus
 
 
 class ProfileBase(SQLModel):
@@ -28,6 +29,9 @@ class ProfileRead(ProfileBase):
     account_id: int
     avatar_url: str | None
     bio: TrimmedStr | None = Field(max_length=150)
+
+    friendship_status: FriendshipStatus | None = None
+    friendship_direction: str | None = None
 
 
 class PaginatedProfiles(SQLModel):

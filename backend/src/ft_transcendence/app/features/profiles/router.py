@@ -2,11 +2,12 @@ from typing import Annotated
 
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile, status
 from fastapi.responses import FileResponse
-from sqlmodel import select
+from sqlmodel import select , or_ , and_
 
 from ft_transcendence.app.common.types import TrimmedStr
 from ft_transcendence.app.core.dependencies import CurrentAccountDep, SessionDep
 from ft_transcendence.app.features.profiles.model import Profile
+from ft_transcendence.app.features.friends.model import Friendship, FriendshipStatus
 from ft_transcendence.app.features.profiles.schema import (
     PaginatedProfiles,
     ProfileRead,
@@ -19,7 +20,11 @@ profile_router = APIRouter(prefix="/accounts/{account_id}/profiles", tags=["prof
 
 
 @profile_router.get("", response_model=ProfileRead)
-def get_profile(account_id: int, db: SessionDep) -> ProfileRead:
+def get_profile(
+    account_id: int,
+    current_account : CurrentAccountDep,
+    db: SessionDep
+) -> ProfileRead:
     """Retrieve the profile for an account."""
 
     statement = select(Profile).where(Profile.account_id == account_id)
@@ -27,10 +32,41 @@ def get_profile(account_id: int, db: SessionDep) -> ProfileRead:
     profile = db.exec(statement).first()
     if profile is None:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Profile not found"
+            status_code=status.HTTP_404_NOT_FOUND, 
+            detail="Profile not found"
         )
-    return profile
 
+    friendship_statement = select(Friendship).where(
+        or_(
+            and_(
+                Friendship.requester_id == current_account.id,
+                Friendship.addressee_id == account_id,
+            ),
+            and_(
+                Friendship.requester_id == account_id,
+                Friendship.addressee_id == current_account.id,
+            ),
+        )
+    )
+
+    friendship = db.exec(friendship_statement).first()
+
+    friendship_direction = None
+
+    if friendship is not None and friendship.status == FriendshipStatus.pending:
+        if friendship.requester_id == current_account.id:
+            friendship_direction = "sent"
+        else:
+            friendship_direction = "received"
+    
+    return ProfileRead(
+        account_id=profile.account_id,
+        display_name=profile.display_name,
+        avatar_url=profile.avatar_url,
+        bio=profile.bio,
+        friendship_status=friendship.status if friendship else None,
+        friendship_direction=friendship_direction,  
+    )
 
 @profile_router.patch("", response_model=ProfileRead)
 def update_profile(
