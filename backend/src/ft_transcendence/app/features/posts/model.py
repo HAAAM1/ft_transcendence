@@ -13,6 +13,12 @@ class Post(IdMixin, PostBase, table=True):
     __tablename__ = "posts"
 
     account_id: int = Field(foreign_key="accounts.id", ondelete="CASCADE")
+    society_id: Optional[int] = Field(
+        default=None,
+        foreign_key="societies.id",
+        ondelete="CASCADE",
+        index=True,
+    )
     created_at: datetime = Field(default_factory=time_now)
     attachment: Optional["UploadedFile"] = Relationship(
         sa_relationship_kwargs={"lazy": "joined"}
