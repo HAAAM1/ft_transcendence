@@ -17,7 +17,7 @@ class CommentCreate(CommentBase):
 class CommentAuthorRead(SQLModel):
     account_id: int
     display_name: str
-    avatar_url: str
+    avatar_url: str | None = None
 
 
 class CommentRead(CommentBase):

@@ -17,7 +17,7 @@ class ReplyCreate(ReplyBase):
 class ReplyAuthorRead(SQLModel):
     account_id: int
     display_name: str
-    avatar_url: str
+    avatar_url: str | None = None
 
 
 class ReplyRead(ReplyBase):
