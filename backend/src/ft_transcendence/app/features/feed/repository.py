@@ -7,7 +7,7 @@ from sqlmodel import Session, select
 from ft_transcendence.app.features.friends.model import Friendship
 from ft_transcendence.app.features.friends.schema import FriendshipStatus
 from ft_transcendence.app.features.likes.model import PostLike
-from ft_transcendence.app.features.posts.model import Post, PostDepth
+from ft_transcendence.app.features.posts.model import Post
 
 
 def get_accepted_friend_ids(db: Session, account_id: int) -> set[int]:
@@ -48,7 +48,7 @@ def get_trending_page(
             func.count(func.distinct(comment_post.account_id)).label("comment_count"),
         )
         .where(
-            comment_post.depth == PostDepth.COMMENT,
+            comment_post.parent_id.is_not(None),
             comment_post.created_at >= window_start,
         )
         .group_by(comment_post.parent_id)
@@ -64,7 +64,7 @@ def get_trending_page(
         .outerjoin(comment_counts, comment_counts.c.post_id == Post.id)
         .where(
             Post.society_id.is_(None),
-            Post.depth == PostDepth.POST,
+            Post.parent_id.is_(None),
             engagement_score > 0,
         )
     )
