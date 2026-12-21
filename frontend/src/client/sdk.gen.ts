@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { AcceptFriendRequestData, AcceptFriendRequestErrors, AcceptFriendRequestResponses, BookmarkPostData, BookmarkPostErrors, BookmarkPostResponses, ChangePasswordData, ChangePasswordErrors, ChangePasswordResponses, CreateAccountData, CreateAccountErrors, CreateAccountResponses, CreateCommentData, CreateCommentErrors, CreateCommentResponses, CreatePostData, CreatePostErrors, CreatePostResponses, CreateReplyData, CreateReplyErrors, CreateReplyResponses, CreateSessionRouteData, CreateSessionRouteErrors, CreateSessionRouteResponses, DeleteAccountData, DeleteAccountErrors, DeleteAccountResponses, DeleteCommentData, DeleteCommentErrors, DeleteCommentResponses, DeleteCurrentSessionData, DeleteCurrentSessionErrors, DeleteCurrentSessionResponses, DeleteFriendshipData, DeleteFriendshipErrors, DeleteFriendshipResponses, DeletePostData, DeletePostErrors, DeletePostResponses, DeleteReplyData, DeleteReplyErrors, DeleteReplyResponses, DeleteSessionData, DeleteSessionErrors, DeleteSessionResponses, GetAccountData, GetAccountErrors, GetAccountResponses, GetAccountsData, GetAccountsErrors, GetAccountsResponses, GetAvatarData, GetAvatarErrors, GetAvatarResponses, GetBookmarkedPostsData, GetBookmarkedPostsErrors, GetBookmarkedPostsResponses, GetCommentData, GetCommentErrors, GetCommentResponses, GetCommentsData, GetCommentsErrors, GetCommentsResponses, GetCurrentSessionData, GetCurrentSessionErrors, GetCurrentSessionResponses, GetFriendshipsData, GetFriendshipsErrors, GetFriendshipsResponses, GetFriendsPostsData, GetFriendsPostsErrors, GetFriendsPostsResponses, GetLikedPostsData, GetLikedPostsErrors, GetLikedPostsResponses, GetPostData, GetPostErrors, GetPostResponses, GetPostsData, GetPostsErrors, GetPostsResponses, GetProfileData, GetProfileErrors, GetProfileResponses, GetReceivedRequestsData, GetReceivedRequestsErrors, GetReceivedRequestsResponses, GetRepliesData, GetRepliesErrors, GetRepliesResponses, GetReplyData, GetReplyErrors, GetReplyResponses, GetSentFriendRequestsData, GetSentFriendRequestsErrors, GetSentFriendRequestsResponses, GetSessionsData, GetSessionsErrors, GetSessionsResponses, GetTrendingPostsData, GetTrendingPostsErrors, GetTrendingPostsResponses, LikePostData, LikePostErrors, LikePostResponses, ReadCurrentAccountData, ReadCurrentAccountErrors, ReadCurrentAccountResponses, ReadMyPermissionsData, ReadMyPermissionsErrors, ReadMyPermissionsResponses, SearchPostsData, SearchPostsErrors, SearchPostsResponses, SearchProfilesData, SearchProfilesErrors, SearchProfilesResponses, SendFriendRequestData, SendFriendRequestErrors, SendFriendRequestResponses, StreamEventsData, StreamEventsErrors, StreamEventsResponses, StreamPostAttachmentData, StreamPostAttachmentErrors, StreamPostAttachmentResponses, UnbookmarkPostData, UnbookmarkPostErrors, UnbookmarkPostResponses, UnlikePostData, UnlikePostErrors, UnlikePostResponses, UpdateAccountData, UpdateAccountErrors, UpdateAccountResponses, UpdateAvatarData, UpdateAvatarErrors, UpdateAvatarResponses, UpdateProfileData, UpdateProfileErrors, UpdateProfileResponses } from './types.gen';
+import type { AcceptFriendRequestData, AcceptFriendRequestErrors, AcceptFriendRequestResponses, AddSocietyMemberData, AddSocietyMemberErrors, AddSocietyMemberResponses, ApiAddMemberData, ApiAddMemberErrors, ApiAddMemberResponses, ApiCreateSocietyData, ApiCreateSocietyErrors, ApiCreateSocietyPostData, ApiCreateSocietyPostErrors, ApiCreateSocietyPostResponses, ApiCreateSocietyResponses, ApiDeleteSocietyData, ApiDeleteSocietyErrors, ApiDeleteSocietyPostData, ApiDeleteSocietyPostErrors, ApiDeleteSocietyPostResponses, ApiDeleteSocietyResponses, ApiGetSocietyData, ApiGetSocietyErrors, ApiGetSocietyResponses, ApiJoinSocietyData, ApiJoinSocietyErrors, ApiJoinSocietyResponses, ApiLeaveSocietyData, ApiLeaveSocietyErrors, ApiLeaveSocietyResponses, ApiListMembersData, ApiListMembersErrors, ApiListMembersResponses, ApiListMySocietiesData, ApiListMySocietiesErrors, ApiListMySocietiesResponses, ApiListSocietiesData, ApiListSocietiesErrors, ApiListSocietiesResponses, ApiListSocietyPostsData, ApiListSocietyPostsErrors, ApiListSocietyPostsResponses, ApiRemoveMemberData, ApiRemoveMemberErrors, ApiRemoveMemberResponses, ApiUpdateMemberRoleData, ApiUpdateMemberRoleErrors, ApiUpdateMemberRoleResponses, ApiUpdateSocietyData, ApiUpdateSocietyErrors, ApiUpdateSocietyPostData, ApiUpdateSocietyPostErrors, ApiUpdateSocietyPostResponses, ApiUpdateSocietyResponses, BookmarkPostData, BookmarkPostErrors, BookmarkPostResponses, ChangePasswordData, ChangePasswordErrors, ChangePasswordResponses, CreateAccountData, CreateAccountErrors, CreateAccountResponses, CreateApiKeyRouteData, CreateApiKeyRouteErrors, CreateApiKeyRouteResponses, CreateCommentData, CreateCommentErrors, CreateCommentResponses, CreatePostData, CreatePostErrors, CreatePostResponses, CreatePostRouteData, CreatePostRouteErrors, CreatePostRouteResponses, CreateReplyData, CreateReplyErrors, CreateReplyResponses, CreateSessionRouteData, CreateSessionRouteErrors, CreateSessionRouteResponses, CreateSocietyData, CreateSocietyErrors, CreateSocietyPostData, CreateSocietyPostErrors, CreateSocietyPostResponses, CreateSocietyResponses, DeleteAccountData, DeleteAccountErrors, DeleteAccountResponses, DeleteCommentData, DeleteCommentErrors, DeleteCommentResponses, DeleteCurrentSessionData, DeleteCurrentSessionErrors, DeleteCurrentSessionResponses, DeleteFriendshipData, DeleteFriendshipErrors, DeleteFriendshipResponses, DeleteMessageData, DeleteMessageErrors, DeleteMessageResponses, DeletePostData, DeletePostErrors, DeletePostResponses, DeletePostRouteData, DeletePostRouteErrors, DeletePostRouteResponses, DeleteReplyData, DeleteReplyErrors, DeleteReplyResponses, DeleteSessionData, DeleteSessionErrors, DeleteSessionResponses, DeleteSocietyChatMessageData, DeleteSocietyChatMessageErrors, DeleteSocietyChatMessageResponses, DeleteSocietyData, DeleteSocietyErrors, DeleteSocietyPostData, DeleteSocietyPostErrors, DeleteSocietyPostResponses, DeleteSocietyResponses, GetAccountData, GetAccountErrors, GetAccountResponses, GetAccountsData, GetAccountsErrors, GetAccountsResponses, GetAvatarData, GetAvatarErrors, GetAvatarResponses, GetBookmarkedPostsData, GetBookmarkedPostsErrors, GetBookmarkedPostsResponses, GetCommentData, GetCommentErrors, GetCommentResponses, GetCommentsData, GetCommentsErrors, GetCommentsResponses, GetConversationData, GetConversationErrors, GetConversationResponses, GetConversationsData, GetConversationsErrors, GetConversationsResponses, GetCurrentSessionData, GetCurrentSessionErrors, GetCurrentSessionResponses, GetFriendshipsData, GetFriendshipsErrors, GetFriendshipsResponses, GetFriendsPostsData, GetFriendsPostsErrors, GetFriendsPostsResponses, GetLikedPostsData, GetLikedPostsErrors, GetLikedPostsResponses, GetMessagesData, GetMessagesErrors, GetMessagesResponses, GetPostData, GetPostErrors, GetPostResponses, GetPostsData, GetPostsErrors, GetPostsResponses, GetProfileData, GetProfileErrors, GetProfileResponses, GetReceivedRequestsData, GetReceivedRequestsErrors, GetReceivedRequestsResponses, GetRepliesData, GetRepliesErrors, GetRepliesResponses, GetReplyData, GetReplyErrors, GetReplyResponses, GetSentFriendRequestsData, GetSentFriendRequestsErrors, GetSentFriendRequestsResponses, GetSessionsData, GetSessionsErrors, GetSessionsResponses, GetSocietyData, GetSocietyErrors, GetSocietyResponses, GetTrendingPostsData, GetTrendingPostsErrors, GetTrendingPostsResponses, JoinSocietyData, JoinSocietyErrors, JoinSocietyResponses, LeaveSocietyData, LeaveSocietyErrors, LeaveSocietyResponses, LikePostData, LikePostErrors, LikePostResponses, ListMySocietiesData, ListMySocietiesErrors, ListMySocietiesResponses, ListPostsData, ListPostsErrors, ListPostsResponses, ListSocietiesData, ListSocietiesErrors, ListSocietiesResponses, ListSocietyChatMessagesData, ListSocietyChatMessagesErrors, ListSocietyChatMessagesResponses, ListSocietyMembersData, ListSocietyMembersErrors, ListSocietyMembersResponses, ListSocietyPostsData, ListSocietyPostsErrors, ListSocietyPostsResponses, ReadCurrentAccountData, ReadCurrentAccountErrors, ReadCurrentAccountResponses, ReadMyPermissionsData, ReadMyPermissionsErrors, ReadMyPermissionsResponses, ReadPostData, ReadPostErrors, ReadPostResponses, RemoveSocietyMemberData, RemoveSocietyMemberErrors, RemoveSocietyMemberResponses, ReplacePostRouteData, ReplacePostRouteErrors, ReplacePostRouteResponses, RevokeApiKeyRouteData, RevokeApiKeyRouteErrors, RevokeApiKeyRouteResponses, SearchPostsData, SearchPostsErrors, SearchPostsResponses, SearchProfilesData, SearchProfilesErrors, SearchProfilesResponses, SendFriendRequestData, SendFriendRequestErrors, SendFriendRequestResponses, SendMessageData, SendMessageErrors, SendMessageResponses, SendSocietyChatMessageData, SendSocietyChatMessageErrors, SendSocietyChatMessageResponses, StreamEventsData, StreamEventsErrors, StreamEventsResponses, StreamPostAttachmentData, StreamPostAttachmentErrors, StreamPostAttachmentResponses, UnbookmarkPostData, UnbookmarkPostErrors, UnbookmarkPostResponses, UnlikePostData, UnlikePostErrors, UnlikePostResponses, UpdateAccountData, UpdateAccountErrors, UpdateAccountResponses, UpdateAvatarData, UpdateAvatarErrors, UpdateAvatarResponses, UpdateProfileData, UpdateProfileErrors, UpdateProfileResponses, UpdateSocietyData, UpdateSocietyErrors, UpdateSocietyMemberRoleData, UpdateSocietyMemberRoleErrors, UpdateSocietyMemberRoleResponses, UpdateSocietyPostData, UpdateSocietyPostErrors, UpdateSocietyPostResponses, UpdateSocietyResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -369,7 +369,7 @@ export class RepliesService {
     /**
      * Create Reply
      *
-     * Add a reply to a comment (replies refer to a comment only; no nested replies).
+     * Add a reply to a comment.
      */
     public static createReply<ThrowOnError extends boolean = false>(options: Options<CreateReplyData, ThrowOnError>): RequestResult<CreateReplyResponses, CreateReplyErrors, ThrowOnError> {
         return (options.client ?? client).post<CreateReplyResponses, CreateReplyErrors, ThrowOnError>({
@@ -472,6 +472,578 @@ export class FriendshipsService {
      */
     public static deleteFriendship<ThrowOnError extends boolean = false>(options: Options<DeleteFriendshipData, ThrowOnError>): RequestResult<DeleteFriendshipResponses, DeleteFriendshipErrors, ThrowOnError> {
         return (options.client ?? client).delete<DeleteFriendshipResponses, DeleteFriendshipErrors, ThrowOnError>({ url: '/friendships/{friendship_id}', ...options });
+    }
+}
+
+export class ApiKeysService {
+    /**
+     * Create Api Key Route
+     */
+    public static createApiKeyRoute<ThrowOnError extends boolean = false>(options: Options<CreateApiKeyRouteData, ThrowOnError>): RequestResult<CreateApiKeyRouteResponses, CreateApiKeyRouteErrors, ThrowOnError> {
+        return (options.client ?? client).post<CreateApiKeyRouteResponses, CreateApiKeyRouteErrors, ThrowOnError>({
+            url: '/api-keys',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Revoke Api Key Route
+     */
+    public static revokeApiKeyRoute<ThrowOnError extends boolean = false>(options: Options<RevokeApiKeyRouteData, ThrowOnError>): RequestResult<RevokeApiKeyRouteResponses, RevokeApiKeyRouteErrors, ThrowOnError> {
+        return (options.client ?? client).delete<RevokeApiKeyRouteResponses, RevokeApiKeyRouteErrors, ThrowOnError>({ url: '/api-keys/{key_id}', ...options });
+    }
+}
+
+export class PublicApiService {
+    /**
+     * List Posts
+     */
+    public static listPosts<ThrowOnError extends boolean = false>(options?: Options<ListPostsData, ThrowOnError>): RequestResult<ListPostsResponses, ListPostsErrors, ThrowOnError> {
+        return (options?.client ?? client).get<ListPostsResponses, ListPostsErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/posts',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Post Route
+     */
+    public static createPostRoute<ThrowOnError extends boolean = false>(options: Options<CreatePostRouteData, ThrowOnError>): RequestResult<CreatePostRouteResponses, CreatePostRouteErrors, ThrowOnError> {
+        return (options.client ?? client).post<CreatePostRouteResponses, CreatePostRouteErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/posts',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Post Route
+     */
+    public static deletePostRoute<ThrowOnError extends boolean = false>(options: Options<DeletePostRouteData, ThrowOnError>): RequestResult<DeletePostRouteResponses, DeletePostRouteErrors, ThrowOnError> {
+        return (options.client ?? client).delete<DeletePostRouteResponses, DeletePostRouteErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/posts/{post_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Post
+     */
+    public static readPost<ThrowOnError extends boolean = false>(options: Options<ReadPostData, ThrowOnError>): RequestResult<ReadPostResponses, ReadPostErrors, ThrowOnError> {
+        return (options.client ?? client).get<ReadPostResponses, ReadPostErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/posts/{post_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Replace Post Route
+     */
+    public static replacePostRoute<ThrowOnError extends boolean = false>(options: Options<ReplacePostRouteData, ThrowOnError>): RequestResult<ReplacePostRouteResponses, ReplacePostRouteErrors, ThrowOnError> {
+        return (options.client ?? client).put<ReplacePostRouteResponses, ReplacePostRouteErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/posts/{post_id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Api List Societies
+     */
+    public static apiListSocieties<ThrowOnError extends boolean = false>(options?: Options<ApiListSocietiesData, ThrowOnError>): RequestResult<ApiListSocietiesResponses, ApiListSocietiesErrors, ThrowOnError> {
+        return (options?.client ?? client).get<ApiListSocietiesResponses, ApiListSocietiesErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies',
+            ...options
+        });
+    }
+    
+    /**
+     * Api Create Society
+     */
+    public static apiCreateSociety<ThrowOnError extends boolean = false>(options: Options<ApiCreateSocietyData, ThrowOnError>): RequestResult<ApiCreateSocietyResponses, ApiCreateSocietyErrors, ThrowOnError> {
+        return (options.client ?? client).post<ApiCreateSocietyResponses, ApiCreateSocietyErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Api List My Societies
+     */
+    public static apiListMySocieties<ThrowOnError extends boolean = false>(options?: Options<ApiListMySocietiesData, ThrowOnError>): RequestResult<ApiListMySocietiesResponses, ApiListMySocietiesErrors, ThrowOnError> {
+        return (options?.client ?? client).get<ApiListMySocietiesResponses, ApiListMySocietiesErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/me/societies',
+            ...options
+        });
+    }
+    
+    /**
+     * Api Delete Society
+     */
+    public static apiDeleteSociety<ThrowOnError extends boolean = false>(options: Options<ApiDeleteSocietyData, ThrowOnError>): RequestResult<ApiDeleteSocietyResponses, ApiDeleteSocietyErrors, ThrowOnError> {
+        return (options.client ?? client).delete<ApiDeleteSocietyResponses, ApiDeleteSocietyErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies/{society_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Api Get Society
+     */
+    public static apiGetSociety<ThrowOnError extends boolean = false>(options: Options<ApiGetSocietyData, ThrowOnError>): RequestResult<ApiGetSocietyResponses, ApiGetSocietyErrors, ThrowOnError> {
+        return (options.client ?? client).get<ApiGetSocietyResponses, ApiGetSocietyErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies/{society_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Api Update Society
+     */
+    public static apiUpdateSociety<ThrowOnError extends boolean = false>(options: Options<ApiUpdateSocietyData, ThrowOnError>): RequestResult<ApiUpdateSocietyResponses, ApiUpdateSocietyErrors, ThrowOnError> {
+        return (options.client ?? client).put<ApiUpdateSocietyResponses, ApiUpdateSocietyErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies/{society_id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Api List Members
+     */
+    public static apiListMembers<ThrowOnError extends boolean = false>(options: Options<ApiListMembersData, ThrowOnError>): RequestResult<ApiListMembersResponses, ApiListMembersErrors, ThrowOnError> {
+        return (options.client ?? client).get<ApiListMembersResponses, ApiListMembersErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies/{society_id}/members',
+            ...options
+        });
+    }
+    
+    /**
+     * Api Add Member
+     */
+    public static apiAddMember<ThrowOnError extends boolean = false>(options: Options<ApiAddMemberData, ThrowOnError>): RequestResult<ApiAddMemberResponses, ApiAddMemberErrors, ThrowOnError> {
+        return (options.client ?? client).post<ApiAddMemberResponses, ApiAddMemberErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies/{society_id}/members',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Api Join Society
+     */
+    public static apiJoinSociety<ThrowOnError extends boolean = false>(options: Options<ApiJoinSocietyData, ThrowOnError>): RequestResult<ApiJoinSocietyResponses, ApiJoinSocietyErrors, ThrowOnError> {
+        return (options.client ?? client).post<ApiJoinSocietyResponses, ApiJoinSocietyErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies/{society_id}/join',
+            ...options
+        });
+    }
+    
+    /**
+     * Api Leave Society
+     */
+    public static apiLeaveSociety<ThrowOnError extends boolean = false>(options: Options<ApiLeaveSocietyData, ThrowOnError>): RequestResult<ApiLeaveSocietyResponses, ApiLeaveSocietyErrors, ThrowOnError> {
+        return (options.client ?? client).delete<ApiLeaveSocietyResponses, ApiLeaveSocietyErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies/{society_id}/membership',
+            ...options
+        });
+    }
+    
+    /**
+     * Api Remove Member
+     */
+    public static apiRemoveMember<ThrowOnError extends boolean = false>(options: Options<ApiRemoveMemberData, ThrowOnError>): RequestResult<ApiRemoveMemberResponses, ApiRemoveMemberErrors, ThrowOnError> {
+        return (options.client ?? client).delete<ApiRemoveMemberResponses, ApiRemoveMemberErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies/{society_id}/members/{account_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Api Update Member Role
+     */
+    public static apiUpdateMemberRole<ThrowOnError extends boolean = false>(options: Options<ApiUpdateMemberRoleData, ThrowOnError>): RequestResult<ApiUpdateMemberRoleResponses, ApiUpdateMemberRoleErrors, ThrowOnError> {
+        return (options.client ?? client).put<ApiUpdateMemberRoleResponses, ApiUpdateMemberRoleErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies/{society_id}/members/{account_id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Api List Society Posts
+     */
+    public static apiListSocietyPosts<ThrowOnError extends boolean = false>(options: Options<ApiListSocietyPostsData, ThrowOnError>): RequestResult<ApiListSocietyPostsResponses, ApiListSocietyPostsErrors, ThrowOnError> {
+        return (options.client ?? client).get<ApiListSocietyPostsResponses, ApiListSocietyPostsErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies/{society_id}/posts',
+            ...options
+        });
+    }
+    
+    /**
+     * Api Create Society Post
+     */
+    public static apiCreateSocietyPost<ThrowOnError extends boolean = false>(options: Options<ApiCreateSocietyPostData, ThrowOnError>): RequestResult<ApiCreateSocietyPostResponses, ApiCreateSocietyPostErrors, ThrowOnError> {
+        return (options.client ?? client).post<ApiCreateSocietyPostResponses, ApiCreateSocietyPostErrors, ThrowOnError>({
+            ...formDataBodySerializer,
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies/{society_id}/posts',
+            ...options,
+            headers: {
+                'Content-Type': null,
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Api Delete Society Post
+     */
+    public static apiDeleteSocietyPost<ThrowOnError extends boolean = false>(options: Options<ApiDeleteSocietyPostData, ThrowOnError>): RequestResult<ApiDeleteSocietyPostResponses, ApiDeleteSocietyPostErrors, ThrowOnError> {
+        return (options.client ?? client).delete<ApiDeleteSocietyPostResponses, ApiDeleteSocietyPostErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies/{society_id}/posts/{post_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Api Update Society Post
+     */
+    public static apiUpdateSocietyPost<ThrowOnError extends boolean = false>(options: Options<ApiUpdateSocietyPostData, ThrowOnError>): RequestResult<ApiUpdateSocietyPostResponses, ApiUpdateSocietyPostErrors, ThrowOnError> {
+        return (options.client ?? client).put<ApiUpdateSocietyPostResponses, ApiUpdateSocietyPostErrors, ThrowOnError>({
+            security: [{ name: 'X-API-Key', type: 'apiKey' }],
+            url: '/api/v1/societies/{society_id}/posts/{post_id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class SocietiesService {
+    /**
+     * List Societies
+     *
+     * List or search societies.
+     */
+    public static listSocieties<ThrowOnError extends boolean = false>(options?: Options<ListSocietiesData, ThrowOnError>): RequestResult<ListSocietiesResponses, ListSocietiesErrors, ThrowOnError> {
+        return (options?.client ?? client).get<ListSocietiesResponses, ListSocietiesErrors, ThrowOnError>({ url: '/societies', ...options });
+    }
+    
+    /**
+     * Create Society
+     *
+     * Create a new society; the creator becomes the owner.
+     */
+    public static createSociety<ThrowOnError extends boolean = false>(options: Options<CreateSocietyData, ThrowOnError>): RequestResult<CreateSocietyResponses, CreateSocietyErrors, ThrowOnError> {
+        return (options.client ?? client).post<CreateSocietyResponses, CreateSocietyErrors, ThrowOnError>({
+            url: '/societies',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * List My Societies
+     *
+     * List societies the authenticated account is a member of.
+     */
+    public static listMySocieties<ThrowOnError extends boolean = false>(options?: Options<ListMySocietiesData, ThrowOnError>): RequestResult<ListMySocietiesResponses, ListMySocietiesErrors, ThrowOnError> {
+        return (options?.client ?? client).get<ListMySocietiesResponses, ListMySocietiesErrors, ThrowOnError>({ url: '/societies/me', ...options });
+    }
+    
+    /**
+     * Delete Society
+     *
+     * Delete a society (owner or site admin).
+     */
+    public static deleteSociety<ThrowOnError extends boolean = false>(options: Options<DeleteSocietyData, ThrowOnError>): RequestResult<DeleteSocietyResponses, DeleteSocietyErrors, ThrowOnError> {
+        return (options.client ?? client).delete<DeleteSocietyResponses, DeleteSocietyErrors, ThrowOnError>({ url: '/societies/{society_id}', ...options });
+    }
+    
+    /**
+     * Get Society
+     *
+     * View details for a single society.
+     */
+    public static getSociety<ThrowOnError extends boolean = false>(options: Options<GetSocietyData, ThrowOnError>): RequestResult<GetSocietyResponses, GetSocietyErrors, ThrowOnError> {
+        return (options.client ?? client).get<GetSocietyResponses, GetSocietyErrors, ThrowOnError>({ url: '/societies/{society_id}', ...options });
+    }
+    
+    /**
+     * Update Society
+     *
+     * Edit a society (owner/moderator; only owner can change visibility).
+     */
+    public static updateSociety<ThrowOnError extends boolean = false>(options: Options<UpdateSocietyData, ThrowOnError>): RequestResult<UpdateSocietyResponses, UpdateSocietyErrors, ThrowOnError> {
+        return (options.client ?? client).patch<UpdateSocietyResponses, UpdateSocietyErrors, ThrowOnError>({
+            url: '/societies/{society_id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Join Society
+     *
+     * Join a public society as a regular member.
+     */
+    public static joinSociety<ThrowOnError extends boolean = false>(options: Options<JoinSocietyData, ThrowOnError>): RequestResult<JoinSocietyResponses, JoinSocietyErrors, ThrowOnError> {
+        return (options.client ?? client).post<JoinSocietyResponses, JoinSocietyErrors, ThrowOnError>({ url: '/societies/{society_id}/join', ...options });
+    }
+    
+    /**
+     * Leave Society
+     *
+     * Leave a society.
+     */
+    public static leaveSociety<ThrowOnError extends boolean = false>(options: Options<LeaveSocietyData, ThrowOnError>): RequestResult<LeaveSocietyResponses, LeaveSocietyErrors, ThrowOnError> {
+        return (options.client ?? client).delete<LeaveSocietyResponses, LeaveSocietyErrors, ThrowOnError>({ url: '/societies/{society_id}/leave', ...options });
+    }
+    
+    /**
+     * List Society Members
+     *
+     * List members and their society roles.
+     */
+    public static listSocietyMembers<ThrowOnError extends boolean = false>(options: Options<ListSocietyMembersData, ThrowOnError>): RequestResult<ListSocietyMembersResponses, ListSocietyMembersErrors, ThrowOnError> {
+        return (options.client ?? client).get<ListSocietyMembersResponses, ListSocietyMembersErrors, ThrowOnError>({ url: '/societies/{society_id}/members', ...options });
+    }
+    
+    /**
+     * Add Society Member
+     *
+     * Add a user to a society (owner or moderator).
+     */
+    public static addSocietyMember<ThrowOnError extends boolean = false>(options: Options<AddSocietyMemberData, ThrowOnError>): RequestResult<AddSocietyMemberResponses, AddSocietyMemberErrors, ThrowOnError> {
+        return (options.client ?? client).post<AddSocietyMemberResponses, AddSocietyMemberErrors, ThrowOnError>({
+            url: '/societies/{society_id}/members',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Remove Society Member
+     *
+     * Remove a member from a society (owner or moderator).
+     */
+    public static removeSocietyMember<ThrowOnError extends boolean = false>(options: Options<RemoveSocietyMemberData, ThrowOnError>): RequestResult<RemoveSocietyMemberResponses, RemoveSocietyMemberErrors, ThrowOnError> {
+        return (options.client ?? client).delete<RemoveSocietyMemberResponses, RemoveSocietyMemberErrors, ThrowOnError>({ url: '/societies/{society_id}/members/{account_id}', ...options });
+    }
+    
+    /**
+     * Update Society Member Role
+     *
+     * Promote, demote, or transfer ownership to a society member (owner only).
+     */
+    public static updateSocietyMemberRole<ThrowOnError extends boolean = false>(options: Options<UpdateSocietyMemberRoleData, ThrowOnError>): RequestResult<UpdateSocietyMemberRoleResponses, UpdateSocietyMemberRoleErrors, ThrowOnError> {
+        return (options.client ?? client).patch<UpdateSocietyMemberRoleResponses, UpdateSocietyMemberRoleErrors, ThrowOnError>({
+            url: '/societies/{society_id}/members/{account_id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * List Society Posts
+     *
+     * List posts inside a society.
+     */
+    public static listSocietyPosts<ThrowOnError extends boolean = false>(options: Options<ListSocietyPostsData, ThrowOnError>): RequestResult<ListSocietyPostsResponses, ListSocietyPostsErrors, ThrowOnError> {
+        return (options.client ?? client).get<ListSocietyPostsResponses, ListSocietyPostsErrors, ThrowOnError>({ url: '/societies/{society_id}/posts', ...options });
+    }
+    
+    /**
+     * Create Society Post
+     *
+     * Create a post inside a society (members only).
+     */
+    public static createSocietyPost<ThrowOnError extends boolean = false>(options: Options<CreateSocietyPostData, ThrowOnError>): RequestResult<CreateSocietyPostResponses, CreateSocietyPostErrors, ThrowOnError> {
+        return (options.client ?? client).post<CreateSocietyPostResponses, CreateSocietyPostErrors, ThrowOnError>({
+            ...formDataBodySerializer,
+            url: '/societies/{society_id}/posts',
+            ...options,
+            headers: {
+                'Content-Type': null,
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Society Post
+     *
+     * Delete a society post (author, society owner/moderator, or site admin).
+     */
+    public static deleteSocietyPost<ThrowOnError extends boolean = false>(options: Options<DeleteSocietyPostData, ThrowOnError>): RequestResult<DeleteSocietyPostResponses, DeleteSocietyPostErrors, ThrowOnError> {
+        return (options.client ?? client).delete<DeleteSocietyPostResponses, DeleteSocietyPostErrors, ThrowOnError>({ url: '/societies/{society_id}/posts/{post_id}', ...options });
+    }
+    
+    /**
+     * Update Society Post
+     *
+     * Update a society post's content (author or society owner/moderator).
+     */
+    public static updateSocietyPost<ThrowOnError extends boolean = false>(options: Options<UpdateSocietyPostData, ThrowOnError>): RequestResult<UpdateSocietyPostResponses, UpdateSocietyPostErrors, ThrowOnError> {
+        return (options.client ?? client).patch<UpdateSocietyPostResponses, UpdateSocietyPostErrors, ThrowOnError>({
+            url: '/societies/{society_id}/posts/{post_id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * List Society Chat Messages
+     *
+     * Retrieve society chat messages newest first (members only).
+     */
+    public static listSocietyChatMessages<ThrowOnError extends boolean = false>(options: Options<ListSocietyChatMessagesData, ThrowOnError>): RequestResult<ListSocietyChatMessagesResponses, ListSocietyChatMessagesErrors, ThrowOnError> {
+        return (options.client ?? client).get<ListSocietyChatMessagesResponses, ListSocietyChatMessagesErrors, ThrowOnError>({ url: '/societies/{society_id}/chat', ...options });
+    }
+    
+    /**
+     * Send Society Chat Message
+     *
+     * Send a message to the society chat (members only).
+     */
+    public static sendSocietyChatMessage<ThrowOnError extends boolean = false>(options: Options<SendSocietyChatMessageData, ThrowOnError>): RequestResult<SendSocietyChatMessageResponses, SendSocietyChatMessageErrors, ThrowOnError> {
+        return (options.client ?? client).post<SendSocietyChatMessageResponses, SendSocietyChatMessageErrors, ThrowOnError>({
+            url: '/societies/{society_id}/chat',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Society Chat Message
+     *
+     * Delete a society chat message (sender or society owner/moderator).
+     */
+    public static deleteSocietyChatMessage<ThrowOnError extends boolean = false>(options: Options<DeleteSocietyChatMessageData, ThrowOnError>): RequestResult<DeleteSocietyChatMessageResponses, DeleteSocietyChatMessageErrors, ThrowOnError> {
+        return (options.client ?? client).delete<DeleteSocietyChatMessageResponses, DeleteSocietyChatMessageErrors, ThrowOnError>({ url: '/societies/{society_id}/chat/{message_id}', ...options });
+    }
+}
+
+export class ConversationsService {
+    /**
+     * Get Conversations
+     *
+     * List conversations for the authenticated account, ordered by recent activity.
+     */
+    public static getConversations<ThrowOnError extends boolean = false>(options?: Options<GetConversationsData, ThrowOnError>): RequestResult<GetConversationsResponses, GetConversationsErrors, ThrowOnError> {
+        return (options?.client ?? client).get<GetConversationsResponses, GetConversationsErrors, ThrowOnError>({ url: '/conversations', ...options });
+    }
+    
+    /**
+     * Get Conversation
+     *
+     * Retrieve a single conversation.
+     */
+    public static getConversation<ThrowOnError extends boolean = false>(options: Options<GetConversationData, ThrowOnError>): RequestResult<GetConversationResponses, GetConversationErrors, ThrowOnError> {
+        return (options.client ?? client).get<GetConversationResponses, GetConversationErrors, ThrowOnError>({ url: '/conversations/{conversation_id}', ...options });
+    }
+}
+
+export class MessagesService {
+    /**
+     * Send Message
+     *
+     * Send a direct message to a user.
+     *
+     * If no conversation exists between the authenticated user and the
+     * recipient, one is created automatically before the message is stored.
+     * The conversation's updated_at timestamp is refreshed.
+     */
+    public static sendMessage<ThrowOnError extends boolean = false>(options: Options<SendMessageData, ThrowOnError>): RequestResult<SendMessageResponses, SendMessageErrors, ThrowOnError> {
+        return (options.client ?? client).post<SendMessageResponses, SendMessageErrors, ThrowOnError>({
+            url: '/messages',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Message
+     *
+     * Delete a message sent by the authenticated account.
+     */
+    public static deleteMessage<ThrowOnError extends boolean = false>(options: Options<DeleteMessageData, ThrowOnError>): RequestResult<DeleteMessageResponses, DeleteMessageErrors, ThrowOnError> {
+        return (options.client ?? client).delete<DeleteMessageResponses, DeleteMessageErrors, ThrowOnError>({ url: '/messages/{message_id}', ...options });
+    }
+    
+    /**
+     * Get Messages
+     *
+     * Retrieve message history for a conversation after cursor.
+     */
+    public static getMessages<ThrowOnError extends boolean = false>(options: Options<GetMessagesData, ThrowOnError>): RequestResult<GetMessagesResponses, GetMessagesErrors, ThrowOnError> {
+        return (options.client ?? client).get<GetMessagesResponses, GetMessagesErrors, ThrowOnError>({ url: '/conversations/{conversation_id}/messages', ...options });
     }
 }
 

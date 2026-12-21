@@ -5,6 +5,38 @@ export type ClientOptions = {
 };
 
 /**
+ * APIKeyCreate
+ */
+export type ApiKeyCreate = {
+    /**
+     * Name
+     */
+    name: string;
+};
+
+/**
+ * APIKeyCreated
+ */
+export type ApiKeyCreated = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Api Key
+     */
+    api_key: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
  * AccountCreate
  */
 export type AccountCreate = {
@@ -29,7 +61,7 @@ export type AccountDelete = {
     /**
      * Password
      */
-    password: string | null;
+    password?: string | null;
 };
 
 /**
@@ -93,24 +125,6 @@ export type BookmarkStatus = {
 };
 
 /**
- * CommentAuthorRead
- */
-export type CommentAuthorRead = {
-    /**
-     * Account Id
-     */
-    account_id: number;
-    /**
-     * Display Name
-     */
-    display_name: string;
-    /**
-     * Avatar Url
-     */
-    avatar_url: string;
-};
-
-/**
  * CommentCreate
  */
 export type CommentCreate = {
@@ -121,30 +135,30 @@ export type CommentCreate = {
 };
 
 /**
- * CommentRead
+ * ConversationRead
  */
-export type CommentRead = {
-    /**
-     * Content
-     */
-    content: string;
+export type ConversationRead = {
     /**
      * Id
      */
     id: number;
+    profile: ProfileRead;
     /**
-     * Post Id
+     * User1 Id
      */
-    post_id: number;
+    user1_id: number;
+    /**
+     * User2 Id
+     */
+    user2_id: number;
     /**
      * Creation Date
      */
     creation_date: string;
-    author: CommentAuthorRead;
     /**
-     * Reply Count
+     * Updated At
      */
-    reply_count?: number;
+    updated_at: string;
 };
 
 /**
@@ -165,6 +179,7 @@ export type FriendshipRead = {
      * Id
      */
     id: number;
+    profile: ProfileRead;
     /**
      * Requester Id
      */
@@ -196,6 +211,46 @@ export type HttpValidationError = {
 };
 
 /**
+ * MessageCreate
+ */
+export type MessageCreate = {
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * Recipient Id
+     */
+    recipient_id: number;
+};
+
+/**
+ * MessageRead
+ */
+export type MessageRead = {
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Conversation Id
+     */
+    conversation_id: number;
+    /**
+     * Sender Id
+     */
+    sender_id: number;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
  * PaginatedAccounts
  */
 export type PaginatedAccounts = {
@@ -210,13 +265,13 @@ export type PaginatedAccounts = {
 };
 
 /**
- * PaginatedComments
+ * PaginatedConversations
  */
-export type PaginatedComments = {
+export type PaginatedConversations = {
     /**
-     * Comments
+     * Conversations
      */
-    comments: Array<CommentRead>;
+    conversations: Array<ConversationRead>;
     /**
      * Cursor
      */
@@ -231,6 +286,20 @@ export type PaginatedFriendships = {
      * Friendships
      */
     friendships: Array<FriendshipRead>;
+    /**
+     * Next Cursor
+     */
+    next_cursor: string | null;
+};
+
+/**
+ * PaginatedMessages
+ */
+export type PaginatedMessages = {
+    /**
+     * Messages
+     */
+    messages: Array<MessageRead>;
     /**
      * Next Cursor
      */
@@ -270,20 +339,6 @@ export type PaginatedProfiles = {
 };
 
 /**
- * PaginatedReplies
- */
-export type PaginatedReplies = {
-    /**
-     * Replies
-     */
-    replies: Array<ReplyRead>;
-    /**
-     * Cursor
-     */
-    cursor: string | null;
-};
-
-/**
  * PaginatedSessionRead
  */
 export type PaginatedSessionRead = {
@@ -295,6 +350,48 @@ export type PaginatedSessionRead = {
      * Sessions
      */
     sessions: Array<SessionRead>;
+};
+
+/**
+ * PaginatedSocieties
+ */
+export type PaginatedSocieties = {
+    /**
+     * Societies
+     */
+    societies: Array<SocietyRead>;
+    /**
+     * Cursor
+     */
+    cursor: string | null;
+};
+
+/**
+ * PaginatedSocietyMembers
+ */
+export type PaginatedSocietyMembers = {
+    /**
+     * Members
+     */
+    members: Array<SocietyMemberRead>;
+    /**
+     * Cursor
+     */
+    cursor: string | null;
+};
+
+/**
+ * PaginatedSocietyMessages
+ */
+export type PaginatedSocietyMessages = {
+    /**
+     * Messages
+     */
+    messages: Array<SocietyMessageRead>;
+    /**
+     * Cursor
+     */
+    cursor: string | null;
 };
 
 /**
@@ -341,6 +438,10 @@ export type PostCreate = {
      * File
      */
     file?: Blob | File | null;
+    /**
+     * Parent Id
+     */
+    parent_id?: number | null;
 };
 
 /**
@@ -394,6 +495,18 @@ export type PostRead = {
      * Bookmarked By Me
      */
     bookmarked_by_me?: boolean;
+    /**
+     * Society Id
+     */
+    society_id?: number | null;
+    /**
+     * Parent Id
+     */
+    parent_id?: number | null;
+    /**
+     * Depth
+     */
+    depth?: number;
 };
 
 /**
@@ -430,6 +543,18 @@ export type ProfileRead = {
      * Bio
      */
     bio: string | null;
+    /**
+     * Friendship Status
+     */
+    friendship_status?: string | null;
+    /**
+     * Friendship Direction
+     */
+    friendship_direction?: string | null;
+    /**
+     * Friends Count
+     */
+    friends_count?: number;
 };
 
 /**
@@ -447,21 +572,13 @@ export type ProfileUpdate = {
 };
 
 /**
- * ReplyAuthorRead
+ * PublicPostReplace
  */
-export type ReplyAuthorRead = {
+export type PublicPostReplace = {
     /**
-     * Account Id
+     * Content
      */
-    account_id: number;
-    /**
-     * Display Name
-     */
-    display_name: string;
-    /**
-     * Avatar Url
-     */
-    avatar_url: string;
+    content?: string | null;
 };
 
 /**
@@ -472,29 +589,6 @@ export type ReplyCreate = {
      * Content
      */
     content: string;
-};
-
-/**
- * ReplyRead
- */
-export type ReplyRead = {
-    /**
-     * Content
-     */
-    content: string;
-    /**
-     * Id
-     */
-    id: number;
-    /**
-     * Comment Id
-     */
-    comment_id: number;
-    /**
-     * Creation Date
-     */
-    creation_date: string;
-    author: ReplyAuthorRead;
 };
 
 /**
@@ -549,6 +643,189 @@ export type SessionRead = {
      * Expires At
      */
     expires_at: string;
+};
+
+/**
+ * SocietyCreate
+ */
+export type SocietyCreate = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Description
+     */
+    description?: string | null;
+    /**
+     * Is Public
+     */
+    is_public?: boolean;
+};
+
+/**
+ * SocietyMemberAccountRead
+ */
+export type SocietyMemberAccountRead = {
+    /**
+     * Account Id
+     */
+    account_id: number;
+    /**
+     * Display Name
+     */
+    display_name: string;
+    /**
+     * Avatar Url
+     */
+    avatar_url?: string | null;
+};
+
+/**
+ * SocietyMemberAdd
+ */
+export type SocietyMemberAdd = {
+    /**
+     * Account Id
+     */
+    account_id: number;
+    role?: SocietyRole;
+};
+
+/**
+ * SocietyMemberRead
+ */
+export type SocietyMemberRead = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Society Id
+     */
+    society_id: number;
+    role: SocietyRole;
+    /**
+     * Joined At
+     */
+    joined_at: string;
+    member: SocietyMemberAccountRead;
+};
+
+/**
+ * SocietyMemberRoleUpdate
+ */
+export type SocietyMemberRoleUpdate = {
+    role: SocietyRole;
+};
+
+/**
+ * SocietyMessageCreate
+ */
+export type SocietyMessageCreate = {
+    /**
+     * Content
+     */
+    content: string;
+};
+
+/**
+ * SocietyMessageRead
+ */
+export type SocietyMessageRead = {
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Society Id
+     */
+    society_id: number;
+    /**
+     * Created At
+     */
+    created_at: string;
+    sender: SocietyMemberAccountRead;
+};
+
+/**
+ * SocietyPostUpdate
+ */
+export type SocietyPostUpdate = {
+    /**
+     * Content
+     */
+    content: string;
+};
+
+/**
+ * SocietyRead
+ */
+export type SocietyRead = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Description
+     */
+    description?: string | null;
+    /**
+     * Is Public
+     */
+    is_public?: boolean;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Owner Id
+     */
+    owner_id: number;
+    /**
+     * Member Count
+     */
+    member_count: number;
+    /**
+     * Post Count
+     */
+    post_count: number;
+    my_role?: SocietyRole | null;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
+ * SocietyRole
+ */
+export type SocietyRole = 'owner' | 'moderator' | 'member';
+
+/**
+ * SocietyUpdate
+ */
+export type SocietyUpdate = {
+    /**
+     * Name
+     */
+    name?: string | null;
+    /**
+     * Description
+     */
+    description?: string | null;
+    /**
+     * Is Public
+     */
+    is_public?: boolean | null;
 };
 
 /**
@@ -664,7 +941,10 @@ export type ReadCurrentAccountResponses = {
 export type ReadCurrentAccountResponse = ReadCurrentAccountResponses[keyof ReadCurrentAccountResponses];
 
 export type DeleteAccountData = {
-    body: AccountDelete;
+    /**
+     * Data
+     */
+    body?: AccountDelete | null;
     path: {
         /**
          * Account Id
@@ -1499,7 +1779,7 @@ export type GetCommentsResponses = {
     /**
      * Successful Response
      */
-    200: PaginatedComments;
+    200: PaginatedPosts;
 };
 
 export type GetCommentsResponse = GetCommentsResponses[keyof GetCommentsResponses];
@@ -1529,7 +1809,7 @@ export type CreateCommentResponses = {
     /**
      * Successful Response
      */
-    201: CommentRead;
+    201: PostRead;
 };
 
 export type CreateCommentResponse = CreateCommentResponses[keyof CreateCommentResponses];
@@ -1597,7 +1877,7 @@ export type GetCommentResponses = {
     /**
      * Successful Response
      */
-    200: CommentRead;
+    200: PostRead;
 };
 
 export type GetCommentResponse = GetCommentResponses[keyof GetCommentResponses];
@@ -1636,7 +1916,7 @@ export type GetRepliesResponses = {
     /**
      * Successful Response
      */
-    200: PaginatedReplies;
+    200: PaginatedPosts;
 };
 
 export type GetRepliesResponse = GetRepliesResponses[keyof GetRepliesResponses];
@@ -1666,7 +1946,7 @@ export type CreateReplyResponses = {
     /**
      * Successful Response
      */
-    201: ReplyRead;
+    201: PostRead;
 };
 
 export type CreateReplyResponse = CreateReplyResponses[keyof CreateReplyResponses];
@@ -1734,7 +2014,7 @@ export type GetReplyResponses = {
     /**
      * Successful Response
      */
-    200: ReplyRead;
+    200: PostRead;
 };
 
 export type GetReplyResponse = GetReplyResponses[keyof GetReplyResponses];
@@ -2019,6 +2299,1513 @@ export type DeleteFriendshipResponses = {
 };
 
 export type DeleteFriendshipResponse = DeleteFriendshipResponses[keyof DeleteFriendshipResponses];
+
+export type CreateApiKeyRouteData = {
+    body: ApiKeyCreate;
+    path?: never;
+    query?: never;
+    url: '/api-keys';
+};
+
+export type CreateApiKeyRouteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateApiKeyRouteError = CreateApiKeyRouteErrors[keyof CreateApiKeyRouteErrors];
+
+export type CreateApiKeyRouteResponses = {
+    /**
+     * Successful Response
+     */
+    201: ApiKeyCreated;
+};
+
+export type CreateApiKeyRouteResponse = CreateApiKeyRouteResponses[keyof CreateApiKeyRouteResponses];
+
+export type RevokeApiKeyRouteData = {
+    body?: never;
+    path: {
+        /**
+         * Key Id
+         */
+        key_id: number;
+    };
+    query?: never;
+    url: '/api-keys/{key_id}';
+};
+
+export type RevokeApiKeyRouteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type RevokeApiKeyRouteError = RevokeApiKeyRouteErrors[keyof RevokeApiKeyRouteErrors];
+
+export type RevokeApiKeyRouteResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type RevokeApiKeyRouteResponse = RevokeApiKeyRouteResponses[keyof RevokeApiKeyRouteResponses];
+
+export type ListPostsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/posts';
+};
+
+export type ListPostsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListPostsError = ListPostsErrors[keyof ListPostsErrors];
+
+export type ListPostsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedPosts;
+};
+
+export type ListPostsResponse = ListPostsResponses[keyof ListPostsResponses];
+
+export type CreatePostRouteData = {
+    body: PostCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/posts';
+};
+
+export type CreatePostRouteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreatePostRouteError = CreatePostRouteErrors[keyof CreatePostRouteErrors];
+
+export type CreatePostRouteResponses = {
+    /**
+     * Successful Response
+     */
+    201: PostRead;
+};
+
+export type CreatePostRouteResponse = CreatePostRouteResponses[keyof CreatePostRouteResponses];
+
+export type DeletePostRouteData = {
+    body?: never;
+    path: {
+        /**
+         * Post Id
+         */
+        post_id: number;
+    };
+    query?: never;
+    url: '/api/v1/posts/{post_id}';
+};
+
+export type DeletePostRouteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeletePostRouteError = DeletePostRouteErrors[keyof DeletePostRouteErrors];
+
+export type DeletePostRouteResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeletePostRouteResponse = DeletePostRouteResponses[keyof DeletePostRouteResponses];
+
+export type ReadPostData = {
+    body?: never;
+    path: {
+        /**
+         * Post Id
+         */
+        post_id: number;
+    };
+    query?: never;
+    url: '/api/v1/posts/{post_id}';
+};
+
+export type ReadPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ReadPostError = ReadPostErrors[keyof ReadPostErrors];
+
+export type ReadPostResponses = {
+    /**
+     * Successful Response
+     */
+    200: PostRead;
+};
+
+export type ReadPostResponse = ReadPostResponses[keyof ReadPostResponses];
+
+export type ReplacePostRouteData = {
+    body: PublicPostReplace;
+    path: {
+        /**
+         * Post Id
+         */
+        post_id: number;
+    };
+    query?: never;
+    url: '/api/v1/posts/{post_id}';
+};
+
+export type ReplacePostRouteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ReplacePostRouteError = ReplacePostRouteErrors[keyof ReplacePostRouteErrors];
+
+export type ReplacePostRouteResponses = {
+    /**
+     * Successful Response
+     */
+    200: PostRead;
+};
+
+export type ReplacePostRouteResponse = ReplacePostRouteResponses[keyof ReplacePostRouteResponses];
+
+export type ApiListSocietiesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Q
+         */
+        q?: string | null;
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/societies';
+};
+
+export type ApiListSocietiesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiListSocietiesError = ApiListSocietiesErrors[keyof ApiListSocietiesErrors];
+
+export type ApiListSocietiesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedSocieties;
+};
+
+export type ApiListSocietiesResponse = ApiListSocietiesResponses[keyof ApiListSocietiesResponses];
+
+export type ApiCreateSocietyData = {
+    body: SocietyCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/societies';
+};
+
+export type ApiCreateSocietyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiCreateSocietyError = ApiCreateSocietyErrors[keyof ApiCreateSocietyErrors];
+
+export type ApiCreateSocietyResponses = {
+    /**
+     * Successful Response
+     */
+    201: SocietyRead;
+};
+
+export type ApiCreateSocietyResponse = ApiCreateSocietyResponses[keyof ApiCreateSocietyResponses];
+
+export type ApiListMySocietiesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/me/societies';
+};
+
+export type ApiListMySocietiesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiListMySocietiesError = ApiListMySocietiesErrors[keyof ApiListMySocietiesErrors];
+
+export type ApiListMySocietiesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedSocieties;
+};
+
+export type ApiListMySocietiesResponse = ApiListMySocietiesResponses[keyof ApiListMySocietiesResponses];
+
+export type ApiDeleteSocietyData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/api/v1/societies/{society_id}';
+};
+
+export type ApiDeleteSocietyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiDeleteSocietyError = ApiDeleteSocietyErrors[keyof ApiDeleteSocietyErrors];
+
+export type ApiDeleteSocietyResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type ApiDeleteSocietyResponse = ApiDeleteSocietyResponses[keyof ApiDeleteSocietyResponses];
+
+export type ApiGetSocietyData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/api/v1/societies/{society_id}';
+};
+
+export type ApiGetSocietyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiGetSocietyError = ApiGetSocietyErrors[keyof ApiGetSocietyErrors];
+
+export type ApiGetSocietyResponses = {
+    /**
+     * Successful Response
+     */
+    200: SocietyRead;
+};
+
+export type ApiGetSocietyResponse = ApiGetSocietyResponses[keyof ApiGetSocietyResponses];
+
+export type ApiUpdateSocietyData = {
+    body: SocietyUpdate;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/api/v1/societies/{society_id}';
+};
+
+export type ApiUpdateSocietyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiUpdateSocietyError = ApiUpdateSocietyErrors[keyof ApiUpdateSocietyErrors];
+
+export type ApiUpdateSocietyResponses = {
+    /**
+     * Successful Response
+     */
+    200: SocietyRead;
+};
+
+export type ApiUpdateSocietyResponse = ApiUpdateSocietyResponses[keyof ApiUpdateSocietyResponses];
+
+export type ApiListMembersData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/societies/{society_id}/members';
+};
+
+export type ApiListMembersErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiListMembersError = ApiListMembersErrors[keyof ApiListMembersErrors];
+
+export type ApiListMembersResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedSocietyMembers;
+};
+
+export type ApiListMembersResponse = ApiListMembersResponses[keyof ApiListMembersResponses];
+
+export type ApiAddMemberData = {
+    body: SocietyMemberAdd;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/api/v1/societies/{society_id}/members';
+};
+
+export type ApiAddMemberErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiAddMemberError = ApiAddMemberErrors[keyof ApiAddMemberErrors];
+
+export type ApiAddMemberResponses = {
+    /**
+     * Successful Response
+     */
+    201: SocietyMemberRead;
+};
+
+export type ApiAddMemberResponse = ApiAddMemberResponses[keyof ApiAddMemberResponses];
+
+export type ApiJoinSocietyData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/api/v1/societies/{society_id}/join';
+};
+
+export type ApiJoinSocietyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiJoinSocietyError = ApiJoinSocietyErrors[keyof ApiJoinSocietyErrors];
+
+export type ApiJoinSocietyResponses = {
+    /**
+     * Successful Response
+     */
+    201: SocietyMemberRead;
+};
+
+export type ApiJoinSocietyResponse = ApiJoinSocietyResponses[keyof ApiJoinSocietyResponses];
+
+export type ApiLeaveSocietyData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/api/v1/societies/{society_id}/membership';
+};
+
+export type ApiLeaveSocietyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiLeaveSocietyError = ApiLeaveSocietyErrors[keyof ApiLeaveSocietyErrors];
+
+export type ApiLeaveSocietyResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type ApiLeaveSocietyResponse = ApiLeaveSocietyResponses[keyof ApiLeaveSocietyResponses];
+
+export type ApiRemoveMemberData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+        /**
+         * Account Id
+         */
+        account_id: number;
+    };
+    query?: never;
+    url: '/api/v1/societies/{society_id}/members/{account_id}';
+};
+
+export type ApiRemoveMemberErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiRemoveMemberError = ApiRemoveMemberErrors[keyof ApiRemoveMemberErrors];
+
+export type ApiRemoveMemberResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type ApiRemoveMemberResponse = ApiRemoveMemberResponses[keyof ApiRemoveMemberResponses];
+
+export type ApiUpdateMemberRoleData = {
+    body: SocietyMemberRoleUpdate;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+        /**
+         * Account Id
+         */
+        account_id: number;
+    };
+    query?: never;
+    url: '/api/v1/societies/{society_id}/members/{account_id}';
+};
+
+export type ApiUpdateMemberRoleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiUpdateMemberRoleError = ApiUpdateMemberRoleErrors[keyof ApiUpdateMemberRoleErrors];
+
+export type ApiUpdateMemberRoleResponses = {
+    /**
+     * Successful Response
+     */
+    200: SocietyMemberRead;
+};
+
+export type ApiUpdateMemberRoleResponse = ApiUpdateMemberRoleResponses[keyof ApiUpdateMemberRoleResponses];
+
+export type ApiListSocietyPostsData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/societies/{society_id}/posts';
+};
+
+export type ApiListSocietyPostsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiListSocietyPostsError = ApiListSocietyPostsErrors[keyof ApiListSocietyPostsErrors];
+
+export type ApiListSocietyPostsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedPosts;
+};
+
+export type ApiListSocietyPostsResponse = ApiListSocietyPostsResponses[keyof ApiListSocietyPostsResponses];
+
+export type ApiCreateSocietyPostData = {
+    body: PostCreate;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/api/v1/societies/{society_id}/posts';
+};
+
+export type ApiCreateSocietyPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiCreateSocietyPostError = ApiCreateSocietyPostErrors[keyof ApiCreateSocietyPostErrors];
+
+export type ApiCreateSocietyPostResponses = {
+    /**
+     * Successful Response
+     */
+    201: PostRead;
+};
+
+export type ApiCreateSocietyPostResponse = ApiCreateSocietyPostResponses[keyof ApiCreateSocietyPostResponses];
+
+export type ApiDeleteSocietyPostData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+        /**
+         * Post Id
+         */
+        post_id: number;
+    };
+    query?: never;
+    url: '/api/v1/societies/{society_id}/posts/{post_id}';
+};
+
+export type ApiDeleteSocietyPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiDeleteSocietyPostError = ApiDeleteSocietyPostErrors[keyof ApiDeleteSocietyPostErrors];
+
+export type ApiDeleteSocietyPostResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type ApiDeleteSocietyPostResponse = ApiDeleteSocietyPostResponses[keyof ApiDeleteSocietyPostResponses];
+
+export type ApiUpdateSocietyPostData = {
+    body: SocietyPostUpdate;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+        /**
+         * Post Id
+         */
+        post_id: number;
+    };
+    query?: never;
+    url: '/api/v1/societies/{society_id}/posts/{post_id}';
+};
+
+export type ApiUpdateSocietyPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ApiUpdateSocietyPostError = ApiUpdateSocietyPostErrors[keyof ApiUpdateSocietyPostErrors];
+
+export type ApiUpdateSocietyPostResponses = {
+    /**
+     * Successful Response
+     */
+    200: PostRead;
+};
+
+export type ApiUpdateSocietyPostResponse = ApiUpdateSocietyPostResponses[keyof ApiUpdateSocietyPostResponses];
+
+export type ListSocietiesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Q
+         */
+        q?: string | null;
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/societies';
+};
+
+export type ListSocietiesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListSocietiesError = ListSocietiesErrors[keyof ListSocietiesErrors];
+
+export type ListSocietiesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedSocieties;
+};
+
+export type ListSocietiesResponse = ListSocietiesResponses[keyof ListSocietiesResponses];
+
+export type CreateSocietyData = {
+    body: SocietyCreate;
+    path?: never;
+    query?: never;
+    url: '/societies';
+};
+
+export type CreateSocietyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateSocietyError = CreateSocietyErrors[keyof CreateSocietyErrors];
+
+export type CreateSocietyResponses = {
+    /**
+     * Successful Response
+     */
+    201: SocietyRead;
+};
+
+export type CreateSocietyResponse = CreateSocietyResponses[keyof CreateSocietyResponses];
+
+export type ListMySocietiesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/societies/me';
+};
+
+export type ListMySocietiesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListMySocietiesError = ListMySocietiesErrors[keyof ListMySocietiesErrors];
+
+export type ListMySocietiesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedSocieties;
+};
+
+export type ListMySocietiesResponse = ListMySocietiesResponses[keyof ListMySocietiesResponses];
+
+export type DeleteSocietyData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/societies/{society_id}';
+};
+
+export type DeleteSocietyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteSocietyError = DeleteSocietyErrors[keyof DeleteSocietyErrors];
+
+export type DeleteSocietyResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteSocietyResponse = DeleteSocietyResponses[keyof DeleteSocietyResponses];
+
+export type GetSocietyData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/societies/{society_id}';
+};
+
+export type GetSocietyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetSocietyError = GetSocietyErrors[keyof GetSocietyErrors];
+
+export type GetSocietyResponses = {
+    /**
+     * Successful Response
+     */
+    200: SocietyRead;
+};
+
+export type GetSocietyResponse = GetSocietyResponses[keyof GetSocietyResponses];
+
+export type UpdateSocietyData = {
+    body: SocietyUpdate;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/societies/{society_id}';
+};
+
+export type UpdateSocietyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateSocietyError = UpdateSocietyErrors[keyof UpdateSocietyErrors];
+
+export type UpdateSocietyResponses = {
+    /**
+     * Successful Response
+     */
+    200: SocietyRead;
+};
+
+export type UpdateSocietyResponse = UpdateSocietyResponses[keyof UpdateSocietyResponses];
+
+export type JoinSocietyData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/societies/{society_id}/join';
+};
+
+export type JoinSocietyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type JoinSocietyError = JoinSocietyErrors[keyof JoinSocietyErrors];
+
+export type JoinSocietyResponses = {
+    /**
+     * Successful Response
+     */
+    201: SocietyMemberRead;
+};
+
+export type JoinSocietyResponse = JoinSocietyResponses[keyof JoinSocietyResponses];
+
+export type LeaveSocietyData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/societies/{society_id}/leave';
+};
+
+export type LeaveSocietyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type LeaveSocietyError = LeaveSocietyErrors[keyof LeaveSocietyErrors];
+
+export type LeaveSocietyResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type LeaveSocietyResponse = LeaveSocietyResponses[keyof LeaveSocietyResponses];
+
+export type ListSocietyMembersData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/societies/{society_id}/members';
+};
+
+export type ListSocietyMembersErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListSocietyMembersError = ListSocietyMembersErrors[keyof ListSocietyMembersErrors];
+
+export type ListSocietyMembersResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedSocietyMembers;
+};
+
+export type ListSocietyMembersResponse = ListSocietyMembersResponses[keyof ListSocietyMembersResponses];
+
+export type AddSocietyMemberData = {
+    body: SocietyMemberAdd;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/societies/{society_id}/members';
+};
+
+export type AddSocietyMemberErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type AddSocietyMemberError = AddSocietyMemberErrors[keyof AddSocietyMemberErrors];
+
+export type AddSocietyMemberResponses = {
+    /**
+     * Successful Response
+     */
+    201: SocietyMemberRead;
+};
+
+export type AddSocietyMemberResponse = AddSocietyMemberResponses[keyof AddSocietyMemberResponses];
+
+export type RemoveSocietyMemberData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+        /**
+         * Account Id
+         */
+        account_id: number;
+    };
+    query?: never;
+    url: '/societies/{society_id}/members/{account_id}';
+};
+
+export type RemoveSocietyMemberErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type RemoveSocietyMemberError = RemoveSocietyMemberErrors[keyof RemoveSocietyMemberErrors];
+
+export type RemoveSocietyMemberResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type RemoveSocietyMemberResponse = RemoveSocietyMemberResponses[keyof RemoveSocietyMemberResponses];
+
+export type UpdateSocietyMemberRoleData = {
+    body: SocietyMemberRoleUpdate;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+        /**
+         * Account Id
+         */
+        account_id: number;
+    };
+    query?: never;
+    url: '/societies/{society_id}/members/{account_id}';
+};
+
+export type UpdateSocietyMemberRoleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateSocietyMemberRoleError = UpdateSocietyMemberRoleErrors[keyof UpdateSocietyMemberRoleErrors];
+
+export type UpdateSocietyMemberRoleResponses = {
+    /**
+     * Successful Response
+     */
+    200: SocietyMemberRead;
+};
+
+export type UpdateSocietyMemberRoleResponse = UpdateSocietyMemberRoleResponses[keyof UpdateSocietyMemberRoleResponses];
+
+export type ListSocietyPostsData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/societies/{society_id}/posts';
+};
+
+export type ListSocietyPostsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListSocietyPostsError = ListSocietyPostsErrors[keyof ListSocietyPostsErrors];
+
+export type ListSocietyPostsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedPosts;
+};
+
+export type ListSocietyPostsResponse = ListSocietyPostsResponses[keyof ListSocietyPostsResponses];
+
+export type CreateSocietyPostData = {
+    body: PostCreate;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/societies/{society_id}/posts';
+};
+
+export type CreateSocietyPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateSocietyPostError = CreateSocietyPostErrors[keyof CreateSocietyPostErrors];
+
+export type CreateSocietyPostResponses = {
+    /**
+     * Successful Response
+     */
+    201: PostRead;
+};
+
+export type CreateSocietyPostResponse = CreateSocietyPostResponses[keyof CreateSocietyPostResponses];
+
+export type DeleteSocietyPostData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+        /**
+         * Post Id
+         */
+        post_id: number;
+    };
+    query?: never;
+    url: '/societies/{society_id}/posts/{post_id}';
+};
+
+export type DeleteSocietyPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteSocietyPostError = DeleteSocietyPostErrors[keyof DeleteSocietyPostErrors];
+
+export type DeleteSocietyPostResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteSocietyPostResponse = DeleteSocietyPostResponses[keyof DeleteSocietyPostResponses];
+
+export type UpdateSocietyPostData = {
+    body: SocietyPostUpdate;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+        /**
+         * Post Id
+         */
+        post_id: number;
+    };
+    query?: never;
+    url: '/societies/{society_id}/posts/{post_id}';
+};
+
+export type UpdateSocietyPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateSocietyPostError = UpdateSocietyPostErrors[keyof UpdateSocietyPostErrors];
+
+export type UpdateSocietyPostResponses = {
+    /**
+     * Successful Response
+     */
+    200: PostRead;
+};
+
+export type UpdateSocietyPostResponse = UpdateSocietyPostResponses[keyof UpdateSocietyPostResponses];
+
+export type ListSocietyChatMessagesData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/societies/{society_id}/chat';
+};
+
+export type ListSocietyChatMessagesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListSocietyChatMessagesError = ListSocietyChatMessagesErrors[keyof ListSocietyChatMessagesErrors];
+
+export type ListSocietyChatMessagesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedSocietyMessages;
+};
+
+export type ListSocietyChatMessagesResponse = ListSocietyChatMessagesResponses[keyof ListSocietyChatMessagesResponses];
+
+export type SendSocietyChatMessageData = {
+    body: SocietyMessageCreate;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+    };
+    query?: never;
+    url: '/societies/{society_id}/chat';
+};
+
+export type SendSocietyChatMessageErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SendSocietyChatMessageError = SendSocietyChatMessageErrors[keyof SendSocietyChatMessageErrors];
+
+export type SendSocietyChatMessageResponses = {
+    /**
+     * Successful Response
+     */
+    201: SocietyMessageRead;
+};
+
+export type SendSocietyChatMessageResponse = SendSocietyChatMessageResponses[keyof SendSocietyChatMessageResponses];
+
+export type DeleteSocietyChatMessageData = {
+    body?: never;
+    path: {
+        /**
+         * Society Id
+         */
+        society_id: number;
+        /**
+         * Message Id
+         */
+        message_id: number;
+    };
+    query?: never;
+    url: '/societies/{society_id}/chat/{message_id}';
+};
+
+export type DeleteSocietyChatMessageErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteSocietyChatMessageError = DeleteSocietyChatMessageErrors[keyof DeleteSocietyChatMessageErrors];
+
+export type DeleteSocietyChatMessageResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteSocietyChatMessageResponse = DeleteSocietyChatMessageResponses[keyof DeleteSocietyChatMessageResponses];
+
+export type GetConversationsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/conversations';
+};
+
+export type GetConversationsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetConversationsError = GetConversationsErrors[keyof GetConversationsErrors];
+
+export type GetConversationsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedConversations;
+};
+
+export type GetConversationsResponse = GetConversationsResponses[keyof GetConversationsResponses];
+
+export type GetConversationData = {
+    body?: never;
+    path: {
+        /**
+         * Conversation Id
+         */
+        conversation_id: number;
+    };
+    query?: never;
+    url: '/conversations/{conversation_id}';
+};
+
+export type GetConversationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetConversationError = GetConversationErrors[keyof GetConversationErrors];
+
+export type GetConversationResponses = {
+    /**
+     * Successful Response
+     */
+    200: ConversationRead;
+};
+
+export type GetConversationResponse = GetConversationResponses[keyof GetConversationResponses];
+
+export type SendMessageData = {
+    body: MessageCreate;
+    path?: never;
+    query?: never;
+    url: '/messages';
+};
+
+export type SendMessageErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SendMessageError = SendMessageErrors[keyof SendMessageErrors];
+
+export type SendMessageResponses = {
+    /**
+     * Successful Response
+     */
+    201: MessageRead;
+};
+
+export type SendMessageResponse = SendMessageResponses[keyof SendMessageResponses];
+
+export type DeleteMessageData = {
+    body?: never;
+    path: {
+        /**
+         * Message Id
+         */
+        message_id: number;
+    };
+    query?: never;
+    url: '/messages/{message_id}';
+};
+
+export type DeleteMessageErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteMessageError = DeleteMessageErrors[keyof DeleteMessageErrors];
+
+export type DeleteMessageResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteMessageResponse = DeleteMessageResponses[keyof DeleteMessageResponses];
+
+export type GetMessagesData = {
+    body?: never;
+    path: {
+        /**
+         * Conversation Id
+         */
+        conversation_id: number;
+    };
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/conversations/{conversation_id}/messages';
+};
+
+export type GetMessagesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetMessagesError = GetMessagesErrors[keyof GetMessagesErrors];
+
+export type GetMessagesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedMessages;
+};
+
+export type GetMessagesResponse = GetMessagesResponses[keyof GetMessagesResponses];
 
 export type StreamEventsData = {
     body?: never;
