@@ -1,12 +1,7 @@
 from sqlalchemy import func
 from sqlmodel import Session, select
 
-from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.likes.model import PostLike
-
-
-def get_post(db: Session, post_id: int) -> Post | None:
-    return db.get(Post, post_id)
 
 
 def get_post_like(db: Session, post_id: int, account_id: int) -> PostLike | None:

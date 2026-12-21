@@ -4,10 +4,6 @@ from ft_transcendence.app.features.bookmarks.model import Bookmark
 from ft_transcendence.app.features.posts.model import Post
 
 
-def get_post(db: Session, post_id: int) -> Post | None:
-    return db.get(Post, post_id)
-
-
 def get_bookmark(db: Session, post_id: int, account_id: int) -> Bookmark | None:
     return db.exec(
         select(Bookmark).where(

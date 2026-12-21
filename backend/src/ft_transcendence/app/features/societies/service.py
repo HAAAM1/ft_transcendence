@@ -8,14 +8,18 @@ from ft_transcendence.app.common.pagination import decode_cursor, encode_cursor
 from ft_transcendence.app.common.utils import time_now
 from ft_transcendence.app.core.database import ADMIN_ROLE_NAME
 from ft_transcendence.app.features.accounts.model import Account
-from ft_transcendence.app.features.posts.model import Post
+from ft_transcendence.app.features.posts.model import Post, PostDepth
 from ft_transcendence.app.features.posts.schema import (
     PaginatedPosts,
     PostAuthorRead,
     PostCreate,
     PostRead,
 )
-from ft_transcendence.app.features.posts.service import build_post_reads, paginate_posts
+from ft_transcendence.app.features.posts.service import (
+    build_post_reads,
+    paginate_posts,
+    resolve_parent_post,
+)
 from ft_transcendence.app.features.societies import repository
 from ft_transcendence.app.features.societies.model import (
     Society,
@@ -561,9 +565,20 @@ def create_society_post(
             detail="Profile not found",
         )
 
+    depth = PostDepth.POST
+    if payload.parent_id is not None:
+        depth, _ = resolve_parent_post(
+            db,
+            payload.parent_id,
+            current_account_id,
+            society_id=society_id,
+        )
+
     new_post = Post(
         account_id=current_account_id,
         society_id=society_id,
+        parent_id=payload.parent_id,
+        depth=depth,
         content=payload.content,
     )
     if payload.file is not None:
@@ -586,6 +601,8 @@ def create_society_post(
         liked_by_me=False,
         bookmarked_by_me=False,
         society_id=society_id,
+        parent_id=new_post.parent_id,
+        depth=new_post.depth,
     )
 
 
