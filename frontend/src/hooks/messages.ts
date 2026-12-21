@@ -1,6 +1,7 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { MessagesService } from "../client";
-import { useCurrentAccount } from "./accounts";
+import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { type MessageCreate, MessagesService } from "../client";
+import { NoCurrentAccountError, useCurrentAccount } from "./accounts";
+import useCustomToast from "./useCustomToast";
 
 export function useGetMessages(conversationId?: number)
 {
@@ -28,7 +29,68 @@ export function useGetMessages(conversationId?: number)
     },
 
     getNextPageParam: (page) => page.next_cursor,
-    
-	select: (data) => data.pages.flatMap((page) => page.messages),
+
+    select: (data) => data.pages.flatMap((page) => page.messages),
+  });
+}
+
+export function useSendMessage()
+{
+  const { data: account } = useCurrentAccount();
+  const queryClient = useQueryClient();
+  const { showErrorToast } = useCustomToast();
+
+  return useMutation({
+    mutationFn: async (message: MessageCreate) =>
+    {
+      if (!account)
+      {
+        throw new NoCurrentAccountError();
+      }
+
+      const { data } = await MessagesService.sendMessage({
+        body: message,
+        throwOnError: true,
+      });
+      return data;
+    },
+    onSuccess: (message) =>
+    {
+      queryClient.invalidateQueries({
+        queryKey: ["messages", message.sender_id, message.conversation_id],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["conversations", message.sender_id],
+      });
+    },
+    onError: () => showErrorToast(),
+  });
+}
+
+export function useDeleteMessage(conversationId: number)
+{
+  const { data: account } = useCurrentAccount();
+  const queryClient = useQueryClient();
+  const { showErrorToast } = useCustomToast();
+
+  return useMutation({
+    mutationFn: async (messageId: number) =>
+    {
+      if (!account)
+      {
+        throw new NoCurrentAccountError();
+      }
+
+      await MessagesService.deleteMessage({
+        path: { message_id: messageId },
+        throwOnError: true,
+      });
+    },
+    onMutate: () => ["messages", account?.id, conversationId],
+    onSuccess: (_, __, queryKey) =>
+    {
+      queryClient.invalidateQueries({ queryKey });
+    },
+    onError: () => showErrorToast(),
   });
 }
