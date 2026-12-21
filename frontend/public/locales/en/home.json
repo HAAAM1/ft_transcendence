@@ -1,4 +1,6 @@
 {
+    "link_copied": "Post link copied.",
+    "copy_failed": "Could not copy the post link.",
     "for_you" : "For you",
     "following" : "Following"
 }

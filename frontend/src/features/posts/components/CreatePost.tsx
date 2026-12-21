@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -62,7 +62,10 @@ function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
     const hasFile = Boolean(watchedFiles && watchedFiles.length > 0);
     const selectedFile = watchedFiles?.[0];
 
-    const previewRef = useCallback((image: HTMLImageElement | null) => {
+    const previewRef = useRef<HTMLImageElement>(null);
+
+    useEffect(() => {
+        const image = previewRef.current;
         if (!image || !selectedFile) return;
         const url = URL.createObjectURL(selectedFile);
         image.src = url;

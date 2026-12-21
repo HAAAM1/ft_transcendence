@@ -5,5 +5,7 @@
     "file_type_err": "يُسمح فقط بملفات ‎.jpg و‎.png و‎.gif.",
     "file_size_err": "الحد الأقصى لحجم الملف هو 5 ميغابايت.",
     "file_criteria": "JPG أو PNG أو GIF، حتى 5 ميغابايت.",
+    "uploading": "جارٍ رفع الصورة",
+    "publishing": "جارٍ نشر المنشور…",
     "post_action": "نشر"
 }

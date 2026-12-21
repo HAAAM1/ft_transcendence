@@ -1,4 +1,4 @@
-import { DotsThreeIcon as DotsThree, TrashIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, DotsThreeIcon as DotsThree, TrashIcon } from "@phosphor-icons/react";
 import { useCurrentAccount } from "../../../hooks/accounts";
 import PostTime from "./PostTime";
 import { useTranslation } from "react-i18next";
@@ -13,7 +13,7 @@ export default function CommentList({ postId }: { postId: number })
   const { data: account } = useCurrentAccount();
   const deletion = useDeleteComment(postId);
   const { data, isPending, isError, isFetching, isFetchNextPageError,
-    hasNextPage, fetchNextPage, refetch } = useGetComments(postId);
+    isFetchingNextPage, hasNextPage, fetchNextPage, refetch } = useGetComments(postId);
 
   if (isPending)
   {
@@ -65,7 +65,13 @@ export default function CommentList({ postId }: { postId: number })
         </article>
       ))}
       {isError && <p role="alert" className="p-3 text-center">{t("error")}</p>}
-      {(isError || hasNextPage) && (
+      {isFetchingNextPage && (
+        <div role="status" className="flex justify-center my-4">
+          <CircleNotchIcon size={24} className="animate-spin text-primary" />
+          <span className="sr-only">{t("more")}</span>
+        </div>
+      )}
+      {!isFetchingNextPage && (isError || hasNextPage) && (
         <button
           type="button"
           className="btn-outline block mx-auto my-4 disabled:opacity-50"

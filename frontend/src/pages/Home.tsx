@@ -1,6 +1,5 @@
-import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { useState } from "react";
-import Post from "../features/posts/components/Post"
+import PostList from "../features/posts/components/PostList"
 import SearchBar from "../components/ui/SearchBar";
 import { useTranslation } from "react-i18next";
 import NavMenu from "../components/layout/NavMenu";
@@ -16,7 +15,7 @@ function Home()
   const [id, setId] = useState(0);
   const trending = useGetTrending(id === 0);
   const following = useGetFriendsPosts(id === 1);
-  const { data, isPending, isError } = id === 0 ? trending : following;
+  const posts = id === 0 ? trending : following;
 
   return (
     <>
@@ -31,11 +30,7 @@ function Home()
           </div>
           <NavMenu items={[t('for_you'), t('following')]} id={id} onSetId={setId} />
         </header>
-        {isError && <p role="alert">Could not load posts.</p>}
-        {isPending && <LoadingSpinner />}
-        {!isError && data?.map(post => (
-          <Post key={post.id} post={post} />
-        ))}
+        <PostList query={posts} />
       </div>
       <SearchBar />
     </>

@@ -5,5 +5,7 @@
     "file_type_err": "Only .jpg, .png, and .gif files are allowed.",
     "file_size_err": "Max file size is 5MB.",
     "file_criteria": "JPG, PNG, or GIF, up to 5 MB.",
+    "uploading": "Uploading image",
+    "publishing": "Publishing post…",
     "post_action": "Post"
 }

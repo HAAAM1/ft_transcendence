@@ -1,12 +1,51 @@
+import { motion, useReducedMotion } from "motion/react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import useCustomToast from "../../../hooks/useCustomToast";
 import PostTime from "./PostTime";
 import Avatar from '../../../components/ui/Avatar';
-import { ChatCircleIcon as ChatCircle, DotsThreeIcon as DotsThree, HeartIcon as Heart, BookmarkSimpleIcon as BookmarkSimple, PaperPlaneTiltIcon as PaperPlaneTilt } from "@phosphor-icons/react";
+import { ChatCircleIcon as ChatCircle, DotsThreeIcon as DotsThree, HeartIcon as Heart, ImageIcon, BookmarkSimpleIcon as BookmarkSimple, PaperPlaneTiltIcon as PaperPlaneTilt } from "@phosphor-icons/react";
 import { useNavigate, Link } from "react-router";
 import { client } from "../../../client/client.gen";
 import { useBookmarkPost, useLikePost, useUnbookmarkPost, useUnlikePost } from "../../../hooks/posts";
 import type { PostRead } from '../../../client';
 
+function PostImage({ src }: { src: string })
+{
+  const [loading, setLoading] = useState(true);
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <div className="mt-2">
+      {loading && (
+        <div aria-hidden="true" className="relative grid aspect-video place-items-center overflow-hidden rounded-2xl bg-rule-light dark:bg-rule-dim">
+          {!reduceMotion && (
+            <motion.div
+              className="absolute inset-0 bg-linear-to-r from-transparent via-white/70 to-transparent dark:via-white/20"
+              initial={{ x: "-100%" }}
+              animate={{ x: "100%" }}
+              transition={{ duration: 1.2, ease: "linear", repeat: Infinity }}
+            />
+          )}
+        </div>
+      )}
+      <motion.img
+        src={src}
+        alt="Post attachment"
+        className={loading ? "hidden" : "min-w-[min(400px,100%)] max-w-full h-auto rounded-2xl"}
+        initial={false}
+        animate={loading ? { opacity: 0, scale: 0.96 } : { opacity: 1, scale: 1 }}
+        transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut" }}
+        onLoad={() => setLoading(false)}
+        onError={() => setLoading(false)}
+      />
+    </div>
+  );
+}
+
 function Post({ post }: { post: PostRead }) {
+    const { t } = useTranslation("home");
+    const { showSuccessToast, showErrorToast } = useCustomToast();
     const postPath = `/post/${post.id}`;
     const navigate = useNavigate();
     const like = useLikePost();
@@ -30,7 +69,7 @@ function Post({ post }: { post: PostRead }) {
         navigate(postPath);
     };
 
-    const handleBtnClick = (action: string, button: HTMLButtonElement) => {
+    const handleBtnClick = async (action: string, button: HTMLButtonElement) => {
         switch (action) {
             case "Reply":
                 navigate(postPath, {
@@ -40,7 +79,7 @@ function Post({ post }: { post: PostRead }) {
             case "Like":
                 button.querySelector("svg")?.animate(
                     [{ transform: "scale(1)" }, { transform: post.liked_by_me ? "scale(0.75)" : "scale(1.35)" }, { transform: "scale(1)" }],
-                    { duration: 2800, easing: "ease-out" }
+                    { duration: 280, easing: "ease-out" }
                 );
                 if (post.liked_by_me)
                     unlike.mutate(post.id);
@@ -54,7 +93,12 @@ function Post({ post }: { post: PostRead }) {
                     bookmark.mutate(post.id);
                 break;
             case "Share":
-                console.log("Shared post");
+                try {
+                    await navigator.clipboard.writeText(window.location.origin + postPath);
+                    showSuccessToast(t("link_copied"));
+                } catch {
+                    showErrorToast(t("copy_failed"));
+                }
                 break;
         }
     }
@@ -77,8 +121,8 @@ function Post({ post }: { post: PostRead }) {
                     </button>
                 </div>
                 <p dir="auto" className="whitespace-pre-wrap">{post.content}</p>
-                {post.attachment_url && <img src={`${client.getConfig().baseUrl ?? ""}${post.attachment_url}`} className="mt-2  rounded-2xl" />}
-                <div className="grid grid-cols-[repeat(3,minmax(0,1fr))_auto] justify-items-start items-center py-1 text-ink-gray dark:text-ink-slate">
+                {post.attachment_url && <PostImage key={post.attachment_url} src={`${client.getConfig().baseUrl ?? ""}${post.attachment_url}`} />}
+                <div className="flex justify-between items-center py-1 text-ink-gray dark:text-ink-slate">
                     {items.map((item) => (
                         <button type="button" key={item.name}
                             disabled={item.pending}

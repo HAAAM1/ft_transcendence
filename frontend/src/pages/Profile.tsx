@@ -5,7 +5,7 @@ import { queryClient } from "../queryClient";
 import BackButton from "../components/ui/BackButton";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { useGetProfilePosts } from "../hooks/posts";
-import Post from "../features/posts/components/Post";
+import PostList from "../features/posts/components/PostList";
 import SearchBar from "../components/ui/SearchBar";
 import NavMenu from "../components/layout/NavMenu";
 import Avatar from "../components/ui/Avatar";
@@ -30,7 +30,7 @@ export default function Profile({ loaderData }: { loaderData: ProfileRead | null
 }
 
 function ProfileContent({ profile }: { profile: ProfileRead }) {
-    const { data: posts, isError } = useGetProfilePosts(profile.account_id);
+    const posts = useGetProfilePosts(profile.account_id);
     const { t } = useTranslation("profile");
     return (
         <>
@@ -75,8 +75,7 @@ function ProfileContent({ profile }: { profile: ProfileRead }) {
                 </div>
                 <NavMenu items={[t("posts"), t("comments"), t("likes")]} />
                 <section>
-                    {isError && <p role="alert">Could not load posts.</p>}
-                    {posts?.map(post => <Post key={post.id} post={post} />)}
+                    <PostList query={posts} />
                 </section>
             </div>
             <SearchBar />
