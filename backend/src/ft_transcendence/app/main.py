@@ -13,7 +13,7 @@ from ft_transcendence.app.core.database import (
     get_session,
 )
 from ft_transcendence.app.features import registry as _model_registry  # noqa: F401
-
+from ft_transcendence.app.features.auth.model import ExternalIdentity
 from ft_transcendence.app.features.authorization.router import permission_router
 from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.accounts.schema import AccountCreate
@@ -25,7 +25,11 @@ from ft_transcendence.app.features.profiles.router import (
 )
 from ft_transcendence.app.features.comments.router import comment_router
 from ft_transcendence.app.features.replies.router import reply_router
-from ft_transcendence.app.features.messages.router import conversation_router
+from ft_transcendence.app.features.messages.router import (
+    conversation_router,
+    direct_router,
+    message_router,
+)
 from ft_transcendence.app.features.friends.router import router as friendship_router
 from ft_transcendence.app.features.likes.router import (
     liked_posts_router,
@@ -102,6 +106,10 @@ app.include_router(friendship_router)
 app.include_router(api_key_router)
 app.include_router(public_api_router)
 app.include_router(society_router)
+app.include_router(conversation_router)
+app.include_router(direct_router)
+app.include_router(message_router)
+
 
 app.include_router(events_router)
 

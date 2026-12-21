@@ -7,6 +7,7 @@ from ft_transcendence.app.common.utils import time_now
 from ft_transcendence.app.features.accounts.schema import AccountBase
 from ft_transcendence.app.features.authorization.model import Role
 from ft_transcendence.app.features.profiles.model import Profile
+from ft_transcendence.app.features.auth.model import ExternalIdentity 
 
 
 class Account(IdMixin, AccountBase, table=True):
@@ -20,3 +21,7 @@ class Account(IdMixin, AccountBase, table=True):
         cascade_delete=True,
     )
     created_at: datetime = Field(default_factory=time_now)
+
+    external_identities: list["ExternalIdentity"] = Relationship(
+        back_populates="account"
+    )
