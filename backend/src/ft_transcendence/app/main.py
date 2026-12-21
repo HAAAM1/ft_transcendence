@@ -24,7 +24,6 @@ from ft_transcendence.app.features.profiles.router import (
     search_profile_router,
 )
 from ft_transcendence.app.features.comments.router import comment_router
-from ft_transcendence.app.features.replies.router import reply_router
 from ft_transcendence.app.features.messages.router import (
     conversation_router,
     direct_router,
@@ -99,7 +98,6 @@ app.include_router(liked_posts_router)
 app.include_router(post_router)
 app.include_router(post_like_router)
 app.include_router(comment_router)
-app.include_router(reply_router)
 app.include_router(post_bookmark_router)
 app.include_router(bookmark_router)
 app.include_router(friendship_router)
