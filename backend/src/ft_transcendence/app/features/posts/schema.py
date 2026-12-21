@@ -20,7 +20,6 @@ class PostBase(SQLModel):
 
 class PostCreate(PostBase):
     file: Optional[UploadFile] = None
-    parent_id: Optional[int] = None
 
     @model_validator(mode="after")
     def require_content_or_file(self) -> Self:
@@ -46,7 +45,6 @@ class PostRead(PostBase):
     bookmarked_by_me: bool = False
     society_id: Optional[int] = None
     parent_id: Optional[int] = None
-    depth: int = 0
 
 
 class PaginatedPosts(SQLModel):
