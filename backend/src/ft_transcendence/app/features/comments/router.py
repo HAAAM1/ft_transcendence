@@ -7,17 +7,14 @@ from ft_transcendence.app.core.dependencies import (
     SessionDep,
     require_permission,
 )
-from ft_transcendence.app.features.comments.schema import (
-    CommentCreate,
-    CommentRead,
-    PaginatedComments,
-)
+from ft_transcendence.app.features.comments.schema import CommentCreate
 from ft_transcendence.app.features.comments.service import (
     create_comment as create_comment_service,
     delete_comment as delete_comment_service,
     get_comment as get_comment_service,
     list_comments as list_comments_service,
 )
+from ft_transcendence.app.features.posts.schema import PaginatedPosts, PostRead
 
 comment_router = APIRouter(
     prefix="/posts/{post_id}/comments",
@@ -25,39 +22,41 @@ comment_router = APIRouter(
 )
 
 
-@comment_router.post("", response_model=CommentRead, status_code=201)
+@comment_router.post("", response_model=PostRead, status_code=201)
 def create_comment(
     post_id: int,
     comment: CommentCreate,
     current_account: CurrentAccountDep,
     db: SessionDep,
     _: Annotated[None, Depends(require_permission("comments.create"))],
-) -> CommentRead:
+) -> PostRead:
     """Add a comment to a post."""
     return create_comment_service(db, post_id, current_account.id, comment)
 
 
-@comment_router.get("", response_model=PaginatedComments)
+@comment_router.get("", response_model=PaginatedPosts)
 def get_comments(
     post_id: int,
+    current_account: CurrentAccountDep,
     db: SessionDep,
     _: Annotated[None, Depends(require_permission("comments.read"))],
     cursor: str | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
-) -> PaginatedComments:
+) -> PaginatedPosts:
     """Retrieve comments for a post after cursor, ordered newest first."""
-    return list_comments_service(db, post_id, cursor, limit)
+    return list_comments_service(db, post_id, current_account.id, cursor, limit)
 
 
-@comment_router.get("/{comment_id}", response_model=CommentRead)
+@comment_router.get("/{comment_id}", response_model=PostRead)
 def get_comment(
     post_id: int,
     comment_id: int,
+    current_account: CurrentAccountDep,
     db: SessionDep,
     _: Annotated[None, Depends(require_permission("comments.read"))],
-) -> CommentRead:
+) -> PostRead:
     """Retrieve a single comment."""
-    return get_comment_service(db, post_id, comment_id)
+    return get_comment_service(db, post_id, comment_id, current_account.id)
 
 
 @comment_router.delete("/{comment_id}", status_code=204)

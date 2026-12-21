@@ -1,16 +1,15 @@
+import { useState } from "react";
+import { api } from "../api";
 import {
-  type InfiniteData,
   matchQuery,
   useInfiniteQuery,
   useMutation,
   useQuery,
 } from "@tanstack/react-query";
 import {
-  BookmarksService,
   FeedService,
-  LikesService,
-  PaginatedPosts,
-  PostCreate,
+  type PostCreate,
+  type PostRead,
   type PostSearchResult,
   PostsService,
 } from "../client";
@@ -19,17 +18,11 @@ import { useTranslation } from "react-i18next";
 import { NoCurrentAccountError, useCurrentAccount } from "./accounts";
 import { useNavigate } from "react-router";
 import { queryClient } from "../queryClient";
-import { postKeys } from "./keys";
+import { commentKeys, postKeys } from "./keys";
+import { getNextPostCursor, selectPosts, usePostFeedback } from "./postHelpers";
 
-function selectPosts<T extends PaginatedPosts | PostSearchResult>({ pages }: InfiniteData<T>)
-{
-  return pages.flatMap((page) => page.posts);
-}
-
-function getNextPostCursor(page: PaginatedPosts)
-{
-  return page.cursor;
-}
+export { useBookmarkPost, useGetBookmarkedPosts, useUnbookmarkPost } from "./bookmarks";
+export { useLikePost, useUnlikePost, useGetLikedPosts } from "./likes";
 
 function getNextSearchOffset(page: PostSearchResult)
 {
@@ -43,7 +36,9 @@ export function useCreatePost()
   const { t } = useTranslation();
   const navigate = useNavigate()
 
-  return useMutation({
+  const [progress, setProgress] = useState(0);
+  const mutation = useMutation({
+    onMutate: () => setProgress(0),
     mutationFn: (post: PostCreate) =>
     {
       if (!account)
@@ -51,10 +46,23 @@ export function useCreatePost()
         throw new NoCurrentAccountError();
       }
 
-      return PostsService.createPost({
-        body: post,
-        path: {
-          account_id: account.id,
+      const form = new FormData();
+      if (post.content)
+      {
+        form.append("content", post.content);
+      }
+      if (post.file)
+      {
+        form.append("file", post.file);
+      }
+
+      return api.post<PostRead>(`/accounts/${account.id}/posts`, form, {
+        onUploadProgress: ({ loaded, total }) =>
+        {
+          if (total)
+          {
+            setProgress(Math.floor(loaded * 100 / total));
+          }
         },
       });
     },
@@ -80,122 +88,31 @@ export function useCreatePost()
       showSuccessToast()
     }
   });
+
+  const uploadProgress = mutation.isPending && mutation.variables.file ? progress : null;
+  return { ...mutation, uploadProgress };
 }
 
-function usePostFeedback()
-{
-  const { showErrorToast, showSuccessToast } = useCustomToast();
-  const { t } = useTranslation();
-  const navigate = useNavigate();
-
-  function onError(error: Error)
-  {
-    if (error instanceof NoCurrentAccountError)
-    {
-      navigate("/login");
-      return;
-    }
-    showErrorToast(t(error?.message ?? ""));
-  }
-
-  return { onError, showSuccessToast };
-}
-
-export function useLikePost()
+export function useDeletePost()
 {
   const { data: account } = useCurrentAccount();
   const { onError, showSuccessToast } = usePostFeedback();
 
   return useMutation({
-    mutationFn: (post_id: number) =>
+    mutationFn: async (post_id: number) =>
     {
       if (!account)
       {
         throw new NoCurrentAccountError();
       }
-      return LikesService.likePost({ path: { post_id } });
+      await PostsService.deletePost({ path: { post_id }, throwOnError: true });
     },
     onError,
     onSuccess: (_, post_id) =>
     {
-      queryClient.invalidateQueries({ queryKey: postKeys.detail(post_id) });
-      if (account)
-      {
-        queryClient.invalidateQueries({ queryKey: postKeys.likedBy(account.id) });
-      }
-      showSuccessToast();
-    },
-  });
-}
-
-export function useUnlikePost()
-{
-  const { data: account } = useCurrentAccount();
-  const { onError, showSuccessToast } = usePostFeedback();
-
-  return useMutation({
-    mutationFn: (post_id: number) =>
-    {
-      if (!account)
-      {
-        throw new NoCurrentAccountError();
-      }
-      return LikesService.unlikePost({ path: { post_id } });
-    },
-    onError,
-    onSuccess: (_, post_id) =>
-    {
-      queryClient.invalidateQueries({ queryKey: postKeys.detail(post_id) });
-      if (account)
-      {
-        queryClient.invalidateQueries({ queryKey: postKeys.likedBy(account.id) });
-      }
-      showSuccessToast();
-    },
-  });
-}
-
-export function useBookmarkPost()
-{
-  const { data: account } = useCurrentAccount();
-  const { onError, showSuccessToast } = usePostFeedback();
-
-  return useMutation({
-    mutationFn: (post_id: number) =>
-    {
-      if (!account)
-      {
-        throw new NoCurrentAccountError();
-      }
-      return BookmarksService.bookmarkPost({ path: { post_id } });
-    },
-    onError,
-    onSuccess: (_, post_id) =>
-    {
-      queryClient.invalidateQueries({ queryKey: postKeys.detail(post_id) });
-      showSuccessToast();
-    },
-  });
-}
-
-export function useUnbookmarkPost()
-{
-  const { data: account } = useCurrentAccount();
-  const { onError, showSuccessToast } = usePostFeedback();
-
-  return useMutation({
-    mutationFn: (post_id: number) =>
-    {
-      if (!account)
-      {
-        throw new NoCurrentAccountError();
-      }
-      return BookmarksService.unbookmarkPost({ path: { post_id } });
-    },
-    onError,
-    onSuccess: (_, post_id) =>
-    {
-      queryClient.invalidateQueries({ queryKey: postKeys.detail(post_id) });
+      queryClient.removeQueries({ queryKey: postKeys.detail(post_id) });
+      queryClient.removeQueries({ queryKey: commentKeys.byPost(post_id) });
+      queryClient.invalidateQueries({ queryKey: postKeys.all });
       showSuccessToast();
     },
   });
@@ -254,31 +171,6 @@ export function useSearchPost(term: string)
 
     select: selectPosts,
 
-  });
-}
-
-export function useGetLikedPosts(account_id: number, limit:number = 100)
-{
-  return useInfiniteQuery({
-    queryKey: postKeys.liked(account_id, limit),
-
-    initialPageParam: undefined,
-
-    queryFn: async ({ pageParam: cursor , signal }) =>
-    {
-      const { data } = await LikesService.getLikedPosts({
-        path: { account_id: account_id },
-        query: { cursor, limit },
-        signal
-      });
-      return data;
-    },
-
-    getNextPageParam: getNextPostCursor,
-
-    select: selectPosts,
-
-    staleTime: 60 * 1000,
   });
 }
 

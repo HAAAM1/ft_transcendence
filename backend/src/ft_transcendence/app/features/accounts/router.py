@@ -34,9 +34,19 @@ def read_current_account(
 @account_router.get("", response_model=PaginatedAccounts)
 def get_accounts(
     db: SessionDep,
+    current_account: CurrentAccountDep,
     cursor: str | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 10,
 ) -> PaginatedAccounts:
+
+    is_admin = current_account.role is not None and current_account.role.name == "ADMIN"
+
+    if not is_admin:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only the administrator can perform this action",
+        )
+        
     statement = select(Account).order_by(
         Account.created_at,
         Account.id,
@@ -128,23 +138,39 @@ def delete_account(
     account_id: int,
     current_account: CurrentAccountDep,
     db: SessionDep,
-    data: AccountDelete
+    data: AccountDelete | None = None
 ) -> None:
 
+    is_admin = current_account.role is not None and current_account.role.name == "ADMIN"
+
     if current_account.id != account_id:
-        if current_account.role is None or current_account.role.name != "ADMIN":
+        if not is_admin:
             raise HTTPException(
                 status_code=403,
                 detail="You cannot delete another account",
             )
-        
-    if not verify_password(data.password, current_account.password_hash):
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN, 
-            detail="Incorrect password"
-        )
 
-    db.delete(current_account)
+    if not is_admin:
+        if data is None or not verify_password(data.password, current_account.password_hash):
+            raise HTTPException(
+                status_code=403,
+                detail="Incorrect password",
+            )
+        
+    account = db.get(Account, account_id)
+    if account is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail= "Account not found"
+        )
+    
+    if  is_admin and current_account.id == account_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="The administrator cannot delete their own account",
+        )
+    
+    db.delete(account)
     db.commit()
 
 

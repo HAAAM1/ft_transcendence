@@ -9,7 +9,7 @@ from ft_transcendence.app.common.pagination import (
 from ft_transcendence.app.features.feed import repository
 from ft_transcendence.app.features.posts.service import build_post_reads, paginate_posts
 from ft_transcendence.app.features.posts.schema import PaginatedPosts
-from ft_transcendence.app.features.posts.model import Post
+from ft_transcendence.app.features.posts.model import Post, PostDepth
 from ft_transcendence.app.common.utils import time_now
 
 
@@ -22,7 +22,11 @@ def get_friends_posts(
     friend_ids = repository.get_accepted_friend_ids(db, account_id)
     if not friend_ids:
         return PaginatedPosts(posts=[], cursor=None)
-    statement = select(Post).where(Post.account_id.in_(friend_ids))
+    statement = select(Post).where(
+        Post.account_id.in_(friend_ids),
+        Post.society_id.is_(None),
+        Post.depth == PostDepth.POST,
+    )
     return paginate_posts(db, statement, account_id, cursor, limit)
 
 

@@ -3,6 +3,8 @@ from enum import StrEnum, auto
 
 from sqlmodel import SQLModel
 
+from ft_transcendence.app.features.profiles.schema import ProfileRead
+
 
 class FriendshipStatus(StrEnum):
     pending = auto()
@@ -15,6 +17,7 @@ class FriendshipCreate(SQLModel):
 
 class FriendshipRead(SQLModel):
     id: int
+    profile: ProfileRead
     requester_id: int
     addressee_id: int
     status: FriendshipStatus

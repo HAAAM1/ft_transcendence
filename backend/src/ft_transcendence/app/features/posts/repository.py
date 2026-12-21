@@ -1,11 +1,53 @@
-from sqlmodel import Session, select
 from sqlalchemy import func
+from sqlmodel import Session, select
 
+from ft_transcendence.app.features.authorization.model import Role
 from ft_transcendence.app.features.bookmarks.model import Bookmark
-from ft_transcendence.app.features.comments.model import Comment
-from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.likes.model import PostLike
+from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.profiles.model import Profile
+from ft_transcendence.app.features.societies.model import Society, SocietyMember
+
+
+def get_post(db: Session, post_id: int) -> Post | None:
+    return db.get(Post, post_id)
+
+
+def save_post(db: Session, post: Post) -> Post:
+    db.add(post)
+    db.commit()
+    db.refresh(post)
+    return post
+
+
+def delete_post(db: Session, post: Post) -> None:
+    db.delete(post)
+    db.commit()
+
+
+def get_profile(db: Session, account_id: int) -> Profile | None:
+    return db.get(Profile, account_id)
+
+
+def get_role(db: Session, role_id: int) -> Role | None:
+    return db.get(Role, role_id)
+
+
+def get_society(db: Session, society_id: int) -> Society | None:
+    return db.get(Society, society_id)
+
+
+def get_society_member(
+    db: Session,
+    society_id: int,
+    account_id: int,
+) -> SocietyMember | None:
+    return db.exec(
+        select(SocietyMember).where(
+            SocietyMember.society_id == society_id,
+            SocietyMember.account_id == account_id,
+        )
+    ).first()
 
 
 def get_post_page(db: Session, statement, limit: int) -> tuple[list[Post], bool]:
@@ -33,9 +75,9 @@ def get_like_counts(db: Session, post_ids: list[int]) -> dict[int, int]:
 def get_comment_counts(db: Session, post_ids: list[int]) -> dict[int, int]:
     return dict(
         db.exec(
-            select(Comment.post_id, func.count(Comment.id))
-            .where(Comment.post_id.in_(post_ids))
-            .group_by(Comment.post_id)
+            select(Post.parent_id, func.count(Post.id))
+            .where(Post.parent_id.in_(post_ids))
+            .group_by(Post.parent_id)
         ).all()
     )
 

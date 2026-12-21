@@ -1,13 +1,13 @@
 from datetime import datetime
 
 from sqlalchemy import and_, func, or_
+from sqlalchemy.orm import aliased
 from sqlmodel import Session, select
 
-from ft_transcendence.app.features.comments.model import Comment
 from ft_transcendence.app.features.friends.model import Friendship
 from ft_transcendence.app.features.friends.schema import FriendshipStatus
 from ft_transcendence.app.features.likes.model import PostLike
-from ft_transcendence.app.features.posts.model import Post
+from ft_transcendence.app.features.posts.model import Post, PostDepth
 
 
 def get_accepted_friend_ids(db: Session, account_id: int) -> set[int]:
@@ -32,6 +32,7 @@ def get_trending_page(
     limit: int,
     window_start: datetime,
 ):
+    comment_post = aliased(Post)
     like_counts = (
         select(
             PostLike.post_id.label("post_id"),
@@ -43,11 +44,14 @@ def get_trending_page(
     )
     comment_counts = (
         select(
-            Comment.post_id.label("post_id"),
-            func.count(func.distinct(Comment.user_id)).label("comment_count"),
+            comment_post.parent_id.label("post_id"),
+            func.count(func.distinct(comment_post.account_id)).label("comment_count"),
         )
-        .where(Comment.creation_date >= window_start)
-        .group_by(Comment.post_id)
+        .where(
+            comment_post.depth == PostDepth.COMMENT,
+            comment_post.created_at >= window_start,
+        )
+        .group_by(comment_post.parent_id)
         .subquery()
     )
     engagement_score = (
@@ -58,7 +62,11 @@ def get_trending_page(
         select(Post, engagement_score.label("engagement_score"))
         .outerjoin(like_counts, like_counts.c.post_id == Post.id)
         .outerjoin(comment_counts, comment_counts.c.post_id == Post.id)
-        .where(engagement_score > 0)
+        .where(
+            Post.society_id.is_(None),
+            Post.depth == PostDepth.POST,
+            engagement_score > 0,
+        )
     )
 
     if cursor is not None:

@@ -5,18 +5,18 @@ import {
 } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
-import { type CommentCreate, CommentsService, type PaginatedComments } from "../client";
+import { type CommentCreate, CommentsService, PaginatedPosts } from "../client";
 import { queryClient } from "../queryClient";
 import { NoCurrentAccountError, useCurrentAccount } from "./accounts";
 import { commentKeys, postKeys } from "./keys";
 import useCustomToast from "./useCustomToast";
 
-function selectComments({ pages }: { pages: PaginatedComments[] })
+function selectComments({ pages }: { pages: PaginatedPosts[] })
 {
-  return pages.flatMap((page) => page.comments);
+  return pages.flatMap((page) => page.posts);
 }
 
-function getNextCommentCursor(page: PaginatedComments)
+function getNextCommentCursor(page: PaginatedPosts)
 {
   return page.cursor;
 }

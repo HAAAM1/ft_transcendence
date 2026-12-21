@@ -2,7 +2,10 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.routing import APIRoute
 from fastapi.responses import FileResponse
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
 
 from ft_transcendence.app.core.database import (
     bootstrap_authorization,
@@ -10,7 +13,7 @@ from ft_transcendence.app.core.database import (
     get_session,
 )
 from ft_transcendence.app.features import registry as _model_registry  # noqa: F401
-
+from ft_transcendence.app.features.auth.model import ExternalIdentity
 from ft_transcendence.app.features.authorization.router import permission_router
 from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.accounts.schema import AccountCreate
@@ -22,7 +25,11 @@ from ft_transcendence.app.features.profiles.router import (
 )
 from ft_transcendence.app.features.comments.router import comment_router
 from ft_transcendence.app.features.replies.router import reply_router
-from ft_transcendence.app.features.messages.router import conversation_router
+from ft_transcendence.app.features.messages.router import (
+    conversation_router,
+    direct_router,
+    message_router,
+)
 from ft_transcendence.app.features.friends.router import router as friendship_router
 from ft_transcendence.app.features.likes.router import (
     liked_posts_router,
@@ -35,6 +42,10 @@ from ft_transcendence.app.features.bookmarks.router import (
     bookmark_router,
     post_bookmark_router,
 )
+from ft_transcendence.app.features.api_keys.router import api_key_router
+from ft_transcendence.app.features.public_api.router import public_api_router
+from ft_transcendence.app.features.societies.router import society_router
+from ft_transcendence.app.common.rate_limit import limiter
 
 import asyncio
 from ft_transcendence.app.features.events.hub import hub
@@ -59,6 +70,8 @@ app = FastAPI(
     lifespan=lifespan,
     generate_unique_id_function=custom_generate_unique_id
 )
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 origins = [
     "http://localhost:3000",
@@ -90,6 +103,13 @@ app.include_router(reply_router)
 app.include_router(post_bookmark_router)
 app.include_router(bookmark_router)
 app.include_router(friendship_router)
+app.include_router(api_key_router)
+app.include_router(public_api_router)
+app.include_router(society_router)
+app.include_router(conversation_router)
+app.include_router(direct_router)
+app.include_router(message_router)
+
 
 app.include_router(events_router)
 

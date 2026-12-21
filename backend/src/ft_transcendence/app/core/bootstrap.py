@@ -44,6 +44,12 @@ BOOKMARK_PERMISSIONS = frozenset({
     "bookmarks.read",
     "bookmarks.delete",
 })
+SOCIETY_PERMISSIONS = frozenset({
+    "societies.create",
+    "societies.read",
+    "societies.update",
+    "societies.delete",
+})
 FRIENDSHIP_PERMISSIONS = frozenset({
     "friendships.create",
     "friendships.read",
@@ -74,6 +80,7 @@ REQUIRED_PERMISSIONS = (
     | REPLY_PERMISSIONS
     | POST_LIKE_PERMISSIONS
     | BOOKMARK_PERMISSIONS
+    | SOCIETY_PERMISSIONS
     | FRIENDSHIP_PERMISSIONS
     | CONVERSATION_PERMISSIONS
     | MESSAGE_PERMISSIONS
@@ -92,6 +99,8 @@ ADMIN_PERMISSIONS = frozenset({
     "comments.delete",
     "replies.read",
     "replies.delete",
+    "societies.read",
+    "societies.delete",
 }) | SESSION_PERMISSIONS
 
 # Normal website users can manage their own account and private resources and

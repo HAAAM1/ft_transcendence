@@ -23,6 +23,7 @@ const comments = ["comments"] as const;
 
 export const commentKeys = {
   all: comments,
+  byPost: (postId: number) => [...comments, postId] as const,
   list: (postId: number) => [...comments, postId, "list"] as const,
   detail: (postId: number, commentId: number) =>
     [...comments, postId, "detail", commentId] as const,

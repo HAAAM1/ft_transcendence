@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { api } from "../api";
 import {
   queryOptions,
   useInfiniteQuery,
@@ -7,11 +9,10 @@ import {
 } from "@tanstack/react-query";
 import {
   AccountRead,
-  BodyUpdateAvatar,
+  type BodyUpdateAvatar,
+  type ProfileRead,
   ProfilesService,
   ProfileUpdate,
-  UpdateAvatarData,
-  UpdateProfileData,
 } from "../client";
 import { useNavigate, useRouteLoaderData } from "react-router";
 import useCustomToast from "./useCustomToast";
@@ -125,7 +126,9 @@ export function useUpdateAvatar()
   const { data: account } = useCurrentAccount();
   const { showErrorToast, showSuccessToast } = useCustomToast();
   const queryClient = useQueryClient();
-  return useMutation({
+  const [progress, setProgress] = useState(0);
+  const mutation = useMutation({
+    onMutate: () => setProgress(0),
     mutationFn: async ({
       data,
       signal,
@@ -134,12 +137,23 @@ export function useUpdateAvatar()
       signal?: AbortSignal;
     }) =>
     {
-      const result = await ProfilesService.updateAvatar({
-        body: data,
-        path: {
-          account_id: account.id,
+      if (!account)
+      {
+        throw new NoCurrentAccountError();
+      }
+
+      const form = new FormData();
+      form.append("avatar", data.avatar);
+
+      const result = await api.put<ProfileRead>(`/accounts/${account.id}/profiles/avatar`, form, {
+        signal,
+        onUploadProgress: ({ loaded, total }) =>
+        {
+          if (total)
+          {
+            setProgress(Math.floor(loaded * 100 / total));
+          }
         },
-		signal
       });
       return result.data;
     },
@@ -153,4 +167,7 @@ export function useUpdateAvatar()
     },
     onError: () => showErrorToast(),
   });
+
+  const uploadProgress = mutation.isPending ? progress : null;
+  return { ...mutation, uploadProgress };
 }

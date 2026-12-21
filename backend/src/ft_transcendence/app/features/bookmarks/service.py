@@ -6,13 +6,12 @@ from ft_transcendence.app.common.pagination import decode_cursor, encode_cursor
 from ft_transcendence.app.features.bookmarks import repository
 from ft_transcendence.app.features.bookmarks.model import Bookmark
 from ft_transcendence.app.features.bookmarks.schema import BookmarkStatus
-from ft_transcendence.app.features.posts.service import build_post_reads
+from ft_transcendence.app.features.posts.service import build_post_reads, require_post_access
 from ft_transcendence.app.features.posts.schema import PaginatedPosts
 
 
 def create_bookmark(db: Session, post_id: int, account_id: int) -> BookmarkStatus:
-    if repository.get_post(db, post_id) is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Post not found")
+    require_post_access(db, post_id, account_id)
     if repository.get_bookmark(db, post_id, account_id) is not None:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -23,8 +22,7 @@ def create_bookmark(db: Session, post_id: int, account_id: int) -> BookmarkStatu
 
 
 def remove_bookmark(db: Session, post_id: int, account_id: int) -> None:
-    if repository.get_post(db, post_id) is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Post not found")
+    require_post_access(db, post_id, account_id)
     bookmark = repository.get_bookmark(db, post_id, account_id)
     if bookmark is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Bookmark not found")

@@ -3,8 +3,8 @@
 import { type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { AccountsService, BookmarksService, CommentsService, EventsService, FeedService, FriendshipsService, LikesService, type Options, PermissionsService, PostsService, ProfilesService, RepliesService, SessionsService } from '../sdk.gen';
-import type { AcceptFriendRequestData, AcceptFriendRequestError, AcceptFriendRequestResponse, BookmarkPostData, BookmarkPostError, BookmarkPostResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CreateAccountData, CreateAccountError, CreateAccountResponse, CreateCommentData, CreateCommentError, CreateCommentResponse, CreatePostData, CreatePostError, CreatePostResponse, CreateReplyData, CreateReplyError, CreateReplyResponse, CreateSessionRouteData, CreateSessionRouteError, CreateSessionRouteResponse, DeleteAccountData, DeleteAccountError, DeleteAccountResponse, DeleteCommentData, DeleteCommentError, DeleteCommentResponse, DeleteCurrentSessionData, DeleteCurrentSessionError, DeleteCurrentSessionResponse, DeleteFriendshipData, DeleteFriendshipError, DeleteFriendshipResponse, DeletePostData, DeletePostError, DeletePostResponse, DeleteReplyData, DeleteReplyError, DeleteReplyResponse, DeleteSessionData, DeleteSessionError, DeleteSessionResponse, GetAccountData, GetAccountError, GetAccountResponse, GetAccountsData, GetAccountsError, GetAccountsResponse, GetAvatarData, GetAvatarError, GetBookmarkedPostsData, GetBookmarkedPostsError, GetBookmarkedPostsResponse, GetCommentData, GetCommentError, GetCommentResponse, GetCommentsData, GetCommentsError, GetCommentsResponse, GetCurrentSessionData, GetCurrentSessionError, GetCurrentSessionResponse, GetFriendshipsData, GetFriendshipsError, GetFriendshipsResponse, GetFriendsPostsData, GetFriendsPostsError, GetFriendsPostsResponse, GetLikedPostsData, GetLikedPostsError, GetLikedPostsResponse, GetPostData, GetPostError, GetPostResponse, GetPostsData, GetPostsError, GetPostsResponse, GetProfileData, GetProfileError, GetProfileResponse, GetReceivedRequestsData, GetReceivedRequestsError, GetReceivedRequestsResponse, GetRepliesData, GetRepliesError, GetRepliesResponse, GetReplyData, GetReplyError, GetReplyResponse, GetSentFriendRequestsData, GetSentFriendRequestsError, GetSentFriendRequestsResponse, GetSessionsData, GetSessionsError, GetSessionsResponse, GetTrendingPostsData, GetTrendingPostsError, GetTrendingPostsResponse, LikePostData, LikePostError, LikePostResponse, ReadCurrentAccountData, ReadCurrentAccountError, ReadCurrentAccountResponse, ReadMyPermissionsData, ReadMyPermissionsError, ReadMyPermissionsResponse, SearchPostsData, SearchPostsError, SearchPostsResponse, SearchProfilesData, SearchProfilesError, SearchProfilesResponse, SendFriendRequestData, SendFriendRequestError, SendFriendRequestResponse, StreamEventsData, StreamEventsError, StreamPostAttachmentData, StreamPostAttachmentError, UnbookmarkPostData, UnbookmarkPostError, UnbookmarkPostResponse, UnlikePostData, UnlikePostError, UnlikePostResponse, UpdateAccountData, UpdateAccountError, UpdateAccountResponse, UpdateAvatarData, UpdateAvatarError, UpdateAvatarResponse, UpdateProfileData, UpdateProfileError, UpdateProfileResponse } from '../types.gen';
+import { AccountsService, ApiKeysService, BookmarksService, CommentsService, ConversationsService, EventsService, FeedService, FriendshipsService, LikesService, MessagesService, type Options, PermissionsService, PostsService, ProfilesService, PublicApiService, RepliesService, SessionsService, SocietiesService } from '../sdk.gen';
+import type { AcceptFriendRequestData, AcceptFriendRequestError, AcceptFriendRequestResponse, AddSocietyMemberData, AddSocietyMemberError, AddSocietyMemberResponse, ApiAddMemberData, ApiAddMemberError, ApiAddMemberResponse, ApiCreateSocietyData, ApiCreateSocietyError, ApiCreateSocietyPostData, ApiCreateSocietyPostError, ApiCreateSocietyPostResponse, ApiCreateSocietyResponse, ApiDeleteSocietyData, ApiDeleteSocietyError, ApiDeleteSocietyPostData, ApiDeleteSocietyPostError, ApiDeleteSocietyPostResponse, ApiDeleteSocietyResponse, ApiGetSocietyData, ApiGetSocietyError, ApiGetSocietyResponse, ApiJoinSocietyData, ApiJoinSocietyError, ApiJoinSocietyResponse, ApiLeaveSocietyData, ApiLeaveSocietyError, ApiLeaveSocietyResponse, ApiListMembersData, ApiListMembersError, ApiListMembersResponse, ApiListMySocietiesData, ApiListMySocietiesError, ApiListMySocietiesResponse, ApiListSocietiesData, ApiListSocietiesError, ApiListSocietiesResponse, ApiListSocietyPostsData, ApiListSocietyPostsError, ApiListSocietyPostsResponse, ApiRemoveMemberData, ApiRemoveMemberError, ApiRemoveMemberResponse, ApiUpdateMemberRoleData, ApiUpdateMemberRoleError, ApiUpdateMemberRoleResponse, ApiUpdateSocietyData, ApiUpdateSocietyError, ApiUpdateSocietyPostData, ApiUpdateSocietyPostError, ApiUpdateSocietyPostResponse, ApiUpdateSocietyResponse, BookmarkPostData, BookmarkPostError, BookmarkPostResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CreateAccountData, CreateAccountError, CreateAccountResponse, CreateApiKeyRouteData, CreateApiKeyRouteError, CreateApiKeyRouteResponse, CreateCommentData, CreateCommentError, CreateCommentResponse, CreatePostData, CreatePostError, CreatePostResponse, CreatePostRouteData, CreatePostRouteError, CreatePostRouteResponse, CreateReplyData, CreateReplyError, CreateReplyResponse, CreateSessionRouteData, CreateSessionRouteError, CreateSessionRouteResponse, CreateSocietyData, CreateSocietyError, CreateSocietyPostData, CreateSocietyPostError, CreateSocietyPostResponse, CreateSocietyResponse, DeleteAccountData, DeleteAccountError, DeleteAccountResponse, DeleteCommentData, DeleteCommentError, DeleteCommentResponse, DeleteCurrentSessionData, DeleteCurrentSessionError, DeleteCurrentSessionResponse, DeleteFriendshipData, DeleteFriendshipError, DeleteFriendshipResponse, DeleteMessageData, DeleteMessageError, DeleteMessageResponse, DeletePostData, DeletePostError, DeletePostResponse, DeletePostRouteData, DeletePostRouteError, DeletePostRouteResponse, DeleteReplyData, DeleteReplyError, DeleteReplyResponse, DeleteSessionData, DeleteSessionError, DeleteSessionResponse, DeleteSocietyChatMessageData, DeleteSocietyChatMessageError, DeleteSocietyChatMessageResponse, DeleteSocietyData, DeleteSocietyError, DeleteSocietyPostData, DeleteSocietyPostError, DeleteSocietyPostResponse, DeleteSocietyResponse, GetAccountData, GetAccountError, GetAccountResponse, GetAccountsData, GetAccountsError, GetAccountsResponse, GetAvatarData, GetAvatarError, GetBookmarkedPostsData, GetBookmarkedPostsError, GetBookmarkedPostsResponse, GetCommentData, GetCommentError, GetCommentResponse, GetCommentsData, GetCommentsError, GetCommentsResponse, GetConversationData, GetConversationError, GetConversationResponse, GetConversationsData, GetConversationsError, GetConversationsResponse, GetCurrentSessionData, GetCurrentSessionError, GetCurrentSessionResponse, GetFriendshipsData, GetFriendshipsError, GetFriendshipsResponse, GetFriendsPostsData, GetFriendsPostsError, GetFriendsPostsResponse, GetLikedPostsData, GetLikedPostsError, GetLikedPostsResponse, GetMessagesData, GetMessagesError, GetMessagesResponse, GetPostData, GetPostError, GetPostResponse, GetPostsData, GetPostsError, GetPostsResponse, GetProfileData, GetProfileError, GetProfileResponse, GetReceivedRequestsData, GetReceivedRequestsError, GetReceivedRequestsResponse, GetRepliesData, GetRepliesError, GetRepliesResponse, GetReplyData, GetReplyError, GetReplyResponse, GetSentFriendRequestsData, GetSentFriendRequestsError, GetSentFriendRequestsResponse, GetSessionsData, GetSessionsError, GetSessionsResponse, GetSocietyData, GetSocietyError, GetSocietyResponse, GetTrendingPostsData, GetTrendingPostsError, GetTrendingPostsResponse, JoinSocietyData, JoinSocietyError, JoinSocietyResponse, LeaveSocietyData, LeaveSocietyError, LeaveSocietyResponse, LikePostData, LikePostError, LikePostResponse, ListMySocietiesData, ListMySocietiesError, ListMySocietiesResponse, ListPostsData, ListPostsError, ListPostsResponse, ListSocietiesData, ListSocietiesError, ListSocietiesResponse, ListSocietyChatMessagesData, ListSocietyChatMessagesError, ListSocietyChatMessagesResponse, ListSocietyMembersData, ListSocietyMembersError, ListSocietyMembersResponse, ListSocietyPostsData, ListSocietyPostsError, ListSocietyPostsResponse, ReadCurrentAccountData, ReadCurrentAccountError, ReadCurrentAccountResponse, ReadMyPermissionsData, ReadMyPermissionsError, ReadMyPermissionsResponse, ReadPostData, ReadPostError, ReadPostResponse, RemoveSocietyMemberData, RemoveSocietyMemberError, RemoveSocietyMemberResponse, ReplacePostRouteData, ReplacePostRouteError, ReplacePostRouteResponse, RevokeApiKeyRouteData, RevokeApiKeyRouteError, RevokeApiKeyRouteResponse, SearchPostsData, SearchPostsError, SearchPostsResponse, SearchProfilesData, SearchProfilesError, SearchProfilesResponse, SendFriendRequestData, SendFriendRequestError, SendFriendRequestResponse, SendMessageData, SendMessageError, SendMessageResponse, SendSocietyChatMessageData, SendSocietyChatMessageError, SendSocietyChatMessageResponse, StreamEventsData, StreamEventsError, StreamPostAttachmentData, StreamPostAttachmentError, UnbookmarkPostData, UnbookmarkPostError, UnbookmarkPostResponse, UnlikePostData, UnlikePostError, UnlikePostResponse, UpdateAccountData, UpdateAccountError, UpdateAccountResponse, UpdateAvatarData, UpdateAvatarError, UpdateAvatarResponse, UpdateProfileData, UpdateProfileError, UpdateProfileResponse, UpdateSocietyData, UpdateSocietyError, UpdateSocietyMemberRoleData, UpdateSocietyMemberRoleError, UpdateSocietyMemberRoleResponse, UpdateSocietyPostData, UpdateSocietyPostError, UpdateSocietyPostResponse, UpdateSocietyResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -1006,7 +1006,7 @@ export const getRepliesInfiniteOptions = (options: Options<GetRepliesData>) => {
 /**
  * Create Reply
  *
- * Add a reply to a comment (replies refer to a comment only; no nested replies).
+ * Add a reply to a comment.
  */
 export const createReplyMutation = (options?: Partial<Options<CreateReplyData>>): UseMutationOptions<CreateReplyResponse, CreateReplyError, Options<CreateReplyData>> => {
     const mutationOptions: UseMutationOptions<CreateReplyResponse, CreateReplyError, Options<CreateReplyData>> = {
@@ -1336,6 +1336,1247 @@ export const deleteFriendshipMutation = (options?: Partial<Options<DeleteFriends
         }
     };
     return mutationOptions;
+};
+
+/**
+ * Create Api Key Route
+ */
+export const createApiKeyRouteMutation = (options?: Partial<Options<CreateApiKeyRouteData>>): UseMutationOptions<CreateApiKeyRouteResponse, CreateApiKeyRouteError, Options<CreateApiKeyRouteData>> => {
+    const mutationOptions: UseMutationOptions<CreateApiKeyRouteResponse, CreateApiKeyRouteError, Options<CreateApiKeyRouteData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await ApiKeysService.createApiKeyRoute({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Revoke Api Key Route
+ */
+export const revokeApiKeyRouteMutation = (options?: Partial<Options<RevokeApiKeyRouteData>>): UseMutationOptions<RevokeApiKeyRouteResponse, RevokeApiKeyRouteError, Options<RevokeApiKeyRouteData>> => {
+    const mutationOptions: UseMutationOptions<RevokeApiKeyRouteResponse, RevokeApiKeyRouteError, Options<RevokeApiKeyRouteData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await ApiKeysService.revokeApiKeyRoute({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listPostsQueryKey = (options?: Options<ListPostsData>) => createQueryKey('listPosts', options);
+
+/**
+ * List Posts
+ */
+export const listPostsOptions = (options?: Options<ListPostsData>) => queryOptions<ListPostsResponse, ListPostsError, ListPostsResponse, ReturnType<typeof listPostsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await PublicApiService.listPosts({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listPostsQueryKey(options)
+});
+
+export const listPostsInfiniteQueryKey = (options?: Options<ListPostsData>): QueryKey<Options<ListPostsData>> => createQueryKey('listPosts', options, true);
+
+/**
+ * List Posts
+ */
+export const listPostsInfiniteOptions = (options?: Options<ListPostsData>) => {
+    const opts = infiniteQueryOptions<ListPostsResponse, ListPostsError, InfiniteData<ListPostsResponse>, QueryKey<Options<ListPostsData>>, string | null | Pick<QueryKey<Options<ListPostsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListPostsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await PublicApiService.listPosts({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listPostsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Create Post Route
+ */
+export const createPostRouteMutation = (options?: Partial<Options<CreatePostRouteData>>): UseMutationOptions<CreatePostRouteResponse, CreatePostRouteError, Options<CreatePostRouteData>> => {
+    const mutationOptions: UseMutationOptions<CreatePostRouteResponse, CreatePostRouteError, Options<CreatePostRouteData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.createPostRoute({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete Post Route
+ */
+export const deletePostRouteMutation = (options?: Partial<Options<DeletePostRouteData>>): UseMutationOptions<DeletePostRouteResponse, DeletePostRouteError, Options<DeletePostRouteData>> => {
+    const mutationOptions: UseMutationOptions<DeletePostRouteResponse, DeletePostRouteError, Options<DeletePostRouteData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.deletePostRoute({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const readPostQueryKey = (options: Options<ReadPostData>) => createQueryKey('readPost', options);
+
+/**
+ * Read Post
+ */
+export const readPostOptions = (options: Options<ReadPostData>) => queryOptions<ReadPostResponse, ReadPostError, ReadPostResponse, ReturnType<typeof readPostQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await PublicApiService.readPost({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: readPostQueryKey(options)
+});
+
+/**
+ * Replace Post Route
+ */
+export const replacePostRouteMutation = (options?: Partial<Options<ReplacePostRouteData>>): UseMutationOptions<ReplacePostRouteResponse, ReplacePostRouteError, Options<ReplacePostRouteData>> => {
+    const mutationOptions: UseMutationOptions<ReplacePostRouteResponse, ReplacePostRouteError, Options<ReplacePostRouteData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.replacePostRoute({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const apiListSocietiesQueryKey = (options?: Options<ApiListSocietiesData>) => createQueryKey('apiListSocieties', options);
+
+/**
+ * Api List Societies
+ */
+export const apiListSocietiesOptions = (options?: Options<ApiListSocietiesData>) => queryOptions<ApiListSocietiesResponse, ApiListSocietiesError, ApiListSocietiesResponse, ReturnType<typeof apiListSocietiesQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await PublicApiService.apiListSocieties({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: apiListSocietiesQueryKey(options)
+});
+
+export const apiListSocietiesInfiniteQueryKey = (options?: Options<ApiListSocietiesData>): QueryKey<Options<ApiListSocietiesData>> => createQueryKey('apiListSocieties', options, true);
+
+/**
+ * Api List Societies
+ */
+export const apiListSocietiesInfiniteOptions = (options?: Options<ApiListSocietiesData>) => {
+    const opts = infiniteQueryOptions<ApiListSocietiesResponse, ApiListSocietiesError, InfiniteData<ApiListSocietiesResponse>, QueryKey<Options<ApiListSocietiesData>>, string | null | Pick<QueryKey<Options<ApiListSocietiesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ApiListSocietiesData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await PublicApiService.apiListSocieties({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: apiListSocietiesInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Api Create Society
+ */
+export const apiCreateSocietyMutation = (options?: Partial<Options<ApiCreateSocietyData>>): UseMutationOptions<ApiCreateSocietyResponse, ApiCreateSocietyError, Options<ApiCreateSocietyData>> => {
+    const mutationOptions: UseMutationOptions<ApiCreateSocietyResponse, ApiCreateSocietyError, Options<ApiCreateSocietyData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.apiCreateSociety({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const apiListMySocietiesQueryKey = (options?: Options<ApiListMySocietiesData>) => createQueryKey('apiListMySocieties', options);
+
+/**
+ * Api List My Societies
+ */
+export const apiListMySocietiesOptions = (options?: Options<ApiListMySocietiesData>) => queryOptions<ApiListMySocietiesResponse, ApiListMySocietiesError, ApiListMySocietiesResponse, ReturnType<typeof apiListMySocietiesQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await PublicApiService.apiListMySocieties({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: apiListMySocietiesQueryKey(options)
+});
+
+export const apiListMySocietiesInfiniteQueryKey = (options?: Options<ApiListMySocietiesData>): QueryKey<Options<ApiListMySocietiesData>> => createQueryKey('apiListMySocieties', options, true);
+
+/**
+ * Api List My Societies
+ */
+export const apiListMySocietiesInfiniteOptions = (options?: Options<ApiListMySocietiesData>) => {
+    const opts = infiniteQueryOptions<ApiListMySocietiesResponse, ApiListMySocietiesError, InfiniteData<ApiListMySocietiesResponse>, QueryKey<Options<ApiListMySocietiesData>>, string | null | Pick<QueryKey<Options<ApiListMySocietiesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ApiListMySocietiesData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await PublicApiService.apiListMySocieties({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: apiListMySocietiesInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Api Delete Society
+ */
+export const apiDeleteSocietyMutation = (options?: Partial<Options<ApiDeleteSocietyData>>): UseMutationOptions<ApiDeleteSocietyResponse, ApiDeleteSocietyError, Options<ApiDeleteSocietyData>> => {
+    const mutationOptions: UseMutationOptions<ApiDeleteSocietyResponse, ApiDeleteSocietyError, Options<ApiDeleteSocietyData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.apiDeleteSociety({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const apiGetSocietyQueryKey = (options: Options<ApiGetSocietyData>) => createQueryKey('apiGetSociety', options);
+
+/**
+ * Api Get Society
+ */
+export const apiGetSocietyOptions = (options: Options<ApiGetSocietyData>) => queryOptions<ApiGetSocietyResponse, ApiGetSocietyError, ApiGetSocietyResponse, ReturnType<typeof apiGetSocietyQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await PublicApiService.apiGetSociety({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: apiGetSocietyQueryKey(options)
+});
+
+/**
+ * Api Update Society
+ */
+export const apiUpdateSocietyMutation = (options?: Partial<Options<ApiUpdateSocietyData>>): UseMutationOptions<ApiUpdateSocietyResponse, ApiUpdateSocietyError, Options<ApiUpdateSocietyData>> => {
+    const mutationOptions: UseMutationOptions<ApiUpdateSocietyResponse, ApiUpdateSocietyError, Options<ApiUpdateSocietyData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.apiUpdateSociety({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const apiListMembersQueryKey = (options: Options<ApiListMembersData>) => createQueryKey('apiListMembers', options);
+
+/**
+ * Api List Members
+ */
+export const apiListMembersOptions = (options: Options<ApiListMembersData>) => queryOptions<ApiListMembersResponse, ApiListMembersError, ApiListMembersResponse, ReturnType<typeof apiListMembersQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await PublicApiService.apiListMembers({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: apiListMembersQueryKey(options)
+});
+
+export const apiListMembersInfiniteQueryKey = (options: Options<ApiListMembersData>): QueryKey<Options<ApiListMembersData>> => createQueryKey('apiListMembers', options, true);
+
+/**
+ * Api List Members
+ */
+export const apiListMembersInfiniteOptions = (options: Options<ApiListMembersData>) => {
+    const opts = infiniteQueryOptions<ApiListMembersResponse, ApiListMembersError, InfiniteData<ApiListMembersResponse>, QueryKey<Options<ApiListMembersData>>, string | null | Pick<QueryKey<Options<ApiListMembersData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ApiListMembersData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await PublicApiService.apiListMembers({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: apiListMembersInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Api Add Member
+ */
+export const apiAddMemberMutation = (options?: Partial<Options<ApiAddMemberData>>): UseMutationOptions<ApiAddMemberResponse, ApiAddMemberError, Options<ApiAddMemberData>> => {
+    const mutationOptions: UseMutationOptions<ApiAddMemberResponse, ApiAddMemberError, Options<ApiAddMemberData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.apiAddMember({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Api Join Society
+ */
+export const apiJoinSocietyMutation = (options?: Partial<Options<ApiJoinSocietyData>>): UseMutationOptions<ApiJoinSocietyResponse, ApiJoinSocietyError, Options<ApiJoinSocietyData>> => {
+    const mutationOptions: UseMutationOptions<ApiJoinSocietyResponse, ApiJoinSocietyError, Options<ApiJoinSocietyData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.apiJoinSociety({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Api Leave Society
+ */
+export const apiLeaveSocietyMutation = (options?: Partial<Options<ApiLeaveSocietyData>>): UseMutationOptions<ApiLeaveSocietyResponse, ApiLeaveSocietyError, Options<ApiLeaveSocietyData>> => {
+    const mutationOptions: UseMutationOptions<ApiLeaveSocietyResponse, ApiLeaveSocietyError, Options<ApiLeaveSocietyData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.apiLeaveSociety({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Api Remove Member
+ */
+export const apiRemoveMemberMutation = (options?: Partial<Options<ApiRemoveMemberData>>): UseMutationOptions<ApiRemoveMemberResponse, ApiRemoveMemberError, Options<ApiRemoveMemberData>> => {
+    const mutationOptions: UseMutationOptions<ApiRemoveMemberResponse, ApiRemoveMemberError, Options<ApiRemoveMemberData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.apiRemoveMember({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Api Update Member Role
+ */
+export const apiUpdateMemberRoleMutation = (options?: Partial<Options<ApiUpdateMemberRoleData>>): UseMutationOptions<ApiUpdateMemberRoleResponse, ApiUpdateMemberRoleError, Options<ApiUpdateMemberRoleData>> => {
+    const mutationOptions: UseMutationOptions<ApiUpdateMemberRoleResponse, ApiUpdateMemberRoleError, Options<ApiUpdateMemberRoleData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.apiUpdateMemberRole({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const apiListSocietyPostsQueryKey = (options: Options<ApiListSocietyPostsData>) => createQueryKey('apiListSocietyPosts', options);
+
+/**
+ * Api List Society Posts
+ */
+export const apiListSocietyPostsOptions = (options: Options<ApiListSocietyPostsData>) => queryOptions<ApiListSocietyPostsResponse, ApiListSocietyPostsError, ApiListSocietyPostsResponse, ReturnType<typeof apiListSocietyPostsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await PublicApiService.apiListSocietyPosts({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: apiListSocietyPostsQueryKey(options)
+});
+
+export const apiListSocietyPostsInfiniteQueryKey = (options: Options<ApiListSocietyPostsData>): QueryKey<Options<ApiListSocietyPostsData>> => createQueryKey('apiListSocietyPosts', options, true);
+
+/**
+ * Api List Society Posts
+ */
+export const apiListSocietyPostsInfiniteOptions = (options: Options<ApiListSocietyPostsData>) => {
+    const opts = infiniteQueryOptions<ApiListSocietyPostsResponse, ApiListSocietyPostsError, InfiniteData<ApiListSocietyPostsResponse>, QueryKey<Options<ApiListSocietyPostsData>>, string | null | Pick<QueryKey<Options<ApiListSocietyPostsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ApiListSocietyPostsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await PublicApiService.apiListSocietyPosts({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: apiListSocietyPostsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Api Create Society Post
+ */
+export const apiCreateSocietyPostMutation = (options?: Partial<Options<ApiCreateSocietyPostData>>): UseMutationOptions<ApiCreateSocietyPostResponse, ApiCreateSocietyPostError, Options<ApiCreateSocietyPostData>> => {
+    const mutationOptions: UseMutationOptions<ApiCreateSocietyPostResponse, ApiCreateSocietyPostError, Options<ApiCreateSocietyPostData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.apiCreateSocietyPost({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Api Delete Society Post
+ */
+export const apiDeleteSocietyPostMutation = (options?: Partial<Options<ApiDeleteSocietyPostData>>): UseMutationOptions<ApiDeleteSocietyPostResponse, ApiDeleteSocietyPostError, Options<ApiDeleteSocietyPostData>> => {
+    const mutationOptions: UseMutationOptions<ApiDeleteSocietyPostResponse, ApiDeleteSocietyPostError, Options<ApiDeleteSocietyPostData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.apiDeleteSocietyPost({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Api Update Society Post
+ */
+export const apiUpdateSocietyPostMutation = (options?: Partial<Options<ApiUpdateSocietyPostData>>): UseMutationOptions<ApiUpdateSocietyPostResponse, ApiUpdateSocietyPostError, Options<ApiUpdateSocietyPostData>> => {
+    const mutationOptions: UseMutationOptions<ApiUpdateSocietyPostResponse, ApiUpdateSocietyPostError, Options<ApiUpdateSocietyPostData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await PublicApiService.apiUpdateSocietyPost({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listSocietiesQueryKey = (options?: Options<ListSocietiesData>) => createQueryKey('listSocieties', options);
+
+/**
+ * List Societies
+ *
+ * List or search societies.
+ */
+export const listSocietiesOptions = (options?: Options<ListSocietiesData>) => queryOptions<ListSocietiesResponse, ListSocietiesError, ListSocietiesResponse, ReturnType<typeof listSocietiesQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await SocietiesService.listSocieties({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listSocietiesQueryKey(options)
+});
+
+export const listSocietiesInfiniteQueryKey = (options?: Options<ListSocietiesData>): QueryKey<Options<ListSocietiesData>> => createQueryKey('listSocieties', options, true);
+
+/**
+ * List Societies
+ *
+ * List or search societies.
+ */
+export const listSocietiesInfiniteOptions = (options?: Options<ListSocietiesData>) => {
+    const opts = infiniteQueryOptions<ListSocietiesResponse, ListSocietiesError, InfiniteData<ListSocietiesResponse>, QueryKey<Options<ListSocietiesData>>, string | null | Pick<QueryKey<Options<ListSocietiesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListSocietiesData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await SocietiesService.listSocieties({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listSocietiesInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Create Society
+ *
+ * Create a new society; the creator becomes the owner.
+ */
+export const createSocietyMutation = (options?: Partial<Options<CreateSocietyData>>): UseMutationOptions<CreateSocietyResponse, CreateSocietyError, Options<CreateSocietyData>> => {
+    const mutationOptions: UseMutationOptions<CreateSocietyResponse, CreateSocietyError, Options<CreateSocietyData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await SocietiesService.createSociety({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listMySocietiesQueryKey = (options?: Options<ListMySocietiesData>) => createQueryKey('listMySocieties', options);
+
+/**
+ * List My Societies
+ *
+ * List societies the authenticated account is a member of.
+ */
+export const listMySocietiesOptions = (options?: Options<ListMySocietiesData>) => queryOptions<ListMySocietiesResponse, ListMySocietiesError, ListMySocietiesResponse, ReturnType<typeof listMySocietiesQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await SocietiesService.listMySocieties({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listMySocietiesQueryKey(options)
+});
+
+export const listMySocietiesInfiniteQueryKey = (options?: Options<ListMySocietiesData>): QueryKey<Options<ListMySocietiesData>> => createQueryKey('listMySocieties', options, true);
+
+/**
+ * List My Societies
+ *
+ * List societies the authenticated account is a member of.
+ */
+export const listMySocietiesInfiniteOptions = (options?: Options<ListMySocietiesData>) => {
+    const opts = infiniteQueryOptions<ListMySocietiesResponse, ListMySocietiesError, InfiniteData<ListMySocietiesResponse>, QueryKey<Options<ListMySocietiesData>>, string | null | Pick<QueryKey<Options<ListMySocietiesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListMySocietiesData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await SocietiesService.listMySocieties({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listMySocietiesInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Delete Society
+ *
+ * Delete a society (owner or site admin).
+ */
+export const deleteSocietyMutation = (options?: Partial<Options<DeleteSocietyData>>): UseMutationOptions<DeleteSocietyResponse, DeleteSocietyError, Options<DeleteSocietyData>> => {
+    const mutationOptions: UseMutationOptions<DeleteSocietyResponse, DeleteSocietyError, Options<DeleteSocietyData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await SocietiesService.deleteSociety({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getSocietyQueryKey = (options: Options<GetSocietyData>) => createQueryKey('getSociety', options);
+
+/**
+ * Get Society
+ *
+ * View details for a single society.
+ */
+export const getSocietyOptions = (options: Options<GetSocietyData>) => queryOptions<GetSocietyResponse, GetSocietyError, GetSocietyResponse, ReturnType<typeof getSocietyQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await SocietiesService.getSociety({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getSocietyQueryKey(options)
+});
+
+/**
+ * Update Society
+ *
+ * Edit a society (owner/moderator; only owner can change visibility).
+ */
+export const updateSocietyMutation = (options?: Partial<Options<UpdateSocietyData>>): UseMutationOptions<UpdateSocietyResponse, UpdateSocietyError, Options<UpdateSocietyData>> => {
+    const mutationOptions: UseMutationOptions<UpdateSocietyResponse, UpdateSocietyError, Options<UpdateSocietyData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await SocietiesService.updateSociety({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Join Society
+ *
+ * Join a public society as a regular member.
+ */
+export const joinSocietyMutation = (options?: Partial<Options<JoinSocietyData>>): UseMutationOptions<JoinSocietyResponse, JoinSocietyError, Options<JoinSocietyData>> => {
+    const mutationOptions: UseMutationOptions<JoinSocietyResponse, JoinSocietyError, Options<JoinSocietyData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await SocietiesService.joinSociety({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Leave Society
+ *
+ * Leave a society.
+ */
+export const leaveSocietyMutation = (options?: Partial<Options<LeaveSocietyData>>): UseMutationOptions<LeaveSocietyResponse, LeaveSocietyError, Options<LeaveSocietyData>> => {
+    const mutationOptions: UseMutationOptions<LeaveSocietyResponse, LeaveSocietyError, Options<LeaveSocietyData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await SocietiesService.leaveSociety({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listSocietyMembersQueryKey = (options: Options<ListSocietyMembersData>) => createQueryKey('listSocietyMembers', options);
+
+/**
+ * List Society Members
+ *
+ * List members and their society roles.
+ */
+export const listSocietyMembersOptions = (options: Options<ListSocietyMembersData>) => queryOptions<ListSocietyMembersResponse, ListSocietyMembersError, ListSocietyMembersResponse, ReturnType<typeof listSocietyMembersQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await SocietiesService.listSocietyMembers({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listSocietyMembersQueryKey(options)
+});
+
+export const listSocietyMembersInfiniteQueryKey = (options: Options<ListSocietyMembersData>): QueryKey<Options<ListSocietyMembersData>> => createQueryKey('listSocietyMembers', options, true);
+
+/**
+ * List Society Members
+ *
+ * List members and their society roles.
+ */
+export const listSocietyMembersInfiniteOptions = (options: Options<ListSocietyMembersData>) => {
+    const opts = infiniteQueryOptions<ListSocietyMembersResponse, ListSocietyMembersError, InfiniteData<ListSocietyMembersResponse>, QueryKey<Options<ListSocietyMembersData>>, string | null | Pick<QueryKey<Options<ListSocietyMembersData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListSocietyMembersData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await SocietiesService.listSocietyMembers({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listSocietyMembersInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Add Society Member
+ *
+ * Add a user to a society (owner or moderator).
+ */
+export const addSocietyMemberMutation = (options?: Partial<Options<AddSocietyMemberData>>): UseMutationOptions<AddSocietyMemberResponse, AddSocietyMemberError, Options<AddSocietyMemberData>> => {
+    const mutationOptions: UseMutationOptions<AddSocietyMemberResponse, AddSocietyMemberError, Options<AddSocietyMemberData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await SocietiesService.addSocietyMember({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Remove Society Member
+ *
+ * Remove a member from a society (owner or moderator).
+ */
+export const removeSocietyMemberMutation = (options?: Partial<Options<RemoveSocietyMemberData>>): UseMutationOptions<RemoveSocietyMemberResponse, RemoveSocietyMemberError, Options<RemoveSocietyMemberData>> => {
+    const mutationOptions: UseMutationOptions<RemoveSocietyMemberResponse, RemoveSocietyMemberError, Options<RemoveSocietyMemberData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await SocietiesService.removeSocietyMember({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Update Society Member Role
+ *
+ * Promote, demote, or transfer ownership to a society member (owner only).
+ */
+export const updateSocietyMemberRoleMutation = (options?: Partial<Options<UpdateSocietyMemberRoleData>>): UseMutationOptions<UpdateSocietyMemberRoleResponse, UpdateSocietyMemberRoleError, Options<UpdateSocietyMemberRoleData>> => {
+    const mutationOptions: UseMutationOptions<UpdateSocietyMemberRoleResponse, UpdateSocietyMemberRoleError, Options<UpdateSocietyMemberRoleData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await SocietiesService.updateSocietyMemberRole({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listSocietyPostsQueryKey = (options: Options<ListSocietyPostsData>) => createQueryKey('listSocietyPosts', options);
+
+/**
+ * List Society Posts
+ *
+ * List posts inside a society.
+ */
+export const listSocietyPostsOptions = (options: Options<ListSocietyPostsData>) => queryOptions<ListSocietyPostsResponse, ListSocietyPostsError, ListSocietyPostsResponse, ReturnType<typeof listSocietyPostsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await SocietiesService.listSocietyPosts({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listSocietyPostsQueryKey(options)
+});
+
+export const listSocietyPostsInfiniteQueryKey = (options: Options<ListSocietyPostsData>): QueryKey<Options<ListSocietyPostsData>> => createQueryKey('listSocietyPosts', options, true);
+
+/**
+ * List Society Posts
+ *
+ * List posts inside a society.
+ */
+export const listSocietyPostsInfiniteOptions = (options: Options<ListSocietyPostsData>) => {
+    const opts = infiniteQueryOptions<ListSocietyPostsResponse, ListSocietyPostsError, InfiniteData<ListSocietyPostsResponse>, QueryKey<Options<ListSocietyPostsData>>, string | null | Pick<QueryKey<Options<ListSocietyPostsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListSocietyPostsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await SocietiesService.listSocietyPosts({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listSocietyPostsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Create Society Post
+ *
+ * Create a post inside a society (members only).
+ */
+export const createSocietyPostMutation = (options?: Partial<Options<CreateSocietyPostData>>): UseMutationOptions<CreateSocietyPostResponse, CreateSocietyPostError, Options<CreateSocietyPostData>> => {
+    const mutationOptions: UseMutationOptions<CreateSocietyPostResponse, CreateSocietyPostError, Options<CreateSocietyPostData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await SocietiesService.createSocietyPost({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete Society Post
+ *
+ * Delete a society post (author, society owner/moderator, or site admin).
+ */
+export const deleteSocietyPostMutation = (options?: Partial<Options<DeleteSocietyPostData>>): UseMutationOptions<DeleteSocietyPostResponse, DeleteSocietyPostError, Options<DeleteSocietyPostData>> => {
+    const mutationOptions: UseMutationOptions<DeleteSocietyPostResponse, DeleteSocietyPostError, Options<DeleteSocietyPostData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await SocietiesService.deleteSocietyPost({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Update Society Post
+ *
+ * Update a society post's content (author or society owner/moderator).
+ */
+export const updateSocietyPostMutation = (options?: Partial<Options<UpdateSocietyPostData>>): UseMutationOptions<UpdateSocietyPostResponse, UpdateSocietyPostError, Options<UpdateSocietyPostData>> => {
+    const mutationOptions: UseMutationOptions<UpdateSocietyPostResponse, UpdateSocietyPostError, Options<UpdateSocietyPostData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await SocietiesService.updateSocietyPost({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listSocietyChatMessagesQueryKey = (options: Options<ListSocietyChatMessagesData>) => createQueryKey('listSocietyChatMessages', options);
+
+/**
+ * List Society Chat Messages
+ *
+ * Retrieve society chat messages newest first (members only).
+ */
+export const listSocietyChatMessagesOptions = (options: Options<ListSocietyChatMessagesData>) => queryOptions<ListSocietyChatMessagesResponse, ListSocietyChatMessagesError, ListSocietyChatMessagesResponse, ReturnType<typeof listSocietyChatMessagesQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await SocietiesService.listSocietyChatMessages({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listSocietyChatMessagesQueryKey(options)
+});
+
+export const listSocietyChatMessagesInfiniteQueryKey = (options: Options<ListSocietyChatMessagesData>): QueryKey<Options<ListSocietyChatMessagesData>> => createQueryKey('listSocietyChatMessages', options, true);
+
+/**
+ * List Society Chat Messages
+ *
+ * Retrieve society chat messages newest first (members only).
+ */
+export const listSocietyChatMessagesInfiniteOptions = (options: Options<ListSocietyChatMessagesData>) => {
+    const opts = infiniteQueryOptions<ListSocietyChatMessagesResponse, ListSocietyChatMessagesError, InfiniteData<ListSocietyChatMessagesResponse>, QueryKey<Options<ListSocietyChatMessagesData>>, string | null | Pick<QueryKey<Options<ListSocietyChatMessagesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListSocietyChatMessagesData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await SocietiesService.listSocietyChatMessages({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listSocietyChatMessagesInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Send Society Chat Message
+ *
+ * Send a message to the society chat (members only).
+ */
+export const sendSocietyChatMessageMutation = (options?: Partial<Options<SendSocietyChatMessageData>>): UseMutationOptions<SendSocietyChatMessageResponse, SendSocietyChatMessageError, Options<SendSocietyChatMessageData>> => {
+    const mutationOptions: UseMutationOptions<SendSocietyChatMessageResponse, SendSocietyChatMessageError, Options<SendSocietyChatMessageData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await SocietiesService.sendSocietyChatMessage({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete Society Chat Message
+ *
+ * Delete a society chat message (sender or society owner/moderator).
+ */
+export const deleteSocietyChatMessageMutation = (options?: Partial<Options<DeleteSocietyChatMessageData>>): UseMutationOptions<DeleteSocietyChatMessageResponse, DeleteSocietyChatMessageError, Options<DeleteSocietyChatMessageData>> => {
+    const mutationOptions: UseMutationOptions<DeleteSocietyChatMessageResponse, DeleteSocietyChatMessageError, Options<DeleteSocietyChatMessageData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await SocietiesService.deleteSocietyChatMessage({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getConversationsQueryKey = (options?: Options<GetConversationsData>) => createQueryKey('getConversations', options);
+
+/**
+ * Get Conversations
+ *
+ * List conversations for the authenticated account, ordered by recent activity.
+ */
+export const getConversationsOptions = (options?: Options<GetConversationsData>) => queryOptions<GetConversationsResponse, GetConversationsError, GetConversationsResponse, ReturnType<typeof getConversationsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await ConversationsService.getConversations({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getConversationsQueryKey(options)
+});
+
+export const getConversationsInfiniteQueryKey = (options?: Options<GetConversationsData>): QueryKey<Options<GetConversationsData>> => createQueryKey('getConversations', options, true);
+
+/**
+ * Get Conversations
+ *
+ * List conversations for the authenticated account, ordered by recent activity.
+ */
+export const getConversationsInfiniteOptions = (options?: Options<GetConversationsData>) => {
+    const opts = infiniteQueryOptions<GetConversationsResponse, GetConversationsError, InfiniteData<GetConversationsResponse>, QueryKey<Options<GetConversationsData>>, string | null | Pick<QueryKey<Options<GetConversationsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<GetConversationsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await ConversationsService.getConversations({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: getConversationsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+export const getConversationQueryKey = (options: Options<GetConversationData>) => createQueryKey('getConversation', options);
+
+/**
+ * Get Conversation
+ *
+ * Retrieve a single conversation.
+ */
+export const getConversationOptions = (options: Options<GetConversationData>) => queryOptions<GetConversationResponse, GetConversationError, GetConversationResponse, ReturnType<typeof getConversationQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await ConversationsService.getConversation({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getConversationQueryKey(options)
+});
+
+/**
+ * Send Message
+ *
+ * Send a direct message to a user.
+ *
+ * If no conversation exists between the authenticated user and the
+ * recipient, one is created automatically before the message is stored.
+ * The conversation's updated_at timestamp is refreshed.
+ */
+export const sendMessageMutation = (options?: Partial<Options<SendMessageData>>): UseMutationOptions<SendMessageResponse, SendMessageError, Options<SendMessageData>> => {
+    const mutationOptions: UseMutationOptions<SendMessageResponse, SendMessageError, Options<SendMessageData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await MessagesService.sendMessage({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete Message
+ *
+ * Delete a message sent by the authenticated account.
+ */
+export const deleteMessageMutation = (options?: Partial<Options<DeleteMessageData>>): UseMutationOptions<DeleteMessageResponse, DeleteMessageError, Options<DeleteMessageData>> => {
+    const mutationOptions: UseMutationOptions<DeleteMessageResponse, DeleteMessageError, Options<DeleteMessageData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await MessagesService.deleteMessage({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getMessagesQueryKey = (options: Options<GetMessagesData>) => createQueryKey('getMessages', options);
+
+/**
+ * Get Messages
+ *
+ * Retrieve message history for a conversation after cursor.
+ */
+export const getMessagesOptions = (options: Options<GetMessagesData>) => queryOptions<GetMessagesResponse, GetMessagesError, GetMessagesResponse, ReturnType<typeof getMessagesQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await MessagesService.getMessages({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getMessagesQueryKey(options)
+});
+
+export const getMessagesInfiniteQueryKey = (options: Options<GetMessagesData>): QueryKey<Options<GetMessagesData>> => createQueryKey('getMessages', options, true);
+
+/**
+ * Get Messages
+ *
+ * Retrieve message history for a conversation after cursor.
+ */
+export const getMessagesInfiniteOptions = (options: Options<GetMessagesData>) => {
+    const opts = infiniteQueryOptions<GetMessagesResponse, GetMessagesError, InfiniteData<GetMessagesResponse>, QueryKey<Options<GetMessagesData>>, string | null | Pick<QueryKey<Options<GetMessagesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<GetMessagesData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await MessagesService.getMessages({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: getMessagesInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
 };
 
 export const streamEventsQueryKey = (options?: Options<StreamEventsData>) => createQueryKey('streamEvents', options);
