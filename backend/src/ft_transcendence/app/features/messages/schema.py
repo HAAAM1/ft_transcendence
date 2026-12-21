@@ -3,9 +3,12 @@ from datetime import datetime
 from sqlalchemy import Text
 from sqlmodel import Field, SQLModel
 
+from ft_transcendence.app.features.profiles.schema import ProfileRead
+
 
 class ConversationRead(SQLModel):
     id: int
+    profile: ProfileRead
     user1_id: int
     user2_id: int
     creation_date: datetime
