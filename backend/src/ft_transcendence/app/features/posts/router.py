@@ -15,7 +15,7 @@ from ft_transcendence.app.core.dependencies import (
 )
 from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.posts.schema import PaginatedPosts, PostAuthorRead, PostCreate, PostRead, PostSearchResult
-from ft_transcendence.app.features.posts.model import Post, PostDepth
+from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.profiles.model import Profile
 from ft_transcendence.app.features.authorization.model import Role
 from ft_transcendence.app.common.types import TrimmedStr
@@ -23,7 +23,6 @@ from ft_transcendence.app.features.posts.service import (
     build_post_reads as _build_post_reads,
     paginate_posts as _paginate_posts,
     require_post_access as _require_post_access,
-    resolve_parent_post as _resolve_parent_post,
 )
 
 POST_SEARCH_PAGE_SIZE = 20
@@ -57,17 +56,9 @@ def create_post(
             detail="Profile not found",
         )
 
-    depth = PostDepth.POST
-    society_id = None
-    if post.parent_id is not None:
-        depth, society_id = _resolve_parent_post(db, post.parent_id, current_account.id)
-
     new_post = Post(
         account_id=current_account.id,
         content=post.content,
-        parent_id=post.parent_id,
-        depth=depth,
-        society_id=society_id,
     )
     if post.file is not None:
         path = save_post_image(post.file)
@@ -91,9 +82,6 @@ def create_post(
         comment_count=0,
         liked_by_me=False,
         bookmarked_by_me=False,
-        society_id=new_post.society_id,
-        parent_id=new_post.parent_id,
-        depth=new_post.depth,
     )
 
 
@@ -117,7 +105,7 @@ def get_posts(
     statement = select(Post).where(
         Post.account_id == account_id,
         Post.society_id.is_(None),
-        Post.depth == PostDepth.POST,
+        Post.parent_id.is_(None),
     )
 
     return _paginate_posts(db, statement, current_account.id, cursor, limit)
@@ -140,7 +128,7 @@ def search_posts(
     # Build a case-insensitive substring filter (`ILIKE '%keyword%'` in PostgreSQL).
     statement = select(Post).where(
         Post.society_id.is_(None),
-        Post.depth == PostDepth.POST,
+        Post.parent_id.is_(None),
         Post.content.ilike(f"%{escaped_q}%", escape="\\"),
     )
 
