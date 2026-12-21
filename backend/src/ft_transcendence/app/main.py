@@ -49,6 +49,7 @@ from ft_transcendence.app.common.rate_limit import limiter
 import asyncio
 from ft_transcendence.app.features.events.hub import hub
 from ft_transcendence.app.features.events.router import events_router
+from ft_transcendence.app.features.notifications.router import notification_router
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -110,6 +111,7 @@ app.include_router(message_router)
 
 
 app.include_router(events_router)
+app.include_router(notification_router)
 
 
 def create_account():
