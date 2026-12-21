@@ -23,7 +23,7 @@ class AccountRead(AccountBase):
 
 
 class AccountDelete(SQLModel):
-    password: str
+    password: str | None = None 
 
 
 class AccountUpdate(SQLModel):
