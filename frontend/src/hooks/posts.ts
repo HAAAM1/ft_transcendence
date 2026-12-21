@@ -18,8 +18,8 @@ import { useTranslation } from "react-i18next";
 import { NoCurrentAccountError, useCurrentAccount } from "./accounts";
 import { useNavigate } from "react-router";
 import { queryClient } from "../queryClient";
-import { postKeys } from "./keys";
-import { getNextPostCursor, selectPosts } from "./postHelpers";
+import { commentKeys, postKeys } from "./keys";
+import { getNextPostCursor, selectPosts, usePostFeedback } from "./postHelpers";
 
 export { useBookmarkPost, useGetBookmarkedPosts, useUnbookmarkPost } from "./bookmarks";
 export { useLikePost, useUnlikePost, useGetLikedPosts } from "./likes";
@@ -91,6 +91,31 @@ export function useCreatePost()
 
   const uploadProgress = mutation.isPending && mutation.variables.file ? progress : null;
   return { ...mutation, uploadProgress };
+}
+
+export function useDeletePost()
+{
+  const { data: account } = useCurrentAccount();
+  const { onError, showSuccessToast } = usePostFeedback();
+
+  return useMutation({
+    mutationFn: async (post_id: number) =>
+    {
+      if (!account)
+      {
+        throw new NoCurrentAccountError();
+      }
+      await PostsService.deletePost({ path: { post_id }, throwOnError: true });
+    },
+    onError,
+    onSuccess: (_, post_id) =>
+    {
+      queryClient.removeQueries({ queryKey: postKeys.detail(post_id) });
+      queryClient.removeQueries({ queryKey: commentKeys.byPost(post_id) });
+      queryClient.invalidateQueries({ queryKey: postKeys.all });
+      showSuccessToast();
+    },
+  });
 }
 
 export function useGetProfilePosts(account_id: number)
