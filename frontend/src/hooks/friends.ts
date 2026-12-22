@@ -52,6 +52,7 @@ export function useSendFriendRequest()
 
     onSuccess: (request) =>
     {
+      queryClient.invalidateQueries({ queryKey: profileQuery(request.addressee_id).queryKey });
       queryClient.invalidateQueries({ queryKey: ["sentFriendRequests", request.requester_id] });
       queryClient.invalidateQueries({ queryKey: ["searchFriendRequests", request.requester_id, "pending"] });
       showSuccessToast();
@@ -69,27 +70,14 @@ export function useRemoveFriend(profile: ProfileRead)
   return useMutation({
     mutationFn: async () =>
     {
-      // Look up the friendship ID by account ID because names can repeat.
-      let cursor: string | null = null;
-      do
+      if (!profile.friendship_id)
       {
-        const { data } = await FriendshipsService.searchFriendRequests({
-          query: { status: "accepted", display_name: profile.display_name, cursor },
-          throwOnError: true,
-        });
-        const friend = data.friendships.find(item => item.profile.account_id === profile.account_id);
-        if (friend)
-        {
-          await FriendshipsService.deleteFriendship({
-            path: { friendship_id: friend.id },
-            throwOnError: true,
-          });
-          return;
-        }
-        cursor = data.next_cursor;
-      } while (cursor);
-
-      throw new Error("Friendship not found");
+        throw new Error("Friendship not found");
+      }
+      await FriendshipsService.deleteFriendship({
+        path: { friendship_id: profile.friendship_id },
+        throwOnError: true,
+      });
     },
 
     onSuccess: () =>

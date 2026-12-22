@@ -6,7 +6,7 @@ import PostMenu from "./PostMenu";
 import PostTime from "./PostTime";
 import Avatar from '../../../components/ui/Avatar';
 import { ChatCircleIcon as ChatCircle, HeartIcon as Heart, BookmarkSimpleIcon as BookmarkSimple, PaperPlaneTiltIcon as PaperPlaneTilt } from "@phosphor-icons/react";
-import { useNavigate, Link } from "react-router";
+import { useMatch, useNavigate, Link } from "react-router";
 import { client } from "../../../client/client.gen";
 import { usePostBookmark, usePostLike } from "../../../hooks/posts";
 import type { PostRead } from '../../../client';
@@ -49,6 +49,7 @@ function Post({ post }: { post: PostRead })
   const { t } = useTranslation("home");
   const { showSuccessToast, showErrorToast } = useCustomToast();
   const postPath = `/post/${post.id}`;
+  const onProfile = useMatch("/profile/:id");
   const navigate = useNavigate();
   const like = usePostLike(post);
   const bookmark = usePostBookmark(post);
@@ -123,6 +124,11 @@ function Post({ post }: { post: PostRead })
           </div>
           <PostMenu post={post} />
         </div>
+        {onProfile && post.parent_id != null && (
+          <Link to={`/post/${post.parent_id}`} className="text-sm text-primary-text dark:text-primary hover:underline">
+            {t("profile:view_parent")}
+          </Link>
+        )}
         <p dir="auto" className="whitespace-pre-wrap wrap-anywhere">{post.content}</p>
         {post.attachment_url && <PostImage key={post.attachment_url} src={`${client.getConfig().baseUrl ?? ""}${post.attachment_url}`} />}
         <div className="flex justify-between items-center py-1 text-ink-gray dark:text-ink-slate">

@@ -6,7 +6,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 // Comments use the same text and file fields as posts.
-import { CommentsService, type PaginatedPosts, type PostCreate } from "../client";
+import { CommentsService, PostsService, type PaginatedPosts, type PostCreate } from "../client";
 import { NoCurrentAccountError, useCurrentAccount } from "./accounts";
 import { commentKeys, postKeys } from "./keys";
 // Use the cache to remove a deleted comment.
@@ -18,6 +18,27 @@ import useCustomToast from "./useCustomToast";
 function getNextCommentCursor(page: PaginatedPosts)
 {
   return page.cursor;
+}
+
+export function useGetProfileComments(account_id: number, enabled = true)
+{
+  return useInfiniteQuery({
+    queryKey: commentKeys.profile(account_id),
+    enabled,
+    initialPageParam: null,
+    queryFn: async ({ pageParam, signal }) =>
+    {
+      const { data } = await PostsService.getAccountComments({
+        path: { account_id },
+        query: { cursor: pageParam },
+        signal,
+        throwOnError: true,
+      });
+      return data;
+    },
+    select: selectPosts,
+    getNextPageParam: getNextCommentCursor,
+  });
 }
 
 export function useGetComments(post_id: number)

@@ -7,11 +7,17 @@
     "posts_zero": "لا توجد منشورات",
     "posts_one": "منشور واحد",
     "posts_other": "{{count}} منشور",
+    "friend": "صديق",
     "friends": "الأصدقاء",
     "add_friend": "إضافة صديق",
     "remove_friend": "إزالة الصديق",
     "requested": "تم إرسال الطلب",
     "posts_two": "منشوران",
     "posts_few": "{{count}} منشورات",
-    "posts_many": "{{count}} منشورًا"
+    "posts_many": "{{count}} منشورًا",
+    "empty_posts": "لا توجد منشورات بعد.",
+    "empty_comments": "لا توجد تعليقات بعد.",
+    "empty_likes": "لا توجد إعجابات بعد.",
+    "activity_error": "تعذّر تحميل هذا النشاط.",
+    "view_parent": "عرض المنشور الأصلي"
 }

@@ -2,13 +2,19 @@
     "message": "Message",
     "edit_profile": "Edit Profile",
     "posts": "Posts",
-    "comments": "comments",
+    "comments": "Comments",
     "likes": "Likes",
     "posts_zero": "No posts",
     "posts_one": "{{count}} post ",
     "posts_other": "{{count}} posts",
-    "friends": "friends ",
+    "friend": "friend",
+    "friends": "friends",
     "add_friend" : "Add Friend",
     "remove_friend" : "Remove Friend",
-    "requested" : "Requested "
+    "requested" : "Requested ",
+    "empty_posts": "No posts yet.",
+    "empty_comments": "No comments yet.",
+    "empty_likes": "No likes yet.",
+    "activity_error": "Couldn’t load this activity.",
+    "view_parent": "View parent post"
 }

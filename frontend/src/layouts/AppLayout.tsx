@@ -1,12 +1,15 @@
 import BottomNavbar from "../components/layout/BottomNavbar"
 import SideNavbar from "../components/layout/SideNavbar"
-import { useLocation, useNavigate, useOutletContext, useRevalidator } from 'react-router';
+import { useLoaderData, useLocation, useNavigate, useOutletContext, useRevalidator } from 'react-router';
 import CreatePost from "../features/posts/components/CreatePost";
 import { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import MobileSideBar from "../components/layout/MobileSideBar";
 import SearchBar from "../components/ui/SearchBar";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { Outlet, matchPath, useNavigation, replace, type ClientLoaderFunctionArgs } from "react-router";
+import { useUnreadCount } from "../hooks/notifications";
+import { client } from "../client/client.gen";
+import { postKeys } from "../hooks/keys";
 import { AccountsService } from "../client";
 import { queryClient } from "../queryClient";
 
@@ -46,6 +49,8 @@ export function useLayoutContext() {
 }
 
 export default function AppLayout() {
+    const accountId = useLoaderData<number>();
+    const { data: unread = 0 } = useUnreadCount(accountId);
     const navigation = useNavigation();
     const navigate = useNavigate();
     const { pathname, search, hash, state } = useLocation();
@@ -55,6 +60,28 @@ export default function AppLayout() {
     const isOpen = state?.popupOpen === true;
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const style = pathname.startsWith("/chat/conversation/") ? "" : "pb-14 sm:pb-0";
+
+    useEffect(() => {
+        const events = new EventSource(`${client.getConfig().baseUrl}/events`, { withCredentials: true });
+
+        function refreshFriends() {
+            queryClient.invalidateQueries({ queryKey: ["notifications", accountId] });
+            queryClient.invalidateQueries({ queryKey: ["searchFriendRequests", accountId] });
+            queryClient.invalidateQueries({ queryKey: ["friends", accountId] });
+            queryClient.invalidateQueries({ queryKey: postKeys.friends });
+            queryClient.invalidateQueries({ queryKey: ["profile"] });
+        }
+
+        events.addEventListener("notification", refreshFriends);
+        events.addEventListener("friendship_changed", refreshFriends);
+        events.addEventListener("new_message", event => {
+            const { conversation_id } = JSON.parse(event.data);
+            queryClient.invalidateQueries({ queryKey: ["messages", accountId, conversation_id] });
+            queryClient.invalidateQueries({ queryKey: ["conversations", accountId] });
+            queryClient.invalidateQueries({ queryKey: ["profile"] });
+        });
+        return () => events.close();
+    }, [accountId]);
 
     const handleOpenPopUp = () => {
         navigate({ pathname, search, hash }, {
@@ -88,7 +115,7 @@ export default function AppLayout() {
 
     return (
         <div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all font-sans`} >
-            <SideNavbar onOpenPopup={handleOpenPopUp} />
+            <SideNavbar unread={unread} onOpenPopup={handleOpenPopUp} />
             <main className={`flex w-full min-w-0 sm:w-fit ${style}`}>
                 {loadingProfile ? (
                     <>
@@ -101,7 +128,7 @@ export default function AppLayout() {
                     <Outlet context={{ onOpenSideBar: setIsSidebarOpen } satisfies LayoutContext} />
                 )}
             </main>
-            <BottomNavbar onOpenPopup={handleOpenPopUp} />
+            <BottomNavbar unread={unread} onOpenPopup={handleOpenPopUp} />
             <MobileSideBar onCloseSideBar={setIsSidebarOpen} isSidebarOpen={isSidebarOpen} />
             {isOpen && <CreatePost onClosePopUp={() => navigate(-1)} onCreated={handlePostCreated} />}
             {isSidebarOpen && <div className="fixed top-0 w-full h-full z-12 bg-overlay"></div>}

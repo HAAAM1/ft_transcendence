@@ -1,4 +1,11 @@
 {
-    "title" : "Notifications",
-    "text": "New post notifications for "
+    "title": "Notifications",
+    "friend_request": "{{name}} sent you a friend request.",
+    "friend_accepted": "{{name}} accepted your friend request.",
+    "empty": "No notifications yet.",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "read": "Mark as read",
+    "error": "Couldn’t load notifications.",
+    "more": "More notifications"
 }

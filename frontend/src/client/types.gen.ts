@@ -259,6 +259,10 @@ export type NotificationRead = {
      */
     id: number;
     /**
+     * Actor Id
+     */
+    actor_id?: number | null;
+    /**
      * Type
      */
     type: string;
@@ -580,6 +584,10 @@ export type ProfileRead = {
      */
     bio: string | null;
     /**
+     * Friendship Id
+     */
+    friendship_id?: number | null;
+    /**
      * Friendship Status
      */
     friendship_status?: string | null;
@@ -591,6 +599,10 @@ export type ProfileRead = {
      * Friends Count
      */
     friends_count?: number;
+    /**
+     * Conversation Id
+     */
+    conversation_id?: number | null;
 };
 
 /**
@@ -1481,6 +1493,45 @@ export type CreatePostResponses = {
 };
 
 export type CreatePostResponse = CreatePostResponses[keyof CreatePostResponses];
+
+export type GetAccountCommentsData = {
+    body?: never;
+    path: {
+        /**
+         * Account Id
+         */
+        account_id: number;
+    };
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/accounts/{account_id}/posts/comments';
+};
+
+export type GetAccountCommentsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetAccountCommentsError = GetAccountCommentsErrors[keyof GetAccountCommentsErrors];
+
+export type GetAccountCommentsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedPosts;
+};
+
+export type GetAccountCommentsResponse = GetAccountCommentsResponses[keyof GetAccountCommentsResponses];
 
 export type GetFriendsPostsData = {
     body?: never;
@@ -3719,6 +3770,10 @@ export type GetMessagesData = {
          * Cursor
          */
         cursor?: string | null;
+        /**
+         * Newest First
+         */
+        newest_first?: boolean;
         /**
          * Limit
          */

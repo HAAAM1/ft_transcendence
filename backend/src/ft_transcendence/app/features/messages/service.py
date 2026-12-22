@@ -2,6 +2,7 @@ from fastapi import HTTPException, status
 from sqlmodel import Session
 
 from ft_transcendence.app.common.utils import time_now
+from ft_transcendence.app.features.events.hub import hub
 from ft_transcendence.app.features.messages import repository
 from ft_transcendence.app.features.messages.model import Conversation
 from ft_transcendence.app.features.messages.model import Message
@@ -34,4 +35,6 @@ def send_message(db: Session, sender_id: int, payload: MessageCreate) -> Message
         content=payload.content,
     )
     conversation.updated_at = time_now()
-    return repository.save_message(db, message)
+    saved = repository.save_message(db, message)
+    hub.publish([str(payload.recipient_id)], "new_message", {"conversation_id": saved.conversation_id})
+    return saved

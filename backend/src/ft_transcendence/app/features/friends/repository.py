@@ -23,10 +23,3 @@ def get_between_accounts(
         )
     )
     return db.exec(statement).first()
-
-
-def save_friendship(db: Session, friendship: Friendship) -> Friendship:
-    db.add(friendship)
-    db.commit()
-    db.refresh(friendship)
-    return friendship

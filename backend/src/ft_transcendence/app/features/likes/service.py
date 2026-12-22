@@ -1,9 +1,10 @@
 from fastapi import HTTPException, status
-from sqlmodel import Session, select
+from sqlmodel import Session
 
 from ft_transcendence.app.features.likes import repository
 from ft_transcendence.app.features.likes.schema import PostLikeStatus
 from ft_transcendence.app.features.posts.model import Post
+from ft_transcendence.app.features.posts.repository import visible_posts
 from ft_transcendence.app.features.posts.schema import PaginatedPosts
 from ft_transcendence.app.features.posts.service import paginate_posts, require_post_access
 from ft_transcendence.app.features.likes.model import PostLike
@@ -43,7 +44,7 @@ def get_liked_posts(
     limit: int,
 ) -> PaginatedPosts:
     statement = (
-        select(Post)
+        visible_posts(current_account_id)
         .join(PostLike, PostLike.post_id == Post.id)
         .where(PostLike.account_id == account_id)
     )

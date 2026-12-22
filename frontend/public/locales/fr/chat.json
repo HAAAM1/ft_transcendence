@@ -1,5 +1,13 @@
 {
     "title": "Chat",
     "online": "En ligne",
-    "offline": "Hors ligne"
+    "offline": "Hors ligne",
+    "empty": "Aucune conversation pour le moment.",
+    "select": "Sélectionnez une conversation",
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "error": "Impossible de charger la discussion.",
+    "more": "Plus de conversations",
+    "older": "Messages précédents",
+    "send": "Envoyer le message"
 }

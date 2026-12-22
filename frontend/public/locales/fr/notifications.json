@@ -1,4 +1,11 @@
 {
     "title": "Notifications",
-    "text": "Nouvelles notifications de posts pour "
+    "friend_request": "{{name}} vous a envoyé une demande d’amitié.",
+    "friend_accepted": "{{name}} a accepté votre demande d’amitié.",
+    "empty": "Aucune notification pour le moment.",
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "read": "Marquer comme lu",
+    "error": "Impossible de charger les notifications.",
+    "more": "Plus de notifications"
 }

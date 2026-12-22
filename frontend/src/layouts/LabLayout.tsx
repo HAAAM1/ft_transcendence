@@ -1,7 +1,6 @@
 import { useState, type SubmitEvent } from "react";
 import { Link, Outlet } from "react-router";
 
-import type { ProfileRead } from "../client";
 import { useCreateAccount, useCurrentAccount } from "../hooks/accounts";
 import { useGetProfile, useGetProfiles } from "../hooks/profile";
 import { useLogin, useLogout } from "../hooks/sessions";
@@ -153,13 +152,7 @@ function ProfileDetails({ accountId }: { accountId: number }) {
 function ProfileSearchResults({ query }: { query: string }) {
   const search = useGetProfiles(query, 2);
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const profilesById = new Map<number, ProfileRead>();
-  for (const page of search.data?.pages ?? []) {
-    for (const profile of page.data?.profiles ?? []) {
-      profilesById.set(profile.account_id, profile);
-    }
-  }
-  const profiles = Array.from(profilesById.values());
+  const profiles = search.data ?? [];
 
   return (
     <div className="grid gap-3">

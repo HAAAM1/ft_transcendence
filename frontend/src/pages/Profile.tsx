@@ -1,11 +1,13 @@
-import { Link, useRevalidator, useRouteLoaderData, type ClientLoaderFunctionArgs } from "react-router";
+import { Link, useRevalidator, useRouteLoaderData, useSearchParams, type ClientLoaderFunctionArgs } from "react-router";
 import type { ProfileRead } from "../client";
 import { useRemoveFriend, useSendFriendRequest } from "../hooks/friends";
-import { profileQuery } from "../hooks/profile";
+import { RequestActions } from "../features/friends/components/RequestList";
+import { profileQuery, useGetProfile } from "../hooks/profile";
 import { queryClient } from "../queryClient";
 import BackButton from "../components/ui/BackButton";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
-import { useGetProfilePosts } from "../hooks/posts";
+import { useGetLikedPosts, useGetProfilePosts } from "../hooks/posts";
+import { useGetProfileComments } from "../hooks/comments";
 import PostList from "../features/posts/components/PostList";
 import SearchBar from "../components/ui/SearchBar";
 import NavMenu from "../components/layout/NavMenu";
@@ -30,10 +32,25 @@ export default function Profile({ loaderData }: { loaderData: ProfileRead | null
     return <ProfileContent profile={loaderData} />;
 }
 
-function ProfileContent({ profile }: { profile: ProfileRead }) {
-    const posts = useGetProfilePosts(profile.account_id);
+function ProfileContent({ profile: initialProfile }: { profile: ProfileRead }) {
+    const { data } = useGetProfile(initialProfile.account_id);
+    const profile = data?.data ?? initialProfile;
+    const chatPath = profile.conversation_id
+        ? `/chat/conversation/${profile.conversation_id}`
+        : `/chat/conversation/new?to=${profile.account_id}`;
+    const [params, setParams] = useSearchParams();
+    const tabs = ["posts", "comments", "likes"];
+    const tab = Math.max(0, tabs.indexOf(params.get("tab") ?? "posts"));
+    const posts = useGetProfilePosts(profile.account_id, tab === 0);
+    const comments = useGetProfileComments(profile.account_id, tab === 1);
+    const likes = useGetLikedPosts(profile.account_id, 20, tab === 2);
+    const activity = [posts, comments, likes][tab];
     const { t } = useTranslation("profile");
     const accountId = useRouteLoaderData<number>("layouts/AppLayout");
+
+    function changeTab(index: number) {
+        setParams(index === 0 ? {} : { tab: tabs[index] }, { replace: true, preventScrollReset: true });
+    }
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
@@ -41,7 +58,9 @@ function ProfileContent({ profile }: { profile: ProfileRead }) {
                     <BackButton />
                     <div className="min-w-0">
                         <h2 className="h2 truncate">{profile.display_name}</h2>
-                        <span className="h6 text-ink-gray dark:text-ink-slate">0 posts</span>
+                        {tab === 0 && posts.isSuccess && !posts.hasNextPage && (
+                            <span className="h6 text-ink-gray dark:text-ink-slate">{t("posts", { count: posts.data.length })}</span>
+                        )}
                     </div>
                 </header>
                 <div className="p-4 flex flex-col text-sm border-inherit" >
@@ -51,27 +70,32 @@ function ProfileContent({ profile }: { profile: ProfileRead }) {
                             <h1 className="h1 mb-1">{profile.display_name}</h1>
                         </div>
                     </div>
-                    <div className="flex gap-2 justify-end w-full border-inherit">
-                        <button className="flex justify-center  items-center flex-1 sm:flex-none pill border-2 border-inherit">
-                            <ChatCircle size={25} />
-                            <span className="ms-1 font-bold">{t("message")}</span>
-                        </button>
+                    <div className="flex flex-wrap gap-2 justify-end w-full border-inherit">
                         {accountId === profile.account_id ? (
                             <Link to="/settings/profile" className="flex-1 sm:flex-none flex items-center btn py-1">{t("edit_profile")}</Link>
                         ) : (
-                            <FriendButton key={profile.account_id} profile={profile} />
+                            <>
+                                <Link to={chatPath} className="flex justify-center items-center pill border-2 border-inherit">
+                                    <ChatCircle size={25} />
+                                    <span className="ms-1 font-bold">{t("message")}</span>
+                                </Link>
+                                <FriendButton key={profile.account_id} profile={profile} />
+                            </>
                         )}
                     </div>
                 </div>
                 <div className="p-4">
                     <p>{profile.bio}</p>
                     <div className="mt-4">
-                        <span className="font-bold">{profile.friends_count ?? 0} <span className="font-normal text-ink-gray dark:text-ink-slate">{t("friends")}</span></span>
+                        <span className="font-bold">{profile.friends_count ?? 0} <span className="font-normal text-ink-gray dark:text-ink-slate">{profile.friends_count === 1 ? t("friend") : t("friends")}</span></span>
                     </div>
                 </div>
-                <NavMenu items={[t("posts"), t("comments"), t("likes")]} />
-                <section>
-                    <PostList query={posts} />
+                <NavMenu items={tabs.map(name => t(name))} id={tab} onSetId={changeTab} />
+                <section aria-label={t(tabs[tab])}>
+                    {activity.isSuccess && activity.data.length === 0 && (
+                        <p className="p-6 text-center text-ink-gray dark:text-ink-slate">{t(`empty_${tabs[tab]}`)}</p>
+                    )}
+                    <PostList query={activity} errorMessage={t("activity_error")} />
                 </section>
             </div>
             <SearchBar />
@@ -89,31 +113,15 @@ function FriendButton({ profile }: { profile: ProfileRead })
     return <RemoveFriendButton profile={profile} />;
   }
 
-  if (profile.friendship_direction === "received")
+  if (profile.friendship_status === "pending" && profile.friendship_id)
   {
-    return null;
-  }
-
-  if (profile.friendship_status === "pending" || request.isSuccess)
-  {
-    return (
-      <button disabled className="flex-1 sm:flex-none btn-outline border-inherit text-ink-gray dark:text-ink-slate">
-        {t("requested")}
-      </button>
-    );
-  }
-
-  function handleAddFriend()
-  {
-    request.mutate(profile.account_id, {
-      onSuccess: () => queryClient.invalidateQueries({ queryKey: profileQuery(profile.account_id).queryKey }),
-    });
+    return <RequestActions friendshipId={profile.friendship_id} profile={profile} />;
   }
 
   return (
     <button
       type="button"
-      onClick={handleAddFriend}
+      onClick={() => request.mutate(profile.account_id)}
       disabled={request.isPending}
       className="flex justify-center items-center flex-1 sm:flex-none btn py-2 disabled:opacity-50"
     >
@@ -127,13 +135,11 @@ function RemoveFriendButton({ profile }: { profile: ProfileRead })
 {
   const { t } = useTranslation("profile");
   const { mutate, isPending } = useRemoveFriend(profile);
-  const { revalidate, state } = useRevalidator();
-
   return (
     <button
       type="button"
-      disabled={isPending || state === "loading"}
-      onClick={() => mutate(undefined, { onSettled: () => revalidate() })}
+      disabled={isPending}
+      onClick={() => mutate()}
       className="flex items-center flex-1 sm:flex-none btn bg-ink-red border-ink-red me-1 py-2 disabled:opacity-50"
     >
       <UserMinus size={25} weight="bold" className="me-1" />

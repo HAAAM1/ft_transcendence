@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from datetime import UTC
 
 from fastapi import HTTPException, status
 from sqlalchemy import and_, or_
@@ -88,7 +89,10 @@ def paginate_posts(
     next_cursor = None
     if has_next:
         last_post = posts[-1]
-        next_cursor = encode_cursor(last_post.created_at, last_post.id)
+        created_at = last_post.created_at
+        if created_at.tzinfo is None:
+            created_at = created_at.replace(tzinfo=UTC)
+        next_cursor = encode_cursor(created_at, last_post.id)
 
     return PaginatedPosts(
         posts=build_post_reads(db, posts, current_account_id),

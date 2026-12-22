@@ -16,6 +16,7 @@ from ft_transcendence.app.core.dependencies import (
 from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.posts.schema import PaginatedPosts, PostAuthorRead, PostCreate, PostRead, PostSearchResult
 from ft_transcendence.app.features.posts.model import Post
+from ft_transcendence.app.features.posts.repository import visible_posts
 from ft_transcendence.app.features.profiles.model import Profile
 from ft_transcendence.app.features.authorization.model import Role
 from ft_transcendence.app.common.types import TrimmedStr
@@ -108,6 +109,23 @@ def get_posts(
         Post.parent_id.is_(None),
     )
 
+    return _paginate_posts(db, statement, current_account.id, cursor, limit)
+
+
+@account_post_router.get("/comments", response_model=PaginatedPosts)
+def get_account_comments(
+    account_id: int,
+    current_account: CurrentAccountDep,
+    db: SessionDep,
+    _: Annotated[None, Depends(require_permission("comments.read"))],
+    cursor: str | None = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+) -> PaginatedPosts:
+    """List comments written by this account, newest first."""
+    statement = visible_posts(current_account.id).where(
+        Post.account_id == account_id,
+        Post.parent_id.is_not(None),
+    )
     return _paginate_posts(db, statement, current_account.id, cursor, limit)
 
 

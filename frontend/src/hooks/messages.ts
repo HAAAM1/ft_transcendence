@@ -21,7 +21,7 @@ export function useGetMessages(conversationId?: number)
 
       const { data } = await MessagesService.getMessages({
         path: { conversation_id: conversationId },
-        query: { cursor: pageParam },
+        query: { cursor: pageParam, newest_first: true },
         signal,
         throwOnError: true,
       });
@@ -30,7 +30,7 @@ export function useGetMessages(conversationId?: number)
 
     getNextPageParam: (page) => page.next_cursor,
 
-    select: (data) => data.pages.flatMap((page) => page.messages),
+    select: (data) => data.pages.flatMap((page) => page.messages).reverse(),
   });
 }
 
@@ -54,8 +54,9 @@ export function useSendMessage()
       });
       return data;
     },
-    onSuccess: (message) =>
+    onSuccess: (message, draft) =>
     {
+      queryClient.invalidateQueries({ queryKey: ["profile", draft.recipient_id] });
       queryClient.invalidateQueries({
         queryKey: ["messages", message.sender_id, message.conversation_id],
       });

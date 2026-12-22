@@ -2,7 +2,7 @@ import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import type { UseInfiniteQueryResult } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import type { FriendshipRead } from "../../../client";
+import type { FriendshipRead, ProfileRead } from "../../../client";
 import Avatar from "../../../components/ui/Avatar";
 import { LoadingSpinner } from "../../../components/ui/LoadingSpinner";
 import useFriendRequestAction from "../../../hooks/useFriendRequestAction";
@@ -48,7 +48,7 @@ export default function RequestList({ query, direction, search }: RequestListPro
                 {request.profile.bio && <span className="h6 truncate text-ink-gray dark:text-ink-slate">{request.profile.bio}</span>}
               </div>
             </Link>
-            <RequestActions request={request} />
+            <RequestActions friendshipId={request.id} profile={request.profile} />
           </li>
         ))}
       </ul>
@@ -67,12 +67,12 @@ export default function RequestList({ query, direction, search }: RequestListPro
   );
 }
 
-function RequestActions({ request }: { request: FriendshipRead })
+export function RequestActions({ friendshipId, profile }: { friendshipId: number; profile: ProfileRead })
 {
   const { t } = useTranslation("friends");
-  const { mutate, isPending } = useFriendRequestAction(request);
+  const { mutate, isPending } = useFriendRequestAction(friendshipId, profile);
 
-  if (request.profile.friendship_direction === "sent")
+  if (profile.friendship_direction === "sent")
   {
     return (
       <button
@@ -86,7 +86,7 @@ function RequestActions({ request }: { request: FriendshipRead })
     );
   }
 
-  if (request.profile.friendship_direction !== "received")
+  if (profile.friendship_direction !== "received")
   {
     return null;
   }

@@ -1,19 +1,21 @@
 import { useMutation } from "@tanstack/react-query";
-import { type FriendshipRead, FriendshipsService } from "../client";
+import { type ProfileRead, FriendshipsService } from "../client";
 import { queryClient } from "../queryClient";
+import { useCurrentAccount } from "./accounts";
+import { postKeys } from "./keys";
 import { profileQuery } from "./profile";
 import useCustomToast from "./useCustomToast";
 
-export default function useFriendRequestAction(request: FriendshipRead)
+export default function useFriendRequestAction(friendshipId: number, profile: ProfileRead)
 {
   const { showSuccessToast, showErrorToast } = useCustomToast();
-  const sent = request.profile.friendship_direction === "sent";
-  const accountId = sent ? request.requester_id : request.addressee_id;
+  const sent = profile.friendship_direction === "sent";
+  const { data: account } = useCurrentAccount();
 
   return useMutation({
     mutationFn: async (action: "accept" | "decline" | "cancel") =>
     {
-      const path = { friendship_id: request.id };
+      const path = { friendship_id: friendshipId };
       if (action === "accept")
       {
         await FriendshipsService.acceptFriendRequest({ path, throwOnError: true });
@@ -29,13 +31,16 @@ export default function useFriendRequestAction(request: FriendshipRead)
 
     onSuccess: (_, action) =>
     {
+      const accountId = account.id;
+      queryClient.invalidateQueries({ queryKey: ["notifications", accountId] });
       const requests = sent ? "sentFriendRequests" : "receivedFriendRequests";
       queryClient.invalidateQueries({ queryKey: [requests, accountId] });
       queryClient.invalidateQueries({ queryKey: ["searchFriendRequests", accountId] });
-      queryClient.invalidateQueries({ queryKey: profileQuery(request.profile.account_id).queryKey });
+      queryClient.invalidateQueries({ queryKey: profileQuery(profile.account_id).queryKey });
       if (action === "accept")
       {
         queryClient.invalidateQueries({ queryKey: ["friends", accountId] });
+        queryClient.invalidateQueries({ queryKey: postKeys.friends });
         queryClient.invalidateQueries({ queryKey: profileQuery(accountId).queryKey });
       }
       showSuccessToast();

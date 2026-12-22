@@ -10,10 +10,11 @@ import Avatar from "../ui/Avatar";
 import { useCurrentAccount } from "../../hooks/accounts";
 
 interface SideNavbarProps {
+	unread: number;
 	onOpenPopup: () => void;
 }
 
-function SideNavbar({ onOpenPopup }: SideNavbarProps) {
+function SideNavbar({ onOpenPopup, unread }: SideNavbarProps) {
 	const myProfilePath = useMyProfilePath();
 	const { data } = useCurrentAccount();
 	const { mutate: logout } = useLogout();
@@ -46,7 +47,14 @@ function SideNavbar({ onOpenPopup }: SideNavbarProps) {
 									<NavLink aria-label={item.name} key={item.path} to={item.path} end={item.path === "/"}>
 										{({ isActive }) => (
 											<div className={`flex items-center p-3 pill ${isActive ? "text-primary" : ""}`}>
-												<item.icon size={30} weight={isActive ? (item.activeWeight ?? "fill") : "regular"} className={style} />
+												<span className="relative shrink-0">
+													<item.icon size={30} weight={isActive ? (item.activeWeight ?? "fill") : "regular"} className={style} />
+													{item.path === "/notifications" && unread > 0 && (
+														<span className="absolute -top-1 -end-1 rounded-full bg-primary px-1 text-xs font-bold text-white">
+															{unread > 99 ? "99+" : unread}
+														</span>
+													)}
+												</span>
 												<span className={`hidden overflow-hidden whitespace-nowrap font-bold ${!isChat ? "xl:inline" : ""} `}>{item.name}</span>
 											</div>
 										)}

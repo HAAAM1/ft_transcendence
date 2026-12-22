@@ -5,10 +5,11 @@ from ft_transcendence.app.features.notifications.model import Notification
 
 
 def notify(
-    db: Session, recipient_id: int, type: str, title: str, message: str
+    db: Session, recipient_id: int, type: str, title: str, message: str,
+    actor_id: int | None = None,
 ) -> Notification:
     notification = Notification(
-        user_id=recipient_id, type=type, title=title, message=message
+        user_id=recipient_id, actor_id=actor_id, type=type, title=title, message=message
     )
     db.add(notification)
     db.commit()
@@ -18,6 +19,7 @@ def notify(
         "notification",
         {
             "id": notification.id,
+            "actor_id": notification.actor_id,
             "type": notification.type,
             "title": notification.title,
             "message": notification.message,

@@ -4,10 +4,11 @@ import { HouseIcon as House, MagnifyingGlassIcon as MagnifyingGlass, BellIcon as
 import type { IconWeight } from "@phosphor-icons/react";
 
 interface BottomNavbarProps {
+	unread: number;
 	onOpenPopup: () => void;
 }
 
-function BottomNavbar({ onOpenPopup }: BottomNavbarProps) {
+function BottomNavbar({ onOpenPopup, unread }: BottomNavbarProps) {
 	const menuItems: { icon: typeof House; path: string; activeWeight?: IconWeight }[] = [
 		{ icon: House, path: "/" },
 		{ icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
@@ -27,7 +28,14 @@ function BottomNavbar({ onOpenPopup }: BottomNavbarProps) {
 						<NavLink key={item.path} to={item.path} end={item.path === "/"}>
 							{({ isActive }) => (
 								<div className={`p-3 pill ${isActive ? "text-primary" : ""}`}>
-									<item.icon size={30} weight={isActive ? (item.activeWeight ?? "fill") : "regular"} />
+									<span className="relative block">
+										<item.icon size={30} weight={isActive ? (item.activeWeight ?? "fill") : "regular"} />
+										{item.path === "/notifications" && unread > 0 && (
+											<span className="absolute -top-1 -end-1 rounded-full bg-primary px-1 text-xs font-bold text-white">
+												{unread > 99 ? "99+" : unread}
+											</span>
+										)}
+									</span>
 								</div>
 							)}
 						</NavLink>

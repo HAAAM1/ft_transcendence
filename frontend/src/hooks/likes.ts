@@ -112,8 +112,8 @@ export function useUnlikePost()
     {
       // Remove one like from the saved count.
       updatePostLike(postId, false);
-      // The post will leave Liked Posts the next time that list loads.
-      queryClient.invalidateQueries({ queryKey: postKeys.likedBy(account.id), refetchType: "none" });
+      // Remove the post from our own Likes tab when it is open.
+      queryClient.invalidateQueries({ queryKey: postKeys.likedBy(account.id) });
       showSuccessToast();
     },
   });
@@ -176,10 +176,11 @@ export function usePostLike(post: PostRead)
   return { liked, likeCount, isPending, toggleLike };
 }
 
-export function useGetLikedPosts(account_id: number, limit:number = 100)
+export function useGetLikedPosts(account_id: number, limit = 100, enabled = true)
 {
   return useInfiniteQuery({
     queryKey: postKeys.liked(account_id, limit),
+    enabled,
 
     initialPageParam: undefined,
 
@@ -188,7 +189,8 @@ export function useGetLikedPosts(account_id: number, limit:number = 100)
       const { data } = await LikesService.getLikedPosts({
         path: { account_id: account_id },
         query: { cursor, limit },
-        signal
+        signal,
+        throwOnError: true,
       });
       return data;
     },

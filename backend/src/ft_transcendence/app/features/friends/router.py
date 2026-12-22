@@ -12,6 +12,7 @@ from ft_transcendence.app.core.dependencies import (
     SessionDep,
     require_permission,
 )
+from ft_transcendence.app.features.events.hub import hub
 from ft_transcendence.app.features.friends.model import Friendship
 from ft_transcendence.app.features.friends.schema import (
     FriendshipCreate,
@@ -22,8 +23,10 @@ from ft_transcendence.app.features.friends.schema import (
     PaginatedFriendships,
 )
 from ft_transcendence.app.features.friends.service import (
+    dismiss_request_notification,
     send_friend_request as create_friendship_request,
 )
+from ft_transcendence.app.features.notifications.service import notify
 from ft_transcendence.app.features.profiles.model import Profile
 
 router = APIRouter(prefix="/friendships", tags=["friendships"])
@@ -244,9 +247,13 @@ def accept_friend_request(
     if friendship is None:
         raise HTTPException(status_code=404, detail="Friend request not found")
     profile = _get_profile(db, friendship.requester_id)
+    dismiss_request_notification(db, friendship)
     friendship.status = FriendshipStatus.accepted
-    db.commit()
-    db.refresh(friendship)
+    notify(
+        db, friendship.requester_id, "friend_accepted",
+        current_account.profile.display_name, "Accepted your friend request.",
+        actor_id=current_account.id,
+    )
 
     return FriendshipRead.model_validate(friendship, update={"profile": profile})
 
@@ -272,5 +279,11 @@ def delete_friendship(
     friendship = db.exec(statement.with_for_update()).first()
     if friendship is None:
         raise HTTPException(status_code=404, detail="Friend request not found")
+    if friendship.status == FriendshipStatus.pending:
+        dismiss_request_notification(db, friendship)
+    other_id = friendship.requester_id
+    if other_id == current_account.id:
+        other_id = friendship.addressee_id
     db.delete(friendship)
     db.commit()
+    hub.publish([str(other_id)], "friendship_changed", {})

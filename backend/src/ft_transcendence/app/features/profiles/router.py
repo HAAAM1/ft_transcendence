@@ -2,12 +2,14 @@ from typing import Annotated
 
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile, status
 from fastapi.responses import FileResponse
-from sqlmodel import select , or_ , and_ , func
+from sqlmodel import select, or_, func
 
 from ft_transcendence.app.common.types import TrimmedStr
 from ft_transcendence.app.core.dependencies import CurrentAccountDep, SessionDep
 from ft_transcendence.app.features.profiles.model import Profile
 from ft_transcendence.app.features.friends.model import Friendship, FriendshipStatus
+from ft_transcendence.app.features.friends.repository import get_between_accounts
+from ft_transcendence.app.features.messages.repository import get_conversation
 from ft_transcendence.app.features.profiles.schema import (
     PaginatedProfiles,
     ProfileRead,
@@ -36,20 +38,9 @@ def get_profile(
             detail="Profile not found"
         )
 
-    friendship_statement = select(Friendship).where(
-        or_(
-            and_(
-                Friendship.requester_id == current_account.id,
-                Friendship.addressee_id == account_id,
-            ),
-            and_(
-                Friendship.requester_id == account_id,
-                Friendship.addressee_id == current_account.id,
-            ),
-        )
-    )
-
-    friendship = db.exec(friendship_statement).first()
+    friendship = get_between_accounts(db, current_account.id, account_id)
+    first_id, second_id = sorted((current_account.id, account_id))
+    conversation = get_conversation(db, first_id, second_id)
 
     friendship_direction = None
 
@@ -74,9 +65,11 @@ def get_profile(
         display_name=profile.display_name,
         avatar_url=profile.avatar_url,
         bio=profile.bio,
+        friendship_id=friendship.id if friendship else None,
         friendship_status=friendship.status if friendship else None,
         friendship_direction=friendship_direction,
-        friends_count=friends_count  
+        friends_count=friends_count,
+        conversation_id=conversation.id if conversation else None,
     )
 
 @profile_router.patch("", response_model=ProfileRead)

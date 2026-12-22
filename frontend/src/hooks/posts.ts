@@ -121,11 +121,11 @@ export function useDeletePost()
   });
 }
 
-export function useGetProfilePosts(account_id: number)
+export function useGetProfilePosts(account_id: number, enabled = true)
 {
   const { data } = useCurrentAccount();
   return useInfiniteQuery({
-    enabled: !!data,
+    enabled: !!data && enabled,
 
     queryKey: postKeys.profile(account_id),
 
@@ -177,11 +177,12 @@ export function useSearchPost(term: string)
   });
 }
 
-export function useGetTrending()
+export function useGetTrending(enabled = true)
 {
   return useInfiniteQuery({
 
     queryKey: postKeys.trending,
+    enabled,
 
     initialPageParam: undefined,
 
@@ -200,11 +201,12 @@ export function useGetTrending()
   });
 }
 
-export function useGetFriendsPosts()
+export function useGetFriendsPosts(enabled = true)
 {
   return useInfiniteQuery({
 
     queryKey: postKeys.friends,
+    enabled,
 
     initialPageParam: undefined,
 
