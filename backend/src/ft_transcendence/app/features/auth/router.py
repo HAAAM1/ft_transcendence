@@ -30,7 +30,7 @@ def create_session_route(
         key=get_settings().session_cookie_name,
         value=token,
         httponly=True,
-        secure=False,
+        secure=True,
         samesite="lax",
         max_age=get_settings().auth_session_expire_minutes * 60,
     )
@@ -55,7 +55,7 @@ def delete_current_session(
     response.delete_cookie(
         key="session_id",
         httponly=True,
-        secure=False,
+        secure=True,
         samesite="lax",
     )
 

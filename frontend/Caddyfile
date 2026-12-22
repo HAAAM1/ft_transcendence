@@ -1,0 +1,27 @@
+{
+	auto_https disable_redirects
+	servers {
+		protocols h1 h2
+	}
+}
+
+{$SITE_ADDRESS:localhost} {
+	tls internal
+
+	# public API keeps its /api/v1 path
+	handle /api/v1/* {
+		reverse_proxy backend:8000
+	}
+
+	# other /api/ requests, including SSE: strip /api
+	handle_path /api/* {
+		reverse_proxy backend:8000
+	}
+
+	# single-page app
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

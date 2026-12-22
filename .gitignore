@@ -11,7 +11,6 @@ __pycache__
 
 .DS_Store
 
-notes.txt
 .vscode
 # IDEs & Code Editors
 .idea/
@@ -29,5 +28,3 @@ pnpm-debug.log*
 .next/
 .nuxt/
 .react-router/
-
-test.py
