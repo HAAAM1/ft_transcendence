@@ -81,7 +81,14 @@ export default function AppLayout() {
             queryClient.invalidateQueries({ queryKey: ["profile"] });
         }
 
-        events.addEventListener("notification", refreshFriends);
+        events.addEventListener("notification", event => {
+            if (JSON.parse(event.data).type === "profile_visit") {
+                queryClient.invalidateQueries({ queryKey: ["notifications", accountId] });
+                queryClient.invalidateQueries({ queryKey: ["profile", accountId] });
+                return;
+            }
+            refreshFriends();
+        });
         events.addEventListener("friendship_changed", refreshFriends);
         events.addEventListener("new_message", event => {
             const { conversation_id } = JSON.parse(event.data);

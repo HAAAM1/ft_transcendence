@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../api";
 import {
   queryOptions,
@@ -51,6 +51,22 @@ export function profileQuery(id: number)
 export function useGetProfile(id: number)
 {
   return useQuery(profileQuery(id));
+}
+
+export function useRecordProfileVisit(profileId: number, viewerId: number | undefined)
+{
+  useEffect(() =>
+  {
+    if (!viewerId || viewerId === profileId)
+    {
+      return;
+    }
+
+    void ProfilesService.recordProfileVisit({
+      path: { account_id: profileId },
+      throwOnError: false,
+    });
+  }, [profileId, viewerId]);
 }
 
 export function useUpdateProfile()

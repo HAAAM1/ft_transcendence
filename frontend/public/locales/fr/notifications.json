@@ -7,5 +7,10 @@
     "retry": "Réessayer",
     "read": "Marquer comme lu",
     "error": "Impossible de charger les notifications.",
-    "more": "Plus de notifications"
+    "more": "Plus de notifications",
+    "visits": "Visites du profil",
+    "profile_visit": "{{name}} a consulté votre profil.",
+    "visits_info": "Vous seul pouvez voir cette liste. Chaque visiteur est compté une fois par période de 24 heures.",
+    "no_visits": "Aucune visite pour le moment.",
+    "more_visits": "Plus de visites"
 }

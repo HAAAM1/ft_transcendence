@@ -1,4 +1,4 @@
-import { BellIcon } from "@phosphor-icons/react";
+import { BellIcon, EyeIcon } from "@phosphor-icons/react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import type { NotificationRead } from "../../../client";
@@ -11,8 +11,10 @@ interface NotificationItemProps {
 export default function NotificationItem({ item, onRead }: NotificationItemProps)
 {
   const { t, i18n } = useTranslation("notifications");
-  const isFriend = item.type === "friend_request" || item.type === "friend_accepted";
-  const message = isFriend ? t(item.type, { name: item.title }) : item.title + " " + item.message;
+  const isVisit = item.type === "profile_visit";
+  const Icon = isVisit ? EyeIcon : BellIcon;
+  const hasActor = isVisit || item.type === "friend_request" || item.type === "friend_accepted";
+  const message = hasActor ? t(item.type, { name: item.title }) : item.title + " " + item.message;
   // PostgreSQL stores these UTC timestamps without the timezone suffix.
   const timestamp = item.creation_date;
   const hasTimezone = /Z$|[+-]\d{2}:\d{2}$/.test(timestamp);
@@ -20,7 +22,7 @@ export default function NotificationItem({ item, onRead }: NotificationItemProps
 
   return (
     <li className="flex items-center gap-3 px-4 py-3 border-b border-inherit">
-      <BellIcon size={24} weight={item.is_read ? "regular" : "fill"} className="shrink-0 text-primary" />
+      <Icon size={24} weight={item.is_read ? "regular" : "fill"} className="shrink-0 text-primary" />
       <div className="min-w-0 flex-1 break-words">
         {item.actor_id ? (
           <Link to={`/profile/${item.actor_id}`} onClick={item.is_read ? undefined : onRead}

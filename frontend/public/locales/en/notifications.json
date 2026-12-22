@@ -7,5 +7,10 @@
     "retry": "Try again",
     "read": "Mark as read",
     "error": "Couldn’t load notifications.",
-    "more": "More notifications"
+    "more": "More notifications",
+    "visits": "Profile visits",
+    "profile_visit": "{{name}} visited your profile.",
+    "visits_info": "Only you can see this list. Each visitor counts once every 24 hours.",
+    "no_visits": "No profile visits yet.",
+    "more_visits": "More visits"
 }

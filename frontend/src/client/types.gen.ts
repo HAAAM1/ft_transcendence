@@ -600,6 +600,14 @@ export type ProfileRead = {
      */
     friends_count?: number;
     /**
+     * Visit Count
+     */
+    visit_count?: number | null;
+    /** Post Likes Count */
+    post_likes_count?: number | null;
+    /** Post Comments Count */
+    post_comments_count?: number | null;
+    /**
      * Conversation Id
      */
     conversation_id?: number | null;
@@ -1160,6 +1168,36 @@ export type UpdateProfileResponses = {
 };
 
 export type UpdateProfileResponse = UpdateProfileResponses[keyof UpdateProfileResponses];
+
+export type RecordProfileVisitData = {
+    body?: never;
+    path: {
+        /**
+         * Account Id
+         */
+        account_id: number;
+    };
+    query?: never;
+    url: '/accounts/{account_id}/profiles/visits';
+};
+
+export type RecordProfileVisitErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type RecordProfileVisitError = RecordProfileVisitErrors[keyof RecordProfileVisitErrors];
+
+export type RecordProfileVisitResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type RecordProfileVisitResponse = RecordProfileVisitResponses[keyof RecordProfileVisitResponses];
 
 export type GetAvatarData = {
     body?: never;
@@ -3837,6 +3875,10 @@ export type ListNotificationsData = {
          * Unread Only
          */
         unread_only?: boolean;
+        /**
+         * Profile Visits Only
+         */
+        profile_visits_only?: boolean;
         /**
          * Cursor
          */

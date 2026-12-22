@@ -33,6 +33,7 @@ def list_notifications(
     account: CurrentAccountDep,
     db: SessionDep,
     unread_only: bool = False,
+    profile_visits_only: bool = False,
     cursor: int | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PaginatedNotifications:
@@ -41,6 +42,8 @@ def list_notifications(
 
     if unread_only:
         stmt = stmt.where(Notification.is_read.is_(False))
+    if profile_visits_only:
+        stmt = stmt.where(Notification.type == "profile_visit")
     if cursor is not None:
         stmt = stmt.where(Notification.id < cursor)
 

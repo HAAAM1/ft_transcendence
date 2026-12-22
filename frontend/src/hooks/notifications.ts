@@ -4,17 +4,17 @@ import { queryClient } from "../queryClient";
 import { useCurrentAccount } from "./accounts";
 import useCustomToast from "./useCustomToast";
 
-export function useNotifications()
+export function useNotifications(visitsOnly = false)
 {
   const { data: account } = useCurrentAccount();
   return useInfiniteQuery({
-    queryKey: ["notifications", account?.id, "list"],
+    queryKey: ["notifications", account?.id, "list", visitsOnly],
     enabled: !!account,
     initialPageParam: null,
     queryFn: async ({ pageParam, signal }) =>
     {
       const { data } = await NotificationsService.listNotifications({
-        query: { cursor: pageParam },
+        query: { cursor: pageParam, profile_visits_only: visitsOnly },
         signal,
         throwOnError: true,
       });
