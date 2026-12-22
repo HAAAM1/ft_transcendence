@@ -1,8 +1,9 @@
-import { useGetSentFriendRequests } from "../../../hooks/friends";
+import { useSearchFriendRequests } from "../../../hooks/friends";
+import type { FriendSearchProps } from "../types";
 import RequestList from "./RequestList";
 
-export default function SentRequest()
+export default function SentRequest({ search, sort }: FriendSearchProps)
 {
-  const requests = useGetSentFriendRequests();
-  return <RequestList query={requests} direction="sent" />;
+  const requests = useSearchFriendRequests(search, "pending", sort, "sent");
+  return <RequestList query={requests} direction="sent" search={search} />;
 }

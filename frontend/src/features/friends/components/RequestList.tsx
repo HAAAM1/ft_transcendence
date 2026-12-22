@@ -10,11 +10,13 @@ import useFriendRequestAction from "../../../hooks/useFriendRequestAction";
 interface RequestListProps {
   query: UseInfiniteQueryResult<FriendshipRead[]>;
   direction: "sent" | "received";
+  search: string;
 }
 
-export default function RequestList({ query, direction }: RequestListProps)
+export default function RequestList({ query, direction, search }: RequestListProps)
 {
   const { t } = useTranslation("friends");
+  const empty = direction === "sent" ? "sent_empty" : "received_empty";
   const {
     data: requests,
     isPending,
@@ -34,7 +36,7 @@ export default function RequestList({ query, direction }: RequestListProps)
   return (
     <section className="p-4 border-inherit" aria-label={t(direction === "sent" ? "sent" : "requests")}>
       {requests?.length === 0 && !isError && (
-        <p className="py-4 text-center">{t(direction === "sent" ? "sent_empty" : "received_empty")}</p>
+        <p className="py-4 text-center">{t(search.trim() ? "no_results" : empty)}</p>
       )}
       <ul className="flex flex-col gap-2 border-inherit py-4">
         {requests?.map(request => (
@@ -46,7 +48,7 @@ export default function RequestList({ query, direction }: RequestListProps)
                 {request.profile.bio && <span className="h6 truncate text-ink-gray dark:text-ink-slate">{request.profile.bio}</span>}
               </div>
             </Link>
-            <RequestActions request={request} sent={direction === "sent"} />
+            <RequestActions request={request} />
           </li>
         ))}
       </ul>
@@ -65,12 +67,12 @@ export default function RequestList({ query, direction }: RequestListProps)
   );
 }
 
-function RequestActions({ request, sent }: { request: FriendshipRead; sent: boolean })
+function RequestActions({ request }: { request: FriendshipRead })
 {
   const { t } = useTranslation("friends");
   const { mutate, isPending } = useFriendRequestAction(request);
 
-  if (sent)
+  if (request.profile.friendship_direction === "sent")
   {
     return (
       <button
@@ -82,6 +84,11 @@ function RequestActions({ request, sent }: { request: FriendshipRead; sent: bool
         {t("cancel")}
       </button>
     );
+  }
+
+  if (request.profile.friendship_direction !== "received")
+  {
+    return null;
   }
 
   return (

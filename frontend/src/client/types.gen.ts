@@ -162,6 +162,11 @@ export type FriendshipCreate = {
 };
 
 /**
+ * FriendshipDirection
+ */
+export type FriendshipDirection = 'sent' | 'received';
+
+/**
  * FriendshipRead
  */
 export type FriendshipRead = {
@@ -184,6 +189,11 @@ export type FriendshipRead = {
      */
     created_at: string;
 };
+
+/**
+ * FriendshipSort
+ */
+export type FriendshipSort = 'asc' | 'desc';
 
 /**
  * FriendshipStatus
@@ -2051,6 +2061,50 @@ export type SendFriendRequestResponses = {
 
 export type SendFriendRequestResponse = SendFriendRequestResponses[keyof SendFriendRequestResponses];
 
+export type SearchFriendRequestsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Display Name
+         */
+        display_name?: string | null;
+        status?: FriendshipStatus;
+        sort?: FriendshipSort;
+        /**
+         * Direction
+         */
+        direction?: FriendshipDirection | null;
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/friendships/requests/search';
+};
+
+export type SearchFriendRequestsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SearchFriendRequestsError = SearchFriendRequestsErrors[keyof SearchFriendRequestsErrors];
+
+export type SearchFriendRequestsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedFriendships;
+};
+
+export type SearchFriendRequestsResponse = SearchFriendRequestsResponses[keyof SearchFriendRequestsResponses];
+
 export type GetSentFriendRequestsData = {
     body?: never;
     path?: never;
@@ -2157,7 +2211,12 @@ export type DeleteFriendshipData = {
          */
         friendship_id: number;
     };
-    query?: never;
+    query?: {
+        /**
+         * Pending Only
+         */
+        pending_only?: boolean;
+    };
     url: '/friendships/{friendship_id}';
 };
 

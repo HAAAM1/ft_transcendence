@@ -1,7 +1,6 @@
 import { Link, useRevalidator, useRouteLoaderData, type ClientLoaderFunctionArgs } from "react-router";
 import type { ProfileRead } from "../client";
-import { useSendFriendRequest } from "../hooks/friends";
-import useRemoveFriend from "../hooks/useRemoveFriend";
+import { useRemoveFriend, useSendFriendRequest } from "../hooks/friends";
 import { profileQuery } from "../hooks/profile";
 import { queryClient } from "../queryClient";
 import BackButton from "../components/ui/BackButton";
@@ -67,7 +66,7 @@ function ProfileContent({ profile }: { profile: ProfileRead }) {
                 <div className="p-4">
                     <p>{profile.bio}</p>
                     <div className="mt-4">
-                        <a className="font-bold" href="#">0 <span className="font-normal text-ink-gray dark:text-ink-slate">Friends</span></a>
+                        <span className="font-bold">{profile.friends_count ?? 0} <span className="font-normal text-ink-gray dark:text-ink-slate">{t("friends")}</span></span>
                     </div>
                 </div>
                 <NavMenu items={[t("posts"), t("comments"), t("likes")]} />
@@ -87,7 +86,7 @@ function FriendButton({ profile }: { profile: ProfileRead })
 
   if (profile.friendship_status === "accepted")
   {
-    return <RemoveFriendButton friendId={profile.account_id} />;
+    return <RemoveFriendButton profile={profile} />;
   }
 
   if (profile.friendship_direction === "received")
@@ -124,10 +123,10 @@ function FriendButton({ profile }: { profile: ProfileRead })
   );
 }
 
-function RemoveFriendButton({ friendId }: { friendId: number })
+function RemoveFriendButton({ profile }: { profile: ProfileRead })
 {
   const { t } = useTranslation("profile");
-  const { mutate, isPending } = useRemoveFriend(friendId);
+  const { mutate, isPending } = useRemoveFriend(profile);
   const { revalidate, state } = useRevalidator();
 
   return (

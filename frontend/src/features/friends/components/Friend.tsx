@@ -3,9 +3,10 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import Avatar from "../../../components/ui/Avatar";
 import { LoadingSpinner } from "../../../components/ui/LoadingSpinner";
-import { useGetFriends } from "../../../hooks/friends";
+import { useSearchFriendRequests } from "../../../hooks/friends";
+import type { FriendSearchProps } from "../types";
 
-function Friend()
+function Friend({ search, sort }: FriendSearchProps)
 {
   const { t } = useTranslation("friend");
   const {
@@ -17,7 +18,7 @@ function Friend()
     hasNextPage,
     fetchNextPage,
     refetch,
-  } = useGetFriends();
+  } = useSearchFriendRequests(search, "accepted", sort);
 
   if (isPending)
   {
@@ -26,7 +27,9 @@ function Friend()
 
   return (
     <section className="p-4 border-inherit">
-      {friends?.length === 0 && !isError && <p className="py-4 text-center">{t("empty")}</p>}
+      {friends?.length === 0 && !isError && (
+        <p className="py-4 text-center">{search.trim() ? t("friends:no_results") : t("empty")}</p>
+      )}
       <ul className="grid sm:grid-cols-2 border-inherit gap-2 py-4">
         {friends?.map(({ id, profile }) => (
           <li key={id} className="border-inherit min-w-0">
