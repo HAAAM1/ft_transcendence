@@ -1,0 +1,10 @@
+{
+    "title": "All Friends",
+    "online_title": "Online friends",
+    "online_empty": "No friends are online right now.",
+    "empty": "You don't have any friends yet.",
+    "error": "Couldn’t load your friends.",
+    "retry": "Try again",
+    "more": "Load more friends",
+    "loading": "Loading…"
+}

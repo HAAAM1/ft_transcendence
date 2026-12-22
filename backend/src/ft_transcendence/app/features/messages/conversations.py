@@ -1,3 +1,4 @@
+from datetime import UTC
 from fastapi import APIRouter, HTTPException, Query, status
 from sqlalchemy import and_, or_
 from sqlmodel import select
@@ -62,7 +63,7 @@ def get_conversations(
         last_conversation, _ = conversations[-1]
 
         next_cursor = encode_cursor(
-            last_conversation.updated_at,
+            last_conversation.updated_at.replace(tzinfo=UTC),
             last_conversation.id,
         )
 

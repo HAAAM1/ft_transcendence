@@ -1,0 +1,20 @@
+{
+    "title": "Amis",
+    "friends": "Amis",
+    "requests": "Demandes reçues",
+    "sent": "Demandes envoyées",
+    "search": "Rechercher par nom",
+    "sort": "Trier par date",
+    "oldest": "Plus anciens",
+    "newest": "Plus récents",
+    "no_results": "Aucun résultat.",
+    "decline": "Refuser",
+    "accept": "Accepter",
+    "cancel": "Annuler",
+    "sent_empty": "Aucune demande envoyée en attente.",
+    "received_empty": "Vous n’avez reçu aucune demande d’amitié.",
+    "request_error": "Impossible de charger les demandes d’amitié.",
+    "more_requests": "Afficher plus de demandes",
+    "loading": "Chargement…",
+    "retry": "Réessayer"
+}

@@ -1,0 +1,10 @@
+{
+    "title": "Bon retour !",
+    "formswitch.text": "Vous n’avez pas de compte ?",
+    "formswitch.name": "S’inscrire",
+    "label.email": "Adresse e-mail",
+    "email_required_err": "L’adresse e-mail est obligatoire.",
+    "password_required_err": "Le mot de passe est obligatoire.",
+    "label.password": "Mot de passe",
+    "button.submit": "Se connecter"
+}

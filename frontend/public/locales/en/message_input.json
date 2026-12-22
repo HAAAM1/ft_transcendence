@@ -1,0 +1,15 @@
+{
+    "placeholder": "Message",
+    "record": "Record voice message",
+    "stop": "Stop recording and preview",
+    "voice": "Voice message",
+    "discard": "Discard",
+    "waiting": "Waiting for microphone…",
+    "error": "Check microphone access or try another browser.",
+    "local": "Local only. Messages won’t be delivered or saved.",
+    "send": "Send voice message",
+    "play": "Play voice message",
+    "pause": "Pause voice message",
+    "seek": "Playback position",
+    "playbackError": "Unable to play this voice message."
+}

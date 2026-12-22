@@ -11,6 +11,9 @@ class Notification(IdMixin, SQLModel, table=True):
     __tablename__ = "notifications"
 
     user_id: int = Field(foreign_key="accounts.id", ondelete="CASCADE")
+    actor_id: int | None = Field(default=None, foreign_key="accounts.id", ondelete="CASCADE")
+    target_id: int | None = Field(default=None, foreign_key="posts.id", ondelete="CASCADE")
+    conversation_id: int | None = Field(default=None, foreign_key="conversations.id", ondelete="CASCADE")
     type: str = Field(max_length=50)
     title: str = Field(max_length=255)
     message: str = Field(sa_type=Text)

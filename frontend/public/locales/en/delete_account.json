@@ -1,0 +1,13 @@
+{
+    "title": "Delete account",
+    "warning": "Deleting your account is permanent and cannot be undone. Your profile, posts, and personal data will be erased immediately, though direct messages you've sent to other users may remain visible in their inboxes.",
+    "delete": "Delete my account",
+    "confirm_title": "Permanently delete your account?",
+    "password": "Enter your current password to confirm.",
+    "cancel": "Cancel",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "delete_error": "Could not delete your account. Please try again.",
+    "password_required_err": "password can't be blank",
+    "incorrect_password": "The password is incorrect, try again."
+}

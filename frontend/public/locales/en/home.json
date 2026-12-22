@@ -1,0 +1,10 @@
+{
+    "post_options": "Post options",
+    "delete_post": "Delete post",
+    "confirm_delete_post": "Delete this post? This cannot be undone.",
+    "delete_post_error": "Could not delete this post. Please try again.",
+    "link_copied": "Post link copied.",
+    "copy_failed": "Could not copy the post link.",
+    "for_you" : "For you",
+    "following" : "Following"
+}

@@ -15,3 +15,9 @@ class APIKeyCreated(SQLModel):
     name: str
     api_key: str
     created_at: datetime
+
+
+class APIKeyRead(SQLModel):
+    id: int
+    name: str
+    created_at: datetime

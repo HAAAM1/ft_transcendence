@@ -1,13 +1,21 @@
+from datetime import timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile, status
 from fastapi.responses import FileResponse
-from sqlmodel import select , or_ , and_ , func
+from sqlmodel import func, or_, select
 
 from ft_transcendence.app.common.types import TrimmedStr
+from ft_transcendence.app.common.utils import time_now
 from ft_transcendence.app.core.dependencies import CurrentAccountDep, SessionDep
-from ft_transcendence.app.features.profiles.model import Profile
 from ft_transcendence.app.features.friends.model import Friendship, FriendshipStatus
+from ft_transcendence.app.features.friends.repository import get_between_accounts
+from ft_transcendence.app.features.messages.repository import get_conversation
+from ft_transcendence.app.features.notifications.model import Notification
+from ft_transcendence.app.features.notifications.service import notify
+from ft_transcendence.app.features.likes.model import PostLike
+from ft_transcendence.app.features.posts.model import Post
+from ft_transcendence.app.features.profiles.model import Profile
 from ft_transcendence.app.features.profiles.schema import (
     PaginatedProfiles,
     ProfileRead,
@@ -36,20 +44,9 @@ def get_profile(
             detail="Profile not found"
         )
 
-    friendship_statement = select(Friendship).where(
-        or_(
-            and_(
-                Friendship.requester_id == current_account.id,
-                Friendship.addressee_id == account_id,
-            ),
-            and_(
-                Friendship.requester_id == account_id,
-                Friendship.addressee_id == current_account.id,
-            ),
-        )
-    )
-
-    friendship = db.exec(friendship_statement).first()
+    friendship = get_between_accounts(db, current_account.id, account_id)
+    first_id, second_id = sorted((current_account.id, account_id))
+    conversation = get_conversation(db, first_id, second_id)
 
     friendship_direction = None
 
@@ -69,15 +66,77 @@ def get_profile(
         )
     ).one()
 
+    visit_count = None
+    post_likes_count = None
+    post_comments_count = None
+    if current_account.id == account_id:
+        visit_count = db.exec(
+            select(func.count(Notification.id)).where(
+                Notification.user_id == account_id,
+                Notification.type == "profile_visit",
+            )
+        ).one()
+        post_likes_count = db.exec(
+            select(func.count(PostLike.id))
+            .join(Post, PostLike.post_id == Post.id)
+            .where(Post.account_id == account_id, Post.parent_id.is_(None))
+        ).one()
+        post_comments_count = db.exec(
+            select(func.count(Post.id))
+            .where(
+                Post.parent_id.in_(
+                    select(Post.id).where(
+                        Post.account_id == account_id,
+                        Post.parent_id.is_(None),
+                    )
+                )
+            )
+        ).one()
+
     return ProfileRead(
         account_id=profile.account_id,
         display_name=profile.display_name,
         avatar_url=profile.avatar_url,
         bio=profile.bio,
+        friendship_id=friendship.id if friendship else None,
         friendship_status=friendship.status if friendship else None,
         friendship_direction=friendship_direction,
-        friends_count=friends_count  
+        friends_count=friends_count,
+        visit_count=visit_count,
+        post_likes_count=post_likes_count,
+        post_comments_count=post_comments_count,
+        conversation_id=conversation.id if conversation else None,
     )
+
+
+@profile_router.post("/visits", status_code=204)
+def record_profile_visit(
+    account_id: int,
+    current_account: CurrentAccountDep,
+    db: SessionDep,
+) -> None:
+    if current_account.id == account_id:
+        return
+
+    # Serialize visits to the same profile so two tabs cannot record duplicates.
+    if db.get(Profile, account_id, with_for_update=True) is None:
+        raise HTTPException(status_code=404, detail="Profile not found")
+
+    recent_visit = db.exec(
+        select(Notification.id).where(
+            Notification.user_id == account_id,
+            Notification.actor_id == current_account.id,
+            Notification.type == "profile_visit",
+            Notification.creation_date >= time_now() - timedelta(days=1),
+        ).limit(1)
+    ).first()
+    if recent_visit is None:
+        notify(
+            db, account_id, "profile_visit",
+            current_account.profile.display_name, "Visited your profile.",
+            actor_id=current_account.id,
+        )
+
 
 @profile_router.patch("", response_model=ProfileRead)
 def update_profile(

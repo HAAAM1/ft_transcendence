@@ -29,9 +29,14 @@ class ProfileRead(ProfileBase):
     avatar_url: str | None
     bio: TrimmedStr | None = Field(max_length=150)
 
+    friendship_id: int | None = None
     friendship_status: str | None = None
     friendship_direction: str | None = None
     friends_count: int = 0
+    visit_count: int | None = None
+    post_likes_count: int | None = None
+    post_comments_count: int | None = None
+    conversation_id: int | None = None
 
 
 class PaginatedProfiles(SQLModel):

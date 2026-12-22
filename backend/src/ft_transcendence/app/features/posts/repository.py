@@ -1,4 +1,4 @@
-from sqlalchemy import func
+from sqlalchemy import func, or_
 from sqlmodel import Session, select
 
 from ft_transcendence.app.features.authorization.model import Role
@@ -7,6 +7,18 @@ from ft_transcendence.app.features.likes.model import PostLike
 from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.profiles.model import Profile
 from ft_transcendence.app.features.societies.model import Society, SocietyMember
+
+
+def visible_posts(viewer_id: int):
+    public_societies = select(Society.id).where(Society.is_public.is_(True))
+    memberships = select(SocietyMember.society_id).where(SocietyMember.account_id == viewer_id)
+    return select(Post).where(
+        or_(
+            Post.society_id.is_(None),
+            Post.society_id.in_(public_societies),
+            Post.society_id.in_(memberships),
+        )
+    )
 
 
 def get_post(db: Session, post_id: int) -> Post | None:

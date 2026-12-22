@@ -1,0 +1,11 @@
+{
+    "placeholder": "Quoi de neuf ?",
+    "add_media": "Ajouter un média",
+    "remove_media": "Supprimer l’image",
+    "file_type_err": "Seuls les fichiers .jpg, .png et .gif sont autorisés.",
+    "file_size_err": "La taille maximale du fichier est de 5 Mo.",
+    "file_criteria": "JPG, PNG ou GIF, jusqu’à 5 Mo.",
+    "uploading": "Envoi de l’image",
+    "publishing": "Publication en cours…",
+    "post_action": "Publier"
+}

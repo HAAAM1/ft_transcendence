@@ -1,0 +1,10 @@
+{
+    "search_placeholder": "Rechercher",
+    "search_for": "Rechercher « {{query}} »",
+    "posts": "Publications",
+    "profiles": "Profils",
+    "profiles_placeholder": "Rechercher un profil par nom",
+    "no_posts": "Aucune publication trouvée.",
+    "no_profiles": "Aucun profil trouvé.",
+    "error": "Impossible de charger les résultats."
+}

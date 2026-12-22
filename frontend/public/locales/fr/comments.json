@@ -1,0 +1,14 @@
+{
+  "image_preview_only": "Aperçu uniquement. Les images ne sont pas encore envoyées.",
+  "post": "Publication",
+  "postError": "Impossible de charger cette publication.",
+  "placeholder": "Écrivez votre réponse",
+  "reply": "Répondre",
+  "comments": "Commentaires",
+  "error": "Impossible de charger les commentaires.",
+  "retry": "Réessayer",
+  "more": "Afficher plus de commentaires",
+  "options": "Options du commentaire",
+  "delete": "Supprimer le commentaire",
+  "confirmDelete": "Supprimer ce commentaire ? Cette action est irréversible."
+}

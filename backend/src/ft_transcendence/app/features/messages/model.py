@@ -25,5 +25,5 @@ class Message(IdMixin, MessageBase, table=True):
     __tablename__ = "messages"
 
     conversation_id: int = Field(foreign_key="conversations.id", ondelete="CASCADE")
-    sender_id: int = Field(foreign_key="accounts.id")
+    sender_id: int = Field(foreign_key="accounts.id", ondelete="CASCADE")
     created_at: datetime = Field(default_factory=time_now)

@@ -1,14 +1,12 @@
-from dataclasses import dataclass
-from typing import Any
-import json
-
 import asyncio
-
-import threading
 import itertools
+import json
+import threading
 import time
 from collections import defaultdict, deque
 from collections.abc import Iterable
+from dataclasses import dataclass
+from typing import Any
 
 QUEUE_SIZE = 256
 HISTORY_PER_USER = 100
@@ -25,9 +23,10 @@ class Event:
 
 
 class Subscription:
-    __slots__ = ("user_id", "queue", "overflowed")
+    __slots__ = ("friend_ids", "overflowed", "queue", "user_id")
     def __init__(self, user_id: str) -> None:
         self.user_id = user_id
+        self.friend_ids: set[str] = set()
         self.queue: asyncio.Queue[Event] = asyncio.Queue(maxsize=QUEUE_SIZE)
         self.overflowed = False
 
@@ -50,14 +49,22 @@ class EventHub:
     def bind_loop(self, loop: asyncio.AbstractEventLoop) -> None:
         self._loop = loop
 
-    def subscribe(self, user_id: str, last_event_id: int | None = None
-        ) ->tuple[Subscription, list[Event]]:
+    def subscribe(
+        self, user_id: str, last_event_id: int | None = None, *, friend_ids: set[str] | None = None
+    ) -> tuple[Subscription, list[Event]]:
         sub = Subscription(user_id)
         with self._lock:
-            is_first = not self._subs.get(user_id)
+            first_connection = not self._subs.get(user_id)
             self._subs[user_id].add(sub)
             backlog = self._missed_events(user_id, last_event_id)
-        return sub, backlog, is_first
+            if friend_ids is not None:
+                sub.friend_ids = friend_ids.copy()
+                status = {friend: bool(self._subs.get(friend)) for friend in friend_ids}
+                status[user_id] = True
+                self._send_presence([sub], status)
+                if first_connection:
+                    self._notify_friends(sub, True)
+        return sub, backlog
 
     def _missed_events(self, user_id: str, last_event_id: int | None) -> list[Event]:
         if last_event_id is None:
@@ -73,30 +80,50 @@ class EventHub:
         events.sort(key=lambda event: event.id)
         return events
 
-    def unsubscribe(self, sub: Subscription) -> bool:
+    def unsubscribe(self, sub: Subscription) -> None:
         with self._lock:
             subs = self._subs.get(sub.user_id)
-            if subs is None or sub not in subs:
-                return False
+            if subs is None:
+                return
             subs.discard(sub)
-            if subs:
-                return False
-            del self._subs[sub.user_id]
-            return True
+            if not subs:
+                del self._subs[sub.user_id]
+                self._notify_friends(sub, False)
+
+    def _send_presence(self, targets: list[Subscription], status: dict[str, Any]) -> None:
+        # Reconnecting clients get a fresh snapshot. Never replay old statuses.
+        self._schedule(Event(next(self._ids), "presence", status), targets)
+
+    def _notify_friends(self, sub: Subscription, online: bool) -> None:
+        for friend_id in sub.friend_ids:
+            targets = list(self._subs.get(friend_id, ()))
+            if targets:
+                self._send_presence(targets, {sub.user_id: online})
+
+    def update_friendship(self, first: str, second: str, accepted: bool) -> None:
+        with self._lock:
+            for user_id, friend_id in [(first, second), (second, first)]:
+                targets = list(self._subs.get(user_id, ()))
+                for sub in targets:
+                    if accepted:
+                        sub.friend_ids.add(friend_id)
+                    else:
+                        sub.friend_ids.discard(friend_id)
+                # A removed friend should no longer have a visible status.
+                online = bool(self._subs.get(friend_id)) if accepted else None
+                self._send_presence(targets, {friend_id: online})
 
     def is_online(self, user_id: str) -> bool:
         with self._lock:
             return bool(self._subs.get(user_id))
 
-    def publish(self, user_ids: Iterable[str], event_type: str,
-                data: dict[str, Any], store: bool = True) -> None:
+    def publish(self, user_ids: Iterable[str], event_type: str, data: dict[str, Any]) -> None:
         _check_event_type(event_type)
         with self._lock:
             event = Event(next(self._ids), event_type, data)
             targets: list[Subscription] = []
             for user_id in set(user_ids):
-                if store:
-                    self._history[user_id].append(event)
+                self._history[user_id].append(event)
                 targets.extend(self._subs.get(user_id, ()))
             self._schedule(event, targets)
 

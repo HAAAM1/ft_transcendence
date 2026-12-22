@@ -1,0 +1,10 @@
+{
+    "title" : "Welcome back!",
+    "formswitch.text" : "Don't have an account?",
+    "formswitch.name" : "Sign up",
+    "label.email" : "Email",
+    "email_required_err" : "Email is required",
+    "password_required_err" : "Password is Required",
+    "label.password" : "password",
+    "button.submit" : "Log in"
+}

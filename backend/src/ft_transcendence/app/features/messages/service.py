@@ -2,10 +2,13 @@ from fastapi import HTTPException, status
 from sqlmodel import Session
 
 from ft_transcendence.app.common.utils import time_now
+from ft_transcendence.app.features.events.hub import hub
 from ft_transcendence.app.features.messages import repository
 from ft_transcendence.app.features.messages.model import Conversation
 from ft_transcendence.app.features.messages.model import Message
 from ft_transcendence.app.features.messages.schema import MessageCreate
+from ft_transcendence.app.features.notifications.service import notify
+from ft_transcendence.app.features.profiles.model import Profile
 
 
 def send_message(db: Session, sender_id: int, payload: MessageCreate) -> Message:
@@ -34,4 +37,13 @@ def send_message(db: Session, sender_id: int, payload: MessageCreate) -> Message
         content=payload.content,
     )
     conversation.updated_at = time_now()
-    return repository.save_message(db, message)
+    saved = repository.save_message(db, message)
+    sender_profile = db.get(Profile, sender_id)
+    if sender_profile is not None:
+        notify(
+            db, payload.recipient_id, "message", sender_profile.display_name,
+            "Sent you a message.", actor_id=sender_id,
+            conversation_id=saved.conversation_id,
+        )
+    hub.publish([str(payload.recipient_id)], "new_message", {"conversation_id": saved.conversation_id})
+    return saved

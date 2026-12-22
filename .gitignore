@@ -28,5 +28,6 @@ yarn-error.log*
 pnpm-debug.log*
 .next/
 .nuxt/
+.react-router/
 
 test.py
