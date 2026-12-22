@@ -54,9 +54,10 @@ class EventHub:
         ) ->tuple[Subscription, list[Event]]:
         sub = Subscription(user_id)
         with self._lock:
+            is_first = not self._subs.get(user_id)
             self._subs[user_id].add(sub)
             backlog = self._missed_events(user_id, last_event_id)
-        return sub, backlog
+        return sub, backlog, is_first
 
     def _missed_events(self, user_id: str, last_event_id: int | None) -> list[Event]:
         if last_event_id is None:
