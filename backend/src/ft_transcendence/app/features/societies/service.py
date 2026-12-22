@@ -1,10 +1,12 @@
 from collections.abc import Sequence
 
 from fastapi import HTTPException, status
-from sqlalchemy import and_, or_
 from sqlmodel import Session
 
-from ft_transcendence.app.common.pagination import decode_cursor, encode_cursor
+from ft_transcendence.app.common.pagination import (
+    build_cursor_clause,
+    encode_next_cursor,
+)
 from ft_transcendence.app.common.utils import time_now
 from ft_transcendence.app.core.database import ADMIN_ROLE_NAME
 from ft_transcendence.app.features.accounts.model import Account
@@ -144,34 +146,6 @@ def _build_member_reads(
     return results
 
 
-def _build_cursor_clause(
-    cursor: str | None,
-    timestamp_col,
-    id_col,
-    *,
-    ascending: bool = False,
-):
-    if cursor is None:
-        return None
-    cursor_ts, cursor_id = decode_cursor(cursor)
-    if ascending:
-        return or_(
-            timestamp_col > cursor_ts,
-            and_(timestamp_col == cursor_ts, id_col > cursor_id),
-        )
-    return or_(
-        timestamp_col < cursor_ts,
-        and_(timestamp_col == cursor_ts, id_col < cursor_id),
-    )
-
-
-def _encode_next_cursor(items, has_next: bool, timestamp_attr: str) -> str | None:
-    if not has_next or not items:
-        return None
-    last_item = items[-1]
-    return encode_cursor(getattr(last_item, timestamp_attr), last_item.id)
-
-
 def create_society(
     db: Session,
     current_account: Account,
@@ -215,7 +189,7 @@ def list_societies(
     limit: int,
     public_only: bool = False,
 ) -> PaginatedSocieties:
-    cursor_clause = _build_cursor_clause(cursor, Society.created_at, Society.id)
+    cursor_clause = build_cursor_clause(cursor, Society.created_at, Society.id)
     societies, has_next = repository.get_societies_page(
         db,
         current_account_id,
@@ -226,7 +200,7 @@ def list_societies(
     )
     return PaginatedSocieties(
         societies=_build_society_reads(db, societies, current_account_id),
-        cursor=_encode_next_cursor(societies, has_next, "created_at"),
+        cursor=encode_next_cursor(societies, has_next, "created_at"),
     )
 
 
@@ -236,7 +210,7 @@ def list_my_societies(
     cursor: str | None,
     limit: int,
 ) -> PaginatedSocieties:
-    cursor_clause = _build_cursor_clause(cursor, Society.created_at, Society.id)
+    cursor_clause = build_cursor_clause(cursor, Society.created_at, Society.id)
     societies, has_next = repository.get_my_societies_page(
         db,
         current_account_id,
@@ -245,7 +219,7 @@ def list_my_societies(
     )
     return PaginatedSocieties(
         societies=_build_society_reads(db, societies, current_account_id),
-        cursor=_encode_next_cursor(societies, has_next, "created_at"),
+        cursor=encode_next_cursor(societies, has_next, "created_at"),
     )
 
 
@@ -375,7 +349,7 @@ def list_members(
     if not society.is_public:
         _require_membership(db, society_id, current_account_id)
 
-    cursor_clause = _build_cursor_clause(
+    cursor_clause = build_cursor_clause(
         cursor,
         SocietyMember.joined_at,
         SocietyMember.id,
@@ -384,7 +358,7 @@ def list_members(
     members, has_next = repository.get_members_page(db, society_id, cursor_clause, limit)
     return PaginatedSocietyMembers(
         members=_build_member_reads(db, members),
-        cursor=_encode_next_cursor(members, has_next, "joined_at"),
+        cursor=encode_next_cursor(members, has_next, "joined_at"),
     )
 
 

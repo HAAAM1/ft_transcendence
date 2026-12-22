@@ -14,10 +14,7 @@ from ft_transcendence.app.features.posts.schema import (
     PaginatedPosts,
     PostCreate,
     PostRead,
-    PostSearchResult,
 )
-
-POST_SEARCH_PAGE_SIZE = 20
 
 account_post_router = APIRouter(
     prefix="/accounts/{account_id}/posts",
@@ -53,16 +50,17 @@ def get_posts(
 post_router = APIRouter(prefix="/posts", tags=["posts"])
 
 
-@post_router.get("", response_model=PostSearchResult)
+@post_router.get("", response_model=PaginatedPosts)
 def search_posts(
     q: Annotated[TrimmedStr, Query(min_length=1)],
     current_account: CurrentAccountDep,
     db: SessionDep,
     _: Annotated[None, Depends(require_permission("posts.read"))],
-    offset: Annotated[int, Query(ge=0)] = 0,
-) -> PostSearchResult:
+    cursor: str | None = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+) -> PaginatedPosts:
     """Search posts by content keyword across all accounts."""
-    return service.search_posts(db, q, current_account.id, offset, POST_SEARCH_PAGE_SIZE)
+    return service.search_posts(db, q, current_account.id, cursor, limit)
 
 
 @post_router.get("/{post_id}", response_model=PostRead)

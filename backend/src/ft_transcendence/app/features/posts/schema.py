@@ -51,8 +51,3 @@ class PostRead(PostBase):
 class PaginatedPosts(SQLModel):
     posts: list[PostRead]
     cursor: str | None
-
-
-class PostSearchResult(SQLModel):
-    posts: list[PostRead]
-    next_offset: int | None

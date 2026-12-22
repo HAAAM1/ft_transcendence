@@ -63,27 +63,14 @@ def list_account_posts_statement(account_id: int):
     )
 
 
-def search_public_posts_page(
-    db: Session,
-    query: str,
-    offset: int,
-    limit: int,
-) -> tuple[list[Post], bool]:
+def search_public_posts_statement(query: str):
     # Escape SQL LIKE wildcards (\, %, _) so characters like "%" match literally.
     escaped_q = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-    statement = (
-        select(Post)
-        .where(
-            Post.society_id.is_(None),
-            Post.parent_id.is_(None),
-            Post.content.ilike(f"%{escaped_q}%", escape="\\"),
-        )
-        .order_by(Post.created_at.desc(), Post.id.desc())
-        .offset(offset)
-        .limit(limit + 1)
+    return select(Post).where(
+        Post.society_id.is_(None),
+        Post.parent_id.is_(None),
+        Post.content.ilike(f"%{escaped_q}%", escape="\\"),
     )
-    rows = db.exec(statement).all()
-    return rows[:limit], len(rows) > limit
 
 
 def get_post_page(db: Session, statement, limit: int) -> tuple[list[Post], bool]:

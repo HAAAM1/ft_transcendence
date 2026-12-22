@@ -2,10 +2,13 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from fastapi import HTTPException, status
-from sqlalchemy import and_, or_
+from sqlalchemy import or_
 from sqlmodel import Session, select
 
-from ft_transcendence.app.common.pagination import decode_cursor, encode_cursor
+from ft_transcendence.app.common.pagination import (
+    build_cursor_clause,
+    encode_next_cursor,
+)
 from ft_transcendence.app.core.database import ADMIN_ROLE_NAME
 from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.posts import repository
@@ -15,7 +18,6 @@ from ft_transcendence.app.features.posts.schema import (
     PostAuthorRead,
     PostCreate,
     PostRead,
-    PostSearchResult,
 )
 from ft_transcendence.app.features.societies.model import Society, SocietyMember
 from ft_transcendence.app.features.uploads.model import UploadedFile
@@ -93,25 +95,16 @@ def paginate_posts(
     limit: int,
 ) -> PaginatedPosts:
     """Apply newest-first keyset pagination and hydrate the returned posts."""
-    if cursor is not None:
-        cursor_created_at, cursor_id = decode_cursor(cursor)
-        statement = statement.where(
-            or_(
-                Post.created_at < cursor_created_at,
-                and_(Post.created_at == cursor_created_at, Post.id < cursor_id),
-            )
-        )
+    cursor_clause = build_cursor_clause(cursor, Post.created_at, Post.id)
+    if cursor_clause is not None:
+        statement = statement.where(cursor_clause)
 
     statement = statement.order_by(Post.created_at.desc(), Post.id.desc())
     posts, has_next = repository.get_post_page(db, statement, limit)
-    next_cursor = None
-    if has_next:
-        last_post = posts[-1]
-        next_cursor = encode_cursor(last_post.created_at, last_post.id)
 
     return PaginatedPosts(
         posts=build_post_reads(db, posts, current_account_id),
-        cursor=next_cursor,
+        cursor=encode_next_cursor(posts, has_next),
     )
 
 
@@ -183,21 +176,12 @@ def search_posts(
     db: Session,
     query: str,
     current_account_id: int,
-    offset: int,
-    page_size: int,
-) -> PostSearchResult:
-    """Search top-level public posts by content keyword."""
-    posts, has_next = repository.search_public_posts_page(
-        db,
-        query,
-        offset,
-        page_size,
-    )
-    next_offset = offset + page_size if has_next else None
-    return PostSearchResult(
-        posts=build_post_reads(db, posts, current_account_id),
-        next_offset=next_offset,
-    )
+    cursor: str | None,
+    limit: int,
+) -> PaginatedPosts:
+    """Search top-level public posts by content keyword with cursor pagination."""
+    statement = repository.search_public_posts_statement(query)
+    return paginate_posts(db, statement, current_account_id, cursor, limit)
 
 
 def get_post_detail(
