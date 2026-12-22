@@ -56,6 +56,8 @@ def get_post_page(db: Session, statement, limit: int) -> tuple[list[Post], bool]
 
 
 def get_profiles_by_account_id(db: Session, account_ids: set[int]) -> dict[int, Profile]:
+    if not account_ids:
+        return {}
     profiles = db.exec(
         select(Profile).where(Profile.account_id.in_(account_ids))
     ).all()
@@ -63,6 +65,8 @@ def get_profiles_by_account_id(db: Session, account_ids: set[int]) -> dict[int, 
 
 
 def get_like_counts(db: Session, post_ids: list[int]) -> dict[int, int]:
+    if not post_ids:
+        return {}
     return dict(
         db.exec(
             select(PostLike.post_id, func.count(PostLike.id))
@@ -73,6 +77,8 @@ def get_like_counts(db: Session, post_ids: list[int]) -> dict[int, int]:
 
 
 def get_comment_counts(db: Session, post_ids: list[int]) -> dict[int, int]:
+    if not post_ids:
+        return {}
     return dict(
         db.exec(
             select(Post.parent_id, func.count(Post.id))
@@ -83,6 +89,8 @@ def get_comment_counts(db: Session, post_ids: list[int]) -> dict[int, int]:
 
 
 def get_liked_post_ids(db: Session, post_ids: list[int], account_id: int) -> set[int]:
+    if not post_ids:
+        return set()
     return set(
         db.exec(
             select(PostLike.post_id).where(
@@ -94,6 +102,8 @@ def get_liked_post_ids(db: Session, post_ids: list[int], account_id: int) -> set
 
 
 def get_bookmarked_post_ids(db: Session, post_ids: list[int], account_id: int) -> set[int]:
+    if not post_ids:
+        return set()
     return set(
         db.exec(
             select(Bookmark.post_id).where(
