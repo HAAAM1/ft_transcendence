@@ -9,6 +9,7 @@ class ActivitySummary(SQLModel):
     likes_given: int
     comments_written: int
     total_activities: int
+    profile_visits_received: int = 0
 
 
 class DailyActivity(SQLModel):
@@ -17,6 +18,7 @@ class DailyActivity(SQLModel):
     likes: int
     comments: int
     total: int
+    profile_visits: int = 0
 
 class ActivityInsights(SQLModel):
     most_active_day: date | None

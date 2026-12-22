@@ -2,11 +2,12 @@ from typing import Annotated
 
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile, status
 from fastapi.responses import FileResponse
-from sqlmodel import select , or_ , and_ , func
+from sqlmodel import select, or_, and_, func
 
 from ft_transcendence.app.common.types import TrimmedStr
 from ft_transcendence.app.core.dependencies import CurrentAccountDep, SessionDep
 from ft_transcendence.app.features.profiles.model import Profile
+from ft_transcendence.app.features.analytics.service import record_profile_visit
 from ft_transcendence.app.features.friends.model import Friendship, FriendshipStatus
 from ft_transcendence.app.features.profiles.schema import (
     PaginatedProfiles,
@@ -34,6 +35,13 @@ def get_profile(
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, 
             detail="Profile not found"
+        )
+
+    if current_account.id != profile.account_id:
+        record_profile_visit(
+            db,
+            visitor_id=current_account.id,
+            profile_id=profile.account_id,
         )
 
     friendship_statement = select(Friendship).where(

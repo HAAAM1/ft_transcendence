@@ -7,10 +7,12 @@ from ft_transcendence.app.common.utils import time_now
 from ft_transcendence.app.features.analytics.schemas import (
     ActivityInsights,
     ActivitySummary,
+    AnalyticsResponse,
     DailyActivity,
 )
 from ft_transcendence.app.features.likes.model import PostLike
 from ft_transcendence.app.features.posts.model import Post
+from ft_transcendence.app.features.analytics.model import ProfileVisit
 
 
 def get_daily_activity(db: Session, account_id: int) -> list[DailyActivity]:
@@ -21,7 +23,12 @@ def get_daily_activity(db: Session, account_id: int) -> list[DailyActivity]:
     daily_activity: dict[date, dict[str, int]] = {}
     for day_offset in range(7):
         activity_date = start_date + timedelta(days=day_offset)
-        daily_activity[activity_date] = {"posts": 0, "likes": 0, "comments": 0}
+        daily_activity[activity_date] = {
+            "posts": 0,
+            "likes": 0,
+            "comments": 0,
+            "profile_visits": 0,
+        }
 
     post_date = func.date(Post.created_at)
     post_statement = (
@@ -71,18 +78,36 @@ def get_daily_activity(db: Session, account_id: int) -> list[DailyActivity]:
         for activity_date, count in db.exec(comment_statement).all()
     }
 
+    profile_visit_date = func.date(ProfileVisit.created_at)
+    profile_visit_statement = (
+        select(profile_visit_date, func.count(ProfileVisit.id))
+        .where(
+            ProfileVisit.profile_id == account_id,
+            ProfileVisit.created_at >= start_at,
+            ProfileVisit.created_at < end_at,
+        )
+        .group_by(profile_visit_date)
+    )
+    profile_visit_counts = {
+        date.fromisoformat(str(activity_date)): count
+        for activity_date, count in db.exec(profile_visit_statement).all()
+    }
+
     for activity_date, count in post_counts.items():
         daily_activity[activity_date]["posts"] = count
     for activity_date, count in like_counts.items():
         daily_activity[activity_date]["likes"] = count
     for activity_date, count in comment_counts.items():
         daily_activity[activity_date]["comments"] = count
+    for activity_date, count in profile_visit_counts.items():
+        daily_activity[activity_date]["profile_visits"] = count
 
     daily_results: list[DailyActivity] = []
     for activity_date, counts in daily_activity.items():
         posts = counts["posts"]
         likes = counts["likes"]
         comments = counts["comments"]
+        profile_visits = counts["profile_visits"]
         daily_results.append(
             DailyActivity(
                 date=activity_date,
@@ -90,6 +115,7 @@ def get_daily_activity(db: Session, account_id: int) -> list[DailyActivity]:
                 likes=likes,
                 comments=comments,
                 total=posts + likes + comments,
+                profile_visits=profile_visits,
             )
         )
 
@@ -146,3 +172,28 @@ def get_activity_insights(
         most_frequent_activity=most_frequent_activity,
         active_days=active_days,
     )
+
+
+def get_analytics(db: Session, account_id: int) -> AnalyticsResponse:
+    daily_activity = get_daily_activity(db, account_id)
+    summary = get_activity_summary(daily_activity)
+    insights = get_activity_insights(daily_activity, summary)
+
+    return AnalyticsResponse(
+        summary=summary,
+        daily_activity=daily_activity,
+        insights=insights,
+    )
+
+
+def record_profile_visit(
+    db: Session,
+    visitor_id: int,
+    profile_id: int,
+) -> None:
+    visit = ProfileVisit(
+        visitor_id=visitor_id,
+        profile_id=profile_id,
+    )
+    db.add(visit)
+    db.commit()

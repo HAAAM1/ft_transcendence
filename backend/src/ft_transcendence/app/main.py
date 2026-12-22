@@ -18,6 +18,7 @@ from ft_transcendence.app.features.authorization.router import permission_router
 from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.accounts.schema import AccountCreate
 from ft_transcendence.app.features.profiles.model import Profile
+from ft_transcendence.app.features.analytics.router import analytics_router
 from ft_transcendence.app.features.accounts.router import account_router
 from ft_transcendence.app.features.profiles.router import (
     profile_router,
@@ -89,6 +90,7 @@ app.add_middleware(
 )
 
 app.include_router(account_router)
+app.include_router(analytics_router)
 app.include_router(profile_router)
 app.include_router(session_router)
 app.include_router(permission_router)
