@@ -73,14 +73,16 @@ class EventHub:
         events.sort(key=lambda event: event.id)
         return events
 
-    def unsubscribe(self, sub: Subscription) -> None:
+    def unsubscribe(self, sub: Subscription) -> bool:
         with self._lock:
             subs = self._subs.get(sub.user_id)
-            if subs is None:
-                return
+            if subs is None or sub not in subs:
+                return False
             subs.discard(sub)
-            if not subs:
-                del self._subs[sub.user_id]
+            if subs:
+                return False
+            del self._subs[sub.user_id]
+            return True
 
     def is_online(self, user_id: str) -> bool:
         with self._lock:
