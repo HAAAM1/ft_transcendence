@@ -2,6 +2,7 @@ import { BellIcon, ChatCircleIcon, EyeIcon, HeartIcon } from "@phosphor-icons/re
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import type { NotificationRead } from "../../../client";
+import PostTime from "../../posts/components/PostTime";
 
 interface NotificationItemProps {
   item: NotificationRead;
@@ -25,9 +26,7 @@ export default function NotificationItem({ item, onRead }: NotificationItemProps
             {message}
           </Link>
         ) : <p>{message}</p>}
-        <time dateTime={item.creation_date} className="text-xs text-ink-gray dark:text-ink-slate">
-          {item.creation_date}
-        </time>
+        <span className="text-xs"><PostTime date={item.creation_date} /></span>
       </div>
       {!item.is_read && (
         <button type="button" className="pill text-sm font-bold text-primary-text dark:text-primary" onClick={onRead}>

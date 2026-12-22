@@ -8,10 +8,12 @@ import { z } from "zod"
 import { useTranslation } from "react-i18next";
 import img from '../assets/social_media.png'
 import { useCreateAccount } from "../hooks/accounts";
+import { useLogin } from "../hooks/sessions";
 
 function SignUp() {
     const { t } = useTranslation("signup");
     const { mutate: createAccount, isPending, isError, error } = useCreateAccount();
+    const login = useLogin();
 
     const schema = z.object({
         displayName: z
@@ -38,11 +40,16 @@ function SignUp() {
         resolver: zodResolver(schema),
     })
     const onSubmit = (data: z.infer<typeof schema>) => {
-        createAccount({
-            display_name: data.displayName,
-            email: data.email,
-            password: data.password
-        });
+        createAccount(
+            {
+                display_name: data.displayName,
+                email: data.email,
+                password: data.password
+            },
+            {
+                onSuccess: () => login.mutate({ email: data.email, password: data.password }),
+            }
+        );
     }
 
     return (
@@ -61,7 +68,7 @@ function SignUp() {
                     <label htmlFor="password" className="label">{t("password")}</label>
                     <input className="input" {...register("password")} type="password" id="password" />
                     <p className="form-err-msg">{errors.password?.message}</p>
-                    <button disabled={isPending} className="btn mt-2" type="submit">{t("signup_action")}</button>
+                    <button disabled={isPending || login.isPending} className="btn mt-2" type="submit">{t("signup_action")}</button>
                 </form>
                 <FormSwitch text={t("have_account")} link="/login" name={t("form_switch_name")} />
                 <SeparatorLine />

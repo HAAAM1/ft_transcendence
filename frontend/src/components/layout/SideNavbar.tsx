@@ -70,7 +70,7 @@ function SideNavbar({ onOpenPopup, unread }: SideNavbarProps) {
 					<button type="button" popoverTarget="logout-menu" aria-label={t("Profile")} className="flex gap-2 shrink-0 pill p-2 justify-center items-center my-2 cursor-pointer">
 						<Avatar src={data?.profile.avatar_url} />
 						<div className={`hidden text-start ${!isChat ? "xl:block" : ""} min-w-0 flex-1`}>
-							<span className="h5 truncate">Name</span>
+							<span className="h5 truncate">{data?.profile.display_name}</span>
 						</div>
 					</button>
 					<div id="logout-menu" popover="auto" className="logout-menu card p-0 shadow-lg">
@@ -82,7 +82,7 @@ function SideNavbar({ onOpenPopup, unread }: SideNavbarProps) {
 							className="flex w-full items-center justify-center gap-3 p-3 font-bold whitespace-nowrap cursor-pointer text-ink-black dark:text-ink-white"
 						>
 							<SignOut size={25} />
-							Log out
+							{t("Logout")}
 						</button>
 					</div>
 				</nav>
