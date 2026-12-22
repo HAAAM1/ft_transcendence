@@ -162,7 +162,7 @@ def accept_friend_request(
             Friendship.status == FriendshipStatus.pending,
         )
     )
-    friendship = db.exec(statement).first()
+    friendship = db.exec(statement.with_for_update()).first()
     if friendship is None:
         raise HTTPException(status_code=404, detail="Friend request not found")
     profile = _get_profile(db, friendship.requester_id)
@@ -178,6 +178,7 @@ def delete_friendship(
     friendship_id: int,
     current_account: CurrentAccountDep,
     db: SessionDep,
+    pending_only: bool = False,
 ) -> None:
     statement = select(Friendship).where(
         and_(
@@ -188,7 +189,9 @@ def delete_friendship(
             ),
         )
     )
-    friendship = db.exec(statement).first()
+    if pending_only:
+        statement = statement.where(Friendship.status == FriendshipStatus.pending)
+    friendship = db.exec(statement.with_for_update()).first()
     if friendship is None:
         raise HTTPException(status_code=404, detail="Friend request not found")
     db.delete(friendship)
