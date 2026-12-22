@@ -88,13 +88,15 @@ class EventHub:
         with self._lock:
             return bool(self._subs.get(user_id))
 
-    def publish(self, user_ids: Iterable[str], event_type: str, data: dict[str, Any]) -> None:
+    def publish(self, user_ids: Iterable[str], event_type: str,
+                data: dict[str, Any], store: bool = True) -> None:
         _check_event_type(event_type)
         with self._lock:
             event = Event(next(self._ids), event_type, data)
             targets: list[Subscription] = []
             for user_id in set(user_ids):
-                self._history[user_id].append(event)
+                if store:
+                    self._history[user_id].append(event)
                 targets.extend(self._subs.get(user_id, ()))
             self._schedule(event, targets)
 
