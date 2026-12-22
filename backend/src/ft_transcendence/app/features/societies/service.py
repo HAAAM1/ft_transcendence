@@ -512,7 +512,7 @@ def create_society_post(
     current_account_id: int,
     payload: PostCreate,
 ) -> PostRead:
-    _require_society(db, society_id)
+    society = _require_society(db, society_id)
     _require_membership(db, society_id, current_account_id)
 
     profile = repository.get_profile(db, current_account_id)
@@ -547,6 +547,7 @@ def create_society_post(
         liked_by_me=False,
         bookmarked_by_me=False,
         society_id=society_id,
+        society_name=society.name,
     )
 
 

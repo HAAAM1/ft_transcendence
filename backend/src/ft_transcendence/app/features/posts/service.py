@@ -78,6 +78,7 @@ def build_post_reads(
                 liked_by_me=post.id in liked_post_ids,
                 bookmarked_by_me=post.id in bookmarked_post_ids,
                 society_id=post.society_id,
+                society_name=post.society_name,
                 parent_id=post.parent_id,
             )
         )
@@ -341,6 +342,7 @@ def create_comment(
         liked_by_me=False,
         bookmarked_by_me=False,
         society_id=new_comment.society_id,
+        society_name=parent.society_name,
         parent_id=new_comment.parent_id,
     )
 
