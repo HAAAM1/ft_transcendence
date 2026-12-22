@@ -4,6 +4,7 @@ from sqlalchemy import and_, func, or_
 from sqlalchemy.orm import aliased
 from sqlmodel import Session, select
 
+from ft_transcendence.app.features.bookmarks.model import Bookmark
 from ft_transcendence.app.features.friends.model import Friendship
 from ft_transcendence.app.features.friends.schema import FriendshipStatus
 from ft_transcendence.app.features.likes.model import PostLike
@@ -32,7 +33,29 @@ def get_trending_page(
     limit: int,
     window_start: datetime,
 ):
-    comment_post = aliased(Post)
+    # Walk recent comments/replies up to their root top-level post so all nested replies count.
+    comment_tree = (
+        select(
+            Post.account_id.label("account_id"),
+            Post.id.label("node_id"),
+            Post.parent_id.label("parent_id"),
+        )
+        .where(
+            Post.society_id.is_(None),
+            Post.parent_id.is_not(None),
+            Post.created_at >= window_start,
+        )
+        .cte(name="comment_tree", recursive=True)
+    )
+    parent_post = aliased(Post)
+    comment_tree = comment_tree.union_all(
+        select(
+            comment_tree.c.account_id,
+            parent_post.id.label("node_id"),
+            parent_post.parent_id.label("parent_id"),
+        ).join(parent_post, parent_post.id == comment_tree.c.parent_id)
+    )
+
     like_counts = (
         select(
             PostLike.post_id.label("post_id"),
@@ -44,24 +67,32 @@ def get_trending_page(
     )
     comment_counts = (
         select(
-            comment_post.parent_id.label("post_id"),
-            func.count(func.distinct(comment_post.account_id)).label("comment_count"),
+            comment_tree.c.node_id.label("post_id"),
+            func.count(func.distinct(comment_tree.c.account_id)).label("comment_count"),
         )
-        .where(
-            comment_post.parent_id.is_not(None),
-            comment_post.created_at >= window_start,
+        .where(comment_tree.c.parent_id.is_(None))
+        .group_by(comment_tree.c.node_id)
+        .subquery()
+    )
+    bookmark_counts = (
+        select(
+            Bookmark.post_id.label("post_id"),
+            func.count(Bookmark.id).label("bookmark_count"),
         )
-        .group_by(comment_post.parent_id)
+        .where(Bookmark.created_at >= window_start)
+        .group_by(Bookmark.post_id)
         .subquery()
     )
     engagement_score = (
-        func.coalesce(like_counts.c.like_count, 0)
-        + (func.coalesce(comment_counts.c.comment_count, 0) * 2)
+        (func.coalesce(like_counts.c.like_count, 0) * 2)
+        + (func.coalesce(comment_counts.c.comment_count, 0) * 4)
+        + (func.coalesce(bookmark_counts.c.bookmark_count, 0) * 2)
     )
     statement = (
         select(Post, engagement_score.label("engagement_score"))
         .outerjoin(like_counts, like_counts.c.post_id == Post.id)
         .outerjoin(comment_counts, comment_counts.c.post_id == Post.id)
+        .outerjoin(bookmark_counts, bookmark_counts.c.post_id == Post.id)
         .where(
             Post.society_id.is_(None),
             Post.parent_id.is_(None),
