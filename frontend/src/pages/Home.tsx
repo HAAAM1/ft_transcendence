@@ -1,6 +1,5 @@
 import { useState } from "react";
 import PostList from "../features/posts/components/PostList"
-import SearchBar from "../components/ui/SearchBar";
 import { useTranslation } from "react-i18next";
 import NavMenu from "../components/layout/NavMenu";
 import Logo from "../components/ui/Logo";
@@ -32,7 +31,6 @@ function Home()
         </header>
         <PostList query={posts} />
       </div>
-      <SearchBar />
     </>
   );
 }

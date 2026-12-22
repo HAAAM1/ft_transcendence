@@ -1,24 +1,39 @@
-import { useLocation } from 'react-router';
+import { Form } from "react-router";
 import { useTranslation } from "react-i18next";
 import { MagnifyingGlassIcon as MagnifyingGlass } from "@phosphor-icons/react";
+import { useState } from "react";
 
-function SearchBar() {
-    const { t } = useTranslation('search');
-    const { pathname } = useLocation();
-    const divStyle = pathname === "/explore" || pathname.startsWith("/chat") ? "w-full my-2" : "hidden 2md:block min-w-70 mx-3";
+function SearchBar({ initialSearch = "", profiles = false }: { initialSearch?: string; profiles?: boolean }) {
+    const { t } = useTranslation("search");
+    const placeholder = t(profiles ? "profiles_placeholder" : "search_placeholder");
+    const [search, setSearch] = useState(initialSearch);
+    const [showSuggestion, setShowSuggestion] = useState(false);
 
     return (
-        <aside className={divStyle}>
-            <div className="sticky top-2">
-                <div className="p-2 border border-rule-light dark:border-rule-dim rounded-full \
-                                flex items-center focus-within:ring-2 focus-within:ring-primary focus-within:border-primary">
-                    <MagnifyingGlass size={20} weight="bold" className="text-ink-gray dark:text-ink-slate me-2" />
-                    <input type="text" placeholder={t('search_placeholder')} className="w-full focus:outline-none \
-                placeholder-ink-gray dark:placeholder-ink-slate" name="search" id="search" />
-                </div>
-            </div>
-        </aside>
-
+        <Form action="/explore" role="search" className="w-full min-w-0 my-2"
+            onSubmit={event => {
+                if (!search.trim() && !initialSearch) event.preventDefault();
+                setShowSuggestion(false);
+            }}
+            onKeyDown={event => {
+                if (event.key === "Escape") setShowSuggestion(false);
+            }}>
+            {profiles && <input type="hidden" name="tab" value="profiles" />}
+            <label className="p-2 border border-rule-light dark:border-rule-dim rounded-full flex items-center focus-within:ring-2 focus-within:ring-primary focus-within:border-primary">
+                <MagnifyingGlass size={20} weight="bold" className="shrink-0 text-ink-gray dark:text-ink-slate me-2" />
+                <input type="search" name="search" value={search}
+                    onChange={event => { setSearch(event.target.value); setShowSuggestion(true); }}
+                    onFocus={() => setShowSuggestion(true)}
+                    aria-label={placeholder} placeholder={placeholder}
+                    className="w-full min-w-0 focus:outline-none placeholder-ink-gray dark:placeholder-ink-slate" />
+            </label>
+            {showSuggestion && search.trim() && (
+                <button type="submit" className="mt-2 flex w-full items-center gap-2 rounded-xl p-3 text-start cursor-pointer hover:bg-pill-hover dark:hover:bg-pill-hover-dark">
+                    <MagnifyingGlass size={20} weight="bold" className="shrink-0" />
+                    <span className="truncate">{t("search_for", { query: search.trim() })}</span>
+                </button>
+            )}
+        </Form>
     );
 }
 

@@ -9,7 +9,6 @@ import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { useGetLikedPosts, useGetProfilePosts } from "../hooks/posts";
 import { useGetProfileComments } from "../hooks/comments";
 import PostList from "../features/posts/components/PostList";
-import SearchBar from "../components/ui/SearchBar";
 import NavMenu from "../components/layout/NavMenu";
 import Avatar from "../components/ui/Avatar";
 import { useTranslation } from "react-i18next";
@@ -115,7 +114,6 @@ function ProfileContent({ profile: initialProfile }: { profile: ProfileRead }) {
                     <PostList query={activity} errorMessage={t("activity_error")} />
                 </section>}
             </div>
-            <SearchBar />
         </>
     );
 }
@@ -190,7 +188,6 @@ export function ErrorBoundary({ error }) {
                     </div>
                 )}
             </section>
-            <SearchBar />
         </>
     );
 }

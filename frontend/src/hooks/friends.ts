@@ -12,13 +12,13 @@ import { postKeys } from "./keys";
 import { profileQuery } from "./profile";
 import useCustomToast from "./useCustomToast";
 
-export function useGetFriends()
+export function useGetFriends(enabled = true)
 {
   const { data: account } = useCurrentAccount();
 
   return useInfiniteQuery({
     queryKey: ["friends", account?.id],
-    enabled: !!account,
+    enabled: !!account && enabled,
     initialPageParam: null,
 
     queryFn: async ({ pageParam, signal }) =>

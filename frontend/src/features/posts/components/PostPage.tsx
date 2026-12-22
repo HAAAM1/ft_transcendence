@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "../../../components/ui/LoadingSpinner";
 import CommentList from "./CommentList";
 import { useLocation, useParams } from "react-router";
-import SearchBar from "../../../components/ui/SearchBar";
 import TopHeader from "../../../components/layout/TopHeader";
 import CreatePostComment from "./CreatePostComment";
 
@@ -28,7 +27,6 @@ function PostPage() {
                     </>
                 )}
             </div>
-            <SearchBar />
         </>
     );
 }

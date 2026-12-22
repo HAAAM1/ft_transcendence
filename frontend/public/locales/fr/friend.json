@@ -1,5 +1,7 @@
 {
     "title": "Tous les amis",
+    "online_title": "Amis en ligne",
+    "online_empty": "Aucun ami en ligne pour le moment.",
     "empty": "Vous n’avez pas encore d’amis.",
     "error": "Impossible de charger votre liste d’amis.",
     "retry": "Réessayer",

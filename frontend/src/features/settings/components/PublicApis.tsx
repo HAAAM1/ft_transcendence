@@ -1,86 +1,119 @@
 import { useState, type FormEvent } from "react";
-import TopHeader from "../../../components/layout/TopHeader";
+import { CheckCircleIcon, CopyIcon, KeyIcon, PlusIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import TopHeader from "../../../components/layout/TopHeader";
 import { useApiKeys, useCreateApiKey, useRevokeApiKey } from "../../../hooks/apiKeys";
-import { PublicApiService } from "../../../client";
 
 export default function PublicApis() {
-    const { t } = useTranslation("settings");
+    const { t, i18n } = useTranslation("settings");
     const keys = useApiKeys();
     const createKey = useCreateApiKey();
     const revokeKey = useRevokeApiKey();
     const [name, setName] = useState("");
-    const [apiKey, setApiKey] = useState("");
-    const [resource, setResource] = useState("posts");
-    const [result, setResult] = useState("");
-    const [fetchError, setFetchError] = useState(false);
+    const created = createKey.data?.data;
 
     function create(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        createKey.mutate({ name: name.trim() }, { onSuccess: ({ data }) => { setName(""); setApiKey(data.api_key); } });
+        if (!name.trim() || createKey.isPending) return;
+        createKey.mutate({ name: name.trim() }, { onSuccess: () => setName("") });
     }
 
-    async function fetchPublicData() {
-        setResult("");
-        setFetchError(false);
+    async function copyKey() {
+        if (!created) return;
         try {
-            const response = resource === "posts"
-                ? await PublicApiService.listPosts({ headers: { "X-API-Key": apiKey }, throwOnError: true })
-                : await PublicApiService.listSocieties({ headers: { "X-API-Key": apiKey }, throwOnError: true });
-            setResult(JSON.stringify(response.data, null, 2));
+            await navigator.clipboard.writeText(created.api_key);
+            toast.success(t("key_copied"));
         } catch {
-            setFetchError(true);
+            toast.error(t("copy_error"));
         }
+    }
+
+    function revoke(id: number) {
+        revokeKey.mutate(id, {
+            onSuccess: () => {
+                if (created?.id === id) createKey.reset();
+            },
+        });
     }
 
     return (
         <>
-            <TopHeader title={t("public_apis")} isSettings={true} />
-            <div className="p-4">
-                <h3 className="h3">{t("api_keys")}</h3>
-                <p className="mt-1 text-sm text-ink-gray dark:text-ink-slate">{t("api_key_info")}</p>
-                <form className="mt-3 flex gap-2" onSubmit={create}>
-                    <input className="input min-w-0" value={name} onChange={event => setName(event.target.value)} maxLength={50} placeholder={t("api_key_name")} />
-                    <button className="btn py-2 shrink-0" disabled={!name.trim() || createKey.isPending}>{t("create_key")}</button>
-                </form>
-                {createKey.data && <div className="mt-3 rounded-lg border border-primary p-3">
-                    <p className="text-sm">{t("copy_key_now")}</p>
-                    <code className="block break-all mt-2">{createKey.data.data.api_key}</code>
-                </div>}
-                {(createKey.isError || revokeKey.isError) && <p className="mt-3 text-red-600">{t("action_error")}</p>}
-                {keys.isLoading ? <p className="mt-4">{t("loading")}</p> : keys.isError ? <p className="mt-4">{t("load_error")}</p> : keys.data?.length === 0 ? <p className="mt-4">{t("no_api_keys")}</p> : keys.data?.map(key => (
-                    <div key={key.id} className="flex items-center justify-between gap-3 border-b border-inherit py-3">
-                        <div className="min-w-0"><strong>{key.name}</strong><p className="text-sm text-ink-gray dark:text-ink-slate">{new Date(key.created_at).toLocaleDateString()}</p></div>
-                        <button className="btn py-1 shrink-0" disabled={revokeKey.isPending} onClick={() => revokeKey.mutate(key.id)}>{t("revoke")}</button>
+            <TopHeader title={t("api_keys")} isSettings />
+            <div className="space-y-7 break-normal p-4 sm:p-6">
+                <section className="card bg-linear-to-br from-primary/8 to-transparent p-4 sm:p-5">
+                    <div className="flex items-start gap-3">
+                        <div className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary-text dark:text-primary">
+                            {created ? <CheckCircleIcon size={26} weight="fill" /> : <KeyIcon size={26} weight="duotone" />}
+                        </div>
+                        <div className="min-w-0">
+                            <h3 className="h3 wrap-anywhere">{created ? t("key_created", { name: created.name }) : t("new_key")}</h3>
+                            <p className="mt-1 text-sm text-ink-gray dark:text-ink-slate">
+                                {created ? t("copy_key_now") : t("api_key_info")}
+                            </p>
+                        </div>
                     </div>
-                ))}
-            </div>
-            <div className="p-4 border-t border-inherit">
-                <h3 className="h3">{t("public_endpoints")}</h3>
-                <p className="text-sm mt-1 text-ink-gray dark:text-ink-slate">{t("api_auth_info")}</p>
-                <div className="mt-4">
-                    <h4 className="font-bold">{t("fetch_public_data")}</h4>
-                    <input className="input mt-2" type="password" value={apiKey} onChange={event => setApiKey(event.target.value)} placeholder="X-API-Key" autoComplete="off" />
-                    <div className="flex gap-2 mt-2">
-                        <select className="input min-w-0" value={resource} onChange={event => setResource(event.target.value)}>
-                            <option value="posts">{t("posts")}</option>
-                            <option value="societies">{t("societies")}</option>
-                        </select>
-                        <button className="btn py-2 shrink-0" disabled={!apiKey.trim()} onClick={fetchPublicData}>{t("fetch")}</button>
-                    </div>
-                    {fetchError && <p className="form-err-msg">{t("fetch_error")}</p>}
-                    {result && <pre className="mt-3 max-h-80 overflow-auto rounded-lg bg-light-hover dark:bg-dark-hover p-3 text-xs whitespace-pre-wrap break-words">{result}</pre>}
-                </div>
-                <ul className="mt-3 space-y-2 text-sm">
-                    <li><code>GET /api/v1/posts</code></li>
-                    <li><code>GET, PUT, DELETE /api/v1/posts/{"{post_id}"}</code></li>
-                    <li><code>POST /api/v1/posts</code></li>
-                    <li><code>GET /api/v1/societies</code> · <code>GET /api/v1/me/societies</code></li>
-                    <li><code>POST /api/v1/societies</code> · <code>GET, PUT, DELETE /api/v1/societies/{"{society_id}"}</code></li>
-                    <li><code>GET /api/v1/societies/{"{society_id}"}/members</code></li>
-                    <li><code>GET, POST /api/v1/societies/{"{society_id}"}/posts</code></li>
-                    <li><code>PUT, DELETE /api/v1/societies/{"{society_id}"}/posts/{"{post_id}"}</code></li>
-                </ul>
+                    {created ? (
+                        <div className="mt-5">
+                            <code dir="ltr" className="block select-all break-all rounded-xl border border-rule-light bg-light-bg p-3 text-sm dark:border-rule-dim dark:bg-dark-bg">
+                                {created.api_key}
+                            </code>
+                            <div className="mt-3 flex items-center justify-end gap-2">
+                                <button className="pill font-semibold" onClick={() => createKey.reset()}>{t("done")}</button>
+                                <button className="btn flex items-center gap-2 py-2" onClick={copyKey}>
+                                    <CopyIcon size={18} weight="bold" />{t("copy_key")}
+                                </button>
+                            </div>
+                        </div>
+                    ) : (
+                        <form className="mt-5" onSubmit={create}>
+                            <label htmlFor="key-name" className="h6">{t("api_key_name")}</label>
+                            <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+                                <input id="key-name" value={name} onChange={event => setName(event.target.value)}
+                                    required maxLength={50} autoComplete="off" placeholder={t("key_example")}
+                                    className="min-w-0 flex-1 rounded-xl border border-rule-light bg-light-bg px-3 py-2.5 outline-none placeholder:text-ink-gray focus:border-primary focus:ring-2 focus:ring-primary/25 dark:border-rule-dim dark:bg-dark-bg dark:placeholder:text-ink-slate" />
+                                <button type="submit" disabled={!name.trim() || createKey.isPending}
+                                    className="btn flex shrink-0 items-center justify-center gap-2 py-2 disabled:cursor-not-allowed disabled:opacity-60">
+                                    <PlusIcon size={18} weight="bold" />
+                                    {createKey.isPending ? t("loading") : t("create_key")}
+                                </button>
+                            </div>
+                            {createKey.isError && <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">{t("action_error")}</p>}
+                        </form>
+                    )}
+                </section>
+
+                <section>
+                    <h3 className="h4 flex items-center gap-2">
+                        {t("active_keys")}
+                        {keys.data && <span className="rounded-full bg-card-light px-2 py-0.5 text-sm text-ink-gray dark:bg-card-dim dark:text-ink-slate">{keys.data.length}</span>}
+                    </h3>
+                    {keys.isLoading && <p role="status" className="mt-4">{t("loading")}</p>}
+                    {keys.isError && <p role="alert" className="mt-4">{t("load_error")}</p>}
+                    {keys.data?.length === 0 && (
+                        <p className="mt-3 rounded-xl border border-dashed border-rule-light p-6 text-center text-sm text-ink-gray dark:border-rule-dim dark:text-ink-slate">
+                            {t("no_api_keys")}
+                        </p>
+                    )}
+                    <ul className="mt-1 divide-y divide-rule-light dark:divide-rule-dim">
+                        {keys.data?.map(key => (
+                            <li key={key.id} className="flex items-center gap-3 py-4">
+                                <KeyIcon size={22} className="shrink-0 text-ink-gray dark:text-ink-slate" />
+                                <div className="min-w-0 flex-1">
+                                    <h4 className="h5 wrap-anywhere">{key.name}</h4>
+                                    <p className="mt-1 text-sm text-ink-gray dark:text-ink-slate">
+                                        {t("created_on", { date: new Date(key.created_at).toLocaleDateString(i18n.language, { dateStyle: "medium" }) })}
+                                    </p>
+                                </div>
+                                <button className="pill shrink-0 px-3 text-sm font-semibold text-red-600 hover:bg-red-500/10 disabled:opacity-50 dark:text-red-400"
+                                    disabled={revokeKey.isPending} onClick={() => revoke(key.id)}>
+                                    {t("revoke")}<span className="sr-only"> {key.name}</span>
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                    {revokeKey.isError && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{t("action_error")}</p>}
+                </section>
             </div>
         </>
     );

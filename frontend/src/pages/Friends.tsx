@@ -56,7 +56,6 @@ function Friends()
         </div>
         <ActiveSection search={search} sort={sort} />
       </section>
-      <aside className="hidden 2md:block w-70 mx-3" />
     </>
   );
 }

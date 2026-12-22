@@ -5,9 +5,11 @@ import CreatePost from "../features/posts/components/CreatePost";
 import { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import MobileSideBar from "../components/layout/MobileSideBar";
 import SearchBar from "../components/ui/SearchBar";
+import OnlineFriends from "../features/friends/components/OnlineFriends";
+import useMediaQuery from "../hooks/useMediaQuery";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { Outlet, matchPath, useNavigation, replace, type ClientLoaderFunctionArgs } from "react-router";
-import { useUnreadCount } from "../hooks/notifications";
+import { useChatUnreadCounts, useUnreadCount } from "../hooks/notifications";
 import { client } from "../client/client.gen";
 import { postKeys } from "../hooks/keys";
 import { AccountsService } from "../client";
@@ -52,9 +54,12 @@ export function useLayoutContext() {
 export default function AppLayout() {
     const accountId = useLoaderData<number>();
     const { data: unread = 0 } = useUnreadCount(accountId);
+    const { data: unreadChats = [] } = useChatUnreadCounts();
+    const unreadMessages = unreadChats.reduce((total, chat) => total + chat.unread_count, 0);
     const navigation = useNavigation();
     const navigate = useNavigate();
     const { pathname, search, hash, state } = useLocation();
+    const isLargeScreen = useMediaQuery("(min-width: 61rem)");
     const loadingProfile = navigation.state === "loading"
         && navigation.location.pathname !== pathname
         && matchPath("/profile/:id?", navigation.location.pathname);
@@ -94,6 +99,7 @@ export default function AppLayout() {
             const { conversation_id } = JSON.parse(event.data);
             queryClient.invalidateQueries({ queryKey: ["messages", accountId, conversation_id] });
             queryClient.invalidateQueries({ queryKey: ["conversations", accountId] });
+            queryClient.invalidateQueries({ queryKey: ["chat-unread", accountId] });
             queryClient.invalidateQueries({ queryKey: ["profile"] });
         });
         return () => events.close();
@@ -131,20 +137,23 @@ export default function AppLayout() {
 
     return (
         <div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all font-sans`} >
-            <SideNavbar unread={unread} onOpenPopup={handleOpenPopUp} />
+            <SideNavbar unread={unread} unreadMessages={unreadMessages} onOpenPopup={handleOpenPopUp} />
             <main className={`flex w-full min-w-0 sm:w-fit ${style}`}>
                 {loadingProfile ? (
-                    <>
-                        <div className="w-full sm:w-150 max-w-full">
-                            <LoadingSpinner />
-                        </div>
-                        <SearchBar />
-                    </>
+                    <div className="w-full sm:w-150 max-w-full">
+                        <LoadingSpinner />
+                    </div>
                 ) : (
                     <Outlet context={{ onOpenSideBar: setIsSidebarOpen, onlineById } satisfies LayoutContext} />
                 )}
+                {isLargeScreen && !pathname.startsWith("/chat") && (
+                    <aside className="sticky top-0 self-start flex flex-col gap-2 w-70 mx-3 max-h-dvh pb-3">
+                        {!matchPath("/explore", pathname) && <SearchBar key={pathname} />}
+                        <OnlineFriends accountId={accountId} onlineById={onlineById} />
+                    </aside>
+                )}
             </main>
-            <BottomNavbar unread={unread} onOpenPopup={handleOpenPopUp} />
+            <BottomNavbar unread={unread} unreadMessages={unreadMessages} onOpenPopup={handleOpenPopUp} />
             <MobileSideBar onCloseSideBar={setIsSidebarOpen} isSidebarOpen={isSidebarOpen} />
             {isOpen && <CreatePost onClosePopUp={() => navigate(-1)} onCreated={handlePostCreated} />}
             {isSidebarOpen && <div className="fixed top-0 w-full h-full z-12 bg-overlay"></div>}

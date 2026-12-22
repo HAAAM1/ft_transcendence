@@ -20,7 +20,7 @@ function SettingsMenu() {
         { icon: Key, title: t("password"), subtitle: t("change_password"), path: "password" },
         { icon: Globe, title: t("languages"), subtitle: language, path: "language" },
         { icon: Laptop, title: t("active_sessions"), subtitle: `${sessions.data?.length ?? 0} ${t("devices_count")}`, path: "sessions" },
-        { icon: Key, title: t("public_apis"), subtitle: t("manage_api_keys"), path: "apis" },
+        { icon: Key, title: t("api_keys"), subtitle: t("manage_api_keys"), path: "apis" },
         { icon: Trash, title: "Delete you account", subtitle: "Find out how to delete your account", path: "delete" }
     ]
 

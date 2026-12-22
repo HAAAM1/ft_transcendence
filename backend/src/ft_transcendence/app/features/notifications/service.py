@@ -8,9 +8,11 @@ def notify(
     db: Session, recipient_id: int, type: str, title: str, message: str,
     actor_id: int | None = None,
     target_id: int | None = None,
+    conversation_id: int | None = None,
 ) -> Notification:
     notification = Notification(
         user_id=recipient_id, actor_id=actor_id, target_id=target_id,
+        conversation_id=conversation_id,
         type=type, title=title, message=message
     )
     db.add(notification)
@@ -23,6 +25,7 @@ def notify(
             "id": notification.id,
             "actor_id": notification.actor_id,
             "target_id": notification.target_id,
+            "conversation_id": notification.conversation_id,
             "type": notification.type,
             "title": notification.title,
             "message": notification.message,

@@ -1,3 +1,10 @@
 {
-    "search_placeholder" : "Search placholder"
+    "search_placeholder": "Search posts",
+    "search_for": "Search for \"{{query}}\"",
+    "posts": "Posts",
+    "profiles": "Profiles",
+    "profiles_placeholder": "Search profiles by name",
+    "no_posts": "No posts found.",
+    "no_profiles": "No profiles found.",
+    "error": "Couldn’t load search results."
 }

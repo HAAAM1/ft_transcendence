@@ -44,7 +44,7 @@ export function useCurrentAccount()
     queryFn: async () =>
     {
       const result = await AccountsService.readCurrentAccount({
-        throwOnError: false,
+        throwOnError: true,
       });
       return result.data;
     },

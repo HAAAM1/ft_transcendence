@@ -269,6 +269,7 @@ export type NotificationRead = {
      */
     actor_id?: number | null;
     target_id?: number | null;
+    conversation_id?: number | null;
     /**
      * Type
      */
@@ -289,6 +290,11 @@ export type NotificationRead = {
      * Creation Date
      */
     creation_date: string;
+};
+
+export type ChatUnreadCount = {
+    conversation_id: number;
+    unread_count: number;
 };
 
 /**
@@ -3978,6 +3984,17 @@ export type MarkReadResponses = {
 };
 
 export type MarkReadResponse = MarkReadResponses[keyof MarkReadResponses];
+
+export type GetChatUnreadData = { body?: never; path?: never; query?: never; url: '/notifications/chat-unread' };
+export type GetChatUnreadErrors = { 422: HttpValidationError };
+export type GetChatUnreadError = GetChatUnreadErrors[keyof GetChatUnreadErrors];
+export type GetChatUnreadResponses = { 200: Array<ChatUnreadCount> };
+export type GetChatUnreadResponse = GetChatUnreadResponses[keyof GetChatUnreadResponses];
+export type MarkChatReadData = { body?: never; path: { conversation_id: number }; query?: never; url: '/notifications/chat/{conversation_id}/read' };
+export type MarkChatReadErrors = { 422: HttpValidationError };
+export type MarkChatReadError = MarkChatReadErrors[keyof MarkChatReadErrors];
+export type MarkChatReadResponses = { 204: void };
+export type MarkChatReadResponse = MarkChatReadResponses[keyof MarkChatReadResponses];
 
 export type MarkAllReadData = {
     body?: never;

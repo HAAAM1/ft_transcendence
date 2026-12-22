@@ -1,27 +1,12 @@
 import ChatSideBar from "../features/chat/components/ChatSideBar";
 import Conversation from "../features/chat/components/Conversation";
 import { Outlet } from "react-router";
-import { useState, useEffect } from 'react';
+import useMediaQuery from "../hooks/useMediaQuery";
 import { useLayoutContext } from "../layouts/AppLayout";
-
-function useMediaQuery(query: string) {
-    const [matches, setMatches] = useState(
-        () => window.matchMedia(query).matches
-    );
-
-    useEffect(() => {
-        const media = window.matchMedia(query);
-        const listener = (e: MediaQueryListEvent) => setMatches(e.matches);
-        media.addEventListener('change', listener);
-        return () => media.removeEventListener('change', listener);
-    }, []);
-
-    return matches;
-}
 
 function Chat() {
     const layoutContext = useLayoutContext();
-    const isLargeScreen = useMediaQuery('(min-width: 976px)');
+    const isLargeScreen = useMediaQuery('(min-width: 61rem)');
 
     return (
         <div className="h-screen w-full">

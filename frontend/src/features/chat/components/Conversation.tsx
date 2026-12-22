@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navigate, useMatch, useRouteLoaderData, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import type { ProfileRead } from "../../../client";
 import { useGetConversation } from "../../../hooks/conversations";
 import { useGetMessages } from "../../../hooks/messages";
+import { useMarkChatRead } from "../../../hooks/notifications";
 import { useGetProfile } from "../../../hooks/profile";
 import VoicePlayer from "./VoicePlayer";
 import ChatHeader from "./ChatHeader";
@@ -75,7 +76,13 @@ function Thread({ profile, conversationId }: { profile: ProfileRead; conversatio
 {
   const { t } = useTranslation("chat");
   const messages = useGetMessages(conversationId);
+  const markChatRead = useMarkChatRead();
   const [clips, setClips] = useState<Blob[]>([]);
+  useEffect(() => {
+    if (conversationId && messages.data) {
+      markChatRead.mutate(conversationId);
+    }
+  }, [conversationId, messages.data, markChatRead.mutate]);
   return (
     <>
       <ChatHeader profile={profile} />

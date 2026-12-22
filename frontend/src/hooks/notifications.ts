@@ -37,6 +37,30 @@ export function useUnreadCount(accountId: number)
   });
 }
 
+export function useChatUnreadCounts() {
+  const { data: account } = useCurrentAccount();
+  return useQuery({
+    queryKey: ["chat-unread", account?.id],
+    enabled: !!account,
+    queryFn: async () => {
+      const { data } = await NotificationsService.getChatUnread({ throwOnError: true });
+      return data;
+    },
+  });
+}
+
+export function useMarkChatRead() {
+  return useMutation({
+    mutationFn: (conversationId: number) => NotificationsService.markChatRead({
+      path: { conversation_id: conversationId },
+      throwOnError: true,
+    }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["chat-unread"] });
+    },
+  });
+}
+
 export function useMarkRead()
 {
   const { data: account } = useCurrentAccount();

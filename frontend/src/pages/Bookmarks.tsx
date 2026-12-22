@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import TopHeader from "../components/layout/TopHeader";
-import SearchBar from "../components/ui/SearchBar";
 import PostList from "../features/posts/components/PostList";
 import { useGetBookmarkedPosts } from "../hooks/posts";
 
@@ -18,7 +17,6 @@ function Bookmarks()
           <p className="p-6 text-center break-normal text-ink-gray dark:text-ink-slate">{t("empty")}</p>
         )}
       </div>
-      <SearchBar />
     </>
   );
 }

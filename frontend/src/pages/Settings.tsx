@@ -1,5 +1,4 @@
 import { Outlet } from "react-router";
-import SearchBar from "../components/ui/SearchBar";
 import { useLayoutContext } from "../layouts/AppLayout";
 
 
@@ -13,7 +12,6 @@ function Settings() {
             >
                 <Outlet context={layoutContext} />
             </section>
-            <SearchBar />
         </>
     );
 }

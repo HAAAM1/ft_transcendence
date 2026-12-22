@@ -11,10 +11,11 @@ import { useCurrentAccount } from "../../hooks/accounts";
 
 interface SideNavbarProps {
 	unread: number;
+	unreadMessages: number;
 	onOpenPopup: () => void;
 }
 
-function SideNavbar({ onOpenPopup, unread }: SideNavbarProps) {
+function SideNavbar({ onOpenPopup, unread, unreadMessages }: SideNavbarProps) {
 	const myProfilePath = useMyProfilePath();
 	const { data } = useCurrentAccount();
 	const { mutate: logout } = useLogout();
@@ -22,12 +23,12 @@ function SideNavbar({ onOpenPopup, unread }: SideNavbarProps) {
 	const isChat = pathname.startsWith("/chat");
 	const style = !isChat ? "xl:me-3" : "";
 	const { t } = useTranslation("sidenavbar")
-	const menuItems: { name: string; icon: typeof House; path: string; activeWeight?: IconWeight }[] = [
+	const menuItems: { name: string; icon: typeof House; path: string; activeWeight?: IconWeight; count?: number }[] = [
 		{ name: t("Home"), icon: House, path: "/" },
 		{ name: t("Explore"), icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
-		{ name: t("Notifications"), icon: Bell, path: "/notifications" },
+		{ name: t("Notifications"), icon: Bell, path: "/notifications", count: unread },
 		{ name: t("Friends"), icon: Users, path: "/friends" },
-		{ name: t("Chat"), icon: ChatCircle, path: "/chat" },
+		{ name: t("Chat"), icon: ChatCircle, path: "/chat", count: unreadMessages },
 		{ name: t("Bookmarks"), icon: Bookmark, path: "/bookmarks" },
 		{ name: t("Profile"), icon: User, path: myProfilePath },
 		{ name: t("Settings"), icon: Gear, path: "/settings" },
@@ -44,14 +45,14 @@ function SideNavbar({ onOpenPopup, unread }: SideNavbarProps) {
 						<ul className={`${!isChat ? "xl:w-full" : ""}`}>
 							{menuItems.map((item, index) => (
 								<li key={index} className="mb-1">
-									<NavLink aria-label={item.name} key={item.path} to={item.path} end={item.path === "/"}>
+									<NavLink aria-label={item.count ? `${item.name} (${item.count})` : item.name} key={item.path} to={item.path} end={item.path === "/"}>
 										{({ isActive }) => (
 											<div className={`flex items-center p-3 pill ${isActive ? "text-primary" : ""}`}>
 												<span className="relative shrink-0">
 													<item.icon size={30} weight={isActive ? (item.activeWeight ?? "fill") : "regular"} className={style} />
-													{item.path === "/notifications" && unread > 0 && (
+													{!!item.count && (
 														<span className="absolute -top-1 -end-1 rounded-full bg-primary px-1 text-xs font-bold text-white">
-															{unread > 99 ? "99+" : unread}
+															{item.count > 99 ? "99+" : item.count}
 														</span>
 													)}
 												</span>

@@ -43,10 +43,7 @@ export default function RequestList({ query, direction, search }: RequestListPro
           <li key={request.id} className="flex items-center gap-3 p-3 rounded-xl border border-inherit">
             <Link to={`/profile/${request.profile.account_id}`} className="flex items-center gap-3 min-w-0 flex-1">
               <Avatar size={48} src={request.profile.avatar_url ?? undefined} />
-              <div className="flex flex-col min-w-0">
-                <h4 className="h4 truncate">{request.profile.display_name}</h4>
-                {request.profile.bio && <span className="h6 truncate text-ink-gray dark:text-ink-slate">{request.profile.bio}</span>}
-              </div>
+              <h4 className="h4 min-w-0 truncate">{request.profile.display_name}</h4>
             </Link>
             <RequestActions friendshipId={request.id} profile={request.profile} />
           </li>

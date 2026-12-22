@@ -1,6 +1,5 @@
 import TopHeader from "../components/layout/TopHeader";
 import NotificationItem from "../features/notifications/components/NotificationItem";
-import SearchBar from "../components/ui/SearchBar";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
 import { useMarkRead, useNotifications } from "../hooks/notifications";
@@ -40,7 +39,6 @@ function Notification()
           </button>
         )}
       </section>
-      <SearchBar />
     </>
   );
 }

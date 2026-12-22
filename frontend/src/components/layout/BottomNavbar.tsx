@@ -1,20 +1,23 @@
 import { NavLink } from 'react-router';
 import { useLocation } from 'react-router';
-import { HouseIcon as House, MagnifyingGlassIcon as MagnifyingGlass, BellIcon as Bell, UsersIcon as Users, ChatCircleIcon as ChatCircle, UserIcon as User, NotePencilIcon as NotePencil } from "@phosphor-icons/react";
+import { useTranslation } from "react-i18next";
+import { HouseIcon as House, MagnifyingGlassIcon as MagnifyingGlass, BellIcon as Bell, UsersIcon as Users, ChatCircleIcon as ChatCircle, NotePencilIcon as NotePencil } from "@phosphor-icons/react";
 import type { IconWeight } from "@phosphor-icons/react";
 
 interface BottomNavbarProps {
 	unread: number;
+	unreadMessages: number;
 	onOpenPopup: () => void;
 }
 
-function BottomNavbar({ onOpenPopup, unread }: BottomNavbarProps) {
-	const menuItems: { icon: typeof House; path: string; activeWeight?: IconWeight }[] = [
-		{ icon: House, path: "/" },
-		{ icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
-		{ icon: Bell, path: "/notifications" },
-		{ icon: Users, path: "/friends" },
-		{ icon: ChatCircle, path: "/chat" },
+function BottomNavbar({ onOpenPopup, unread, unreadMessages }: BottomNavbarProps) {
+	const { t } = useTranslation("sidenavbar");
+	const menuItems: { name: string; icon: typeof House; path: string; activeWeight?: IconWeight; count?: number }[] = [
+		{ name: t("Home"), icon: House, path: "/" },
+		{ name: t("Explore"), icon: MagnifyingGlass, path: "/explore", activeWeight: "bold" },
+		{ name: t("Notifications"), icon: Bell, path: "/notifications", count: unread },
+		{ name: t("Friends"), icon: Users, path: "/friends" },
+		{ name: t("Chat"), icon: ChatCircle, path: "/chat", count: unreadMessages },
 	];
 
 	const { pathname } = useLocation();
@@ -25,14 +28,14 @@ function BottomNavbar({ onOpenPopup, unread }: BottomNavbarProps) {
 			<ul className="flex justify-around items-center">
 				{menuItems.map((item, index) => (
 					<li key={index}>
-						<NavLink key={item.path} to={item.path} end={item.path === "/"}>
+						<NavLink aria-label={item.count ? `${item.name} (${item.count})` : item.name} key={item.path} to={item.path} end={item.path === "/"}>
 							{({ isActive }) => (
 								<div className={`p-3 pill ${isActive ? "text-primary" : ""}`}>
 									<span className="relative block">
 										<item.icon size={30} weight={isActive ? (item.activeWeight ?? "fill") : "regular"} />
-										{item.path === "/notifications" && unread > 0 && (
+										{!!item.count && (
 											<span className="absolute -top-1 -end-1 rounded-full bg-primary px-1 text-xs font-bold text-white">
-												{unread > 99 ? "99+" : unread}
+												{item.count > 99 ? "99+" : item.count}
 											</span>
 										)}
 									</span>

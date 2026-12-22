@@ -1,3 +1,10 @@
 {
-    "search_placeholder": "بحث"
+    "search_placeholder": "بحث",
+    "search_for": "البحث عن «{{query}}»",
+    "posts": "المنشورات",
+    "profiles": "الملفات الشخصية",
+    "profiles_placeholder": "البحث عن ملف شخصي بالاسم",
+    "no_posts": "لم يتم العثور على منشورات.",
+    "no_profiles": "لم يتم العثور على ملفات شخصية.",
+    "error": "تعذّر تحميل نتائج البحث."
 }

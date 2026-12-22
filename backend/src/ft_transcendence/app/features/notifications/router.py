@@ -17,6 +17,7 @@ class NotificationRead(SQLModel):
     id: int
     actor_id: int | None = None
     target_id: int | None = None
+    conversation_id: int | None = None
     type: str
     title: str
     message: str
@@ -27,6 +28,11 @@ class NotificationRead(SQLModel):
 class PaginatedNotifications(SQLModel):
     notifications: list[NotificationRead]
     next_cursor: int | None
+
+
+class ChatUnreadCount(SQLModel):
+    conversation_id: int
+    unread_count: int
 
 
 @notification_router.get("", response_model=PaginatedNotifications)
@@ -45,6 +51,8 @@ def list_notifications(
         stmt = stmt.where(Notification.is_read.is_(False))
     if profile_visits_only:
         stmt = stmt.where(Notification.type == "profile_visit")
+    else:
+        stmt = stmt.where(Notification.type.notin_(["profile_visit", "message"]))
     if cursor is not None:
         stmt = stmt.where(Notification.id < cursor)
 
@@ -65,10 +73,52 @@ def unread_count(account: CurrentAccountDep, db: SessionDep) -> dict[str, int]:
     count = db.exec(
         select(func.count())
         .select_from(Notification)
-        .where(Notification.user_id == account.id, Notification.is_read.is_(False))
+        .where(
+            Notification.user_id == account.id,
+            Notification.is_read.is_(False),
+            Notification.type.notin_(["profile_visit", "message"]),
+        )
     ).one()
 
     return {"unread": count}
+
+
+@notification_router.get("/chat-unread", response_model=list[ChatUnreadCount])
+def chat_unread_counts(account: CurrentAccountDep, db: SessionDep) -> list[ChatUnreadCount]:
+    rows = db.exec(
+        select(Notification.conversation_id, func.count(Notification.id))
+        .where(
+            Notification.user_id == account.id,
+            Notification.type == "message",
+            Notification.is_read.is_(False),
+            Notification.conversation_id.is_not(None),
+        )
+        .group_by(Notification.conversation_id)
+    ).all()
+    return [
+        ChatUnreadCount(conversation_id=conversation_id, unread_count=count)
+        for conversation_id, count in rows
+    ]
+
+
+@notification_router.post("/chat/{conversation_id}/read", status_code=204)
+def mark_chat_read(
+    conversation_id: int,
+    account: CurrentAccountDep,
+    db: SessionDep,
+) -> None:
+    rows = db.exec(
+        select(Notification).where(
+            Notification.user_id == account.id,
+            Notification.type == "message",
+            Notification.conversation_id == conversation_id,
+            Notification.is_read.is_(False),
+        )
+    ).all()
+    for notification in rows:
+        notification.is_read = True
+    if rows:
+        db.commit()
 
 
 def _get_own(db: SessionDep, account_id: int, notification_id: int) -> Notification:
@@ -105,7 +155,9 @@ def mark_all_read(account: CurrentAccountDep, db: SessionDep) -> dict[str, int]:
 
     rows = db.exec(
         select(Notification).where(
-            Notification.user_id == account.id, Notification.is_read.is_(False)
+            Notification.user_id == account.id,
+            Notification.is_read.is_(False),
+            Notification.type.notin_(["profile_visit", "message"]),
         )
     ).all()
 

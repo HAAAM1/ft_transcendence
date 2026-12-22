@@ -37,10 +37,7 @@ function Friend({ search, sort }: FriendSearchProps)
           <li key={id} className="border-inherit min-w-0">
             <Link to={`/profile/${profile.account_id}`} className="flex items-center gap-3 p-3 pill rounded-xl border border-inherit">
               <Avatar size={48} src={profile.avatar_url ?? undefined} online={onlineById[profile.account_id]} />
-              <div className="flex flex-col min-w-0 flex-1">
-                <h4 className="h4 truncate">{profile.display_name}</h4>
-                {profile.bio && <span className="h6 truncate text-ink-gray dark:text-ink-slate">{profile.bio}</span>}
-              </div>
+              <h4 className="h4 min-w-0 flex-1 truncate">{profile.display_name}</h4>
               <CaretRightIcon weight="bold" size={12} className="rtl:rotate-180" />
             </Link>
           </li>
