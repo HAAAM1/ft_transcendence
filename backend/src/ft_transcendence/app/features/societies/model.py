@@ -1,6 +1,5 @@
 from datetime import datetime
 from enum import StrEnum
-from typing import Optional
 
 from sqlalchemy import Text, UniqueConstraint
 from sqlmodel import Field, SQLModel
@@ -18,7 +17,7 @@ class SocietyRole(StrEnum):
 
 class SocietyBase(SQLModel):
     name: TrimmedStr = Field(min_length=2, max_length=80, unique=True, index=True)
-    description: Optional[TrimmedStr] = Field(default=None, sa_type=Text, max_length=500)
+    description: TrimmedStr | None = Field(default=None, sa_type=Text, max_length=500)
     is_public: bool = Field(default=True)
 
 
@@ -45,15 +44,3 @@ class SocietyMember(IdMixin, SQLModel, table=True):
             name="uq_society_members_society_account",
         ),
     )
-
-
-class SocietyMessageBase(SQLModel):
-    content: TrimmedStr = Field(sa_type=Text, min_length=1, max_length=500)
-
-
-class SocietyMessage(IdMixin, SocietyMessageBase, table=True):
-    __tablename__ = "society_messages"
-
-    society_id: int = Field(foreign_key="societies.id", ondelete="CASCADE", index=True)
-    sender_id: int = Field(foreign_key="accounts.id", ondelete="CASCADE", index=True)
-    created_at: datetime = Field(default_factory=time_now)
