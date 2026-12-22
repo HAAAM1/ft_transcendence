@@ -11,6 +11,16 @@ class FriendshipStatus(StrEnum):
     accepted = auto()
 
 
+class FriendshipSort(StrEnum):
+    asc = auto()
+    desc = auto()
+
+
+class FriendshipDirection(StrEnum):
+    sent = auto()
+    received = auto()
+
+
 class FriendshipCreate(SQLModel):
     addressee_id: int
 

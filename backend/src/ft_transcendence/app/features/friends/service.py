@@ -25,4 +25,7 @@ def send_friend_request(
         requester_id=requester_id,
         addressee_id=request.addressee_id,
     )
-    return repository.save_friendship(db, friendship)
+    db.add(friendship)
+    db.commit()
+    db.refresh(friendship)
+    return friendship
