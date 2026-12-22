@@ -2,7 +2,7 @@ import asyncio
 from collections.abc import AsyncIterator
 
 from fastapi import APIRouter, Cookie, HTTPException, Depends, Header
-from sqlmodel import select
+from sqlmodel import select, or_
 from fastapi.responses import StreamingResponse
 
 from ft_transcendence.app.core.database import get_session
@@ -10,6 +10,7 @@ from ft_transcendence.app.features.auth.model import AuthSession
 from ft_transcendence.app.common.utils import time_now
 from ft_transcendence.app.core.security import hash_token
 from ft_transcendence.app.features.events.hub import hub
+from ft_transcendence.app.features.friends.model import Friendship, FriendshipStatus
 
 HEARTBEAT_SECONDS = 15
 RECONNECT_DELAY_MS = 3000
@@ -33,9 +34,33 @@ def get_stream_user_id(
             raise HTTPException(status_code=401, detail="Session expired")
         return str(auth_session.account_id)
 
+def get_friend_ids(user_id: str) -> list[str]:
+    me = int(user_id)
+    with get_session() as db:
+        friendships = db.exec(
+            select(Friendship).where(
+                Friendship.status == FriendshipStatus.accepted,
+                or_(Friendship.requester_id == me, Friendship.addressee_id == me)
+            )
+        ).all()
+        return [
+            str(f.addressee_id if f.requester_id == me else f.requester_id)
+            for f in friendships
+        ]
+
+def publish_presence(user_id: str, online: bool) -> None:
+    hub.publish(
+        get_friend_ids(user_id),
+        "presence",
+        {"user_id": int(user_id), "online": online},
+        store=False
+    )
+
 async def _event_stream(user_id: str, last_event_id: int | None) -> AsyncIterator[str]:
-    sub, backlog = hub.subscribe(user_id, last_event_id)
+    sub, backlog, is_first = hub.subscribe(user_id, last_event_id)
     try:
+        if is_first:
+            publish_presence(user_id, True)
         yield f"retry: {RECONNECT_DELAY_MS}\n\n"
         for event in backlog:
             yield event.encode()
@@ -47,7 +72,8 @@ async def _event_stream(user_id: str, last_event_id: int | None) -> AsyncIterato
                 continue
             yield event.encode()
     finally:
-        hub.unsubscribe(sub)
+        if hub.unsubscribe(sub):
+            publish_presence(user_id, False)
 
 def _parse_event_id(value: str | None) -> int | None:
     try:
