@@ -22,11 +22,3 @@ class AuthSession(IdMixin, SQLModel, table=True):
     )
     expires_at: datetime = Field(index=True, sa_type=DateTime(timezone=True))
 
-
-class ExternalIdentity(IdMixin, SQLModel, table=True):
-    __tablename__ = "external_identities"
-
-    provider: str
-    provider_user_id: str = Field(unique=True, index=True)
-    account_id: int = Field(foreign_key="accounts.id")
-    account: "Account" = Relationship(back_populates="external_identities")
