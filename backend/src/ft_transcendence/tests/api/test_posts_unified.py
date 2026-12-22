@@ -167,7 +167,7 @@ def test_private_society_post_comment_isolation(
     create_account,
     sign_as_xnash,
 ):
-    _, owner = sign_as_xnash
+    _, _owner = sign_as_xnash
     society_res = client.post(
         "/societies",
         json={"name": "Secret Club", "description": "Private", "is_public": False},
@@ -216,3 +216,37 @@ def test_private_society_post_comment_isolation(
         client.post(f"/posts/{soc_post_id}/comments", json={"content": "Intrude"}).status_code
         == status.HTTP_403_FORBIDDEN
     )
+    assert client.get("/societies").json()["societies"] == []
+    assert client.get(f"/accounts/{_owner['id']}/posts/liked").json()["posts"] == []
+    assert client.get("/accounts/999999/posts/liked").status_code == status.HTTP_404_NOT_FOUND
+
+
+def test_public_api_posts_and_validation(client: TestClient, sign_as_xnash):
+    _session, _account = sign_as_xnash
+    key_res = client.post("/api-keys", json={"name": "test-key"})
+    assert key_res.status_code == status.HTTP_201_CREATED, key_res.text
+    raw_key = key_res.json()["api_key"]
+    headers = {"X-API-Key": raw_key}
+
+    create_res = client.post("/api/v1/posts", json={"content": "API post"}, headers=headers)
+    assert create_res.status_code == status.HTTP_201_CREATED, create_res.text
+    post_id = create_res.json()["id"]
+
+    # PUT /api/v1/posts/{post_id} must reject null/empty content
+    bad_put = client.put(f"/api/v1/posts/{post_id}", json={}, headers=headers)
+    assert bad_put.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+
+    good_put = client.put(
+        f"/api/v1/posts/{post_id}",
+        json={"content": "Updated API post"},
+        headers=headers,
+    )
+    assert good_put.status_code == status.HTTP_200_OK
+    assert good_put.json()["content"] == "Updated API post"
+
+    list_res = client.get("/api/v1/posts", headers=headers)
+    assert list_res.status_code == status.HTTP_200_OK
+    assert [p["id"] for p in list_res.json()["posts"]] == [post_id]
+
+    del_res = client.delete(f"/api/v1/posts/{post_id}", headers=headers)
+    assert del_res.status_code == status.HTTP_204_NO_CONTENT
