@@ -45,7 +45,7 @@ def decode_ranked_cursor(cursor: str) -> tuple[int, datetime, int, datetime]:
         created_at = datetime.fromisoformat(created_at_str)
         post_id = int(post_id_str)
         window_start = datetime.fromisoformat(window_start_str)
-        if score < 0 or window_start.tzinfo is None:
+        if score < 0 or created_at.tzinfo is None or window_start.tzinfo is None:
             raise ValueError
         return score, created_at, post_id, window_start
     except ValueError:

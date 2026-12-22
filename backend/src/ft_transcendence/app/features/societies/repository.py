@@ -5,11 +5,7 @@ from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.authorization.model import Role
 from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.profiles.model import Profile
-from ft_transcendence.app.features.societies.model import (
-    Society,
-    SocietyMember,
-    SocietyMessage,
-)
+from ft_transcendence.app.features.societies.model import Society, SocietyMember
 
 
 def get_society(db: Session, society_id: int) -> Society | None:
@@ -59,6 +55,7 @@ def delete_society(db: Session, society: Society) -> None:
 
 def get_societies_page(
     db: Session,
+    current_account_id: int,
     q: str | None,
     cursor_clause,
     limit: int,
@@ -67,6 +64,13 @@ def get_societies_page(
     statement = select(Society)
     if public_only:
         statement = statement.where(Society.is_public.is_(True))
+    else:
+        member_society_ids = select(SocietyMember.society_id).where(
+            SocietyMember.account_id == current_account_id
+        )
+        statement = statement.where(
+            Society.is_public.is_(True) | Society.id.in_(member_society_ids)
+        )
     if q:
         escaped_q = q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         statement = statement.where(Society.name.ilike(f"%{escaped_q}%", escape="\\"))
@@ -96,6 +100,8 @@ def get_my_societies_page(
 
 
 def get_member_counts(db: Session, society_ids: list[int]) -> dict[int, int]:
+    if not society_ids:
+        return {}
     return dict(
         db.exec(
             select(SocietyMember.society_id, func.count(SocietyMember.id))
@@ -106,6 +112,8 @@ def get_member_counts(db: Session, society_ids: list[int]) -> dict[int, int]:
 
 
 def get_post_counts(db: Session, society_ids: list[int]) -> dict[int, int]:
+    if not society_ids:
+        return {}
     return dict(
         db.exec(
             select(Post.society_id, func.count(Post.id))
@@ -116,6 +124,8 @@ def get_post_counts(db: Session, society_ids: list[int]) -> dict[int, int]:
 
 
 def get_my_roles(db: Session, society_ids: list[int], account_id: int) -> dict[int, str]:
+    if not society_ids:
+        return {}
     rows = db.exec(
         select(SocietyMember.society_id, SocietyMember.role).where(
             SocietyMember.society_id.in_(society_ids),
@@ -219,41 +229,3 @@ def save_post(db: Session, post: Post) -> Post:
 def delete_post(db: Session, post: Post) -> None:
     db.delete(post)
     db.commit()
-
-
-def save_message(db: Session, message: SocietyMessage) -> SocietyMessage:
-    db.add(message)
-    db.commit()
-    db.refresh(message)
-    return message
-
-
-def get_message(db: Session, society_id: int, message_id: int) -> SocietyMessage | None:
-    return db.exec(
-        select(SocietyMessage).where(
-            SocietyMessage.id == message_id,
-            SocietyMessage.society_id == society_id,
-        )
-    ).first()
-
-
-def delete_message(db: Session, message: SocietyMessage) -> None:
-    db.delete(message)
-    db.commit()
-
-
-def get_messages_page(
-    db: Session,
-    society_id: int,
-    cursor_clause,
-    limit: int,
-) -> tuple[list[SocietyMessage], bool]:
-    statement = select(SocietyMessage).where(SocietyMessage.society_id == society_id)
-    if cursor_clause is not None:
-        statement = statement.where(cursor_clause)
-    statement = statement.order_by(
-        SocietyMessage.created_at.desc(),
-        SocietyMessage.id.desc(),
-    )
-    rows = db.exec(statement.limit(limit + 1)).all()
-    return rows[:limit], len(rows) > limit

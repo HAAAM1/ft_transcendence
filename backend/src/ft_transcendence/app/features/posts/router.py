@@ -3,10 +3,9 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Query, status
 from fastapi.responses import FileResponse
-from ft_transcendence.app.features.uploads.model import UploadedFile
-from ft_transcendence.app.features.uploads.service import save_post_image
 from sqlmodel import select
 
+from ft_transcendence.app.common.types import TrimmedStr
 from ft_transcendence.app.core.database import ADMIN_ROLE_NAME
 from ft_transcendence.app.core.dependencies import (
     CurrentAccountDep,
@@ -14,16 +13,27 @@ from ft_transcendence.app.core.dependencies import (
     require_permission,
 )
 from ft_transcendence.app.features.accounts.model import Account
-from ft_transcendence.app.features.posts.schema import PaginatedPosts, PostAuthorRead, PostCreate, PostRead, PostSearchResult
-from ft_transcendence.app.features.posts.model import Post
-from ft_transcendence.app.features.profiles.model import Profile
 from ft_transcendence.app.features.authorization.model import Role
-from ft_transcendence.app.common.types import TrimmedStr
+from ft_transcendence.app.features.posts.model import Post
+from ft_transcendence.app.features.posts.schema import (
+    PaginatedPosts,
+    PostAuthorRead,
+    PostCreate,
+    PostRead,
+    PostSearchResult,
+)
 from ft_transcendence.app.features.posts.service import (
     build_post_reads as _build_post_reads,
+)
+from ft_transcendence.app.features.posts.service import (
     paginate_posts as _paginate_posts,
+)
+from ft_transcendence.app.features.posts.service import (
     require_post_access as _require_post_access,
 )
+from ft_transcendence.app.features.profiles.model import Profile
+from ft_transcendence.app.features.uploads.model import UploadedFile
+from ft_transcendence.app.features.uploads.service import save_post_image
 
 POST_SEARCH_PAGE_SIZE = 20
 

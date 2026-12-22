@@ -6,8 +6,11 @@ from ft_transcendence.app.common.pagination import decode_cursor, encode_cursor
 from ft_transcendence.app.features.bookmarks import repository
 from ft_transcendence.app.features.bookmarks.model import Bookmark
 from ft_transcendence.app.features.bookmarks.schema import BookmarkStatus
-from ft_transcendence.app.features.posts.service import build_post_reads, require_post_access
 from ft_transcendence.app.features.posts.schema import PaginatedPosts
+from ft_transcendence.app.features.posts.service import (
+    build_post_reads,
+    require_post_access,
+)
 
 
 def create_bookmark(db: Session, post_id: int, account_id: int) -> BookmarkStatus:

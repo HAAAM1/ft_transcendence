@@ -1,15 +1,10 @@
 from datetime import datetime
-from typing import Optional
 
 from pydantic import field_validator
 from sqlmodel import Field, SQLModel
 
 from ft_transcendence.app.common.types import TrimmedStr
-from ft_transcendence.app.features.societies.model import (
-    SocietyBase,
-    SocietyMessageBase,
-    SocietyRole,
-)
+from ft_transcendence.app.features.societies.model import SocietyBase, SocietyRole
 
 
 class SocietyCreate(SocietyBase):
@@ -17,20 +12,20 @@ class SocietyCreate(SocietyBase):
 
 
 class SocietyUpdate(SQLModel):
-    name: Optional[TrimmedStr] = Field(default=None, min_length=2, max_length=80)
-    description: Optional[TrimmedStr] = Field(default=None, max_length=500)
-    is_public: Optional[bool] = None
+    name: TrimmedStr | None = Field(default=None, min_length=2, max_length=80)
+    description: TrimmedStr | None = Field(default=None, max_length=500)
+    is_public: bool | None = None
 
     @field_validator("name")
     @classmethod
-    def validate_name(cls, value: Optional[str]) -> Optional[str]:
+    def validate_name(cls, value: str | None) -> str | None:
         if value is None:
             raise ValueError("Society name cannot be null")
         return value
 
     @field_validator("is_public")
     @classmethod
-    def validate_is_public(cls, value: Optional[bool]) -> Optional[bool]:
+    def validate_is_public(cls, value: bool | None) -> bool | None:
         if value is None:
             raise ValueError("is_public cannot be null")
         return value
@@ -41,7 +36,7 @@ class SocietyRead(SocietyBase):
     owner_id: int
     member_count: int
     post_count: int
-    my_role: Optional[SocietyRole] = None
+    my_role: SocietyRole | None = None
     created_at: datetime
     updated_at: datetime
 
@@ -63,7 +58,7 @@ class SocietyMemberRoleUpdate(SQLModel):
 class SocietyMemberAccountRead(SQLModel):
     account_id: int
     display_name: str
-    avatar_url: Optional[str] = None
+    avatar_url: str | None = None
 
 
 class SocietyMemberRead(SQLModel):
@@ -81,19 +76,3 @@ class PaginatedSocietyMembers(SQLModel):
 
 class SocietyPostUpdate(SQLModel):
     content: TrimmedStr = Field(min_length=1, max_length=255)
-
-
-class SocietyMessageCreate(SocietyMessageBase):
-    pass
-
-
-class SocietyMessageRead(SocietyMessageBase):
-    id: int
-    society_id: int
-    created_at: datetime
-    sender: SocietyMemberAccountRead
-
-
-class PaginatedSocietyMessages(SQLModel):
-    messages: list[SocietyMessageRead]
-    cursor: str | None

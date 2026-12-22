@@ -17,6 +17,22 @@ from ft_transcendence.app.features.posts.schema import (
 )
 from ft_transcendence.app.features.uploads.model import UploadedFile
 from ft_transcendence.app.features.uploads.service import save_post_image
+from ft_transcendence.app.features.societies.model import Society, SocietyMember
+
+
+def filter_visible_posts(statement, current_account_id: int):
+    """Restrict a Post query to posts visible to current_account_id."""
+    public_society_ids = select(Society.id).where(Society.is_public.is_(True))
+    member_society_ids = select(SocietyMember.society_id).where(
+        SocietyMember.account_id == current_account_id
+    )
+    return statement.where(
+        or_(
+            Post.society_id.is_(None),
+            Post.society_id.in_(public_society_ids),
+            Post.society_id.in_(member_society_ids),
+        )
+    )
 
 
 def build_post_reads(

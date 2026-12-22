@@ -23,20 +23,16 @@ from ft_transcendence.app.features.societies import repository
 from ft_transcendence.app.features.societies.model import (
     Society,
     SocietyMember,
-    SocietyMessage,
     SocietyRole,
 )
 from ft_transcendence.app.features.societies.schema import (
     PaginatedSocieties,
     PaginatedSocietyMembers,
-    PaginatedSocietyMessages,
     SocietyCreate,
     SocietyMemberAccountRead,
     SocietyMemberAdd,
     SocietyMemberRead,
     SocietyMemberRoleUpdate,
-    SocietyMessageCreate,
-    SocietyMessageRead,
     SocietyPostUpdate,
     SocietyRead,
     SocietyUpdate,
@@ -152,41 +148,6 @@ def _build_member_reads(
     return results
 
 
-def _build_message_reads(
-    db: Session,
-    messages: Sequence[SocietyMessage],
-) -> list[SocietyMessageRead]:
-    if not messages:
-        return []
-
-    profiles = repository.get_profiles_by_account_id(
-        db,
-        {message.sender_id for message in messages},
-    )
-    results: list[SocietyMessageRead] = []
-    for message in messages:
-        profile = profiles.get(message.sender_id)
-        if profile is None:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Profile not found",
-            )
-        results.append(
-            SocietyMessageRead(
-                id=message.id,
-                society_id=message.society_id,
-                content=message.content,
-                created_at=message.created_at,
-                sender=SocietyMemberAccountRead(
-                    account_id=profile.account_id,
-                    display_name=profile.display_name,
-                    avatar_url=profile.avatar_url,
-                ),
-            )
-        )
-    return results
-
-
 def _build_cursor_clause(
     cursor: str | None,
     timestamp_col,
@@ -261,6 +222,7 @@ def list_societies(
     cursor_clause = _build_cursor_clause(cursor, Society.created_at, Society.id)
     societies, has_next = repository.get_societies_page(
         db,
+        current_account_id,
         q,
         cursor_clause,
         limit,
@@ -643,7 +605,11 @@ def delete_society_post(
     post_id: int,
     current_account: Account,
 ) -> None:
-    _require_society(db, society_id)
+    society = _require_society(db, society_id)
+    is_admin = _is_global_admin(db, current_account)
+    if not society.is_public and not is_admin:
+        _require_membership(db, society_id, current_account.id)
+
     post = repository.get_society_post(db, society_id, post_id)
     if post is None:
         raise HTTPException(
@@ -651,7 +617,7 @@ def delete_society_post(
             detail="Post not found",
         )
 
-    if post.account_id != current_account.id and not _is_global_admin(db, current_account):
+    if post.account_id != current_account.id and not is_admin:
         member = _require_membership(db, society_id, current_account.id)
         if member.role not in {SocietyRole.owner, SocietyRole.moderator}:
             raise HTTPException(
@@ -660,72 +626,3 @@ def delete_society_post(
             )
 
     repository.delete_post(db, post)
-
-
-def send_chat_message(
-    db: Session,
-    society_id: int,
-    current_account_id: int,
-    payload: SocietyMessageCreate,
-) -> SocietyMessageRead:
-    _require_society(db, society_id)
-    _require_membership(db, society_id, current_account_id)
-
-    message = repository.save_message(
-        db,
-        SocietyMessage(
-            society_id=society_id,
-            sender_id=current_account_id,
-            content=payload.content,
-        ),
-    )
-    return _build_message_reads(db, [message])[0]
-
-
-def list_chat_messages(
-    db: Session,
-    society_id: int,
-    current_account_id: int,
-    cursor: str | None,
-    limit: int,
-) -> PaginatedSocietyMessages:
-    _require_society(db, society_id)
-    _require_membership(db, society_id, current_account_id)
-
-    cursor_clause = _build_cursor_clause(
-        cursor,
-        SocietyMessage.created_at,
-        SocietyMessage.id,
-    )
-    messages, has_next = repository.get_messages_page(db, society_id, cursor_clause, limit)
-    return PaginatedSocietyMessages(
-        messages=_build_message_reads(db, messages),
-        cursor=_encode_next_cursor(messages, has_next, "created_at"),
-    )
-
-
-def delete_chat_message(
-    db: Session,
-    society_id: int,
-    message_id: int,
-    current_account_id: int,
-) -> None:
-    _require_society(db, society_id)
-    member = _require_membership(db, society_id, current_account_id)
-
-    message = repository.get_message(db, society_id, message_id)
-    if message is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Message not found",
-        )
-    if message.sender_id != current_account_id and member.role not in {
-        SocietyRole.owner,
-        SocietyRole.moderator,
-    }:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="You cannot delete another member's message",
-        )
-
-    repository.delete_message(db, message)
