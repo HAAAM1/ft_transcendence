@@ -63,16 +63,21 @@ Create a post, like it, or add comments, then try `GET /feed/trending`. You can 
 
 ## Public API
 
-The versioned Posts API uses API keys in the `X-API-Key` header. In `/docs`, create a key with `POST /api-keys` while signed in, then click **Authorize** and paste the returned key. The raw key is returned only once; the database stores its SHA-256 hash. Use `DELETE /api-keys/{key_id}` while signed in to revoke a key.
+The versioned Public API has dedicated documentation scoped to `/api/v1/*`:
 
-Each key acts as the account that created it and cannot exceed that account's Society roles or permissions. Private societies are only listed to members by the key-authenticated API. SlowAPI applies a shared limit of 60 requests per key per minute across the public API endpoints. Its in-memory storage resets when the API process restarts and is not shared across multiple workers.
+- Swagger UI: <http://127.0.0.1:8000/api/v1/docs>
+- ReDoc: <http://127.0.0.1:8000/api/v1/redoc>
+- OpenAPI JSON: <http://127.0.0.1:8000/api/v1/openapi.json>
+
+It uses API keys in the `X-API-Key` header. In `/docs` or `/api/v1/docs`, create a uniquely named key with `POST /api-keys` (up to 10 active keys per account) while signed in, then click **Authorize** and paste the returned key. The raw key is returned only once; the database stores its SHA-256 hash. Use `GET /api-keys` to list your keys and `DELETE /api-keys/{key_id}` or `DELETE /api-keys/name/{name}` while signed in to revoke a key.
+
+Because Societies (communities) are not exposed in the frontend UI, they work as **Secret Societies** managed directly through the Public API using your API key. Each key acts as the account that created it and cannot exceed that account's Society roles or permissions. Private societies are only listed to members by the key-authenticated API. SlowAPI applies a shared limit of 60 requests per key per minute across the public API endpoints. Its in-memory storage resets when the API process restarts and is not shared across multiple workers.
 
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/api/v1/posts` | List the key owner's posts |
 | `GET` | `/api/v1/posts/{post_id}` | Read one of the key owner's posts |
 | `POST` | `/api/v1/posts` | Create a post for the key owner's account |
-| `PUT` | `/api/v1/posts/{post_id}` | Replace a post's content |
 | `DELETE` | `/api/v1/posts/{post_id}` | Delete one of the key owner's posts |
 
 The same key can manage societies and their content:
@@ -93,5 +98,4 @@ The same key can manage societies and their content:
 | `DELETE` | `/api/v1/societies/{society_id}/members/{account_id}` | Remove a member as an owner or moderator |
 | `GET` | `/api/v1/societies/{society_id}/posts` | List society posts |
 | `POST` | `/api/v1/societies/{society_id}/posts` | Publish a society post |
-| `PUT` | `/api/v1/societies/{society_id}/posts/{post_id}` | Edit a society post |
 | `DELETE` | `/api/v1/societies/{society_id}/posts/{post_id}` | Delete a society post |
