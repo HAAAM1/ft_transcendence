@@ -1,36 +1,7 @@
 ALTER TABLE posts
-    ADD COLUMN IF NOT EXISTS parent_id BIGINT REFERENCES posts(id) ON DELETE CASCADE,
-    ADD COLUMN IF NOT EXISTS depth INTEGER NOT NULL DEFAULT 0;
+    ADD COLUMN IF NOT EXISTS parent_id BIGINT REFERENCES posts(id) ON DELETE CASCADE;
 
 CREATE INDEX IF NOT EXISTS ix_posts_parent_id ON posts (parent_id);
-CREATE INDEX IF NOT EXISTS ix_posts_depth ON posts (depth);
-
-DO $$
-BEGIN
-    IF NOT EXISTS (
-        SELECT 1 FROM pg_constraint WHERE conname = 'ck_posts_depth_parent_consistency'
-    ) THEN
-        ALTER TABLE posts
-            ADD CONSTRAINT ck_posts_depth_parent_consistency
-            CHECK ((depth = 0 AND parent_id IS NULL) OR (depth > 0 AND parent_id IS NOT NULL));
-    END IF;
-
-    IF NOT EXISTS (
-        SELECT 1 FROM pg_constraint WHERE conname = 'ck_posts_depth_range'
-    ) THEN
-        ALTER TABLE posts
-            ADD CONSTRAINT ck_posts_depth_range
-            CHECK (depth >= 0 AND depth <= 2);
-    END IF;
-
-    IF NOT EXISTS (
-        SELECT 1 FROM pg_constraint WHERE conname = 'ck_posts_no_self_parent'
-    ) THEN
-        ALTER TABLE posts
-            ADD CONSTRAINT ck_posts_no_self_parent
-            CHECK (id <> parent_id);
-    END IF;
-END $$;
 
 DO $$
 BEGIN
@@ -45,11 +16,10 @@ BEGIN
         ) ON COMMIT DROP;
 
         WITH inserted_comments AS (
-            INSERT INTO posts (account_id, parent_id, depth, society_id, content, created_at)
+            INSERT INTO posts (account_id, parent_id, society_id, content, created_at)
             SELECT
                 c.user_id,
                 c.post_id,
-                1,
                 p.society_id,
                 c.content,
                 c.creation_date
@@ -77,11 +47,10 @@ BEGIN
             FROM information_schema.tables
             WHERE table_schema = 'public' AND table_name = 'replies'
         ) THEN
-            INSERT INTO posts (account_id, parent_id, depth, society_id, content, created_at)
+            INSERT INTO posts (account_id, parent_id, society_id, content, created_at)
             SELECT
                 r.user_id,
                 m.new_post_id,
-                2,
                 p.society_id,
                 r.content,
                 r.creation_date

@@ -1,10 +1,10 @@
 from sqlmodel import Session, select
 
-from ft_transcendence.app.features.posts.model import Post, PostDepth
+from ft_transcendence.app.features.posts.model import Post
 
 
 def list_posts(account_id: int):
-    return select(Post).where(Post.account_id == account_id, Post.depth == PostDepth.POST)
+    return select(Post).where(Post.account_id == account_id, Post.parent_id.is_(None))
 
 
 def get_post(db: Session, post_id: int, account_id: int) -> Post | None:

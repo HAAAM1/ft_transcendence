@@ -8,7 +8,7 @@ from sqlmodel import Session, select
 
 from ft_transcendence.app.features.bookmarks.model import Bookmark
 from ft_transcendence.app.features.likes.model import PostLike
-from ft_transcendence.app.features.posts.model import Post, PostDepth
+from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.tests.conftest import xnashPassword
 
 
@@ -25,7 +25,7 @@ def test_only_posts_table_exists_without_comments_or_replies(client: TestClient,
     assert "replies" not in table_names
 
 
-def test_unified_posts_comments_replies_likes_bookmarks_and_cascade(
+def test_unified_posts_nested_comments_likes_bookmarks_and_cascade(
     client: TestClient,
     sign_as_xnash,
     db_session: Session,
@@ -36,19 +36,23 @@ def test_unified_posts_comments_replies_likes_bookmarks_and_cascade(
     _, account = sign_as_xnash
     account_id = account["id"]
 
-    # 1. Create a top-level post
+    # 1. Create a top-level post with an image attachment
     post_res = client.post(
         f"/accounts/{account_id}/posts",
         data={"content": "Top level post"},
+        files={"file": ("post.png", _make_png_bytes(), "image/png")},
     )
     assert post_res.status_code == status.HTTP_201_CREATED, post_res.text
     post_data = post_res.json()
     post_id = post_data["id"]
     assert post_data["parent_id"] is None
-    assert post_data["depth"] == PostDepth.POST
     assert post_data["comment_count"] == 0
+    assert post_data["attachment_url"] == f"/posts/{post_id}/attachement"
+    att_res = client.get(post_data["attachment_url"])
+    assert att_res.status_code == status.HTTP_200_OK
+    assert att_res.headers["content-type"] == "image/png"
 
-    # 2. Create a comment via /posts/{post_id}/comments
+    # 2. Create a comment on the post via /posts/{post_id}/comments
     comment_res = client.post(
         f"/posts/{post_id}/comments",
         json={"content": "First comment"},
@@ -57,61 +61,32 @@ def test_unified_posts_comments_replies_likes_bookmarks_and_cascade(
     comment_data = comment_res.json()
     comment_id = comment_data["id"]
     assert comment_data["parent_id"] == post_id
-    assert comment_data["depth"] == PostDepth.COMMENT
     assert comment_data["like_count"] == 0
     assert comment_data["comment_count"] == 0
     assert comment_data["liked_by_me"] is False
     assert comment_data["bookmarked_by_me"] is False
 
-    # 3. Create a reply via /comments/{comment_id}/replies
-    reply_res = client.post(
-        f"/comments/{comment_id}/replies",
-        json={"content": "First reply"},
+    # 3. Create a nested comment (reply) on the comment via /posts/{comment_id}/comments
+    nested_res = client.post(
+        f"/posts/{comment_id}/comments",
+        json={"content": "Nested comment"},
     )
-    assert reply_res.status_code == status.HTTP_201_CREATED, reply_res.text
-    reply_data = reply_res.json()
-    reply_id = reply_data["id"]
-    assert reply_data["parent_id"] == comment_id
-    assert reply_data["depth"] == PostDepth.REPLY
+    assert nested_res.status_code == status.HTTP_201_CREATED, nested_res.text
+    nested_data = nested_res.json()
+    nested_id = nested_data["id"]
+    assert nested_data["parent_id"] == comment_id
 
-    # 4. Create a reply with an image attachment directly via /accounts/{account_id}/posts
-    img_reply_res = client.post(
-        f"/accounts/{account_id}/posts",
-        data={"content": "Reply with image", "parent_id": str(comment_id)},
-        files={"file": ("reply.png", _make_png_bytes(), "image/png")},
+    # 4. Create a deeper nested comment via /posts/{nested_id}/comments
+    deep_res = client.post(
+        f"/posts/{nested_id}/comments",
+        json={"content": "Deep nested comment"},
     )
-    assert img_reply_res.status_code == status.HTTP_201_CREATED, img_reply_res.text
-    img_reply_data = img_reply_res.json()
-    assert img_reply_data["parent_id"] == comment_id
-    assert img_reply_data["depth"] == PostDepth.REPLY
-    assert img_reply_data["attachment_url"] == f"/posts/{img_reply_data['id']}/attachement"
-    att_res = client.get(img_reply_data["attachment_url"])
-    assert att_res.status_code == status.HTTP_200_OK
-    assert att_res.headers["content-type"] == "image/png"
+    assert deep_res.status_code == status.HTTP_201_CREATED, deep_res.text
+    deep_data = deep_res.json()
+    assert deep_data["parent_id"] == nested_id
 
-    # 5. Depth rules strictly separate posts, comments, and replies
-    assert (
-        client.post(f"/comments/{post_id}/replies", json={"content": "Should fail"}).status_code
-        == status.HTTP_404_NOT_FOUND
-    )
-    assert (
-        client.post(f"/posts/{comment_id}/comments", json={"content": "Should fail"}).status_code
-        == status.HTTP_404_NOT_FOUND
-    )
-    assert (
-        client.post(f"/comments/{reply_id}/replies", json={"content": "Should fail"}).status_code
-        == status.HTTP_404_NOT_FOUND
-    )
-    assert (
-        client.post(
-            f"/accounts/{account_id}/posts",
-            data={"content": "Too deep", "parent_id": str(reply_id)},
-        ).status_code
-        == status.HTTP_400_BAD_REQUEST
-    )
-
-    # 6. Like and bookmark the comment and the reply using the posts endpoints
-    for target_id in (comment_id, reply_id):
+    # 5. Like and bookmark both comments using the posts endpoints
+    for target_id in (comment_id, nested_id):
         like_res = client.post(f"/posts/{target_id}/likes")
         assert like_res.status_code == status.HTTP_201_CREATED, like_res.text
         assert like_res.json() == {"post_id": target_id, "like_count": 1}
@@ -120,46 +95,43 @@ def test_unified_posts_comments_replies_likes_bookmarks_and_cascade(
         assert bookmark_res.status_code == status.HTTP_201_CREATED, bookmark_res.text
         assert bookmark_res.json() == {"post_id": target_id, "bookmarked": True}
 
-    # 7. Verify GET /posts/{id} returns hydrated comment & reply
+    # 6. Verify GET /posts/{id} returns hydrated comment & nested comment
     fetched_comment = client.get(f"/posts/{comment_id}")
     assert fetched_comment.status_code == status.HTTP_200_OK
     assert fetched_comment.json()["like_count"] == 1
-    assert fetched_comment.json()["comment_count"] == 2
+    assert fetched_comment.json()["comment_count"] == 1
     assert fetched_comment.json()["liked_by_me"] is True
     assert fetched_comment.json()["bookmarked_by_me"] is True
     assert fetched_comment.json()["parent_id"] == post_id
 
-    # 8. Verify GET /posts/{post_id}/comments and GET /comments/{comment_id}/replies
+    # 7. Verify GET /posts/{id}/comments works at every level
     comments_list = client.get(f"/posts/{post_id}/comments")
     assert comments_list.status_code == status.HTTP_200_OK
-    assert len(comments_list.json()["posts"]) == 1
-    assert comments_list.json()["posts"][0]["id"] == comment_id
+    assert [item["id"] for item in comments_list.json()["posts"]] == [comment_id]
     assert comments_list.json()["posts"][0]["liked_by_me"] is True
     assert comments_list.json()["posts"][0]["bookmarked_by_me"] is True
-    assert comments_list.json()["posts"][0]["comment_count"] == 2
+    assert comments_list.json()["posts"][0]["comment_count"] == 1
 
     single_comment = client.get(f"/posts/{post_id}/comments/{comment_id}")
     assert single_comment.status_code == status.HTTP_200_OK
     assert single_comment.json()["id"] == comment_id
 
-    replies_list = client.get(f"/comments/{comment_id}/replies")
-    assert replies_list.status_code == status.HTTP_200_OK
-    replies_posts = replies_list.json()["posts"]
-    assert [item["id"] for item in replies_posts] == [reply_id, img_reply_data["id"]]
-    assert replies_posts[0]["liked_by_me"] is True
-    assert replies_posts[0]["bookmarked_by_me"] is True
+    nested_list = client.get(f"/posts/{comment_id}/comments")
+    assert nested_list.status_code == status.HTTP_200_OK
+    assert [item["id"] for item in nested_list.json()["posts"]] == [nested_id]
+    assert nested_list.json()["posts"][0]["comment_count"] == 1
 
-    single_reply = client.get(f"/comments/{comment_id}/replies/{reply_id}")
-    assert single_reply.status_code == status.HTTP_200_OK
-    assert single_reply.json()["id"] == reply_id
+    deep_list = client.get(f"/posts/{nested_id}/comments")
+    assert deep_list.status_code == status.HTTP_200_OK
+    assert [item["id"] for item in deep_list.json()["posts"]] == [deep_data["id"]]
 
-    # 9. Verify account posts list, search, and trending only surface top-level posts
+    # 8. Verify account posts list, search, and trending only surface top-level posts
     account_posts = client.get(f"/accounts/{account_id}/posts")
     assert account_posts.status_code == status.HTTP_200_OK
     assert [item["id"] for item in account_posts.json()["posts"]] == [post_id]
     assert account_posts.json()["posts"][0]["comment_count"] == 1
 
-    search_res = client.get("/posts", params={"q": "First"})
+    search_res = client.get("/posts", params={"q": "Nested"})
     assert search_res.status_code == status.HTTP_200_OK
     assert search_res.json()["posts"] == []
 
@@ -171,16 +143,16 @@ def test_unified_posts_comments_replies_likes_bookmarks_and_cascade(
     assert trending_res.status_code == status.HTTP_200_OK
     assert [item["id"] for item in trending_res.json()["posts"]] == [post_id]
 
-    # 10. Verify liked and bookmarked lists include liked/bookmarked comment and reply with parent_id
+    # 9. Verify liked and bookmarked lists include liked/bookmarked comments with parent_id
     liked_res = client.get(f"/accounts/{account_id}/posts/liked")
     assert liked_res.status_code == status.HTTP_200_OK
-    assert {item["id"] for item in liked_res.json()["posts"]} == {comment_id, reply_id}
+    assert {item["id"] for item in liked_res.json()["posts"]} == {comment_id, nested_id}
 
     bookmarks_res = client.get("/bookmarks")
     assert bookmarks_res.status_code == status.HTTP_200_OK
-    assert {item["id"] for item in bookmarks_res.json()["posts"]} == {comment_id, reply_id}
+    assert {item["id"] for item in bookmarks_res.json()["posts"]} == {comment_id, nested_id}
 
-    # 11. Verify deleting the top-level post cascades to comments, replies, likes, and bookmarks
+    # 10. Verify deleting the top-level post cascades to all nested comments, likes, and bookmarks
     delete_res = client.delete(f"/posts/{post_id}")
     assert delete_res.status_code == status.HTTP_204_NO_CONTENT
 
@@ -195,7 +167,6 @@ def test_private_society_post_comment_isolation(
     create_account,
     sign_as_xnash,
 ):
-    # Owner creates a private society and a post inside it
     _, owner = sign_as_xnash
     society_res = client.post(
         "/societies",
@@ -220,7 +191,6 @@ def test_private_society_post_comment_isolation(
     assert comment_data["society_id"] == society_id
     assert comment_data["parent_id"] == soc_post_id
 
-    # Society post count and list only count top-level posts, not comments
     soc_detail = client.get(f"/societies/{society_id}")
     assert soc_detail.status_code == status.HTTP_200_OK
     assert soc_detail.json()["post_count"] == 1
@@ -229,7 +199,6 @@ def test_private_society_post_comment_isolation(
     assert soc_posts.status_code == status.HTTP_200_OK
     assert [p["id"] for p in soc_posts.json()["posts"]] == [soc_post_id]
 
-    # Log in as an outsider account
     outsider_email = "outsider@1337.ma"
     create_account("outsider", outsider_email, xnashPassword)
     login_res = client.post(

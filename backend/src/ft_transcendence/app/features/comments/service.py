@@ -2,13 +2,12 @@ from sqlmodel import Session
 
 from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.comments.schema import CommentCreate
-from ft_transcendence.app.features.posts.model import PostDepth
 from ft_transcendence.app.features.posts.schema import PaginatedPosts, PostRead
 from ft_transcendence.app.features.posts.service import (
-    create_child_post,
-    delete_child_post,
-    get_child_post,
-    list_child_posts,
+    create_comment as create_comment_post,
+    delete_comment as delete_comment_post,
+    get_comment as get_comment_post,
+    list_comments as list_comment_posts,
 )
 
 
@@ -18,14 +17,7 @@ def create_comment(
     account_id: int,
     payload: CommentCreate,
 ) -> PostRead:
-    return create_child_post(
-        db,
-        post_id,
-        account_id,
-        payload.content,
-        expected_parent_depth=PostDepth.POST,
-        parent_not_found_detail="Post not found",
-    )
+    return create_comment_post(db, post_id, account_id, payload.content)
 
 
 def list_comments(
@@ -35,16 +27,7 @@ def list_comments(
     cursor: str | None,
     limit: int,
 ) -> PaginatedPosts:
-    return list_child_posts(
-        db,
-        post_id,
-        current_account_id,
-        cursor,
-        limit,
-        ascending=False,
-        expected_parent_depth=PostDepth.POST,
-        parent_not_found_detail="Post not found",
-    )
+    return list_comment_posts(db, post_id, current_account_id, cursor, limit)
 
 
 def get_comment(
@@ -53,15 +36,7 @@ def get_comment(
     comment_id: int,
     current_account_id: int,
 ) -> PostRead:
-    return get_child_post(
-        db,
-        post_id,
-        comment_id,
-        current_account_id,
-        expected_parent_depth=PostDepth.POST,
-        parent_not_found_detail="Post not found",
-        child_not_found_detail="Comment not found",
-    )
+    return get_comment_post(db, post_id, comment_id, current_account_id)
 
 
 def delete_comment(
@@ -70,13 +45,4 @@ def delete_comment(
     comment_id: int,
     current_account: Account,
 ) -> None:
-    delete_child_post(
-        db,
-        post_id,
-        comment_id,
-        current_account,
-        expected_parent_depth=PostDepth.POST,
-        parent_not_found_detail="Post not found",
-        child_not_found_detail="Comment not found",
-        forbidden_detail="You cannot delete another account's comment",
-    )
+    delete_comment_post(db, post_id, comment_id, current_account)

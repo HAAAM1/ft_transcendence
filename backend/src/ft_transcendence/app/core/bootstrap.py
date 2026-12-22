@@ -30,11 +30,6 @@ COMMENT_PERMISSIONS = frozenset({
     "comments.read",
     "comments.delete",
 })
-REPLY_PERMISSIONS = frozenset({
-    "replies.create",
-    "replies.read",
-    "replies.delete",
-})
 POST_LIKE_PERMISSIONS = frozenset({
     "post_likes.create",
     "post_likes.delete",
@@ -77,7 +72,6 @@ REQUIRED_PERMISSIONS = (
     | PROFILE_PERMISSIONS
     | POST_PERMISSIONS
     | COMMENT_PERMISSIONS
-    | REPLY_PERMISSIONS
     | POST_LIKE_PERMISSIONS
     | BOOKMARK_PERMISSIONS
     | SOCIETY_PERMISSIONS
@@ -97,8 +91,6 @@ ADMIN_PERMISSIONS = frozenset({
     "posts.delete",
     "comments.read",
     "comments.delete",
-    "replies.read",
-    "replies.delete",
     "societies.read",
     "societies.delete",
 }) | SESSION_PERMISSIONS

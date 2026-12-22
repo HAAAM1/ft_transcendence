@@ -1,0 +1,28 @@
+from sqlmodel import Session
+
+from ft_transcendence.app.features.events.hub import hub
+from ft_transcendence.app.features.notifications.model import Notification
+
+
+def notify(
+    db: Session, recipient_id: int, type: str, title: str, message: str
+) -> Notification:
+    notification = Notification(
+        user_id=recipient_id, type=type, title=title, message=message
+    )
+    db.add(notification)
+    db.commit()
+    db.refresh(notification)
+    hub.publish(
+        [str(recipient_id)],
+        "notification",
+        {
+            "id": notification.id,
+            "type": notification.type,
+            "title": notification.title,
+            "message": notification.message,
+            "is_read": notification.is_read,
+            "creation_date": notification.creation_date.isoformat(),
+        },
+    )
+    return notification

@@ -2,27 +2,19 @@ from fastapi import HTTPException
 from sqlmodel import Session
 
 from ft_transcendence.app.features.api_keys.model import APIKey
-from ft_transcendence.app.features.posts.model import Post, PostDepth
+from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.posts.schema import PostCreate, PostRead
-from ft_transcendence.app.features.posts.service import build_post_reads, resolve_parent_post
+from ft_transcendence.app.features.posts.service import build_post_reads
 from ft_transcendence.app.features.public_api import repository
 from ft_transcendence.app.features.public_api.schema import PublicPostReplace
 
 
 def create_post(db: Session, api_key: APIKey, payload: PostCreate) -> PostRead:
-    depth = PostDepth.POST
-    society_id = None
-    if payload.parent_id is not None:
-        depth, society_id = resolve_parent_post(db, payload.parent_id, api_key.account_id)
-
     post = repository.save(
         db,
         Post(
             account_id=api_key.account_id,
             content=payload.content,
-            parent_id=payload.parent_id,
-            depth=depth,
-            society_id=society_id,
         ),
     )
     return build_post_reads(db, [post], api_key.account_id)[0]

@@ -9,7 +9,7 @@ from ft_transcendence.app.core.database import get_session
 from ft_transcendence.app.features.auth.model import AuthSession
 from ft_transcendence.app.common.utils import time_now
 from ft_transcendence.app.core.security import hash_token
-from ft_transcendence.app.features.events import hub
+from ft_transcendence.app.features.events.hub import hub
 
 HEARTBEAT_SECONDS = 15
 RECONNECT_DELAY_MS = 3000
@@ -31,10 +31,10 @@ def get_stream_user_id(
             raise HTTPException(status_code=401, detail="Invalid session")
         if auth_session.expires_at <= time_now():
             raise HTTPException(status_code=401, detail="Session expired")
-        return auth_session.account_id
+        return str(auth_session.account_id)
 
 async def _event_stream(user_id: str, last_event_id: int | None) -> AsyncIterator[str]:
-    sub, backlog = hub.Subscription(user_id, last_event_id)
+    sub, backlog = hub.subscribe(user_id, last_event_id)
     try:
         yield f"retry: {RECONNECT_DELAY_MS}\n\n"
         for event in backlog:

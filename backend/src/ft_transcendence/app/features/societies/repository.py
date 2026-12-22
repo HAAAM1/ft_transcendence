@@ -3,7 +3,7 @@ from sqlmodel import Session, select
 
 from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.authorization.model import Role
-from ft_transcendence.app.features.posts.model import Post, PostDepth
+from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.profiles.model import Profile
 from ft_transcendence.app.features.societies.model import (
     Society,
@@ -109,7 +109,7 @@ def get_post_counts(db: Session, society_ids: list[int]) -> dict[int, int]:
     return dict(
         db.exec(
             select(Post.society_id, func.count(Post.id))
-            .where(Post.society_id.in_(society_ids), Post.depth == PostDepth.POST)
+            .where(Post.society_id.in_(society_ids), Post.parent_id.is_(None))
             .group_by(Post.society_id)
         ).all()
     )
@@ -197,7 +197,7 @@ def get_members_page(
 
 
 def list_society_posts_statement(society_id: int):
-    return select(Post).where(Post.society_id == society_id, Post.depth == PostDepth.POST)
+    return select(Post).where(Post.society_id == society_id, Post.parent_id.is_(None))
 
 
 def get_society_post(db: Session, society_id: int, post_id: int) -> Post | None:
