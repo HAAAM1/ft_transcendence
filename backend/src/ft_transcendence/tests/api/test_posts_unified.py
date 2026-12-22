@@ -6,9 +6,11 @@ from PIL import Image
 from sqlalchemy import inspect
 from sqlmodel import Session, select
 
+from ft_transcendence.app.features.api_keys.service import MAX_API_KEYS_PER_ACCOUNT
 from ft_transcendence.app.features.bookmarks.model import Bookmark
 from ft_transcendence.app.features.likes.model import PostLike
 from ft_transcendence.app.features.posts.model import Post
+from ft_transcendence.app.features.public_api.description import PUBLIC_API_TITLE
 from ft_transcendence.tests.conftest import xnashPassword
 
 
@@ -221,7 +223,7 @@ def test_private_society_post_comment_isolation(
     assert client.get("/accounts/999999/posts/liked").status_code == status.HTTP_404_NOT_FOUND
 
 
-def test_public_api_posts_and_validation(client: TestClient, sign_as_xnash):
+def test_public_api_posts_immutable_after_creation(client: TestClient, sign_as_xnash):
     _session, _account = sign_as_xnash
     key_res = client.post("/api-keys", json={"name": "test-key"})
     assert key_res.status_code == status.HTTP_201_CREATED, key_res.text
@@ -232,17 +234,13 @@ def test_public_api_posts_and_validation(client: TestClient, sign_as_xnash):
     assert create_res.status_code == status.HTTP_201_CREATED, create_res.text
     post_id = create_res.json()["id"]
 
-    # PUT /api/v1/posts/{post_id} must reject null/empty content
-    bad_put = client.put(f"/api/v1/posts/{post_id}", json={}, headers=headers)
-    assert bad_put.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
-
-    good_put = client.put(
+    # Posts cannot be updated after creation
+    put_res = client.put(
         f"/api/v1/posts/{post_id}",
         json={"content": "Updated API post"},
         headers=headers,
     )
-    assert good_put.status_code == status.HTTP_200_OK
-    assert good_put.json()["content"] == "Updated API post"
+    assert put_res.status_code == status.HTTP_405_METHOD_NOT_ALLOWED
 
     list_res = client.get("/api/v1/posts", headers=headers)
     assert list_res.status_code == status.HTTP_200_OK
@@ -250,3 +248,95 @@ def test_public_api_posts_and_validation(client: TestClient, sign_as_xnash):
 
     del_res = client.delete(f"/api/v1/posts/{post_id}", headers=headers)
     assert del_res.status_code == status.HTTP_204_NO_CONTENT
+
+
+def test_public_api_dedicated_docs(client: TestClient):
+    spec_res = client.get("/api/v1/openapi.json")
+    assert spec_res.status_code == status.HTTP_200_OK
+    spec = spec_res.json()
+    assert spec["info"]["title"] == PUBLIC_API_TITLE
+    assert "Secret Societies" in spec["info"]["description"]
+    paths = list(spec["paths"].keys())
+    assert paths
+    assert all(path.startswith("/api/v1/") for path in paths)
+    assert "APIKey" in spec["components"]["securitySchemes"]
+
+    docs_res = client.get("/api/v1/docs")
+    assert docs_res.status_code == status.HTTP_200_OK
+    assert "/api/v1/openapi.json" in docs_res.text
+
+    redoc_res = client.get("/api/v1/redoc")
+    assert redoc_res.status_code == status.HTTP_200_OK
+    assert "/api/v1/openapi.json" in redoc_res.text
+
+
+def test_api_key_unique_name_and_delete_by_name(
+    client: TestClient,
+    create_account,
+    sign_as_xnash,
+):
+    _, owner = sign_as_xnash
+
+    create_res = client.post("/api-keys", json={"name": "  secret-cli  "})
+    assert create_res.status_code == status.HTTP_201_CREATED, create_res.text
+    assert create_res.json()["name"] == "secret-cli"
+    raw_key = create_res.json()["api_key"]
+
+    # Same account cannot create a duplicate API key name
+    dup_res = client.post("/api-keys", json={"name": "secret-cli"})
+    assert dup_res.status_code == status.HTTP_409_CONFLICT
+
+    # Another account can use the same name, and cannot revoke the first user's key
+    create_account("other_user", "other@1337.ma", xnashPassword)
+    assert (
+        client.post(
+            "/sessions",
+            json={"email": "other@1337.ma", "password": xnashPassword},
+        ).status_code
+        == status.HTTP_201_CREATED
+    )
+    other_create = client.post("/api-keys", json={"name": "secret-cli"})
+    assert other_create.status_code == status.HTTP_201_CREATED
+
+    # Switch back to owner, list keys (no secrets exposed), and revoke by name
+    assert (
+        client.post(
+            "/sessions",
+            json={"email": owner["email"], "password": xnashPassword},
+        ).status_code
+        == status.HTTP_201_CREATED
+    )
+    list_keys_res = client.get("/api-keys")
+    assert list_keys_res.status_code == status.HTTP_200_OK
+    listed = list_keys_res.json()
+    assert len(listed) == 1
+    assert listed[0]["name"] == "secret-cli"
+    assert "api_key" not in listed[0]
+    assert "key_hash" not in listed[0]
+
+    revoke_res = client.delete("/api-keys/name/secret-cli")
+    assert revoke_res.status_code == status.HTTP_204_NO_CONTENT
+    assert client.get("/api-keys").json() == []
+
+    # Revoked key no longer authenticates; revoking again returns 404
+    assert (
+        client.get("/api/v1/posts", headers={"X-API-Key": raw_key}).status_code
+        == status.HTTP_401_UNAUTHORIZED
+    )
+    assert client.delete("/api-keys/name/secret-cli").status_code == status.HTTP_404_NOT_FOUND
+
+
+def test_api_key_limit_per_account(client: TestClient, sign_as_xnash):
+    _session, _account = sign_as_xnash
+
+    for i in range(MAX_API_KEYS_PER_ACCOUNT):
+        res = client.post("/api-keys", json={"name": f"key-{i}"})
+        assert res.status_code == status.HTTP_201_CREATED, res.text
+
+    limit_res = client.post("/api-keys", json={"name": "key-overflow"})
+    assert limit_res.status_code == status.HTTP_409_CONFLICT
+    assert f"({MAX_API_KEYS_PER_ACCOUNT})" in limit_res.json()["detail"]
+
+    # Revoking one frees a slot for a new key
+    assert client.delete("/api-keys/name/key-0").status_code == status.HTTP_204_NO_CONTENT
+    assert client.post("/api-keys", json={"name": "key-replacement"}).status_code == status.HTTP_201_CREATED
