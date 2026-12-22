@@ -72,7 +72,3 @@ class SocietyMemberRead(SQLModel):
 class PaginatedSocietyMembers(SQLModel):
     members: list[SocietyMemberRead]
     cursor: str | None
-
-
-class SocietyPostUpdate(SQLModel):
-    content: TrimmedStr = Field(min_length=1, max_length=255)

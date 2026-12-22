@@ -64,7 +64,7 @@ def test_organization_lifecycle_members_and_posts(
         member_id,
     }
 
-    # 4. Log in as added member and create, read, update a post inside organization
+    # 4. Log in as added member and create/read a post inside organization (immutable after publish)
     login_member = client.post(
         "/sessions",
         json={"email": "member1@1337.ma", "password": xnashPassword},
@@ -83,12 +83,17 @@ def test_organization_lifecycle_members_and_posts(
     assert post_read.status_code == status.HTTP_200_OK
     assert [p["id"] for p in post_read.json()["posts"]] == [post_id]
 
-    post_update = client.patch(
+    post_patch = client.patch(
         f"/societies/{society_id}/posts/{post_id}",
         json={"content": "Org announcement edited"},
     )
-    assert post_update.status_code == status.HTTP_200_OK, post_update.text
-    assert post_update.json()["content"] == "Org announcement edited"
+    assert post_patch.status_code == status.HTTP_405_METHOD_NOT_ALLOWED
+
+    api_post_put = client.put(
+        f"/api/v1/societies/{society_id}/posts/{post_id}",
+        json={"content": "Org announcement edited"},
+    )
+    assert api_post_put.status_code == status.HTTP_405_METHOD_NOT_ALLOWED
 
     # 5. Switch back to owner, remove user, delete post, and delete organization
     login_owner = client.post(

@@ -21,7 +21,6 @@ from ft_transcendence.app.features.societies.schema import (
     SocietyMemberAdd,
     SocietyMemberRead,
     SocietyMemberRoleUpdate,
-    SocietyPostUpdate,
     SocietyRead,
     SocietyUpdate,
 )
@@ -200,25 +199,6 @@ def list_society_posts(
 ) -> PaginatedPosts:
     """List posts inside a society."""
     return service.list_society_posts(db, society_id, current_account.id, cursor, limit)
-
-
-@society_router.patch("/{society_id}/posts/{post_id}", response_model=PostRead)
-def update_society_post(
-    society_id: int,
-    post_id: int,
-    payload: SocietyPostUpdate,
-    current_account: CurrentAccountDep,
-    db: SessionDep,
-    _: Annotated[None, Depends(require_permission("posts.create"))],
-) -> PostRead:
-    """Update a society post's content (author or society owner/moderator)."""
-    return service.update_society_post(
-        db,
-        society_id,
-        post_id,
-        current_account.id,
-        payload,
-    )
 
 
 @society_router.delete("/{society_id}/posts/{post_id}", status_code=204)

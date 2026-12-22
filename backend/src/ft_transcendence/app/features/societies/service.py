@@ -15,10 +15,7 @@ from ft_transcendence.app.features.posts.schema import (
     PostCreate,
     PostRead,
 )
-from ft_transcendence.app.features.posts.service import (
-    build_post_reads,
-    paginate_posts,
-)
+from ft_transcendence.app.features.posts.service import paginate_posts
 from ft_transcendence.app.features.societies import repository
 from ft_transcendence.app.features.societies.model import (
     Society,
@@ -33,7 +30,6 @@ from ft_transcendence.app.features.societies.schema import (
     SocietyMemberAdd,
     SocietyMemberRead,
     SocietyMemberRoleUpdate,
-    SocietyPostUpdate,
     SocietyRead,
     SocietyUpdate,
 )
@@ -567,36 +563,6 @@ def list_society_posts(
 
     statement = repository.list_society_posts_statement(society_id)
     return paginate_posts(db, statement, current_account_id, cursor, limit)
-
-
-def update_society_post(
-    db: Session,
-    society_id: int,
-    post_id: int,
-    current_account_id: int,
-    payload: SocietyPostUpdate,
-) -> PostRead:
-    _require_society(db, society_id)
-    member = _require_membership(db, society_id, current_account_id)
-
-    post = repository.get_society_post(db, society_id, post_id)
-    if post is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Post not found",
-        )
-    if post.account_id != current_account_id and member.role not in {
-        SocietyRole.owner,
-        SocietyRole.moderator,
-    }:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="You cannot update another member's post",
-        )
-
-    post.content = payload.content
-    post = repository.save_post(db, post)
-    return build_post_reads(db, [post], current_account_id)[0]
 
 
 def delete_society_post(
