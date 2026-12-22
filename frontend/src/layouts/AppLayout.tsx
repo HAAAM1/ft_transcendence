@@ -42,6 +42,7 @@ export async function clientLoader({ request }: ClientLoaderFunctionArgs) {
 
 type LayoutContext = {
   onOpenSideBar: Dispatch<SetStateAction<boolean>>;
+  onlineById: Record<number, boolean | null>;
 };
 
 export function useLayoutContext() {
@@ -59,10 +60,18 @@ export default function AppLayout() {
         && matchPath("/profile/:id?", navigation.location.pathname);
     const isOpen = state?.popupOpen === true;
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const [onlineById, setOnlineById] = useState<Record<number, boolean | null>>({});
     const style = pathname.startsWith("/chat/conversation/") ? "" : "pb-14 sm:pb-0";
 
     useEffect(() => {
         const events = new EventSource(`${client.getConfig().baseUrl}/events`, { withCredentials: true });
+
+        events.onopen = () => setOnlineById({});
+        events.addEventListener("presence", event => {
+            const changes = JSON.parse(event.data);
+            setOnlineById(previous => ({ ...previous, ...changes }));
+        });
+        events.onerror = () => setOnlineById({});
 
         function refreshFriends() {
             queryClient.invalidateQueries({ queryKey: ["notifications", accountId] });
@@ -125,7 +134,7 @@ export default function AppLayout() {
                         <SearchBar />
                     </>
                 ) : (
-                    <Outlet context={{ onOpenSideBar: setIsSidebarOpen } satisfies LayoutContext} />
+                    <Outlet context={{ onOpenSideBar: setIsSidebarOpen, onlineById } satisfies LayoutContext} />
                 )}
             </main>
             <BottomNavbar unread={unread} onOpenPopup={handleOpenPopUp} />

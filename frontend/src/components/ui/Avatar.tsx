@@ -1,36 +1,39 @@
-import defaultProfile from '../../assets/default_profile.png'
+import { useTranslation } from "react-i18next";
+import defaultProfile from "../../assets/default_profile.png";
 import { client } from "../../client/client.gen";
-import { useLocation } from 'react-router';
 
 interface AvatarProps {
-    src?: string;
-    size?: number;
-    isFriend?: boolean
+  src?: string;
+  size?: number;
+  online?: boolean | null;
 }
 
-function Avatar({ src, size = 40, isFriend = false }: AvatarProps) {
-    // const imgURL = user && user.avatar ? user.avatar : defaultProfile;
-    const { pathname } = useLocation();
+function Avatar({ src, size = 40, online }: AvatarProps)
+{
+  return (
+    <div className="relative shrink-0">
+      <img
+        src={src ? `${client.getConfig().baseUrl ?? ""}${src}` : defaultProfile}
+        width={size}
+        className="rounded-full hover:brightness-90 transition-[filter] ease-in-out object-cover"
+        alt="avatar"
+      />
+      {online != null && <StatusDot online={online} size={size} />}
+    </div>
+  );
+}
 
-    return (
-        <div className="relative shrink-0">
-            <img src={src? `${client.getConfig().baseUrl ?? ""}${src}`: defaultProfile}  width={size} className="rounded-full hover:brightness-90 transition-[filter] ease-in-out object-cover" alt="avatar" />
-            {isFriend &&
-                (
-                    size > 48 ?
-                        // <span className="absolute bottom-1 inset-e-1 inline-block size-20/100 bg-ink-green border-4 border-ink-white dark:border-dark-bg rounded-full"></span>
-                        <span className="absolute bottom-1 inset-e-1 inline-block size-20/100 border-4 border-ink-white dark:border-dark-bg bg-transparent rounded-full">
-                            <span className="absolute inline-block size-full border-3 border-ink-slate bg-ink-white dark:bg-dark-bg rounded-full"></span>
-                        </span>                        
-                        :
-                        <span className="absolute bottom-0 inset-e-0 inline-block size-30/100 bg-ink-green border-3 border-ink-white dark:border-dark-bg rounded-full"></span>
-                        // <span className="absolute bottom-0 inset-e-0 inline-block size-32/100 border-3 border-ink-white dark:border-dark-bg bg-transparent rounded-full">
-                        //     <span className="absolute inline-block size-full border-2 border-ink-slate bg-ink-white dark:bg-dark-bg rounded-full"></span>
-                        // </span>
-                )
-            }
-        </div>
-    );
+function StatusDot({ online, size }: { online: boolean; size: number })
+{
+  const { t } = useTranslation("chat");
+  const label = t(online ? "online" : "offline");
+  const position = size > 48 ? "bottom-1 inset-e-1 size-5" : "bottom-0 inset-e-0 size-3.5";
+  const color = online ? "bg-ink-green" : "bg-ink-slate";
+
+  return (
+    <span role="img" aria-label={label} title={label}
+      className={`absolute rounded-full border-2 border-light-bg dark:border-dark-bg ${position} ${color}`} />
+  );
 }
 
 export default Avatar;

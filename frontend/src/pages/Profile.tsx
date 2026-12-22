@@ -13,6 +13,7 @@ import SearchBar from "../components/ui/SearchBar";
 import NavMenu from "../components/layout/NavMenu";
 import Avatar from "../components/ui/Avatar";
 import { useTranslation } from "react-i18next";
+import { useLayoutContext } from "../layouts/AppLayout";
 import { ChatCircleIcon as ChatCircle, UserPlusIcon as UserPlus, UserMinusIcon as UserMinus } from "@phosphor-icons/react";
 
 export async function clientLoader({ params }: ClientLoaderFunctionArgs) {
@@ -45,7 +46,9 @@ function ProfileContent({ profile: initialProfile }: { profile: ProfileRead }) {
     const comments = useGetProfileComments(profile.account_id, tab === 1);
     const likes = useGetLikedPosts(profile.account_id, 20, tab === 2);
     const activity = [posts, comments, likes][tab];
-    const { t } = useTranslation("profile");
+    const { t } = useTranslation(["profile", "chat"]);
+    const { onlineById } = useLayoutContext();
+    const online = onlineById[profile.account_id];
     const accountId = useRouteLoaderData<number>("layouts/AppLayout");
 
     function changeTab(index: number) {
@@ -65,9 +68,12 @@ function ProfileContent({ profile: initialProfile }: { profile: ProfileRead }) {
                 </header>
                 <div className="p-4 flex flex-col text-sm border-inherit" >
                     <div className="flex items-center mb-4 sm:mb-0">
-                        <Avatar size={100} src={profile.avatar_url} />
+                        <Avatar size={100} src={profile.avatar_url} online={online} />
                         <div className="ms-4">
                             <h1 className="h1 mb-1">{profile.display_name}</h1>
+                            {online != null && (
+                                <p className="text-ink-gray dark:text-ink-slate">{t(online ? "chat:online" : "chat:offline")}</p>
+                            )}
                         </div>
                     </div>
                     <div className="flex flex-wrap gap-2 justify-end w-full border-inherit">

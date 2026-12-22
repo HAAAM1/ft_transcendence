@@ -24,6 +24,8 @@ from ft_transcendence.app.features.friends.schema import (
 )
 from ft_transcendence.app.features.friends.service import (
     dismiss_request_notification,
+)
+from ft_transcendence.app.features.friends.service import (
     send_friend_request as create_friendship_request,
 )
 from ft_transcendence.app.features.notifications.service import notify
@@ -254,6 +256,7 @@ def accept_friend_request(
         current_account.profile.display_name, "Accepted your friend request.",
         actor_id=current_account.id,
     )
+    hub.update_friendship(str(current_account.id), str(friendship.requester_id), accepted=True)
 
     return FriendshipRead.model_validate(friendship, update={"profile": profile})
 
@@ -279,11 +282,14 @@ def delete_friendship(
     friendship = db.exec(statement.with_for_update()).first()
     if friendship is None:
         raise HTTPException(status_code=404, detail="Friend request not found")
-    if friendship.status == FriendshipStatus.pending:
+    was_accepted = friendship.status == FriendshipStatus.accepted
+    if not was_accepted:
         dismiss_request_notification(db, friendship)
     other_id = friendship.requester_id
     if other_id == current_account.id:
         other_id = friendship.addressee_id
     db.delete(friendship)
     db.commit()
+    if was_accepted:
+        hub.update_friendship(str(current_account.id), str(other_id), accepted=False)
     hub.publish([str(other_id)], "friendship_changed", {})

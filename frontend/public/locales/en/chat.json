@@ -1,7 +1,7 @@
 {
     "title": "Chat",
-    "online": "online",
-    "offline": "offline",
+    "online": "Online",
+    "offline": "Offline",
     "empty": "No conversations yet.",
     "select": "Select a conversation",
     "loading": "Loading…",
