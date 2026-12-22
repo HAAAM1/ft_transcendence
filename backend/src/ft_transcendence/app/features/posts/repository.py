@@ -1,12 +1,17 @@
 from sqlalchemy import func
 from sqlmodel import Session, select
 
+from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.authorization.model import Role
 from ft_transcendence.app.features.bookmarks.model import Bookmark
 from ft_transcendence.app.features.likes.model import PostLike
 from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.profiles.model import Profile
 from ft_transcendence.app.features.societies.model import Society, SocietyMember
+
+
+def get_account(db: Session, account_id: int) -> Account | None:
+    return db.get(Account, account_id)
 
 
 def get_post(db: Session, post_id: int) -> Post | None:
@@ -48,6 +53,37 @@ def get_society_member(
             SocietyMember.account_id == account_id,
         )
     ).first()
+
+
+def list_account_posts_statement(account_id: int):
+    return select(Post).where(
+        Post.account_id == account_id,
+        Post.society_id.is_(None),
+        Post.parent_id.is_(None),
+    )
+
+
+def search_public_posts_page(
+    db: Session,
+    query: str,
+    offset: int,
+    limit: int,
+) -> tuple[list[Post], bool]:
+    # Escape SQL LIKE wildcards (\, %, _) so characters like "%" match literally.
+    escaped_q = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    statement = (
+        select(Post)
+        .where(
+            Post.society_id.is_(None),
+            Post.parent_id.is_(None),
+            Post.content.ilike(f"%{escaped_q}%", escape="\\"),
+        )
+        .order_by(Post.created_at.desc(), Post.id.desc())
+        .offset(offset)
+        .limit(limit + 1)
+    )
+    rows = db.exec(statement).all()
+    return rows[:limit], len(rows) > limit
 
 
 def get_post_page(db: Session, statement, limit: int) -> tuple[list[Post], bool]:

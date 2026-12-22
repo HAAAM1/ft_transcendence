@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from pathlib import Path
 
 from fastapi import HTTPException, status
 from sqlalchemy import and_, or_
@@ -12,9 +13,13 @@ from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.posts.schema import (
     PaginatedPosts,
     PostAuthorRead,
+    PostCreate,
     PostRead,
+    PostSearchResult,
 )
 from ft_transcendence.app.features.societies.model import Society, SocietyMember
+from ft_transcendence.app.features.uploads.model import UploadedFile
+from ft_transcendence.app.features.uploads.service import save_post_image
 
 
 def filter_visible_posts(statement, current_account_id: int):
@@ -107,6 +112,148 @@ def paginate_posts(
         posts=build_post_reads(db, posts, current_account_id),
         cursor=next_cursor,
     )
+
+
+def create_account_post(
+    db: Session,
+    account_id: int,
+    current_account_id: int,
+    payload: PostCreate,
+) -> PostRead:
+    """Create a top-level post for the authenticated account."""
+    if current_account_id != account_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You cannot create a post for another account",
+        )
+
+    profile = repository.get_profile(db, current_account_id)
+    if profile is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Profile not found",
+        )
+
+    new_post = Post(
+        account_id=current_account_id,
+        content=payload.content,
+    )
+    if payload.file is not None:
+        path = save_post_image(payload.file)
+        new_post.attachment = UploadedFile(path=str(path))
+
+    new_post = repository.save_post(db, new_post)
+    return PostRead(
+        id=new_post.id,
+        content=new_post.content,
+        created_at=new_post.created_at,
+        attachment_url=new_post.attachment_url,
+        author=PostAuthorRead(
+            account_id=profile.account_id,
+            display_name=profile.display_name,
+            avatar_url=profile.avatar_url,
+        ),
+        like_count=0,
+        comment_count=0,
+        liked_by_me=False,
+        bookmarked_by_me=False,
+    )
+
+
+def list_account_posts(
+    db: Session,
+    account_id: int,
+    current_account_id: int,
+    cursor: str | None,
+    limit: int,
+) -> PaginatedPosts:
+    """List top-level non-society posts authored by account_id."""
+    if repository.get_account(db, account_id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Account not found",
+        )
+
+    statement = repository.list_account_posts_statement(account_id)
+    return paginate_posts(db, statement, current_account_id, cursor, limit)
+
+
+def search_posts(
+    db: Session,
+    query: str,
+    current_account_id: int,
+    offset: int,
+    page_size: int,
+) -> PostSearchResult:
+    """Search top-level public posts by content keyword."""
+    posts, has_next = repository.search_public_posts_page(
+        db,
+        query,
+        offset,
+        page_size,
+    )
+    next_offset = offset + page_size if has_next else None
+    return PostSearchResult(
+        posts=build_post_reads(db, posts, current_account_id),
+        next_offset=next_offset,
+    )
+
+
+def get_post_detail(
+    db: Session,
+    post_id: int,
+    current_account_id: int,
+) -> PostRead:
+    """Retrieve a single post or comment by ID after access verification."""
+    post = require_post_access(db, post_id, current_account_id)
+    return build_post_reads(db, [post], current_account_id)[0]
+
+
+def delete_post_by_id(
+    db: Session,
+    post_id: int,
+    current_account: Account,
+) -> None:
+    """Delete a post or comment if owned by the caller or a site admin."""
+    post = repository.get_post(db, post_id)
+    if post is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Post not found",
+        )
+
+    if post.account_id != current_account.id:
+        role = (
+            repository.get_role(db, current_account.role_id)
+            if current_account.role_id is not None
+            else None
+        )
+        if role is None or role.name != ADMIN_ROLE_NAME:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="You cannot delete another account's post",
+            )
+
+    repository.delete_post(db, post)
+
+
+def get_post_attachment_path(db: Session, post_id: int) -> Path:
+    """Return the validated disk path for a post's attachment."""
+    post = repository.get_post(db, post_id)
+    if post is None or post.attachment is None or post.attachment.deleted:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Attachment not found",
+        )
+
+    path = Path(post.attachment.path)
+    if not path.is_file():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Attachment not found",
+        )
+
+    return path
 
 
 def require_post_access(
