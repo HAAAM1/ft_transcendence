@@ -44,6 +44,7 @@ class PostRead(PostBase):
     attachment_url: str | None
     bookmarked_by_me: bool = False
     society_id: int | None = None
+    society_name: str | None = None
     parent_id: int | None = None
 
 
