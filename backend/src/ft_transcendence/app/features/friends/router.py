@@ -100,6 +100,7 @@ def _paginate_friendships(
     results = []
     for friendship, profile in friendships:
         request = FriendshipRead.model_validate(friendship, update={"profile": profile})
+        request.profile.friendship_id = friendship.id
         request.profile.friendship_status = friendship.status
         if friendship.status == FriendshipStatus.pending:
             if friendship.addressee_id == profile.account_id:

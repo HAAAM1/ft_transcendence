@@ -2,6 +2,10 @@ from pydantic import field_validator
 from sqlmodel import Field, SQLModel
 
 from ft_transcendence.app.common.types import TrimmedStr
+from ft_transcendence.app.features.friends.enums import (
+    FriendshipDirection,
+    FriendshipStatus,
+)
 
 
 class ProfileBase(SQLModel):
@@ -29,8 +33,9 @@ class ProfileRead(ProfileBase):
     avatar_url: str | None
     bio: TrimmedStr | None = Field(max_length=150)
 
-    friendship_status: str | None = None
-    friendship_direction: str | None = None
+    friendship_id: int | None = None
+    friendship_status: FriendshipStatus | None = None
+    friendship_direction: FriendshipDirection | None = None
     friends_count: int = 0
 
 

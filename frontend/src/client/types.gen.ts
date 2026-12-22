@@ -162,6 +162,11 @@ export type FriendshipCreate = {
 };
 
 /**
+ * FriendshipDirection
+ */
+export type FriendshipDirection = 'sent' | 'received';
+
+/**
  * FriendshipRead
  */
 export type FriendshipRead = {
@@ -184,6 +189,11 @@ export type FriendshipRead = {
      */
     created_at: string;
 };
+
+/**
+ * FriendshipSort
+ */
+export type FriendshipSort = 'asc' | 'desc';
 
 /**
  * FriendshipStatus
@@ -415,20 +425,6 @@ export type PaginatedSocietyMembers = {
 };
 
 /**
- * PaginatedSocietyMessages
- */
-export type PaginatedSocietyMessages = {
-    /**
-     * Messages
-     */
-    messages: Array<SocietyMessageRead>;
-    /**
-     * Cursor
-     */
-    cursor: string | null;
-};
-
-/**
  * PasswordChange
  */
 export type PasswordChange = {
@@ -570,13 +566,11 @@ export type ProfileRead = {
      */
     bio: string | null;
     /**
-     * Friendship Status
+     * Friendship Id
      */
-    friendship_status?: string | null;
-    /**
-     * Friendship Direction
-     */
-    friendship_direction?: string | null;
+    friendship_id?: number | null;
+    friendship_status?: FriendshipStatus | null;
+    friendship_direction?: FriendshipDirection | null;
     /**
      * Friends Count
      */
@@ -604,7 +598,7 @@ export type PublicPostReplace = {
     /**
      * Content
      */
-    content?: string | null;
+    content: string;
 };
 
 /**
@@ -733,39 +727,6 @@ export type SocietyMemberRead = {
  */
 export type SocietyMemberRoleUpdate = {
     role: SocietyRole;
-};
-
-/**
- * SocietyMessageCreate
- */
-export type SocietyMessageCreate = {
-    /**
-     * Content
-     */
-    content: string;
-};
-
-/**
- * SocietyMessageRead
- */
-export type SocietyMessageRead = {
-    /**
-     * Content
-     */
-    content: string;
-    /**
-     * Id
-     */
-    id: number;
-    /**
-     * Society Id
-     */
-    society_id: number;
-    /**
-     * Created At
-     */
-    created_at: string;
-    sender: SocietyMemberAccountRead;
 };
 
 /**
@@ -2051,6 +2012,50 @@ export type SendFriendRequestResponses = {
 
 export type SendFriendRequestResponse = SendFriendRequestResponses[keyof SendFriendRequestResponses];
 
+export type SearchFriendRequestsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Display Name
+         */
+        display_name?: string | null;
+        status?: FriendshipStatus;
+        sort?: FriendshipSort;
+        /**
+         * Direction
+         */
+        direction?: FriendshipDirection | null;
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/friendships/requests/search';
+};
+
+export type SearchFriendRequestsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SearchFriendRequestsError = SearchFriendRequestsErrors[keyof SearchFriendRequestsErrors];
+
+export type SearchFriendRequestsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedFriendships;
+};
+
+export type SearchFriendRequestsResponse = SearchFriendRequestsResponses[keyof SearchFriendRequestsResponses];
+
 export type GetSentFriendRequestsData = {
     body?: never;
     path?: never;
@@ -2157,7 +2162,12 @@ export type DeleteFriendshipData = {
          */
         friendship_id: number;
     };
-    query?: never;
+    query?: {
+        /**
+         * Pending Only
+         */
+        pending_only?: boolean;
+    };
     url: '/friendships/{friendship_id}';
 };
 
@@ -3424,109 +3434,6 @@ export type UpdateSocietyPostResponses = {
 };
 
 export type UpdateSocietyPostResponse = UpdateSocietyPostResponses[keyof UpdateSocietyPostResponses];
-
-export type ListSocietyChatMessagesData = {
-    body?: never;
-    path: {
-        /**
-         * Society Id
-         */
-        society_id: number;
-    };
-    query?: {
-        /**
-         * Cursor
-         */
-        cursor?: string | null;
-        /**
-         * Limit
-         */
-        limit?: number;
-    };
-    url: '/societies/{society_id}/chat';
-};
-
-export type ListSocietyChatMessagesErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type ListSocietyChatMessagesError = ListSocietyChatMessagesErrors[keyof ListSocietyChatMessagesErrors];
-
-export type ListSocietyChatMessagesResponses = {
-    /**
-     * Successful Response
-     */
-    200: PaginatedSocietyMessages;
-};
-
-export type ListSocietyChatMessagesResponse = ListSocietyChatMessagesResponses[keyof ListSocietyChatMessagesResponses];
-
-export type SendSocietyChatMessageData = {
-    body: SocietyMessageCreate;
-    path: {
-        /**
-         * Society Id
-         */
-        society_id: number;
-    };
-    query?: never;
-    url: '/societies/{society_id}/chat';
-};
-
-export type SendSocietyChatMessageErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type SendSocietyChatMessageError = SendSocietyChatMessageErrors[keyof SendSocietyChatMessageErrors];
-
-export type SendSocietyChatMessageResponses = {
-    /**
-     * Successful Response
-     */
-    201: SocietyMessageRead;
-};
-
-export type SendSocietyChatMessageResponse = SendSocietyChatMessageResponses[keyof SendSocietyChatMessageResponses];
-
-export type DeleteSocietyChatMessageData = {
-    body?: never;
-    path: {
-        /**
-         * Society Id
-         */
-        society_id: number;
-        /**
-         * Message Id
-         */
-        message_id: number;
-    };
-    query?: never;
-    url: '/societies/{society_id}/chat/{message_id}';
-};
-
-export type DeleteSocietyChatMessageErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type DeleteSocietyChatMessageError = DeleteSocietyChatMessageErrors[keyof DeleteSocietyChatMessageErrors];
-
-export type DeleteSocietyChatMessageResponses = {
-    /**
-     * Successful Response
-     */
-    204: void;
-};
-
-export type DeleteSocietyChatMessageResponse = DeleteSocietyChatMessageResponses[keyof DeleteSocietyChatMessageResponses];
 
 export type GetConversationsData = {
     body?: never;

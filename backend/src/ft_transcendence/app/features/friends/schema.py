@@ -1,24 +1,22 @@
 from datetime import datetime
-from enum import StrEnum, auto
 
 from sqlmodel import SQLModel
 
+from ft_transcendence.app.features.friends.enums import (
+    FriendshipDirection,
+    FriendshipSort,
+    FriendshipStatus,
+)
 from ft_transcendence.app.features.profiles.schema import ProfileRead
 
-
-class FriendshipStatus(StrEnum):
-    pending = auto()
-    accepted = auto()
-
-
-class FriendshipSort(StrEnum):
-    asc = auto()
-    desc = auto()
-
-
-class FriendshipDirection(StrEnum):
-    sent = auto()
-    received = auto()
+__all__ = [
+    "FriendshipCreate",
+    "FriendshipDirection",
+    "FriendshipRead",
+    "FriendshipSort",
+    "FriendshipStatus",
+    "PaginatedFriendships",
+]
 
 
 class FriendshipCreate(SQLModel):

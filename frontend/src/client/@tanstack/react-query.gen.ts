@@ -4,7 +4,7 @@ import { type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutation
 
 import { client } from '../client.gen';
 import { AccountsService, ApiKeysService, BookmarksService, CommentsService, ConversationsService, EventsService, FeedService, FriendshipsService, LikesService, MessagesService, NotificationsService, type Options, PermissionsService, PostsService, ProfilesService, PublicApiService, SessionsService, SocietiesService } from '../sdk.gen';
-import type { AcceptFriendRequestData, AcceptFriendRequestError, AcceptFriendRequestResponse, AddSocietyMemberData, AddSocietyMemberError, AddSocietyMemberResponse, ApiAddMemberData, ApiAddMemberError, ApiAddMemberResponse, ApiCreateSocietyData, ApiCreateSocietyError, ApiCreateSocietyPostData, ApiCreateSocietyPostError, ApiCreateSocietyPostResponse, ApiCreateSocietyResponse, ApiDeleteSocietyData, ApiDeleteSocietyError, ApiDeleteSocietyPostData, ApiDeleteSocietyPostError, ApiDeleteSocietyPostResponse, ApiDeleteSocietyResponse, ApiGetSocietyData, ApiGetSocietyError, ApiGetSocietyResponse, ApiJoinSocietyData, ApiJoinSocietyError, ApiJoinSocietyResponse, ApiLeaveSocietyData, ApiLeaveSocietyError, ApiLeaveSocietyResponse, ApiListMembersData, ApiListMembersError, ApiListMembersResponse, ApiListMySocietiesData, ApiListMySocietiesError, ApiListMySocietiesResponse, ApiListSocietiesData, ApiListSocietiesError, ApiListSocietiesResponse, ApiListSocietyPostsData, ApiListSocietyPostsError, ApiListSocietyPostsResponse, ApiRemoveMemberData, ApiRemoveMemberError, ApiRemoveMemberResponse, ApiUpdateMemberRoleData, ApiUpdateMemberRoleError, ApiUpdateMemberRoleResponse, ApiUpdateSocietyData, ApiUpdateSocietyError, ApiUpdateSocietyPostData, ApiUpdateSocietyPostError, ApiUpdateSocietyPostResponse, ApiUpdateSocietyResponse, BookmarkPostData, BookmarkPostError, BookmarkPostResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CreateAccountData, CreateAccountError, CreateAccountResponse, CreateApiKeyRouteData, CreateApiKeyRouteError, CreateApiKeyRouteResponse, CreateCommentData, CreateCommentError, CreateCommentResponse, CreatePostData, CreatePostError, CreatePostResponse, CreatePostRouteData, CreatePostRouteError, CreatePostRouteResponse, CreateSessionRouteData, CreateSessionRouteError, CreateSessionRouteResponse, CreateSocietyData, CreateSocietyError, CreateSocietyPostData, CreateSocietyPostError, CreateSocietyPostResponse, CreateSocietyResponse, DeleteAccountData, DeleteAccountError, DeleteAccountResponse, DeleteCommentData, DeleteCommentError, DeleteCommentResponse, DeleteCurrentSessionData, DeleteCurrentSessionError, DeleteCurrentSessionResponse, DeleteFriendshipData, DeleteFriendshipError, DeleteFriendshipResponse, DeleteMessageData, DeleteMessageError, DeleteMessageResponse, DeleteNotificationData, DeleteNotificationError, DeleteNotificationResponse, DeletePostData, DeletePostError, DeletePostResponse, DeletePostRouteData, DeletePostRouteError, DeletePostRouteResponse, DeleteSessionData, DeleteSessionError, DeleteSessionResponse, DeleteSocietyChatMessageData, DeleteSocietyChatMessageError, DeleteSocietyChatMessageResponse, DeleteSocietyData, DeleteSocietyError, DeleteSocietyPostData, DeleteSocietyPostError, DeleteSocietyPostResponse, DeleteSocietyResponse, GetAccountData, GetAccountError, GetAccountResponse, GetAccountsData, GetAccountsError, GetAccountsResponse, GetAvatarData, GetAvatarError, GetBookmarkedPostsData, GetBookmarkedPostsError, GetBookmarkedPostsResponse, GetCommentData, GetCommentError, GetCommentResponse, GetCommentsData, GetCommentsError, GetCommentsResponse, GetConversationData, GetConversationError, GetConversationResponse, GetConversationsData, GetConversationsError, GetConversationsResponse, GetCurrentSessionData, GetCurrentSessionError, GetCurrentSessionResponse, GetFriendshipsData, GetFriendshipsError, GetFriendshipsResponse, GetFriendsPostsData, GetFriendsPostsError, GetFriendsPostsResponse, GetLikedPostsData, GetLikedPostsError, GetLikedPostsResponse, GetMessagesData, GetMessagesError, GetMessagesResponse, GetPostData, GetPostError, GetPostResponse, GetPostsData, GetPostsError, GetPostsResponse, GetProfileData, GetProfileError, GetProfileResponse, GetReceivedRequestsData, GetReceivedRequestsError, GetReceivedRequestsResponse, GetSentFriendRequestsData, GetSentFriendRequestsError, GetSentFriendRequestsResponse, GetSessionsData, GetSessionsError, GetSessionsResponse, GetSocietyData, GetSocietyError, GetSocietyResponse, GetTrendingPostsData, GetTrendingPostsError, GetTrendingPostsResponse, JoinSocietyData, JoinSocietyError, JoinSocietyResponse, LeaveSocietyData, LeaveSocietyError, LeaveSocietyResponse, LikePostData, LikePostError, LikePostResponse, ListMySocietiesData, ListMySocietiesError, ListMySocietiesResponse, ListNotificationsData, ListNotificationsError, ListNotificationsResponse, ListPostsData, ListPostsError, ListPostsResponse, ListSocietiesData, ListSocietiesError, ListSocietiesResponse, ListSocietyChatMessagesData, ListSocietyChatMessagesError, ListSocietyChatMessagesResponse, ListSocietyMembersData, ListSocietyMembersError, ListSocietyMembersResponse, ListSocietyPostsData, ListSocietyPostsError, ListSocietyPostsResponse, MarkAllReadData, MarkAllReadError, MarkAllReadResponse, MarkReadData, MarkReadError, MarkReadResponse, ReadCurrentAccountData, ReadCurrentAccountError, ReadCurrentAccountResponse, ReadMyPermissionsData, ReadMyPermissionsError, ReadMyPermissionsResponse, ReadPostData, ReadPostError, ReadPostResponse, RemoveSocietyMemberData, RemoveSocietyMemberError, RemoveSocietyMemberResponse, ReplacePostRouteData, ReplacePostRouteError, ReplacePostRouteResponse, RevokeApiKeyRouteData, RevokeApiKeyRouteError, RevokeApiKeyRouteResponse, SearchPostsData, SearchPostsError, SearchPostsResponse, SearchProfilesData, SearchProfilesError, SearchProfilesResponse, SendFriendRequestData, SendFriendRequestError, SendFriendRequestResponse, SendMessageData, SendMessageError, SendMessageResponse, SendSocietyChatMessageData, SendSocietyChatMessageError, SendSocietyChatMessageResponse, StreamEventsData, StreamEventsError, StreamPostAttachmentData, StreamPostAttachmentError, UnbookmarkPostData, UnbookmarkPostError, UnbookmarkPostResponse, UnlikePostData, UnlikePostError, UnlikePostResponse, UnreadCountData, UnreadCountError, UnreadCountResponse, UpdateAccountData, UpdateAccountError, UpdateAccountResponse, UpdateAvatarData, UpdateAvatarError, UpdateAvatarResponse, UpdateProfileData, UpdateProfileError, UpdateProfileResponse, UpdateSocietyData, UpdateSocietyError, UpdateSocietyMemberRoleData, UpdateSocietyMemberRoleError, UpdateSocietyMemberRoleResponse, UpdateSocietyPostData, UpdateSocietyPostError, UpdateSocietyPostResponse, UpdateSocietyResponse } from '../types.gen';
+import type { AcceptFriendRequestData, AcceptFriendRequestError, AcceptFriendRequestResponse, AddSocietyMemberData, AddSocietyMemberError, AddSocietyMemberResponse, ApiAddMemberData, ApiAddMemberError, ApiAddMemberResponse, ApiCreateSocietyData, ApiCreateSocietyError, ApiCreateSocietyPostData, ApiCreateSocietyPostError, ApiCreateSocietyPostResponse, ApiCreateSocietyResponse, ApiDeleteSocietyData, ApiDeleteSocietyError, ApiDeleteSocietyPostData, ApiDeleteSocietyPostError, ApiDeleteSocietyPostResponse, ApiDeleteSocietyResponse, ApiGetSocietyData, ApiGetSocietyError, ApiGetSocietyResponse, ApiJoinSocietyData, ApiJoinSocietyError, ApiJoinSocietyResponse, ApiLeaveSocietyData, ApiLeaveSocietyError, ApiLeaveSocietyResponse, ApiListMembersData, ApiListMembersError, ApiListMembersResponse, ApiListMySocietiesData, ApiListMySocietiesError, ApiListMySocietiesResponse, ApiListSocietiesData, ApiListSocietiesError, ApiListSocietiesResponse, ApiListSocietyPostsData, ApiListSocietyPostsError, ApiListSocietyPostsResponse, ApiRemoveMemberData, ApiRemoveMemberError, ApiRemoveMemberResponse, ApiUpdateMemberRoleData, ApiUpdateMemberRoleError, ApiUpdateMemberRoleResponse, ApiUpdateSocietyData, ApiUpdateSocietyError, ApiUpdateSocietyPostData, ApiUpdateSocietyPostError, ApiUpdateSocietyPostResponse, ApiUpdateSocietyResponse, BookmarkPostData, BookmarkPostError, BookmarkPostResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CreateAccountData, CreateAccountError, CreateAccountResponse, CreateApiKeyRouteData, CreateApiKeyRouteError, CreateApiKeyRouteResponse, CreateCommentData, CreateCommentError, CreateCommentResponse, CreatePostData, CreatePostError, CreatePostResponse, CreatePostRouteData, CreatePostRouteError, CreatePostRouteResponse, CreateSessionRouteData, CreateSessionRouteError, CreateSessionRouteResponse, CreateSocietyData, CreateSocietyError, CreateSocietyPostData, CreateSocietyPostError, CreateSocietyPostResponse, CreateSocietyResponse, DeleteAccountData, DeleteAccountError, DeleteAccountResponse, DeleteCommentData, DeleteCommentError, DeleteCommentResponse, DeleteCurrentSessionData, DeleteCurrentSessionError, DeleteCurrentSessionResponse, DeleteFriendshipData, DeleteFriendshipError, DeleteFriendshipResponse, DeleteMessageData, DeleteMessageError, DeleteMessageResponse, DeleteNotificationData, DeleteNotificationError, DeleteNotificationResponse, DeletePostData, DeletePostError, DeletePostResponse, DeletePostRouteData, DeletePostRouteError, DeletePostRouteResponse, DeleteSessionData, DeleteSessionError, DeleteSessionResponse, DeleteSocietyData, DeleteSocietyError, DeleteSocietyPostData, DeleteSocietyPostError, DeleteSocietyPostResponse, DeleteSocietyResponse, GetAccountData, GetAccountError, GetAccountResponse, GetAccountsData, GetAccountsError, GetAccountsResponse, GetAvatarData, GetAvatarError, GetBookmarkedPostsData, GetBookmarkedPostsError, GetBookmarkedPostsResponse, GetCommentData, GetCommentError, GetCommentResponse, GetCommentsData, GetCommentsError, GetCommentsResponse, GetConversationData, GetConversationError, GetConversationResponse, GetConversationsData, GetConversationsError, GetConversationsResponse, GetCurrentSessionData, GetCurrentSessionError, GetCurrentSessionResponse, GetFriendshipsData, GetFriendshipsError, GetFriendshipsResponse, GetFriendsPostsData, GetFriendsPostsError, GetFriendsPostsResponse, GetLikedPostsData, GetLikedPostsError, GetLikedPostsResponse, GetMessagesData, GetMessagesError, GetMessagesResponse, GetPostData, GetPostError, GetPostResponse, GetPostsData, GetPostsError, GetPostsResponse, GetProfileData, GetProfileError, GetProfileResponse, GetReceivedRequestsData, GetReceivedRequestsError, GetReceivedRequestsResponse, GetSentFriendRequestsData, GetSentFriendRequestsError, GetSentFriendRequestsResponse, GetSessionsData, GetSessionsError, GetSessionsResponse, GetSocietyData, GetSocietyError, GetSocietyResponse, GetTrendingPostsData, GetTrendingPostsError, GetTrendingPostsResponse, JoinSocietyData, JoinSocietyError, JoinSocietyResponse, LeaveSocietyData, LeaveSocietyError, LeaveSocietyResponse, LikePostData, LikePostError, LikePostResponse, ListMySocietiesData, ListMySocietiesError, ListMySocietiesResponse, ListNotificationsData, ListNotificationsError, ListNotificationsResponse, ListPostsData, ListPostsError, ListPostsResponse, ListSocietiesData, ListSocietiesError, ListSocietiesResponse, ListSocietyMembersData, ListSocietyMembersError, ListSocietyMembersResponse, ListSocietyPostsData, ListSocietyPostsError, ListSocietyPostsResponse, MarkAllReadData, MarkAllReadError, MarkAllReadResponse, MarkReadData, MarkReadError, MarkReadResponse, ReadCurrentAccountData, ReadCurrentAccountError, ReadCurrentAccountResponse, ReadMyPermissionsData, ReadMyPermissionsError, ReadMyPermissionsResponse, ReadPostData, ReadPostError, ReadPostResponse, RemoveSocietyMemberData, RemoveSocietyMemberError, RemoveSocietyMemberResponse, ReplacePostRouteData, ReplacePostRouteError, ReplacePostRouteResponse, RevokeApiKeyRouteData, RevokeApiKeyRouteError, RevokeApiKeyRouteResponse, SearchFriendRequestsData, SearchFriendRequestsError, SearchFriendRequestsResponse, SearchPostsData, SearchPostsError, SearchPostsResponse, SearchProfilesData, SearchProfilesError, SearchProfilesResponse, SendFriendRequestData, SendFriendRequestError, SendFriendRequestResponse, SendMessageData, SendMessageError, SendMessageResponse, StreamEventsData, StreamEventsError, StreamPostAttachmentData, StreamPostAttachmentError, UnbookmarkPostData, UnbookmarkPostError, UnbookmarkPostResponse, UnlikePostData, UnlikePostError, UnlikePostResponse, UnreadCountData, UnreadCountError, UnreadCountResponse, UpdateAccountData, UpdateAccountError, UpdateAccountResponse, UpdateAvatarData, UpdateAvatarError, UpdateAvatarResponse, UpdateProfileData, UpdateProfileError, UpdateProfileResponse, UpdateSocietyData, UpdateSocietyError, UpdateSocietyMemberRoleData, UpdateSocietyMemberRoleError, UpdateSocietyMemberRoleResponse, UpdateSocietyPostData, UpdateSocietyPostError, UpdateSocietyPostResponse, UpdateSocietyResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -1096,6 +1096,58 @@ export const sendFriendRequestMutation = (options?: Partial<Options<SendFriendRe
         }
     };
     return mutationOptions;
+};
+
+export const searchFriendRequestsQueryKey = (options?: Options<SearchFriendRequestsData>) => createQueryKey('searchFriendRequests', options);
+
+/**
+ * Search Friend Requests
+ *
+ * Search requests by status, display name and direction, sorted by creation date.
+ */
+export const searchFriendRequestsOptions = (options?: Options<SearchFriendRequestsData>) => queryOptions<SearchFriendRequestsResponse, SearchFriendRequestsError, SearchFriendRequestsResponse, ReturnType<typeof searchFriendRequestsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await FriendshipsService.searchFriendRequests({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: searchFriendRequestsQueryKey(options)
+});
+
+export const searchFriendRequestsInfiniteQueryKey = (options?: Options<SearchFriendRequestsData>): QueryKey<Options<SearchFriendRequestsData>> => createQueryKey('searchFriendRequests', options, true);
+
+/**
+ * Search Friend Requests
+ *
+ * Search requests by status, display name and direction, sorted by creation date.
+ */
+export const searchFriendRequestsInfiniteOptions = (options?: Options<SearchFriendRequestsData>) => {
+    const opts = infiniteQueryOptions<SearchFriendRequestsResponse, SearchFriendRequestsError, InfiniteData<SearchFriendRequestsResponse>, QueryKey<Options<SearchFriendRequestsData>>, string | null | Pick<QueryKey<Options<SearchFriendRequestsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<SearchFriendRequestsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await FriendshipsService.searchFriendRequests({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: searchFriendRequestsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
 };
 
 export const getSentFriendRequestsQueryKey = (options?: Options<GetSentFriendRequestsData>) => createQueryKey('getSentFriendRequests', options);
@@ -2203,96 +2255,6 @@ export const updateSocietyPostMutation = (options?: Partial<Options<UpdateSociet
     const mutationOptions: UseMutationOptions<UpdateSocietyPostResponse, UpdateSocietyPostError, Options<UpdateSocietyPostData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await SocietiesService.updateSocietyPost({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-export const listSocietyChatMessagesQueryKey = (options: Options<ListSocietyChatMessagesData>) => createQueryKey('listSocietyChatMessages', options);
-
-/**
- * List Society Chat Messages
- *
- * Retrieve society chat messages newest first (members only).
- */
-export const listSocietyChatMessagesOptions = (options: Options<ListSocietyChatMessagesData>) => queryOptions<ListSocietyChatMessagesResponse, ListSocietyChatMessagesError, ListSocietyChatMessagesResponse, ReturnType<typeof listSocietyChatMessagesQueryKey>>({
-    queryFn: async ({ queryKey, signal }) => {
-        const { data } = await SocietiesService.listSocietyChatMessages({
-            ...options,
-            ...queryKey[0],
-            signal,
-            throwOnError: true
-        });
-        return data;
-    },
-    queryKey: listSocietyChatMessagesQueryKey(options)
-});
-
-export const listSocietyChatMessagesInfiniteQueryKey = (options: Options<ListSocietyChatMessagesData>): QueryKey<Options<ListSocietyChatMessagesData>> => createQueryKey('listSocietyChatMessages', options, true);
-
-/**
- * List Society Chat Messages
- *
- * Retrieve society chat messages newest first (members only).
- */
-export const listSocietyChatMessagesInfiniteOptions = (options: Options<ListSocietyChatMessagesData>) => {
-    const opts = infiniteQueryOptions<ListSocietyChatMessagesResponse, ListSocietyChatMessagesError, InfiniteData<ListSocietyChatMessagesResponse>, QueryKey<Options<ListSocietyChatMessagesData>>, string | null | Pick<QueryKey<Options<ListSocietyChatMessagesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
-    // @ts-ignore
-    {
-        queryFn: async ({ pageParam, queryKey, signal }) => {
-            // @ts-ignore
-            const page: Pick<QueryKey<Options<ListSocietyChatMessagesData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
-                query: {
-                    cursor: pageParam
-                }
-            };
-            const params = createInfiniteParams(queryKey, page);
-            const { data } = await SocietiesService.listSocietyChatMessages({
-                ...options,
-                ...params,
-                signal,
-                throwOnError: true
-            });
-            return data;
-        },
-        queryKey: listSocietyChatMessagesInfiniteQueryKey(options)
-    });
-    return opts as Omit<typeof opts, 'initialData'>;
-};
-
-/**
- * Send Society Chat Message
- *
- * Send a message to the society chat (members only).
- */
-export const sendSocietyChatMessageMutation = (options?: Partial<Options<SendSocietyChatMessageData>>): UseMutationOptions<SendSocietyChatMessageResponse, SendSocietyChatMessageError, Options<SendSocietyChatMessageData>> => {
-    const mutationOptions: UseMutationOptions<SendSocietyChatMessageResponse, SendSocietyChatMessageError, Options<SendSocietyChatMessageData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await SocietiesService.sendSocietyChatMessage({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Delete Society Chat Message
- *
- * Delete a society chat message (sender or society owner/moderator).
- */
-export const deleteSocietyChatMessageMutation = (options?: Partial<Options<DeleteSocietyChatMessageData>>): UseMutationOptions<DeleteSocietyChatMessageResponse, DeleteSocietyChatMessageError, Options<DeleteSocietyChatMessageData>> => {
-    const mutationOptions: UseMutationOptions<DeleteSocietyChatMessageResponse, DeleteSocietyChatMessageError, Options<DeleteSocietyChatMessageData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await SocietiesService.deleteSocietyChatMessage({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

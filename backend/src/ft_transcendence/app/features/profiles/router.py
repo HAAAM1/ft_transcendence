@@ -2,12 +2,16 @@ from typing import Annotated
 
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile, status
 from fastapi.responses import FileResponse
-from sqlmodel import select , or_ , and_ , func
+from sqlmodel import and_, func, or_, select
 
 from ft_transcendence.app.common.types import TrimmedStr
 from ft_transcendence.app.core.dependencies import CurrentAccountDep, SessionDep
+from ft_transcendence.app.features.friends.enums import (
+    FriendshipDirection,
+    FriendshipStatus,
+)
+from ft_transcendence.app.features.friends.model import Friendship
 from ft_transcendence.app.features.profiles.model import Profile
-from ft_transcendence.app.features.friends.model import Friendship, FriendshipStatus
 from ft_transcendence.app.features.profiles.schema import (
     PaginatedProfiles,
     ProfileRead,
@@ -55,9 +59,9 @@ def get_profile(
 
     if friendship is not None and friendship.status == FriendshipStatus.pending:
         if friendship.requester_id == current_account.id:
-            friendship_direction = "sent"
+            friendship_direction = FriendshipDirection.sent
         else:
-            friendship_direction = "received"
+            friendship_direction = FriendshipDirection.received
 
     friends_count = db.exec(
         select(func.count(Friendship.id)).where(
@@ -74,6 +78,7 @@ def get_profile(
         display_name=profile.display_name,
         avatar_url=profile.avatar_url,
         bio=profile.bio,
+        friendship_id=friendship.id if friendship else None,
         friendship_status=friendship.status if friendship else None,
         friendship_direction=friendship_direction,
         friends_count=friends_count  
