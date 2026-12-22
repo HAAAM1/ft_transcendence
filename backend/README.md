@@ -14,6 +14,7 @@ src/ft_transcendence/app/
     ├── auth/
     ├── authorization/
     ├── api_keys/
+    ├── analytics/
     ├── bookmarks/
     ├── comments/
     ├── events/
@@ -60,6 +61,112 @@ Requirements: Python 3.14, `uv`, Docker, and Docker Compose.
 Open <http://127.0.0.1:8000/docs> to try the API. Create an account with `POST /accounts`, then create a session with `POST /sessions` using the same email and password. The session cookie is set by the response and can be used by authenticated endpoints from the docs.
 
 Create a post, like it, or add comments, then try `GET /feed/trending`. You can also try `GET /feed/friends`, `GET /posts/liked`, and `GET /bookmarks`. Stop the API with Ctrl+C and stop PostgreSQL with `docker compose down` from the repository root.
+
+## User activity analytics
+
+GET /analytics/me returns activity for the account signed in with the current session. It does not accept an account ID.
+
+First sign in with POST /sessions. The response sets the session_id cookie. Send that cookie with the analytics request:
+
+    curl -b "session_id=<your-session-token>" http://127.0.0.1:8000/analytics/me
+
+The response covers the last 7 days, including today:
+
+    {
+      "summary": {
+        "posts_created": 2,
+        "likes_given": 2,
+        "comments_written": 1,
+        "total_activities": 5,
+        "profile_visits_received": 4
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-16",
+          "posts": 0,
+          "likes": 0,
+          "comments": 0,
+          "total": 0,
+          "profile_visits": 1
+        },
+        {
+          "date": "2026-12-17",
+          "posts": 1,
+          "likes": 0,
+          "comments": 0,
+          "total": 1,
+          "profile_visits": 0
+        },
+        {
+          "date": "2026-12-18",
+          "posts": 0,
+          "likes": 1,
+          "comments": 0,
+          "total": 1,
+          "profile_visits": 2
+        },
+        {
+          "date": "2026-12-19",
+          "posts": 0,
+          "likes": 0,
+          "comments": 1,
+          "total": 1,
+          "profile_visits": 0
+        },
+        {
+          "date": "2026-12-20",
+          "posts": 1,
+          "likes": 1,
+          "comments": 0,
+          "total": 2,
+          "profile_visits": 0
+        },
+        {
+          "date": "2026-12-21",
+          "posts": 0,
+          "likes": 0,
+          "comments": 0,
+          "total": 0,
+          "profile_visits": 0
+        },
+        {
+          "date": "2026-12-22",
+          "posts": 0,
+          "likes": 0,
+          "comments": 0,
+          "total": 0,
+          "profile_visits": 1
+        }
+      ],
+      "insights": {
+        "most_active_day": "2026-12-20",
+        "most_frequent_activity": "posts",
+        "active_days": 4
+      }
+    }
+
+| Response field | Meaning |
+|---|---|
+| summary.posts_created | Number of posts created during the 7-day period. |
+| summary.likes_given | Number of likes given during the period. |
+| summary.comments_written | Number of comments written during the period. |
+| summary.total_activities | Posts, likes, and comments added together. |
+| summary.profile_visits_received | Profile visits received, counted separately from activities. |
+| daily_activity | A list with one item for each of the 7 dates. |
+| daily_activity[].date | The date for that item. |
+| daily_activity[].posts | Posts created on that date. |
+| daily_activity[].likes | Likes given on that date. |
+| daily_activity[].comments | Comments written on that date. |
+| daily_activity[].total | Posts, likes, and comments added for that date. Profile visits are excluded. |
+| daily_activity[].profile_visits | Profile visits received on that date. |
+| insights.most_active_day | The date with the most posts, likes, and comments; null if there were none. |
+| insights.most_frequent_activity | The most common of posts, likes, or comments; null if there were none. |
+| insights.active_days | Number of dates with at least one post, like, or comment. |
+
+| Status | Meaning |
+|---|---|
+| 200 OK | Analytics returned for the signed-in account. |
+| 401 Unauthorized | The session cookie is missing, invalid, or expired. |
 
 ## Public API
 

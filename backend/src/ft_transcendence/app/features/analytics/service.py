@@ -1,4 +1,4 @@
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 
 from sqlalchemy import func
 from sqlmodel import Session, select
@@ -18,8 +18,12 @@ from ft_transcendence.app.features.analytics.model import ProfileVisit
 def get_daily_activity(db: Session, account_id: int) -> list[DailyActivity]:
     today = time_now().date()
     start_date = today - timedelta(days=6)
-    start_at = datetime.combine(start_date, time.min)
-    end_at = datetime.combine(today + timedelta(days=1), time.min)
+    start_at = datetime.combine(start_date, time.min, tzinfo=timezone.utc)
+    end_at = datetime.combine(
+        today + timedelta(days=1),
+        time.min,
+        tzinfo=timezone.utc,
+    )
     daily_activity: dict[date, dict[str, int]] = {}
     for day_offset in range(7):
         activity_date = start_date + timedelta(days=day_offset)
@@ -126,12 +130,14 @@ def get_activity_summary(daily_activity: list[DailyActivity]) -> ActivitySummary
     posts = sum(day.posts for day in daily_activity)
     likes = sum(day.likes for day in daily_activity)
     comments = sum(day.comments for day in daily_activity)
+    profile_visits = sum(day.profile_visits for day in daily_activity)
 
     return ActivitySummary(
         posts_created=posts,
         likes_given=likes,
         comments_written=comments,
         total_activities=posts + likes + comments,
+        profile_visits_received=profile_visits,
     )
 
 
