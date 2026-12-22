@@ -1,20 +1,29 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Form, Query
 
 from ft_transcendence.app.core.dependencies import (
     CurrentAccountDep,
     SessionDep,
     require_permission,
 )
-from ft_transcendence.app.features.comments.schema import CommentCreate
 from ft_transcendence.app.features.comments.service import (
     create_comment as create_comment_service,
+)
+from ft_transcendence.app.features.comments.service import (
     delete_comment as delete_comment_service,
+)
+from ft_transcendence.app.features.comments.service import (
     get_comment as get_comment_service,
+)
+from ft_transcendence.app.features.comments.service import (
     list_comments as list_comments_service,
 )
-from ft_transcendence.app.features.posts.schema import PaginatedPosts, PostRead
+from ft_transcendence.app.features.posts.schema import (
+    PaginatedPosts,
+    PostCreate,
+    PostRead,
+)
 
 comment_router = APIRouter(
     prefix="/posts/{post_id}/comments",
@@ -25,7 +34,7 @@ comment_router = APIRouter(
 @comment_router.post("", response_model=PostRead, status_code=201)
 def create_comment(
     post_id: int,
-    comment: CommentCreate,
+    comment: Annotated[PostCreate, Form(media_type="multipart/form-data")],
     current_account: CurrentAccountDep,
     db: SessionDep,
     _: Annotated[None, Depends(require_permission("comments.create"))],

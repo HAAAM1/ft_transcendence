@@ -5,16 +5,15 @@ import {
 } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
-import { type CommentCreate, CommentsService, PaginatedPosts } from "../client";
-import { queryClient } from "../queryClient";
+// Comments use the same text and file fields as posts.
+import { CommentsService, type PaginatedPosts, type PostCreate } from "../client";
 import { NoCurrentAccountError, useCurrentAccount } from "./accounts";
 import { commentKeys, postKeys } from "./keys";
+// Use the cache to remove a deleted comment.
+import { queryClient } from "../queryClient";
+// A comment has the same fields as a post, so we can reuse these functions.
+import { refreshPostsAndComments, selectPosts } from "./postHelpers";
 import useCustomToast from "./useCustomToast";
-
-function selectComments({ pages }: { pages: PaginatedPosts[] })
-{
-  return pages.flatMap((page) => page.posts);
-}
 
 function getNextCommentCursor(page: PaginatedPosts)
 {
@@ -35,7 +34,7 @@ export function useGetComments(post_id: number)
       });
       return data;
     },
-    select: selectComments,
+    select: selectPosts,
     getNextPageParam: getNextCommentCursor,
   });
 }
@@ -80,19 +79,21 @@ export function useCreateComment(post_id: number)
   const { onError, showSuccessToast } = useCommentFeedback();
 
   return useMutation({
-    mutationFn: (comment: CommentCreate) =>
+    // A comment can include text and a file.
+    mutationFn: (comment: PostCreate) =>
     {
       if (!account)
       {
         throw new NoCurrentAccountError();
       }
-      return CommentsService.createComment({ path: { post_id }, body: comment });
+      // Send the comment to this post. Run onError if the request fails.
+      return CommentsService.createComment({ path: { post_id }, body: comment, throwOnError: true });
     },
     onError,
     onSuccess: () =>
     {
-      queryClient.invalidateQueries({ queryKey: commentKeys.list(post_id) });
-      queryClient.invalidateQueries({ queryKey: postKeys.all });
+      // Reload the replies and the post's comment count.
+      refreshPostsAndComments();
       showSuccessToast();
     },
   });
@@ -115,9 +116,14 @@ export function useDeleteComment(post_id: number)
     onError,
     onSuccess: (_, comment_id) =>
     {
+      // Remove the copy saved under this post.
       queryClient.removeQueries({ queryKey: commentKeys.detail(post_id, comment_id) });
-      queryClient.invalidateQueries({ queryKey: commentKeys.list(post_id) });
-      queryClient.invalidateQueries({ queryKey: postKeys.all });
+      // Remove the copy saved when we opened the comment as a post.
+      queryClient.removeQueries({ queryKey: postKeys.detail(comment_id) });
+      // Remove the replies saved under this comment.
+      queryClient.removeQueries({ queryKey: commentKeys.byPost(comment_id) });
+      // Reload the list and the comment count.
+      refreshPostsAndComments();
       showSuccessToast();
     },
   });

@@ -12,8 +12,11 @@ from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.posts.schema import (
     PaginatedPosts,
     PostAuthorRead,
+    PostCreate,
     PostRead,
 )
+from ft_transcendence.app.features.uploads.model import UploadedFile
+from ft_transcendence.app.features.uploads.service import save_post_image
 
 
 def build_post_reads(
@@ -143,7 +146,7 @@ def create_comment(
     db: Session,
     post_id: int,
     account_id: int,
-    content: str,
+    payload: PostCreate,
 ) -> PostRead:
     """Create a comment under any accessible post or comment."""
     parent = require_post_access(db, post_id, account_id)
@@ -154,15 +157,15 @@ def create_comment(
             detail="Profile not found",
         )
 
-    new_comment = repository.save_post(
-        db,
-        Post(
-            account_id=account_id,
-            parent_id=parent.id,
-            society_id=parent.society_id,
-            content=content,
-        ),
+    comment = Post(
+        account_id=account_id,
+        parent_id=parent.id,
+        society_id=parent.society_id,
+        content=payload.content,
     )
+    if payload.file is not None:
+        comment.attachment = UploadedFile(path=str(save_post_image(payload.file)))
+    new_comment = repository.save_post(db, comment)
     return PostRead(
         id=new_comment.id,
         content=new_comment.content,

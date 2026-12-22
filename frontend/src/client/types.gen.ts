@@ -125,16 +125,6 @@ export type BookmarkStatus = {
 };
 
 /**
- * CommentCreate
- */
-export type CommentCreate = {
-    /**
-     * Content
-     */
-    content: string;
-};
-
-/**
  * ConversationRead
  */
 export type ConversationRead = {
@@ -251,6 +241,36 @@ export type MessageRead = {
 };
 
 /**
+ * NotificationRead
+ */
+export type NotificationRead = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Type
+     */
+    type: string;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Message
+     */
+    message: string;
+    /**
+     * Is Read
+     */
+    is_read: boolean;
+    /**
+     * Creation Date
+     */
+    creation_date: string;
+};
+
+/**
  * PaginatedAccounts
  */
 export type PaginatedAccounts = {
@@ -304,6 +324,20 @@ export type PaginatedMessages = {
      * Next Cursor
      */
     next_cursor: string | null;
+};
+
+/**
+ * PaginatedNotifications
+ */
+export type PaginatedNotifications = {
+    /**
+     * Notifications
+     */
+    notifications: Array<NotificationRead>;
+    /**
+     * Next Cursor
+     */
+    next_cursor: number | null;
 };
 
 /**
@@ -438,10 +472,6 @@ export type PostCreate = {
      * File
      */
     file?: Blob | File | null;
-    /**
-     * Parent Id
-     */
-    parent_id?: number | null;
 };
 
 /**
@@ -503,10 +533,6 @@ export type PostRead = {
      * Parent Id
      */
     parent_id?: number | null;
-    /**
-     * Depth
-     */
-    depth?: number;
 };
 
 /**
@@ -579,16 +605,6 @@ export type PublicPostReplace = {
      * Content
      */
     content?: string | null;
-};
-
-/**
- * ReplyCreate
- */
-export type ReplyCreate = {
-    /**
-     * Content
-     */
-    content: string;
 };
 
 /**
@@ -1785,7 +1801,7 @@ export type GetCommentsResponses = {
 export type GetCommentsResponse = GetCommentsResponses[keyof GetCommentsResponses];
 
 export type CreateCommentData = {
-    body: CommentCreate;
+    body: PostCreate;
     path: {
         /**
          * Post Id
@@ -1881,143 +1897,6 @@ export type GetCommentResponses = {
 };
 
 export type GetCommentResponse = GetCommentResponses[keyof GetCommentResponses];
-
-export type GetRepliesData = {
-    body?: never;
-    path: {
-        /**
-         * Comment Id
-         */
-        comment_id: number;
-    };
-    query?: {
-        /**
-         * Cursor
-         */
-        cursor?: string | null;
-        /**
-         * Limit
-         */
-        limit?: number;
-    };
-    url: '/comments/{comment_id}/replies';
-};
-
-export type GetRepliesErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type GetRepliesError = GetRepliesErrors[keyof GetRepliesErrors];
-
-export type GetRepliesResponses = {
-    /**
-     * Successful Response
-     */
-    200: PaginatedPosts;
-};
-
-export type GetRepliesResponse = GetRepliesResponses[keyof GetRepliesResponses];
-
-export type CreateReplyData = {
-    body: ReplyCreate;
-    path: {
-        /**
-         * Comment Id
-         */
-        comment_id: number;
-    };
-    query?: never;
-    url: '/comments/{comment_id}/replies';
-};
-
-export type CreateReplyErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type CreateReplyError = CreateReplyErrors[keyof CreateReplyErrors];
-
-export type CreateReplyResponses = {
-    /**
-     * Successful Response
-     */
-    201: PostRead;
-};
-
-export type CreateReplyResponse = CreateReplyResponses[keyof CreateReplyResponses];
-
-export type DeleteReplyData = {
-    body?: never;
-    path: {
-        /**
-         * Comment Id
-         */
-        comment_id: number;
-        /**
-         * Reply Id
-         */
-        reply_id: number;
-    };
-    query?: never;
-    url: '/comments/{comment_id}/replies/{reply_id}';
-};
-
-export type DeleteReplyErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type DeleteReplyError = DeleteReplyErrors[keyof DeleteReplyErrors];
-
-export type DeleteReplyResponses = {
-    /**
-     * Successful Response
-     */
-    204: void;
-};
-
-export type DeleteReplyResponse = DeleteReplyResponses[keyof DeleteReplyResponses];
-
-export type GetReplyData = {
-    body?: never;
-    path: {
-        /**
-         * Comment Id
-         */
-        comment_id: number;
-        /**
-         * Reply Id
-         */
-        reply_id: number;
-    };
-    query?: never;
-    url: '/comments/{comment_id}/replies/{reply_id}';
-};
-
-export type GetReplyErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type GetReplyError = GetReplyErrors[keyof GetReplyErrors];
-
-export type GetReplyResponses = {
-    /**
-     * Successful Response
-     */
-    200: PostRead;
-};
-
-export type GetReplyResponse = GetReplyResponses[keyof GetReplyResponses];
 
 export type UnbookmarkPostData = {
     body?: never;
@@ -3835,3 +3714,159 @@ export type StreamEventsResponses = {
      */
     200: unknown;
 };
+
+export type ListNotificationsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Unread Only
+         */
+        unread_only?: boolean;
+        /**
+         * Cursor
+         */
+        cursor?: number | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/notifications';
+};
+
+export type ListNotificationsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListNotificationsError = ListNotificationsErrors[keyof ListNotificationsErrors];
+
+export type ListNotificationsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaginatedNotifications;
+};
+
+export type ListNotificationsResponse = ListNotificationsResponses[keyof ListNotificationsResponses];
+
+export type UnreadCountData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/notifications/unread-count';
+};
+
+export type UnreadCountErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UnreadCountError = UnreadCountErrors[keyof UnreadCountErrors];
+
+export type UnreadCountResponses = {
+    /**
+     * Response Unread Count
+     *
+     * Successful Response
+     */
+    200: {
+        [key: string]: number;
+    };
+};
+
+export type UnreadCountResponse = UnreadCountResponses[keyof UnreadCountResponses];
+
+export type MarkReadData = {
+    body?: never;
+    path: {
+        /**
+         * Notification Id
+         */
+        notification_id: number;
+    };
+    query?: never;
+    url: '/notifications/{notification_id}/read';
+};
+
+export type MarkReadErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type MarkReadError = MarkReadErrors[keyof MarkReadErrors];
+
+export type MarkReadResponses = {
+    /**
+     * Successful Response
+     */
+    200: NotificationRead;
+};
+
+export type MarkReadResponse = MarkReadResponses[keyof MarkReadResponses];
+
+export type MarkAllReadData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/notifications/read-all';
+};
+
+export type MarkAllReadErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type MarkAllReadError = MarkAllReadErrors[keyof MarkAllReadErrors];
+
+export type MarkAllReadResponses = {
+    /**
+     * Response Mark All Read
+     *
+     * Successful Response
+     */
+    200: {
+        [key: string]: number;
+    };
+};
+
+export type MarkAllReadResponse = MarkAllReadResponses[keyof MarkAllReadResponses];
+
+export type DeleteNotificationData = {
+    body?: never;
+    path: {
+        /**
+         * Notification Id
+         */
+        notification_id: number;
+    };
+    query?: never;
+    url: '/notifications/{notification_id}';
+};
+
+export type DeleteNotificationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteNotificationError = DeleteNotificationErrors[keyof DeleteNotificationErrors];
+
+export type DeleteNotificationResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteNotificationResponse = DeleteNotificationResponses[keyof DeleteNotificationResponses];

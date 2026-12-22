@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { AcceptFriendRequestData, AcceptFriendRequestErrors, AcceptFriendRequestResponses, AddSocietyMemberData, AddSocietyMemberErrors, AddSocietyMemberResponses, ApiAddMemberData, ApiAddMemberErrors, ApiAddMemberResponses, ApiCreateSocietyData, ApiCreateSocietyErrors, ApiCreateSocietyPostData, ApiCreateSocietyPostErrors, ApiCreateSocietyPostResponses, ApiCreateSocietyResponses, ApiDeleteSocietyData, ApiDeleteSocietyErrors, ApiDeleteSocietyPostData, ApiDeleteSocietyPostErrors, ApiDeleteSocietyPostResponses, ApiDeleteSocietyResponses, ApiGetSocietyData, ApiGetSocietyErrors, ApiGetSocietyResponses, ApiJoinSocietyData, ApiJoinSocietyErrors, ApiJoinSocietyResponses, ApiLeaveSocietyData, ApiLeaveSocietyErrors, ApiLeaveSocietyResponses, ApiListMembersData, ApiListMembersErrors, ApiListMembersResponses, ApiListMySocietiesData, ApiListMySocietiesErrors, ApiListMySocietiesResponses, ApiListSocietiesData, ApiListSocietiesErrors, ApiListSocietiesResponses, ApiListSocietyPostsData, ApiListSocietyPostsErrors, ApiListSocietyPostsResponses, ApiRemoveMemberData, ApiRemoveMemberErrors, ApiRemoveMemberResponses, ApiUpdateMemberRoleData, ApiUpdateMemberRoleErrors, ApiUpdateMemberRoleResponses, ApiUpdateSocietyData, ApiUpdateSocietyErrors, ApiUpdateSocietyPostData, ApiUpdateSocietyPostErrors, ApiUpdateSocietyPostResponses, ApiUpdateSocietyResponses, BookmarkPostData, BookmarkPostErrors, BookmarkPostResponses, ChangePasswordData, ChangePasswordErrors, ChangePasswordResponses, CreateAccountData, CreateAccountErrors, CreateAccountResponses, CreateApiKeyRouteData, CreateApiKeyRouteErrors, CreateApiKeyRouteResponses, CreateCommentData, CreateCommentErrors, CreateCommentResponses, CreatePostData, CreatePostErrors, CreatePostResponses, CreatePostRouteData, CreatePostRouteErrors, CreatePostRouteResponses, CreateReplyData, CreateReplyErrors, CreateReplyResponses, CreateSessionRouteData, CreateSessionRouteErrors, CreateSessionRouteResponses, CreateSocietyData, CreateSocietyErrors, CreateSocietyPostData, CreateSocietyPostErrors, CreateSocietyPostResponses, CreateSocietyResponses, DeleteAccountData, DeleteAccountErrors, DeleteAccountResponses, DeleteCommentData, DeleteCommentErrors, DeleteCommentResponses, DeleteCurrentSessionData, DeleteCurrentSessionErrors, DeleteCurrentSessionResponses, DeleteFriendshipData, DeleteFriendshipErrors, DeleteFriendshipResponses, DeleteMessageData, DeleteMessageErrors, DeleteMessageResponses, DeletePostData, DeletePostErrors, DeletePostResponses, DeletePostRouteData, DeletePostRouteErrors, DeletePostRouteResponses, DeleteReplyData, DeleteReplyErrors, DeleteReplyResponses, DeleteSessionData, DeleteSessionErrors, DeleteSessionResponses, DeleteSocietyChatMessageData, DeleteSocietyChatMessageErrors, DeleteSocietyChatMessageResponses, DeleteSocietyData, DeleteSocietyErrors, DeleteSocietyPostData, DeleteSocietyPostErrors, DeleteSocietyPostResponses, DeleteSocietyResponses, GetAccountData, GetAccountErrors, GetAccountResponses, GetAccountsData, GetAccountsErrors, GetAccountsResponses, GetAvatarData, GetAvatarErrors, GetAvatarResponses, GetBookmarkedPostsData, GetBookmarkedPostsErrors, GetBookmarkedPostsResponses, GetCommentData, GetCommentErrors, GetCommentResponses, GetCommentsData, GetCommentsErrors, GetCommentsResponses, GetConversationData, GetConversationErrors, GetConversationResponses, GetConversationsData, GetConversationsErrors, GetConversationsResponses, GetCurrentSessionData, GetCurrentSessionErrors, GetCurrentSessionResponses, GetFriendshipsData, GetFriendshipsErrors, GetFriendshipsResponses, GetFriendsPostsData, GetFriendsPostsErrors, GetFriendsPostsResponses, GetLikedPostsData, GetLikedPostsErrors, GetLikedPostsResponses, GetMessagesData, GetMessagesErrors, GetMessagesResponses, GetPostData, GetPostErrors, GetPostResponses, GetPostsData, GetPostsErrors, GetPostsResponses, GetProfileData, GetProfileErrors, GetProfileResponses, GetReceivedRequestsData, GetReceivedRequestsErrors, GetReceivedRequestsResponses, GetRepliesData, GetRepliesErrors, GetRepliesResponses, GetReplyData, GetReplyErrors, GetReplyResponses, GetSentFriendRequestsData, GetSentFriendRequestsErrors, GetSentFriendRequestsResponses, GetSessionsData, GetSessionsErrors, GetSessionsResponses, GetSocietyData, GetSocietyErrors, GetSocietyResponses, GetTrendingPostsData, GetTrendingPostsErrors, GetTrendingPostsResponses, JoinSocietyData, JoinSocietyErrors, JoinSocietyResponses, LeaveSocietyData, LeaveSocietyErrors, LeaveSocietyResponses, LikePostData, LikePostErrors, LikePostResponses, ListMySocietiesData, ListMySocietiesErrors, ListMySocietiesResponses, ListPostsData, ListPostsErrors, ListPostsResponses, ListSocietiesData, ListSocietiesErrors, ListSocietiesResponses, ListSocietyChatMessagesData, ListSocietyChatMessagesErrors, ListSocietyChatMessagesResponses, ListSocietyMembersData, ListSocietyMembersErrors, ListSocietyMembersResponses, ListSocietyPostsData, ListSocietyPostsErrors, ListSocietyPostsResponses, ReadCurrentAccountData, ReadCurrentAccountErrors, ReadCurrentAccountResponses, ReadMyPermissionsData, ReadMyPermissionsErrors, ReadMyPermissionsResponses, ReadPostData, ReadPostErrors, ReadPostResponses, RemoveSocietyMemberData, RemoveSocietyMemberErrors, RemoveSocietyMemberResponses, ReplacePostRouteData, ReplacePostRouteErrors, ReplacePostRouteResponses, RevokeApiKeyRouteData, RevokeApiKeyRouteErrors, RevokeApiKeyRouteResponses, SearchPostsData, SearchPostsErrors, SearchPostsResponses, SearchProfilesData, SearchProfilesErrors, SearchProfilesResponses, SendFriendRequestData, SendFriendRequestErrors, SendFriendRequestResponses, SendMessageData, SendMessageErrors, SendMessageResponses, SendSocietyChatMessageData, SendSocietyChatMessageErrors, SendSocietyChatMessageResponses, StreamEventsData, StreamEventsErrors, StreamEventsResponses, StreamPostAttachmentData, StreamPostAttachmentErrors, StreamPostAttachmentResponses, UnbookmarkPostData, UnbookmarkPostErrors, UnbookmarkPostResponses, UnlikePostData, UnlikePostErrors, UnlikePostResponses, UpdateAccountData, UpdateAccountErrors, UpdateAccountResponses, UpdateAvatarData, UpdateAvatarErrors, UpdateAvatarResponses, UpdateProfileData, UpdateProfileErrors, UpdateProfileResponses, UpdateSocietyData, UpdateSocietyErrors, UpdateSocietyMemberRoleData, UpdateSocietyMemberRoleErrors, UpdateSocietyMemberRoleResponses, UpdateSocietyPostData, UpdateSocietyPostErrors, UpdateSocietyPostResponses, UpdateSocietyResponses } from './types.gen';
+import type { AcceptFriendRequestData, AcceptFriendRequestErrors, AcceptFriendRequestResponses, AddSocietyMemberData, AddSocietyMemberErrors, AddSocietyMemberResponses, ApiAddMemberData, ApiAddMemberErrors, ApiAddMemberResponses, ApiCreateSocietyData, ApiCreateSocietyErrors, ApiCreateSocietyPostData, ApiCreateSocietyPostErrors, ApiCreateSocietyPostResponses, ApiCreateSocietyResponses, ApiDeleteSocietyData, ApiDeleteSocietyErrors, ApiDeleteSocietyPostData, ApiDeleteSocietyPostErrors, ApiDeleteSocietyPostResponses, ApiDeleteSocietyResponses, ApiGetSocietyData, ApiGetSocietyErrors, ApiGetSocietyResponses, ApiJoinSocietyData, ApiJoinSocietyErrors, ApiJoinSocietyResponses, ApiLeaveSocietyData, ApiLeaveSocietyErrors, ApiLeaveSocietyResponses, ApiListMembersData, ApiListMembersErrors, ApiListMembersResponses, ApiListMySocietiesData, ApiListMySocietiesErrors, ApiListMySocietiesResponses, ApiListSocietiesData, ApiListSocietiesErrors, ApiListSocietiesResponses, ApiListSocietyPostsData, ApiListSocietyPostsErrors, ApiListSocietyPostsResponses, ApiRemoveMemberData, ApiRemoveMemberErrors, ApiRemoveMemberResponses, ApiUpdateMemberRoleData, ApiUpdateMemberRoleErrors, ApiUpdateMemberRoleResponses, ApiUpdateSocietyData, ApiUpdateSocietyErrors, ApiUpdateSocietyPostData, ApiUpdateSocietyPostErrors, ApiUpdateSocietyPostResponses, ApiUpdateSocietyResponses, BookmarkPostData, BookmarkPostErrors, BookmarkPostResponses, ChangePasswordData, ChangePasswordErrors, ChangePasswordResponses, CreateAccountData, CreateAccountErrors, CreateAccountResponses, CreateApiKeyRouteData, CreateApiKeyRouteErrors, CreateApiKeyRouteResponses, CreateCommentData, CreateCommentErrors, CreateCommentResponses, CreatePostData, CreatePostErrors, CreatePostResponses, CreatePostRouteData, CreatePostRouteErrors, CreatePostRouteResponses, CreateSessionRouteData, CreateSessionRouteErrors, CreateSessionRouteResponses, CreateSocietyData, CreateSocietyErrors, CreateSocietyPostData, CreateSocietyPostErrors, CreateSocietyPostResponses, CreateSocietyResponses, DeleteAccountData, DeleteAccountErrors, DeleteAccountResponses, DeleteCommentData, DeleteCommentErrors, DeleteCommentResponses, DeleteCurrentSessionData, DeleteCurrentSessionErrors, DeleteCurrentSessionResponses, DeleteFriendshipData, DeleteFriendshipErrors, DeleteFriendshipResponses, DeleteMessageData, DeleteMessageErrors, DeleteMessageResponses, DeleteNotificationData, DeleteNotificationErrors, DeleteNotificationResponses, DeletePostData, DeletePostErrors, DeletePostResponses, DeletePostRouteData, DeletePostRouteErrors, DeletePostRouteResponses, DeleteSessionData, DeleteSessionErrors, DeleteSessionResponses, DeleteSocietyChatMessageData, DeleteSocietyChatMessageErrors, DeleteSocietyChatMessageResponses, DeleteSocietyData, DeleteSocietyErrors, DeleteSocietyPostData, DeleteSocietyPostErrors, DeleteSocietyPostResponses, DeleteSocietyResponses, GetAccountData, GetAccountErrors, GetAccountResponses, GetAccountsData, GetAccountsErrors, GetAccountsResponses, GetAvatarData, GetAvatarErrors, GetAvatarResponses, GetBookmarkedPostsData, GetBookmarkedPostsErrors, GetBookmarkedPostsResponses, GetCommentData, GetCommentErrors, GetCommentResponses, GetCommentsData, GetCommentsErrors, GetCommentsResponses, GetConversationData, GetConversationErrors, GetConversationResponses, GetConversationsData, GetConversationsErrors, GetConversationsResponses, GetCurrentSessionData, GetCurrentSessionErrors, GetCurrentSessionResponses, GetFriendshipsData, GetFriendshipsErrors, GetFriendshipsResponses, GetFriendsPostsData, GetFriendsPostsErrors, GetFriendsPostsResponses, GetLikedPostsData, GetLikedPostsErrors, GetLikedPostsResponses, GetMessagesData, GetMessagesErrors, GetMessagesResponses, GetPostData, GetPostErrors, GetPostResponses, GetPostsData, GetPostsErrors, GetPostsResponses, GetProfileData, GetProfileErrors, GetProfileResponses, GetReceivedRequestsData, GetReceivedRequestsErrors, GetReceivedRequestsResponses, GetSentFriendRequestsData, GetSentFriendRequestsErrors, GetSentFriendRequestsResponses, GetSessionsData, GetSessionsErrors, GetSessionsResponses, GetSocietyData, GetSocietyErrors, GetSocietyResponses, GetTrendingPostsData, GetTrendingPostsErrors, GetTrendingPostsResponses, JoinSocietyData, JoinSocietyErrors, JoinSocietyResponses, LeaveSocietyData, LeaveSocietyErrors, LeaveSocietyResponses, LikePostData, LikePostErrors, LikePostResponses, ListMySocietiesData, ListMySocietiesErrors, ListMySocietiesResponses, ListNotificationsData, ListNotificationsErrors, ListNotificationsResponses, ListPostsData, ListPostsErrors, ListPostsResponses, ListSocietiesData, ListSocietiesErrors, ListSocietiesResponses, ListSocietyChatMessagesData, ListSocietyChatMessagesErrors, ListSocietyChatMessagesResponses, ListSocietyMembersData, ListSocietyMembersErrors, ListSocietyMembersResponses, ListSocietyPostsData, ListSocietyPostsErrors, ListSocietyPostsResponses, MarkAllReadData, MarkAllReadErrors, MarkAllReadResponses, MarkReadData, MarkReadErrors, MarkReadResponses, ReadCurrentAccountData, ReadCurrentAccountErrors, ReadCurrentAccountResponses, ReadMyPermissionsData, ReadMyPermissionsErrors, ReadMyPermissionsResponses, ReadPostData, ReadPostErrors, ReadPostResponses, RemoveSocietyMemberData, RemoveSocietyMemberErrors, RemoveSocietyMemberResponses, ReplacePostRouteData, ReplacePostRouteErrors, ReplacePostRouteResponses, RevokeApiKeyRouteData, RevokeApiKeyRouteErrors, RevokeApiKeyRouteResponses, SearchPostsData, SearchPostsErrors, SearchPostsResponses, SearchProfilesData, SearchProfilesErrors, SearchProfilesResponses, SendFriendRequestData, SendFriendRequestErrors, SendFriendRequestResponses, SendMessageData, SendMessageErrors, SendMessageResponses, SendSocietyChatMessageData, SendSocietyChatMessageErrors, SendSocietyChatMessageResponses, StreamEventsData, StreamEventsErrors, StreamEventsResponses, StreamPostAttachmentData, StreamPostAttachmentErrors, StreamPostAttachmentResponses, UnbookmarkPostData, UnbookmarkPostErrors, UnbookmarkPostResponses, UnlikePostData, UnlikePostErrors, UnlikePostResponses, UnreadCountData, UnreadCountErrors, UnreadCountResponses, UpdateAccountData, UpdateAccountErrors, UpdateAccountResponses, UpdateAvatarData, UpdateAvatarErrors, UpdateAvatarResponses, UpdateProfileData, UpdateProfileErrors, UpdateProfileResponses, UpdateSocietyData, UpdateSocietyErrors, UpdateSocietyMemberRoleData, UpdateSocietyMemberRoleErrors, UpdateSocietyMemberRoleResponses, UpdateSocietyPostData, UpdateSocietyPostErrors, UpdateSocietyPostResponses, UpdateSocietyResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -328,10 +328,11 @@ export class CommentsService {
      */
     public static createComment<ThrowOnError extends boolean = false>(options: Options<CreateCommentData, ThrowOnError>): RequestResult<CreateCommentResponses, CreateCommentErrors, ThrowOnError> {
         return (options.client ?? client).post<CreateCommentResponses, CreateCommentErrors, ThrowOnError>({
+            ...formDataBodySerializer,
             url: '/posts/{post_id}/comments',
             ...options,
             headers: {
-                'Content-Type': 'application/json',
+                'Content-Type': null,
                 ...options.headers
             }
         });
@@ -353,51 +354,6 @@ export class CommentsService {
      */
     public static getComment<ThrowOnError extends boolean = false>(options: Options<GetCommentData, ThrowOnError>): RequestResult<GetCommentResponses, GetCommentErrors, ThrowOnError> {
         return (options.client ?? client).get<GetCommentResponses, GetCommentErrors, ThrowOnError>({ url: '/posts/{post_id}/comments/{comment_id}', ...options });
-    }
-}
-
-export class RepliesService {
-    /**
-     * Get Replies
-     *
-     * Retrieve replies for a comment after cursor, ordered oldest first (thread order).
-     */
-    public static getReplies<ThrowOnError extends boolean = false>(options: Options<GetRepliesData, ThrowOnError>): RequestResult<GetRepliesResponses, GetRepliesErrors, ThrowOnError> {
-        return (options.client ?? client).get<GetRepliesResponses, GetRepliesErrors, ThrowOnError>({ url: '/comments/{comment_id}/replies', ...options });
-    }
-    
-    /**
-     * Create Reply
-     *
-     * Add a reply to a comment.
-     */
-    public static createReply<ThrowOnError extends boolean = false>(options: Options<CreateReplyData, ThrowOnError>): RequestResult<CreateReplyResponses, CreateReplyErrors, ThrowOnError> {
-        return (options.client ?? client).post<CreateReplyResponses, CreateReplyErrors, ThrowOnError>({
-            url: '/comments/{comment_id}/replies',
-            ...options,
-            headers: {
-                'Content-Type': 'application/json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Delete Reply
-     *
-     * Delete a reply.
-     */
-    public static deleteReply<ThrowOnError extends boolean = false>(options: Options<DeleteReplyData, ThrowOnError>): RequestResult<DeleteReplyResponses, DeleteReplyErrors, ThrowOnError> {
-        return (options.client ?? client).delete<DeleteReplyResponses, DeleteReplyErrors, ThrowOnError>({ url: '/comments/{comment_id}/replies/{reply_id}', ...options });
-    }
-    
-    /**
-     * Get Reply
-     *
-     * Retrieve a single reply under a comment.
-     */
-    public static getReply<ThrowOnError extends boolean = false>(options: Options<GetReplyData, ThrowOnError>): RequestResult<GetReplyResponses, GetReplyErrors, ThrowOnError> {
-        return (options.client ?? client).get<GetReplyResponses, GetReplyErrors, ThrowOnError>({ url: '/comments/{comment_id}/replies/{reply_id}', ...options });
     }
 }
 
@@ -1053,5 +1009,42 @@ export class EventsService {
      */
     public static streamEvents<ThrowOnError extends boolean = false>(options?: Options<StreamEventsData, ThrowOnError>): RequestResult<StreamEventsResponses, StreamEventsErrors, ThrowOnError> {
         return (options?.client ?? client).get<StreamEventsResponses, StreamEventsErrors, ThrowOnError>({ url: '/events', ...options });
+    }
+}
+
+export class NotificationsService {
+    /**
+     * List Notifications
+     */
+    public static listNotifications<ThrowOnError extends boolean = false>(options?: Options<ListNotificationsData, ThrowOnError>): RequestResult<ListNotificationsResponses, ListNotificationsErrors, ThrowOnError> {
+        return (options?.client ?? client).get<ListNotificationsResponses, ListNotificationsErrors, ThrowOnError>({ url: '/notifications', ...options });
+    }
+    
+    /**
+     * Unread Count
+     */
+    public static unreadCount<ThrowOnError extends boolean = false>(options?: Options<UnreadCountData, ThrowOnError>): RequestResult<UnreadCountResponses, UnreadCountErrors, ThrowOnError> {
+        return (options?.client ?? client).get<UnreadCountResponses, UnreadCountErrors, ThrowOnError>({ url: '/notifications/unread-count', ...options });
+    }
+    
+    /**
+     * Mark Read
+     */
+    public static markRead<ThrowOnError extends boolean = false>(options: Options<MarkReadData, ThrowOnError>): RequestResult<MarkReadResponses, MarkReadErrors, ThrowOnError> {
+        return (options.client ?? client).post<MarkReadResponses, MarkReadErrors, ThrowOnError>({ url: '/notifications/{notification_id}/read', ...options });
+    }
+    
+    /**
+     * Mark All Read
+     */
+    public static markAllRead<ThrowOnError extends boolean = false>(options?: Options<MarkAllReadData, ThrowOnError>): RequestResult<MarkAllReadResponses, MarkAllReadErrors, ThrowOnError> {
+        return (options?.client ?? client).post<MarkAllReadResponses, MarkAllReadErrors, ThrowOnError>({ url: '/notifications/read-all', ...options });
+    }
+    
+    /**
+     * Delete Notification
+     */
+    public static deleteNotification<ThrowOnError extends boolean = false>(options: Options<DeleteNotificationData, ThrowOnError>): RequestResult<DeleteNotificationResponses, DeleteNotificationErrors, ThrowOnError> {
+        return (options.client ?? client).delete<DeleteNotificationResponses, DeleteNotificationErrors, ThrowOnError>({ url: '/notifications/{notification_id}', ...options });
     }
 }
