@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime
+from sqlalchemy import DateTime, Index
 from sqlmodel import Field, Relationship
 
 from ft_transcendence.app.common.id import IdMixin
@@ -12,6 +12,29 @@ from ft_transcendence.app.features.uploads.model import UploadedFile
 
 class Post(IdMixin, PostBase, table=True):
     __tablename__ = "posts"
+    __table_args__ = (
+        Index(
+            "ix_posts_account_feed",
+            "account_id",
+            "society_id",
+            "parent_id",
+            "created_at",
+            "id",
+        ),
+        Index(
+            "ix_posts_society_feed",
+            "society_id",
+            "parent_id",
+            "created_at",
+            "id",
+        ),
+        Index(
+            "ix_posts_parent_created",
+            "parent_id",
+            "created_at",
+            "id",
+        ),
+    )
 
     account_id: int = Field(foreign_key="accounts.id", ondelete="CASCADE")
     society_id: int | None = Field(
