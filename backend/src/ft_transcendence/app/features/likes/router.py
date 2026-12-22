@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Query
 
 from ft_transcendence.app.core.dependencies import (
     CurrentAccountDep,
@@ -8,12 +8,16 @@ from ft_transcendence.app.core.dependencies import (
     require_permission,
 )
 from ft_transcendence.app.features.likes.schema import PostLikeStatus
-from ft_transcendence.app.features.posts.schema import PaginatedPosts
 from ft_transcendence.app.features.likes.service import (
     get_liked_posts as get_liked_posts_service,
+)
+from ft_transcendence.app.features.likes.service import (
     like_post as like_post_service,
+)
+from ft_transcendence.app.features.likes.service import (
     unlike_post as unlike_post_service,
 )
+from ft_transcendence.app.features.posts.schema import PaginatedPosts
 
 post_like_router = APIRouter(prefix="/posts/{post_id}", tags=["likes"])
 liked_posts_router = APIRouter(prefix="/accounts/{account_id}/posts", tags=["likes"])

@@ -3,6 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Form, Query, Request, Response, status
 
 from ft_transcendence.app.common.rate_limit import limiter
+from ft_transcendence.app.common.types import TrimmedStr
 from ft_transcendence.app.core.dependencies import SessionDep
 from ft_transcendence.app.features.api_keys.dependencies import (
     APIKeyAccountDep,
@@ -15,11 +16,20 @@ from ft_transcendence.app.features.api_keys.dependencies import (
     APIKeySocietiesReadPermissionDep,
     APIKeySocietiesUpdatePermissionDep,
 )
-from ft_transcendence.app.features.posts.schema import PaginatedPosts, PostCreate, PostRead
+from ft_transcendence.app.features.posts.schema import (
+    PaginatedPosts,
+    PostCreate,
+    PostRead,
+)
 from ft_transcendence.app.features.posts.service import paginate_posts
 from ft_transcendence.app.features.public_api import repository
 from ft_transcendence.app.features.public_api.schema import PublicPostReplace
-from ft_transcendence.app.common.types import TrimmedStr
+from ft_transcendence.app.features.public_api.service import (
+    create_post,
+    delete_post,
+    get_post,
+    replace_post,
+)
 from ft_transcendence.app.features.societies import service as society_service
 from ft_transcendence.app.features.societies.schema import (
     PaginatedSocieties,
@@ -31,12 +41,6 @@ from ft_transcendence.app.features.societies.schema import (
     SocietyPostUpdate,
     SocietyRead,
     SocietyUpdate,
-)
-from ft_transcendence.app.features.public_api.service import (
-    create_post,
-    delete_post,
-    get_post,
-    replace_post,
 )
 
 public_api_router = APIRouter(prefix="/api/v1", tags=["Public API"])

@@ -2,7 +2,10 @@ from fastapi import APIRouter, Response, status
 
 from ft_transcendence.app.core.dependencies import CurrentAccountDep, SessionDep
 from ft_transcendence.app.features.api_keys.schema import APIKeyCreate, APIKeyCreated
-from ft_transcendence.app.features.api_keys.service import create_api_key, revoke_api_key
+from ft_transcendence.app.features.api_keys.service import (
+    create_api_key,
+    revoke_api_key,
+)
 
 api_key_router = APIRouter(prefix="/api-keys", tags=["API keys"])
 

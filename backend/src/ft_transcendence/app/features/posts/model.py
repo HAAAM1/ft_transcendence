@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from sqlmodel import Field, Relationship
 
@@ -13,25 +12,25 @@ class Post(IdMixin, PostBase, table=True):
     __tablename__ = "posts"
 
     account_id: int = Field(foreign_key="accounts.id", ondelete="CASCADE")
-    society_id: Optional[int] = Field(
+    society_id: int | None = Field(
         default=None,
         foreign_key="societies.id",
         ondelete="CASCADE",
         index=True,
     )
-    parent_id: Optional[int] = Field(
+    parent_id: int | None = Field(
         default=None,
         foreign_key="posts.id",
         ondelete="CASCADE",
         index=True,
     )
     created_at: datetime = Field(default_factory=time_now)
-    attachment: Optional["UploadedFile"] = Relationship(
+    attachment: UploadedFile | None = Relationship(
         sa_relationship_kwargs={"lazy": "joined"}
     )
 
     @property
-    def attachment_url(self) -> Optional[str]:
+    def attachment_url(self) -> str | None:
         if self.attachment is None or self.attachment.deleted:
             return None
         return f"/posts/{self.id}/attachement"

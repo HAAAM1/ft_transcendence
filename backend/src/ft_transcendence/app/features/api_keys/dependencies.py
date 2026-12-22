@@ -3,8 +3,8 @@ from typing import Annotated
 from fastapi import Depends, HTTPException, Security, status
 from fastapi.security import APIKeyHeader
 
-from ft_transcendence.app.core.dependencies import SessionDep
 from ft_transcendence.app.common.permissions import get_account_permissions
+from ft_transcendence.app.core.dependencies import SessionDep
 from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.api_keys.model import APIKey
 from ft_transcendence.app.features.api_keys.service import authenticate_api_key

@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Optional, Self
+from typing import Self
 
 from fastapi import UploadFile
 from pydantic import model_validator
@@ -10,7 +10,7 @@ from ft_transcendence.app.common.types import TrimmedStr
 
 
 class PostBase(SQLModel):
-    content: Optional[TrimmedStr] = Field(
+    content: TrimmedStr | None = Field(
         default=None,
         sa_type=Text,
         min_length=1,
@@ -19,7 +19,7 @@ class PostBase(SQLModel):
 
 
 class PostCreate(PostBase):
-    file: Optional[UploadFile] = None
+    file: UploadFile | None = None
 
     @model_validator(mode="after")
     def require_content_or_file(self) -> Self:
@@ -31,7 +31,7 @@ class PostCreate(PostBase):
 class PostAuthorRead(SQLModel):
     account_id: int
     display_name: str
-    avatar_url: Optional[str]
+    avatar_url: str | None
 
 
 class PostRead(PostBase):
@@ -41,10 +41,10 @@ class PostRead(PostBase):
     like_count: int
     comment_count: int
     liked_by_me: bool
-    attachment_url: Optional[str]
+    attachment_url: str | None
     bookmarked_by_me: bool = False
-    society_id: Optional[int] = None
-    parent_id: Optional[int] = None
+    society_id: int | None = None
+    parent_id: int | None = None
 
 
 class PaginatedPosts(SQLModel):

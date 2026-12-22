@@ -5,8 +5,14 @@ from ft_transcendence.app.features.comments.schema import CommentCreate
 from ft_transcendence.app.features.posts.schema import PaginatedPosts, PostRead
 from ft_transcendence.app.features.posts.service import (
     create_comment as create_comment_post,
+)
+from ft_transcendence.app.features.posts.service import (
     delete_comment as delete_comment_post,
+)
+from ft_transcendence.app.features.posts.service import (
     get_comment as get_comment_post,
+)
+from ft_transcendence.app.features.posts.service import (
     list_comments as list_comment_posts,
 )
 

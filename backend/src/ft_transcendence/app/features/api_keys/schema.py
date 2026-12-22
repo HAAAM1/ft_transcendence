@@ -6,6 +6,7 @@ from sqlmodel import SQLModel
 
 from ft_transcendence.app.common.types import TrimmedStr
 
+
 class APIKeyCreate(SQLModel):
     name: Annotated[TrimmedStr, Field(min_length=1, max_length=50)]
 
