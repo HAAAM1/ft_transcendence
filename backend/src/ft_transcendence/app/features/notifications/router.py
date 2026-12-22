@@ -16,6 +16,7 @@ notification_router = APIRouter(
 class NotificationRead(SQLModel):
     id: int
     actor_id: int | None = None
+    target_id: int | None = None
     type: str
     title: str
     message: str

@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { SessionCreate, SessionsService } from "../client";
 import { useNavigate } from "react-router";
 
@@ -40,5 +40,36 @@ export function useLogout()
       queryClient.clear();
       navigate("/login", { replace: true });
     },
+  });
+}
+
+export function useActiveSessions() {
+  return useQuery({
+    queryKey: ["sessions"],
+    queryFn: async () => {
+      const response = await SessionsService.getSessions({ throwOnError: true });
+      return response.data.sessions;
+    },
+  });
+}
+
+export function useCurrentSession() {
+  return useQuery({
+    queryKey: ["current-session"],
+    queryFn: async () => {
+      const response = await SessionsService.getCurrentSession({ throwOnError: true });
+      return response.data;
+    },
+  });
+}
+
+export function useRevokeSession() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (sessionId: number) => SessionsService.deleteSession({
+      path: { session_id: sessionId },
+      throwOnError: true,
+    }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["sessions"] }),
   });
 }

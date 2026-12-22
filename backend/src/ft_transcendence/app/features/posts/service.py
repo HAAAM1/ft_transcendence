@@ -18,6 +18,7 @@ from ft_transcendence.app.features.posts.schema import (
 )
 from ft_transcendence.app.features.uploads.model import UploadedFile
 from ft_transcendence.app.features.uploads.service import save_post_image
+from ft_transcendence.app.features.notifications.service import notify
 
 
 def build_post_reads(
@@ -170,6 +171,11 @@ def create_comment(
     if payload.file is not None:
         comment.attachment = UploadedFile(path=str(save_post_image(payload.file)))
     new_comment = repository.save_post(db, comment)
+    if parent.account_id != account_id:
+        notify(
+            db, parent.account_id, "comment", profile.display_name,
+            "Commented on your post.", actor_id=account_id, target_id=parent.id,
+        )
     return PostRead(
         id=new_comment.id,
         content=new_comment.content,

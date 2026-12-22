@@ -10,6 +10,8 @@
     "more": "Plus de notifications",
     "visits": "Visites du profil",
     "profile_visit": "{{name}} a consulté votre profil.",
+    "like": "{{name}} a aimé votre publication.",
+    "comment": "{{name}} a commenté votre publication.",
     "visits_info": "Vous seul pouvez voir cette liste. Chaque visiteur est compté une fois par période de 24 heures.",
     "no_visits": "Aucune visite pour le moment.",
     "more_visits": "Plus de visites"

@@ -16,6 +16,14 @@ def get_owned_key(db: Session, key_id: int, account_id: int) -> APIKey | None:
     ).first()
 
 
+def list_owned_keys(db: Session, account_id: int) -> list[APIKey]:
+    return list(db.exec(
+        select(APIKey)
+        .where(APIKey.account_id == account_id)
+        .order_by(APIKey.created_at.desc())
+    ).all())
+
+
 def save(db: Session, api_key: APIKey) -> APIKey:
     db.add(api_key)
     db.commit()

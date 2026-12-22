@@ -8,10 +8,12 @@ from ft_transcendence.app.features.posts.repository import visible_posts
 from ft_transcendence.app.features.posts.schema import PaginatedPosts
 from ft_transcendence.app.features.posts.service import paginate_posts, require_post_access
 from ft_transcendence.app.features.likes.model import PostLike
+from ft_transcendence.app.features.notifications.service import notify
+from ft_transcendence.app.features.profiles.model import Profile
 
 
 def like_post(db: Session, post_id: int, account_id: int) -> PostLikeStatus:
-    require_post_access(db, post_id, account_id)
+    post = require_post_access(db, post_id, account_id)
     if repository.get_post_like(db, post_id, account_id) is not None:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -19,6 +21,13 @@ def like_post(db: Session, post_id: int, account_id: int) -> PostLikeStatus:
         )
 
     repository.add_like(db, post_id, account_id)
+    if post.account_id != account_id:
+        actor_profile = db.get(Profile, account_id)
+        if actor_profile is not None:
+            notify(
+                db, post.account_id, "like", actor_profile.display_name,
+                "Liked your post.", actor_id=account_id, target_id=post_id,
+            )
     return PostLikeStatus(
         post_id=post_id,
         like_count=repository.count_likes(db, post_id),

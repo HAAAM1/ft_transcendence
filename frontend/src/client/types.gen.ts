@@ -36,6 +36,12 @@ export type ApiKeyCreated = {
     created_at: string;
 };
 
+export type ApiKeyRead = {
+    id: number;
+    name: string;
+    created_at: string;
+};
+
 /**
  * AccountCreate
  */
@@ -262,6 +268,7 @@ export type NotificationRead = {
      * Actor Id
      */
     actor_id?: number | null;
+    target_id?: number | null;
     /**
      * Type
      */
@@ -2333,6 +2340,10 @@ export type CreateApiKeyRouteData = {
     query?: never;
     url: '/api-keys';
 };
+
+export type ListApiKeysData = { body?: never; path?: never; query?: never; url: '/api-keys' };
+export type ListApiKeysErrors = { 422: HttpValidationError };
+export type ListApiKeysResponses = { 200: Array<ApiKeyRead> };
 
 export type CreateApiKeyRouteErrors = {
     /**
