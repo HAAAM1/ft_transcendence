@@ -6,11 +6,13 @@ from PIL import Image
 from sqlalchemy import inspect
 from sqlmodel import Session, select
 
+from ft_transcendence.app.common.pagination import decode_cursor, encode_cursor
 from ft_transcendence.app.features.api_keys.service import MAX_API_KEYS_PER_ACCOUNT
 from ft_transcendence.app.features.bookmarks.model import Bookmark
 from ft_transcendence.app.features.likes.model import PostLike
 from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.public_api.description import PUBLIC_API_TITLE
+from ft_transcendence.app.features.societies.model import Society, SocietyMember
 from ft_transcendence.tests.conftest import xnashPassword
 
 
@@ -343,3 +345,79 @@ def test_api_key_limit_per_account(client: TestClient, sign_as_xnash):
     # Revoking one frees a slot for a new key
     assert client.delete("/api-keys/name/key-0").status_code == status.HTTP_204_NO_CONTENT
     assert client.post("/api-keys", json={"name": "key-replacement"}).status_code == status.HTTP_201_CREATED
+
+
+def test_search_posts_cursor_pagination_indexes_and_pg_timezones(
+    client: TestClient,
+    sign_as_xnash,
+    db_session: Session,
+):
+    _, account = sign_as_xnash
+
+    created_ids = []
+    for i in range(3):
+        res = client.post(
+            f"/accounts/{account['id']}/posts",
+            data={"content": f"Match keyword #{i}"},
+        )
+        assert res.status_code == status.HTTP_201_CREATED
+        created_ids.append(res.json()["id"])
+
+    client.post(f"/accounts/{account['id']}/posts", data={"content": "Unrelated text"})
+
+    page1 = client.get("/posts", params={"q": "Match keyword", "limit": 2})
+    assert page1.status_code == status.HTTP_200_OK
+    p1 = page1.json()
+    assert [p["id"] for p in p1["posts"]] == [created_ids[2], created_ids[1]]
+    assert p1["cursor"] is not None
+
+    page2 = client.get(
+        "/posts",
+        params={"q": "Match keyword", "limit": 2, "cursor": p1["cursor"]},
+    )
+    assert page2.status_code == status.HTTP_200_OK
+    p2 = page2.json()
+    assert [p["id"] for p in p2["posts"]] == [created_ids[0]]
+    assert p2["cursor"] is None
+
+    # Verify PostgreSQL timestamps preserve tzinfo on read and round-trip via cursor helpers
+    assert client.post(f"/posts/{created_ids[0]}/bookmarks").status_code == status.HTTP_201_CREATED
+    soc_id = client.post("/societies", json={"name": "TZ Org", "is_public": True}).json()["id"]
+
+    db_session.expire_all()
+    db_post = db_session.get(Post, created_ids[0])
+    db_bookmark = db_session.exec(select(Bookmark)).first()
+    db_society = db_session.get(Society, soc_id)
+    db_member = db_session.exec(select(SocietyMember)).first()
+
+    for ts, row_id in (
+        (db_post.created_at, db_post.id),
+        (db_bookmark.created_at, db_bookmark.id),
+        (db_society.created_at, db_society.id),
+        (db_member.joined_at, db_member.id),
+    ):
+        assert ts.tzinfo is not None
+        decoded_ts, decoded_id = decode_cursor(encode_cursor(ts, row_id))
+        assert decoded_ts == ts
+        assert decoded_id == row_id
+
+    # Verify composite pagination indexes exist in PostgreSQL
+    inspector = inspect(db_session.get_bind())
+    post_indexes = {idx["name"] for idx in inspector.get_indexes("posts")}
+    bookmark_indexes = {idx["name"] for idx in inspector.get_indexes("bookmarks")}
+    like_indexes = {idx["name"] for idx in inspector.get_indexes("post_likes")}
+    society_indexes = {idx["name"] for idx in inspector.get_indexes("societies")}
+    member_indexes = {idx["name"] for idx in inspector.get_indexes("society_members")}
+
+    assert {
+        "ix_posts_account_feed",
+        "ix_posts_society_feed",
+        "ix_posts_parent_created",
+    } <= post_indexes
+    assert {"ix_bookmarks_account_created", "ix_bookmarks_created_post"} <= bookmark_indexes
+    assert {"ix_post_likes_account_post", "ix_post_likes_created_post"} <= like_indexes
+    assert {"ix_societies_public_created", "ix_societies_created"} <= society_indexes
+    assert {
+        "ix_society_members_society_joined",
+        "ix_society_members_account_society",
+    } <= member_indexes
