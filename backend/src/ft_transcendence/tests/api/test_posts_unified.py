@@ -48,6 +48,8 @@ def test_unified_posts_nested_comments_likes_bookmarks_and_cascade(
     post_data = post_res.json()
     post_id = post_data["id"]
     assert post_data["parent_id"] is None
+    assert post_data["society_id"] is None
+    assert post_data["society_name"] is None
     assert post_data["comment_count"] == 0
     assert post_data["attachment_url"] == f"/posts/{post_id}/attachement"
     att_res = client.get(post_data["attachment_url"])
@@ -191,6 +193,7 @@ def test_private_society_post_comment_isolation(
     assert comment_res.status_code == status.HTTP_201_CREATED, comment_res.text
     comment_data = comment_res.json()
     assert comment_data["society_id"] == society_id
+    assert comment_data["society_name"] == "Secret Club"
     assert comment_data["parent_id"] == soc_post_id
 
     soc_detail = client.get(f"/societies/{society_id}")

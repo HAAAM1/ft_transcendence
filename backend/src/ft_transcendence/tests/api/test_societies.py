@@ -78,10 +78,12 @@ def test_organization_lifecycle_members_and_posts(
     assert post_create.status_code == status.HTTP_201_CREATED, post_create.text
     post_id = post_create.json()["id"]
     assert post_create.json()["society_id"] == society_id
+    assert post_create.json()["society_name"] == "42 Builders Updated"
 
     post_read = client.get(f"/societies/{society_id}/posts")
     assert post_read.status_code == status.HTTP_200_OK
     assert [p["id"] for p in post_read.json()["posts"]] == [post_id]
+    assert post_read.json()["posts"][0]["society_name"] == "42 Builders Updated"
 
     post_patch = client.patch(
         f"/societies/{society_id}/posts/{post_id}",
@@ -185,3 +187,38 @@ def test_private_society_hidden_from_listing_and_bookmarks_after_removal(
     assert client.get("/bookmarks").json()["posts"] == []
     assert client.get(f"/accounts/{member_id}/posts/liked").json()["posts"] == []
     assert client.delete(f"/societies/{society_id}/posts/{post_id}").status_code == status.HTTP_403_FORBIDDEN
+
+
+def test_post_pagination_with_identical_timestamps(
+    client: TestClient,
+    sign_as_xnash,
+    db_session: Session,
+):
+    from ft_transcendence.app.common.utils import time_now
+    from ft_transcendence.app.features.posts.model import Post
+
+    _, account = sign_as_xnash
+    same_time = time_now()
+    posts = [
+        Post(account_id=account["id"], content=f"Post {i}", created_at=same_time)
+        for i in range(3)
+    ]
+    db_session.add_all(posts)
+    db_session.commit()
+    for p in posts:
+        db_session.refresh(p)
+
+    page1 = client.get(f"/accounts/{account['id']}/posts", params={"limit": 2})
+    assert page1.status_code == status.HTTP_200_OK, page1.text
+    p1 = page1.json()
+    assert [item["id"] for item in p1["posts"]] == [posts[2].id, posts[1].id]
+    assert p1["cursor"] is not None
+
+    page2 = client.get(
+        f"/accounts/{account['id']}/posts",
+        params={"limit": 2, "cursor": p1["cursor"]},
+    )
+    assert page2.status_code == status.HTTP_200_OK, page2.text
+    p2 = page2.json()
+    assert [item["id"] for item in p2["posts"]] == [posts[0].id]
+    assert p2["cursor"] is None
