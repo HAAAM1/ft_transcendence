@@ -1,5 +1,7 @@
-import { useRevalidator, type ClientLoaderFunctionArgs } from "react-router";
+import { Link, useRevalidator, useRouteLoaderData, type ClientLoaderFunctionArgs } from "react-router";
 import type { ProfileRead } from "../client";
+import { useSendFriendRequest } from "../hooks/friends";
+import useRemoveFriend from "../hooks/useRemoveFriend";
 import { profileQuery } from "../hooks/profile";
 import { queryClient } from "../queryClient";
 import BackButton from "../components/ui/BackButton";
@@ -10,7 +12,7 @@ import SearchBar from "../components/ui/SearchBar";
 import NavMenu from "../components/layout/NavMenu";
 import Avatar from "../components/ui/Avatar";
 import { useTranslation } from "react-i18next";
-import { ChatCircleIcon as ChatCircle } from "@phosphor-icons/react";
+import { ChatCircleIcon as ChatCircle, UserPlusIcon as UserPlus, UserMinusIcon as UserMinus } from "@phosphor-icons/react";
 
 export async function clientLoader({ params }: ClientLoaderFunctionArgs) {
     if (!params.id) return null;
@@ -32,6 +34,7 @@ export default function Profile({ loaderData }: { loaderData: ProfileRead | null
 function ProfileContent({ profile }: { profile: ProfileRead }) {
     const posts = useGetProfilePosts(profile.account_id);
     const { t } = useTranslation("profile");
+    const accountId = useRouteLoaderData<number>("layouts/AppLayout");
     return (
         <>
             <div tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
@@ -54,17 +57,11 @@ function ProfileContent({ profile }: { profile: ProfileRead }) {
                             <ChatCircle size={25} />
                             <span className="ms-1 font-bold">{t("message")}</span>
                         </button>
-                        {/* <button className="flex justify-center items-center  flex-1 sm:flex-none btn py-2">
-                            <UserPlus size={25} weight="bold" className="me-1" />
-                            <span>{t("add_friend")}</span>
-                        </button> */}
-                        {/* <button className="flex-1 sm:flex-none btn-outline border-inherit text-ink-gray dark:text-ink-slate \
-                        bg-inherit">{t("requested")}</button> */}
-                        {/* <button className="flex items-center flex-1 sm:flex-none btn bg-ink-red me-1 py-2">
-                            <UserMinus size={25} weight="bold" className="me-1" />
-                            <span>{t("remove_friend")}</span>
-                        </button> */}
-                        <button className="flex-1 sm:flex-none btn py-1">{t("edit_profile")}</button>
+                        {accountId === profile.account_id ? (
+                            <Link to="/settings/profile" className="flex-1 sm:flex-none flex items-center btn py-1">{t("edit_profile")}</Link>
+                        ) : (
+                            <FriendButton key={profile.account_id} profile={profile} />
+                        )}
                     </div>
                 </div>
                 <div className="p-4">
@@ -81,6 +78,69 @@ function ProfileContent({ profile }: { profile: ProfileRead }) {
             <SearchBar />
         </>
     );
+}
+
+function FriendButton({ profile }: { profile: ProfileRead })
+{
+  const { t } = useTranslation("profile");
+  const request = useSendFriendRequest();
+
+  if (profile.friendship_status === "accepted")
+  {
+    return <RemoveFriendButton friendId={profile.account_id} />;
+  }
+
+  if (profile.friendship_direction === "received")
+  {
+    return null;
+  }
+
+  if (profile.friendship_status === "pending" || request.isSuccess)
+  {
+    return (
+      <button disabled className="flex-1 sm:flex-none btn-outline border-inherit text-ink-gray dark:text-ink-slate">
+        {t("requested")}
+      </button>
+    );
+  }
+
+  function handleAddFriend()
+  {
+    request.mutate(profile.account_id, {
+      onSuccess: () => queryClient.invalidateQueries({ queryKey: profileQuery(profile.account_id).queryKey }),
+    });
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleAddFriend}
+      disabled={request.isPending}
+      className="flex justify-center items-center flex-1 sm:flex-none btn py-2 disabled:opacity-50"
+    >
+      <UserPlus size={25} weight="bold" className="me-1" />
+      <span>{t("add_friend")}</span>
+    </button>
+  );
+}
+
+function RemoveFriendButton({ friendId }: { friendId: number })
+{
+  const { t } = useTranslation("profile");
+  const { mutate, isPending } = useRemoveFriend(friendId);
+  const { revalidate, state } = useRevalidator();
+
+  return (
+    <button
+      type="button"
+      disabled={isPending || state === "loading"}
+      onClick={() => mutate(undefined, { onSettled: () => revalidate() })}
+      className="flex items-center flex-1 sm:flex-none btn bg-ink-red border-ink-red me-1 py-2 disabled:opacity-50"
+    >
+      <UserMinus size={25} weight="bold" className="me-1" />
+      <span>{t("remove_friend")}</span>
+    </button>
+  );
 }
 
 export function ErrorBoundary({ error }) {

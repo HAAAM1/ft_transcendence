@@ -1,4 +1,5 @@
 {
+  "image_preview_only": "Aperçu uniquement. Les images ne sont pas encore envoyées.",
   "post": "Publication",
   "postError": "Impossible de charger cette publication.",
   "placeholder": "Écrivez votre réponse",

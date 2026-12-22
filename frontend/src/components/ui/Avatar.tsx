@@ -3,9 +3,6 @@ import { client } from "../../client/client.gen";
 import { useLocation } from 'react-router';
 
 interface AvatarProps {
-    user?: {
-        avatar?: string;
-    };
     src?: string;
     size?: number;
     isFriend?: boolean

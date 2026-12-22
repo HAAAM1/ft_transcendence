@@ -1,3 +1,8 @@
 {
-    "title" : "All Friends"
+    "title": "All Friends",
+    "empty": "You don't have any friends yet.",
+    "error": "Couldn’t load your friends.",
+    "retry": "Try again",
+    "more": "Load more friends",
+    "loading": "Loading…"
 }

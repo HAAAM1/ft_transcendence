@@ -1,4 +1,5 @@
 {
+  "image_preview_only": "Preview only. Images won’t be uploaded yet.",
   "post": "Post",
   "postError": "Could not load this post.",
   "placeholder": "Post your reply",

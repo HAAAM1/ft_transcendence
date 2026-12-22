@@ -2,9 +2,10 @@ import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import useCustomToast from "../../../hooks/useCustomToast";
+import PostMenu from "./PostMenu";
 import PostTime from "./PostTime";
 import Avatar from '../../../components/ui/Avatar';
-import { ChatCircleIcon as ChatCircle, DotsThreeIcon as DotsThree, HeartIcon as Heart, BookmarkSimpleIcon as BookmarkSimple, PaperPlaneTiltIcon as PaperPlaneTilt } from "@phosphor-icons/react";
+import { ChatCircleIcon as ChatCircle, HeartIcon as Heart, BookmarkSimpleIcon as BookmarkSimple, PaperPlaneTiltIcon as PaperPlaneTilt } from "@phosphor-icons/react";
 import { useNavigate, Link } from "react-router";
 import { client } from "../../../client/client.gen";
 import { usePostBookmark, usePostLike } from "../../../hooks/posts";
@@ -112,7 +113,7 @@ function Post({ post }: { post: PostRead })
     <article onClick={handleCardClick} className="relative flex gap-3 p-3 pb-0 border-y border-rule-light dark:border-rule-dim ">
       <Link to={postPath} aria-label="View post" className="absolute inset-0 pointer-events-none"></Link>
       <Link to={`/profile/${post.author.account_id}`} className="self-start flex">
-        <Avatar user={{ avatar: post.author.avatar_url }} />
+        <Avatar src={post.author.avatar_url ?? undefined} />
       </Link>
       <div className="w-full min-w-0">
         <div className="flex items-center">
@@ -120,12 +121,9 @@ function Post({ post }: { post: PostRead })
             <Link to={`/profile/${post.author.account_id}`} className="h5 truncate">{post.author.display_name}</Link>
             <PostTime date={post.created_at} />
           </div>
-          <button type="button" aria-label="More options" className="pill p-2 group">
-            <DotsThree size={20} weight="bold"
-              className="text-ink-gray dark:text-ink-slate cursor-pointer group-hover:text-ink-white" />
-          </button>
+          <PostMenu post={post} />
         </div>
-        <p dir="auto" className="whitespace-pre-wrap">{post.content}</p>
+        <p dir="auto" className="whitespace-pre-wrap wrap-anywhere">{post.content}</p>
         {post.attachment_url && <PostImage key={post.attachment_url} src={`${client.getConfig().baseUrl ?? ""}${post.attachment_url}`} />}
         <div className="flex justify-between items-center py-1 text-ink-gray dark:text-ink-slate">
           {items.map((item) => (

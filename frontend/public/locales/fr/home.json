@@ -1,4 +1,8 @@
 {
+    "post_options": "Options de la publication",
+    "delete_post": "Supprimer la publication",
+    "confirm_delete_post": "Supprimer cette publication ? Cette action est irréversible.",
+    "delete_post_error": "Impossible de supprimer cette publication. Réessayez.",
     "link_copied": "Lien de la publication copié.",
     "copy_failed": "Impossible de copier le lien de la publication.",
     "for_you": "Pour vous",

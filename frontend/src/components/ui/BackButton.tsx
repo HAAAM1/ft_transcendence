@@ -1,5 +1,5 @@
 import { ArrowLeftIcon as ArrowLeft } from "@phosphor-icons/react";
-import { useNavigate } from 'react-router';
+import { useNavigate, useNavigationType } from 'react-router';
 
 interface BackButtonProps {
     fallbackPath?: string;
@@ -7,9 +7,10 @@ interface BackButtonProps {
 
 function BackButton({ fallbackPath  = "/" }: BackButtonProps) {
     const navigate = useNavigate();
+    const navigationType = useNavigationType();
 
     const handleBack = () => {
-        if (window.history.state && window.history.state.idx > 0) {
+        if (navigationType === "PUSH" || window.history.state?.idx > 0) {
             navigate(-1);
         } else {
             navigate(fallbackPath, { replace: true });

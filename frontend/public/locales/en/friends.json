@@ -1,9 +1,15 @@
 {
-    "title" : "Friends",
-    "friends" : "Friends",
-    "requests" : "Request",
-    "sent" : "Sent",
-    "decline" : "Decline",
-    "accept" : "Accept",
-    "cancel" : "Cancel"
+    "title": "Friends",
+    "friends": "Friends",
+    "requests": "Received",
+    "sent": "Sent",
+    "decline": "Decline",
+    "accept": "Accept",
+    "cancel": "Cancel",
+    "sent_empty": "You have no pending sent requests.",
+    "received_empty": "You have no incoming friend requests.",
+    "request_error": "Couldn’t load friend requests.",
+    "more_requests": "Load more requests",
+    "loading": "Loading…",
+    "retry": "Try again"
 }

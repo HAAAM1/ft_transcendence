@@ -6,9 +6,8 @@ import { useTranslation } from "react-i18next";
 import { PlusIcon as Plus, XIcon as X } from "@phosphor-icons/react";
 import CharCounter from "../../../components/ui/CharCounter";
 import { useCreatePost } from "../../../hooks/posts";
+import { ACCEPTED_TYPES, MAX_FILE_SIZE } from "../postImage";
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
-const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/gif"];
 const MAX_CHARS = 280;
 
 interface CreatePostProps {
@@ -36,12 +35,11 @@ function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
             text: z
                 .string().trim()
                 .max(MAX_CHARS)
-                .optional(),
         })
         .refine(
             (data) => {
                 const hasFile = data.document && data.document.length > 0;
-                const hasText = data.text && data.text.trim().length > 0;
+                const hasText = data.text && data.text.length > 0;
                 return hasFile || hasText;
             }
         );

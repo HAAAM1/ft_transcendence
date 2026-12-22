@@ -48,63 +48,43 @@ export function useLayoutContext() {
 export default function AppLayout() {
     const navigation = useNavigation();
     const navigate = useNavigate();
+    const { pathname, search, hash, state } = useLocation();
     const loadingProfile = navigation.state === "loading"
+        && navigation.location.pathname !== pathname
         && matchPath("/profile/:id?", navigation.location.pathname);
-    const { pathname } = useLocation();
-    const [isOpen, setIsOpen] = useState(false);
+    const isOpen = state?.popupOpen === true;
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const style = pathname.startsWith("/chat/conversation/") ? "" : "pb-14 sm:pb-0";
 
     const handleOpenPopUp = () => {
-        window.history.pushState({ popupOpen: true }, '');
-        setIsOpen(true);
+        navigate({ pathname, search, hash }, {
+            state: { ...state, popupOpen: true },
+            preventScrollReset: true,
+        });
     };
 
     const handlePostCreated = (postId: number) => {
-        setIsOpen(false);
-        navigate(`/post/${postId}`, { replace: !!window.history.state?.popupOpen });
-    };
-
-    const handleClosePopup = () => {
-        if (window.history.state?.popupOpen) {
-            window.history.back();
-        } else {
-            setIsOpen(false);
-        }
+        navigate(`/post/${postId}`, { replace: true });
     };
 
     useEffect(() => {
-        const handlePopState = () => {
-            setIsOpen(false);
+        if (!isOpen) return;
+
+        const handleEscapeKey = (event: KeyboardEvent) => {
+            if (event.key === "Escape" && !event.repeat) {
+                navigate(-1);
+            }
         };
 
-        window.addEventListener('popstate', handlePopState);
-
-        return () => window.removeEventListener('popstate', handlePopState);
-    }, []);
-
-    useEffect((() => {
-        const handleEscapeKey = (event: KeyboardEvent) => {
-            if (event.key === 'Escape' && isOpen) {
-                if (window.history.state?.popupOpen) {
-                    window.history.back();
-                }
-                setIsOpen(false);
-            }
-        }
-
-        if (isOpen) {
-            document.body.style.overflow = "hidden";
-            document.addEventListener('keydown', handleEscapeKey);
-        } else {
-            document.body.style.overflow = "";
-        }
+        const overflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        window.addEventListener("keydown", handleEscapeKey);
 
         return () => {
-            document.body.style.overflow = "";
-            document.removeEventListener('keydown', handleEscapeKey);
+            document.body.style.overflow = overflow;
+            window.removeEventListener("keydown", handleEscapeKey);
         };
-    }), [isOpen]);
+    }, [isOpen, navigate]);
 
     return (
         <div className={`flex justify-center min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white break-all font-sans`} >
@@ -123,7 +103,7 @@ export default function AppLayout() {
             </main>
             <BottomNavbar onOpenPopup={handleOpenPopUp} />
             <MobileSideBar onCloseSideBar={setIsSidebarOpen} isSidebarOpen={isSidebarOpen} />
-            {isOpen && <CreatePost onClosePopUp={handleClosePopup} onCreated={handlePostCreated} />}
+            {isOpen && <CreatePost onClosePopUp={() => navigate(-1)} onCreated={handlePostCreated} />}
             {isSidebarOpen && <div className="fixed top-0 w-full h-full z-12 bg-overlay"></div>}
         </div>
     )
