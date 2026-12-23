@@ -9,5 +9,6 @@
     "error": "Impossible de charger la discussion.",
     "more": "Plus de conversations",
     "older": "Messages précédents",
-    "send": "Envoyer le message"
+    "send": "Envoyer le message",
+    "delete_message": "Supprimer le message"
 }

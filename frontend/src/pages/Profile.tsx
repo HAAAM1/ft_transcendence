@@ -3,7 +3,7 @@ import { Link, useRevalidator, useRouteLoaderData, useSearchParams, type ClientL
 import type { ProfileRead } from "../client";
 import { useRemoveFriend, useSendFriendRequest } from "../hooks/friends";
 import { RequestActions } from "../features/friends/components/RequestList";
-import { profileQuery, useGetProfile, useRecordProfileVisit } from "../hooks/profile";
+import { profileQuery, useGetProfile } from "../hooks/profile";
 import { queryClient } from "../queryClient";
 import BackButton from "../components/ui/BackButton";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
@@ -50,7 +50,6 @@ function ProfileContent({ profile: initialProfile }: { profile: ProfileRead }) {
     const { t } = useTranslation(["profile", "chat"]);
     const { onlineById } = useLayoutContext();
     const online = onlineById[profile.account_id];
-    useRecordProfileVisit(profile.account_id, accountId);
 
     function changeTab(index: number) {
         setParams(index === 0 ? {} : { tab: tabs[index] }, { replace: true, preventScrollReset: true });

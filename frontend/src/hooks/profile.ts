@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useUploadProgress } from "./useUploadProgress";
 import { api } from "../api";
 import {
@@ -49,25 +48,9 @@ export function profileQuery(id: number)
   });
 }
 
-export function useGetProfile(id: number)
+export function useGetProfile(id: number, refetchInterval: number | false = false)
 {
-  return useQuery(profileQuery(id));
-}
-
-export function useRecordProfileVisit(profileId: number, viewerId: number | undefined)
-{
-  useEffect(() =>
-  {
-    if (!viewerId || viewerId === profileId)
-    {
-      return;
-    }
-
-    void ProfilesService.recordProfileVisit({
-      path: { account_id: profileId },
-      throwOnError: false,
-    });
-  }, [profileId, viewerId]);
+  return useQuery({ ...profileQuery(id), refetchInterval });
 }
 
 export function useUpdateProfile()

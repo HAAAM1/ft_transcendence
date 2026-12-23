@@ -12,8 +12,9 @@ import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 import { Outlet, matchPath, useNavigation, replace, type ClientLoaderFunctionArgs } from "react-router";
 import { useChatUnreadCounts, useUnreadCount } from "../hooks/notifications";
 import { client } from "../client/client.gen";
-import { postKeys } from "../hooks/keys";
-import { AccountsService } from "../client";
+import { accountKeys, commentKeys, postKeys } from "../hooks/keys";
+import { AccountsService, type MessageRead } from "../client";
+import { appendMessageToCache, removeMessageFromCache } from "../hooks/messages";
 import { queryClient } from "../queryClient";
 
 export function shouldRevalidate() {
@@ -71,8 +72,15 @@ export default function AppLayout() {
 
     useEffect(() => {
         const events = new EventSource(`${client.getConfig().baseUrl}/events`, { withCredentials: true });
+        let hasOpenedOnce = false;
 
-        events.onopen = () => setOnlineById({});
+        events.onopen = () => {
+            setOnlineById({});
+            if (hasOpenedOnce) {
+                refreshMessages();
+            }
+            hasOpenedOnce = true;
+        };
         events.addEventListener("presence", event => {
             const changes = JSON.parse(event.data);
             setOnlineById(previous => ({ ...previous, ...changes }));
@@ -87,21 +95,75 @@ export default function AppLayout() {
             queryClient.invalidateQueries({ queryKey: ["profile"] });
         }
 
-        events.addEventListener("notification", event => {
-            if (JSON.parse(event.data).type === "profile_visit") {
-                queryClient.invalidateQueries({ queryKey: ["notifications", accountId] });
-                queryClient.invalidateQueries({ queryKey: ["profile", accountId] });
-                return;
+        function refreshMessages(conversationId?: number) {
+            if (conversationId != null) {
+                queryClient.invalidateQueries({ queryKey: ["messages", accountId, conversationId] });
+            } else {
+                queryClient.invalidateQueries({ queryKey: ["messages", accountId] });
             }
-            refreshFriends();
-        });
-        events.addEventListener("friendship_changed", refreshFriends);
-        events.addEventListener("new_message", event => {
-            const { conversation_id } = JSON.parse(event.data);
-            queryClient.invalidateQueries({ queryKey: ["messages", accountId, conversation_id] });
             queryClient.invalidateQueries({ queryKey: ["conversations", accountId] });
             queryClient.invalidateQueries({ queryKey: ["chat-unread", accountId] });
             queryClient.invalidateQueries({ queryKey: ["profile"] });
+        }
+
+        events.addEventListener("notification", () => {
+            queryClient.invalidateQueries({ queryKey: ["notifications", accountId] });
+        });
+        events.addEventListener("data_changed", event => {
+            const { scope } = JSON.parse(event.data) as { scope?: string };
+            switch (scope) {
+                case "posts":
+                case "comments":
+                    queryClient.invalidateQueries({ queryKey: postKeys.all });
+                    queryClient.invalidateQueries({ queryKey: commentKeys.all });
+                    break;
+                case "bookmarks":
+                    queryClient.invalidateQueries({ queryKey: postKeys.bookmarks(accountId) });
+                    queryClient.invalidateQueries({ queryKey: postKeys.all });
+                    break;
+                case "profile":
+                    queryClient.invalidateQueries({ queryKey: ["profile"] });
+                    queryClient.invalidateQueries({ queryKey: accountKeys.current });
+                    queryClient.invalidateQueries({ queryKey: postKeys.all });
+                    queryClient.invalidateQueries({ queryKey: commentKeys.all });
+                    queryClient.invalidateQueries({ queryKey: ["friends", accountId] });
+                    queryClient.invalidateQueries({ queryKey: ["conversations", accountId] });
+                    break;
+                case "friends":
+                    refreshFriends();
+                    break;
+                case "account":
+                    queryClient.invalidateQueries({ queryKey: accountKeys.current });
+                    break;
+                case "sessions":
+                    queryClient.invalidateQueries({ queryKey: ["sessions"] });
+                    queryClient.invalidateQueries({ queryKey: ["current-session"] });
+                    break;
+                case "api_keys":
+                    queryClient.invalidateQueries({ queryKey: ["api-keys"] });
+                    break;
+            }
+        });
+        events.addEventListener("friendship_changed", refreshFriends);
+        events.addEventListener("new_message", event => {
+            const { conversation_id, message } = JSON.parse(event.data) as {
+                conversation_id?: number;
+                message?: MessageRead;
+            };
+            if (message) {
+                appendMessageToCache(queryClient, accountId, message);
+            }
+            refreshMessages(conversation_id);
+        });
+        events.addEventListener("message_deleted", event => {
+            const { conversation_id, message_id } = JSON.parse(event.data) as {
+                conversation_id?: number;
+                message_id?: number;
+            };
+            if (conversation_id != null && message_id != null) {
+                removeMessageFromCache(queryClient, accountId, conversation_id, message_id);
+            }
+            refreshMessages(conversation_id);
         });
         return () => events.close();
     }, [accountId]);

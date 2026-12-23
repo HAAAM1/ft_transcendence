@@ -9,5 +9,6 @@
     "error": "Couldn’t load chat.",
     "more": "More conversations",
     "older": "Older messages",
-    "send": "Send message"
+    "send": "Send message",
+    "delete_message": "Delete message"
 }

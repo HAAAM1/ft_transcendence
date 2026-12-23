@@ -4,17 +4,17 @@ import { queryClient } from "../queryClient";
 import { useCurrentAccount } from "./accounts";
 import useCustomToast from "./useCustomToast";
 
-export function useNotifications(visitsOnly = false)
+export function useNotifications()
 {
   const { data: account } = useCurrentAccount();
   return useInfiniteQuery({
-    queryKey: ["notifications", account?.id, "list", visitsOnly],
+    queryKey: ["notifications", account?.id, "list"],
     enabled: !!account,
     initialPageParam: null,
     queryFn: async ({ pageParam, signal }) =>
     {
       const { data } = await NotificationsService.listNotifications({
-        query: { cursor: pageParam, profile_visits_only: visitsOnly },
+        query: { cursor: pageParam },
         signal,
         throwOnError: true,
       });
@@ -29,6 +29,7 @@ export function useUnreadCount(accountId: number)
 {
   return useQuery({
     queryKey: ["notifications", accountId, "unread"],
+    refetchInterval: 5000,
     queryFn: async ({ signal }) =>
     {
       const { data } = await NotificationsService.unreadCount({ signal, throwOnError: true });
@@ -42,6 +43,7 @@ export function useChatUnreadCounts() {
   return useQuery({
     queryKey: ["chat-unread", account?.id],
     enabled: !!account,
+    refetchInterval: 5000,
     queryFn: async () => {
       const { data } = await NotificationsService.getChatUnread({ throwOnError: true });
       return data;

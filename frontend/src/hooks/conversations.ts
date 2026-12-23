@@ -10,6 +10,7 @@ export function useGetConversations()
     queryKey: ["conversations", account?.id],
     enabled: !!account,
     initialPageParam: null,
+    refetchInterval: 5000,
 
     queryFn: async ({ pageParam, signal }) =>
     {
@@ -34,6 +35,7 @@ export function useGetConversation(conversationId?: number)
   return useQuery({
     queryKey: ["conversations", account?.id, conversationId],
     enabled: !!account && !!conversationId,
+    refetchInterval: 5000,
     queryFn: async ({ signal }) =>
     {
       if (!conversationId)

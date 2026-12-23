@@ -3,7 +3,7 @@ import { Navigate, useMatch, useRouteLoaderData, useSearchParams } from "react-r
 import { useTranslation } from "react-i18next";
 import type { ProfileRead } from "../../../client";
 import { useGetConversation } from "../../../hooks/conversations";
-import { useGetMessages } from "../../../hooks/messages";
+import { useGetMessages, useDeleteMessage } from "../../../hooks/messages";
 import { useMarkChatRead } from "../../../hooks/notifications";
 import { useGetProfile } from "../../../hooks/profile";
 import ChatHeader from "./ChatHeader";
@@ -53,7 +53,7 @@ function Conversation()
 function NewConversation({ recipient }: { recipient: number })
 {
   const { t } = useTranslation("chat");
-  const profile = useGetProfile(recipient);
+  const profile = useGetProfile(recipient, 3000);
   if (profile.isPending)
   {
     return <p role="status" className="m-auto">{t("loading")}</p>;
@@ -75,14 +75,17 @@ function Thread({ profile, conversationId }: { profile: ProfileRead; conversatio
 {
   const { t } = useTranslation("chat");
   const messages = useGetMessages(conversationId);
+  const deleteMessage = useDeleteMessage(conversationId ?? 0);
   const { mutate: markChatRead } = useMarkChatRead();
+  const messageCount = messages.data?.length ?? 0;
+  const latestMessageId = messages.data?.at(-1)?.id;
   useEffect(() =>
   {
-    if (conversationId && messages.data)
+    if (conversationId && messageCount > 0)
     {
       markChatRead(conversationId);
     }
-  }, [conversationId, messages.data, markChatRead]);
+  }, [conversationId, messageCount, latestMessageId, markChatRead]);
   return (
     <>
       <ChatHeader profile={profile} />
@@ -96,9 +99,18 @@ function Thread({ profile, conversationId }: { profile: ProfileRead; conversatio
               {messages.isError ? t("retry") : t("older")}
             </button>
           )}
-          {messages.data?.map(message => (
-            <Message key={message.id} message={message} mine={message.sender_id !== profile.account_id} />
-          ))}
+          {messages.data?.map(message => {
+            const mine = message.sender_id !== profile.account_id;
+            return (
+              <Message
+                key={message.id}
+                message={message}
+                mine={mine}
+                onDelete={mine ? () => deleteMessage.mutate(message.id) : undefined}
+                isDeleting={deleteMessage.isPending && deleteMessage.variables === message.id}
+              />
+            );
+          })}
         </div>
       </div>
       <MessageInput recipientId={profile.account_id} conversationId={conversationId} />
