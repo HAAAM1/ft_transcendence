@@ -167,45 +167,143 @@ make fclean    # Stop containers and remove volumes
 
 ## Database Schema
 
-The full entity-relationship diagram is also available at [backend/DB_Diagram.png](backend/DB_Diagram.png).
+The diagrams show primary and foreign keys from the [backend models](backend/src/ft_transcendence/app/features). Each relationship is labeled with the foreign key on the referencing table.
+
+### Accounts and access
 
 ```mermaid
 erDiagram
-    accounts ||--|| profiles : has
-    accounts ||--o{ sessions : owns
-    accounts ||--o{ external_identities : links
-    accounts ||--o{ api_keys : owns
-    accounts }o--|| role : assigned
-    role ||--o{ role_permission : grants
-    permission ||--o{ role_permission : included_in
-
-    accounts ||--o{ posts : authors
-    societies ||--o{ posts : contains
-    posts ||--o{ posts : replies_to
-    posts ||--o{ post_likes : receives
-    accounts ||--o{ post_likes : gives
-    posts ||--o{ bookmarks : saved_in
-    accounts ||--o{ bookmarks : saves
-
-    accounts ||--o{ friendships : requests_or_receives
-    accounts ||--o{ conversations : participates
-    conversations ||--o{ messages : contains
-    accounts ||--o{ messages : sends
-    accounts ||--o{ notifications : receives
-
-    accounts ||--o{ societies : owns
-    societies ||--o{ society_members : has
-    accounts ||--o{ society_members : joins
-
-    profiles ||--o| uploaded_files : avatar
-    posts ||--o| uploaded_files : attachment
+    accounts {
+        int id PK
+        int role_id FK
+    }
+    profiles {
+        int account_id PK, FK
+    }
+    sessions {
+        int id PK
+        int account_id FK
+    }
+    external_identities {
+        int id PK
+        int account_id FK
+    }
+    api_keys {
+        int id PK
+        int account_id FK
+    }
+    role {
+        int id PK
+    }
+    permission {
+        int id PK
+    }
+    role_permission {
+        int role_id PK, FK
+        int permission_id PK, FK
+    }
+    role |o..o{ accounts : role_id
+    accounts ||--o| profiles : account_id
+    accounts ||..o{ sessions : account_id
+    accounts ||..o{ external_identities : account_id
+    accounts ||..o{ api_keys : account_id
+    role ||--o{ role_permission : role_id
+    permission ||--o{ role_permission : permission_id
 ```
+
+### Posts, societies and uploads
+
+```mermaid
+erDiagram
+    posts {
+        int id PK
+        int account_id FK
+        int society_id FK
+        int parent_id FK
+    }
+    societies {
+        int id PK
+        int owner_id FK
+    }
+    society_members {
+        int id PK
+        int society_id FK
+        int account_id FK
+    }
+    post_likes {
+        int id PK
+        int post_id FK
+        int account_id FK
+    }
+    bookmarks {
+        int id PK
+        int post_id FK
+        int account_id FK
+    }
+    uploaded_files {
+        int id PK
+        int profile_id FK, UK
+        int post_id FK, UK
+    }
+    accounts ||..o{ posts : account_id
+    societies |o..o{ posts : society_id
+    posts |o..o{ posts : parent_id
+    accounts ||..o{ societies : owner_id
+    societies ||..o{ society_members : society_id
+    accounts ||..o{ society_members : account_id
+    posts ||..o{ post_likes : post_id
+    accounts ||..o{ post_likes : account_id
+    posts ||..o{ bookmarks : post_id
+    accounts ||..o{ bookmarks : account_id
+    profiles |o..o| uploaded_files : profile_id
+    posts |o..o| uploaded_files : post_id
+```
+
+### Friendships, chat and notifications
+
+```mermaid
+erDiagram
+    friendships {
+        int id PK
+        int requester_id FK
+        int addressee_id FK
+    }
+    conversations {
+        int id PK
+        int user1_id FK
+        int user2_id FK
+    }
+    messages {
+        int id PK
+        int conversation_id FK
+        int sender_id FK
+    }
+    notifications {
+        int id PK
+        int user_id FK
+        int actor_id FK
+        int target_id FK
+        int conversation_id FK
+    }
+    accounts ||..o{ friendships : requester_id
+    accounts ||..o{ friendships : addressee_id
+    accounts ||..o{ conversations : user1_id
+    accounts ||..o{ conversations : user2_id
+    conversations ||..o{ messages : conversation_id
+    accounts ||..o{ messages : sender_id
+    accounts ||..o{ notifications : user_id
+    accounts |o..o{ notifications : actor_id
+    posts |o..o{ notifications : target_id
+    conversations |o..o{ notifications : conversation_id
+```
+
+An uploaded file can belong to one profile or one post, or stay unattached. A database check constraint enforces this rule.
 
 ### Tables & Key Fields
 
 | Table | Key Fields & Types | Purpose & Relationships |
 |---|---|---|
-| `accounts` | `id` (PK, int), `email` (varchar 255, unique), `password_hash` (varchar 1255), `role_id` (FK -> `role.id`), `created_at` (timestamp) | Core user credentials and role link. |
+| `accounts` | `id` (PK, int), `email` (varchar 255, unique), `password_hash` (varchar 1255), `role_id` (FK -> `role.id`, nullable), `created_at` (timestamp) | Core user credentials and role link. |
 | `profiles` | `account_id` (PK/FK -> `accounts.id` CASCADE), `display_name` (varchar 50), `bio` (varchar 150, nullable) | Public user profile info. |
 | `sessions` | `id` (PK), `account_id` (FK -> `accounts.id` CASCADE), `token_hash` (varchar 128, unique), `ip_address` (varchar 45), `user_agent` (varchar 512), `created_at`, `expires_at` (timestamptz) | Hashed cookie-backed user sessions. |
 | `external_identities` | `id` (PK), `provider` (str), `provider_user_id` (str, unique), `account_id` (FK -> `accounts.id`) | External OAuth identity link table. |
@@ -217,7 +315,7 @@ erDiagram
 | `conversations` | `id` (PK), `user1_id` (FK), `user2_id` (FK), `creation_date`, `updated_at` | Enforces `user1_id < user2_id` and unique pair. |
 | `messages` | `id` (PK), `conversation_id` (FK -> `conversations.id` CASCADE), `sender_id` (FK -> `accounts.id` CASCADE), `content` (text), `created_at` | Direct messages inside conversations. |
 | `notifications` | `id` (PK), `user_id` (FK), `actor_id` (FK, nullable), `target_id` (FK -> `posts.id`, nullable), `conversation_id` (FK -> `conversations.id`, nullable), `type` (varchar 50), `title` (varchar 255), `message` (text), `is_read` (bool), `creation_date` | Notifications for creation, update, and deletion actions across chat, social interactions, account/security, and societies. |
-| `societies` | `id` (PK), `name` (varchar 80, unique), `description` (varchar 500), `is_public` (bool), `owner_id` (FK -> `accounts.id` CASCADE), `created_at`, `updated_at` (timestamptz) | Communities / Secret Societies. |
+| `societies` | `id` (PK), `name` (varchar 80, unique), `description` (text, nullable), `is_public` (bool), `owner_id` (FK -> `accounts.id` CASCADE), `created_at`, `updated_at` (timestamptz) | Communities / Secret Societies. |
 | `society_members` | `id` (PK), `society_id` (FK), `account_id` (FK), `role` (`owner`, `moderator`, `member`), `joined_at` (timestamptz) | Unique (`society_id`, `account_id`) membership & role. |
 | `api_keys` | `id` (PK), `name` (varchar 50), `key_hash` (varchar 64, unique), `account_id` (FK), `created_at` | Unique (`account_id`, `name`) API keys (max 10 per account). |
 | `uploaded_files` | `id` (PK), `path` (str, unique), `deleted` (bool), `profile_id` (FK, unique, SET NULL), `post_id` (FK, unique, SET NULL), `created_at` | Tracks avatars and post/comment attachments for access control & cleanup. |
