@@ -7,12 +7,13 @@ from ft_transcendence.app.core.dependencies import (
     SessionDep,
     require_permission,
 )
+from ft_transcendence.app.features.feed.schema import PaginatedPosts
 from ft_transcendence.app.features.feed.service import (
     get_friends_posts as get_friends_posts_service,
+)
+from ft_transcendence.app.features.feed.service import (
     get_trending_posts as get_trending_posts_service,
 )
-from ft_transcendence.app.features.feed.schema import PaginatedPosts
-
 
 feed_router = APIRouter(prefix="/feed", tags=["feed"])
 

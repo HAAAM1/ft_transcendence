@@ -17,14 +17,10 @@ from ft_transcendence.app.features.societies import service
 from ft_transcendence.app.features.societies.schema import (
     PaginatedSocieties,
     PaginatedSocietyMembers,
-    PaginatedSocietyMessages,
     SocietyCreate,
     SocietyMemberAdd,
     SocietyMemberRead,
     SocietyMemberRoleUpdate,
-    SocietyMessageCreate,
-    SocietyMessageRead,
-    SocietyPostUpdate,
     SocietyRead,
     SocietyUpdate,
 )
@@ -205,25 +201,6 @@ def list_society_posts(
     return service.list_society_posts(db, society_id, current_account.id, cursor, limit)
 
 
-@society_router.patch("/{society_id}/posts/{post_id}", response_model=PostRead)
-def update_society_post(
-    society_id: int,
-    post_id: int,
-    payload: SocietyPostUpdate,
-    current_account: CurrentAccountDep,
-    db: SessionDep,
-    _: Annotated[None, Depends(require_permission("posts.create"))],
-) -> PostRead:
-    """Update a society post's content (author or society owner/moderator)."""
-    return service.update_society_post(
-        db,
-        society_id,
-        post_id,
-        current_account.id,
-        payload,
-    )
-
-
 @society_router.delete("/{society_id}/posts/{post_id}", status_code=204)
 def delete_society_post(
     society_id: int,
@@ -234,40 +211,3 @@ def delete_society_post(
 ) -> None:
     """Delete a society post (author, society owner/moderator, or site admin)."""
     service.delete_society_post(db, society_id, post_id, current_account)
-
-
-@society_router.post("/{society_id}/chat", response_model=SocietyMessageRead, status_code=201)
-def send_society_chat_message(
-    society_id: int,
-    payload: SocietyMessageCreate,
-    current_account: CurrentAccountDep,
-    db: SessionDep,
-    _: Annotated[None, Depends(require_permission("societies.read"))],
-) -> SocietyMessageRead:
-    """Send a message to the society chat (members only)."""
-    return service.send_chat_message(db, society_id, current_account.id, payload)
-
-
-@society_router.get("/{society_id}/chat", response_model=PaginatedSocietyMessages)
-def list_society_chat_messages(
-    society_id: int,
-    current_account: CurrentAccountDep,
-    db: SessionDep,
-    _: Annotated[None, Depends(require_permission("societies.read"))],
-    cursor: str | None = None,
-    limit: Annotated[int, Query(ge=1, le=100)] = 50,
-) -> PaginatedSocietyMessages:
-    """Retrieve society chat messages newest first (members only)."""
-    return service.list_chat_messages(db, society_id, current_account.id, cursor, limit)
-
-
-@society_router.delete("/{society_id}/chat/{message_id}", status_code=204)
-def delete_society_chat_message(
-    society_id: int,
-    message_id: int,
-    current_account: CurrentAccountDep,
-    db: SessionDep,
-    _: Annotated[None, Depends(require_permission("societies.read"))],
-) -> None:
-    """Delete a society chat message (sender or society owner/moderator)."""
-    service.delete_chat_message(db, society_id, message_id, current_account.id)

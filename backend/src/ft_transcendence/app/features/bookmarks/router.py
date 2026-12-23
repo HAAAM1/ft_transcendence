@@ -8,12 +8,12 @@ from ft_transcendence.app.core.dependencies import (
     require_permission,
 )
 from ft_transcendence.app.features.bookmarks.schema import BookmarkStatus
-from ft_transcendence.app.features.posts.schema import PaginatedPosts
 from ft_transcendence.app.features.bookmarks.service import (
     create_bookmark,
     list_bookmarked_posts,
     remove_bookmark,
 )
+from ft_transcendence.app.features.posts.schema import PaginatedPosts
 
 post_bookmark_router = APIRouter(prefix="/posts/{post_id}", tags=["bookmarks"])
 

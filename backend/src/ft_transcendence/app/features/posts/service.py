@@ -1,13 +1,17 @@
 from collections.abc import Sequence
-from datetime import UTC
+from pathlib import Path
 
 from fastapi import HTTPException, status
-from sqlalchemy import and_, or_
+from sqlalchemy import or_
 from sqlmodel import Session, select
 
-from ft_transcendence.app.common.pagination import decode_cursor, encode_cursor
+from ft_transcendence.app.common.pagination import (
+    build_cursor_clause,
+    encode_next_cursor,
+)
 from ft_transcendence.app.core.database import ADMIN_ROLE_NAME
 from ft_transcendence.app.features.accounts.model import Account
+from ft_transcendence.app.features.notifications.service import notify
 from ft_transcendence.app.features.posts import repository
 from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.features.posts.schema import (
@@ -16,9 +20,24 @@ from ft_transcendence.app.features.posts.schema import (
     PostCreate,
     PostRead,
 )
+from ft_transcendence.app.features.societies.model import Society, SocietyMember
 from ft_transcendence.app.features.uploads.model import UploadedFile
 from ft_transcendence.app.features.uploads.service import save_post_image
-from ft_transcendence.app.features.notifications.service import notify
+
+
+def filter_visible_posts(statement, current_account_id: int):
+    """Restrict a Post query to posts visible to current_account_id."""
+    public_society_ids = select(Society.id).where(Society.is_public.is_(True))
+    member_society_ids = select(SocietyMember.society_id).where(
+        SocietyMember.account_id == current_account_id
+    )
+    return statement.where(
+        or_(
+            Post.society_id.is_(None),
+            Post.society_id.in_(public_society_ids),
+            Post.society_id.in_(member_society_ids),
+        )
+    )
 
 
 def build_post_reads(
@@ -62,6 +81,7 @@ def build_post_reads(
                 liked_by_me=post.id in liked_post_ids,
                 bookmarked_by_me=post.id in bookmarked_post_ids,
                 society_id=post.society_id,
+                society_name=post.society_name,
                 parent_id=post.parent_id,
             )
         )
@@ -76,29 +96,164 @@ def paginate_posts(
     limit: int,
 ) -> PaginatedPosts:
     """Apply newest-first keyset pagination and hydrate the returned posts."""
-    if cursor is not None:
-        cursor_created_at, cursor_id = decode_cursor(cursor)
-        statement = statement.where(
-            or_(
-                Post.created_at < cursor_created_at,
-                and_(Post.created_at == cursor_created_at, Post.id < cursor_id),
-            )
-        )
+    cursor_clause = build_cursor_clause(cursor, Post.created_at, Post.id)
+    if cursor_clause is not None:
+        statement = statement.where(cursor_clause)
 
     statement = statement.order_by(Post.created_at.desc(), Post.id.desc())
     posts, has_next = repository.get_post_page(db, statement, limit)
-    next_cursor = None
-    if has_next:
-        last_post = posts[-1]
-        created_at = last_post.created_at
-        if created_at.tzinfo is None:
-            created_at = created_at.replace(tzinfo=UTC)
-        next_cursor = encode_cursor(created_at, last_post.id)
 
     return PaginatedPosts(
         posts=build_post_reads(db, posts, current_account_id),
-        cursor=next_cursor,
+        cursor=encode_next_cursor(posts, has_next),
     )
+
+
+def create_account_post(
+    db: Session,
+    account_id: int,
+    current_account_id: int,
+    payload: PostCreate,
+) -> PostRead:
+    """Create a top-level post for the authenticated account."""
+    if current_account_id != account_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You cannot create a post for another account",
+        )
+
+    profile = repository.get_profile(db, current_account_id)
+    if profile is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Profile not found",
+        )
+
+    new_post = Post(
+        account_id=current_account_id,
+        content=payload.content,
+    )
+    if payload.file is not None:
+        path = save_post_image(payload.file)
+        new_post.attachment = UploadedFile(path=str(path))
+
+    new_post = repository.save_post(db, new_post)
+    return PostRead(
+        id=new_post.id,
+        content=new_post.content,
+        created_at=new_post.created_at,
+        attachment_url=new_post.attachment_url,
+        author=PostAuthorRead(
+            account_id=profile.account_id,
+            display_name=profile.display_name,
+            avatar_url=profile.avatar_url,
+        ),
+        like_count=0,
+        comment_count=0,
+        liked_by_me=False,
+        bookmarked_by_me=False,
+    )
+
+
+def list_account_posts(
+    db: Session,
+    account_id: int,
+    current_account_id: int,
+    cursor: str | None,
+    limit: int,
+) -> PaginatedPosts:
+    """List top-level non-society posts authored by account_id."""
+    if repository.get_account(db, account_id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Account not found",
+        )
+
+    statement = repository.list_account_posts_statement(account_id)
+    return paginate_posts(db, statement, current_account_id, cursor, limit)
+
+
+def list_account_comments(
+    db: Session,
+    account_id: int,
+    current_account_id: int,
+    cursor: str | None,
+    limit: int,
+) -> PaginatedPosts:
+    statement = filter_visible_posts(
+        select(Post).where(Post.account_id == account_id, Post.parent_id.is_not(None)),
+        current_account_id,
+    )
+    return paginate_posts(db, statement, current_account_id, cursor, limit)
+
+
+def search_posts(
+    db: Session,
+    query: str,
+    current_account_id: int,
+    cursor: str | None,
+    limit: int,
+) -> PaginatedPosts:
+    """Search top-level public posts by content keyword with cursor pagination."""
+    statement = repository.search_public_posts_statement(query)
+    return paginate_posts(db, statement, current_account_id, cursor, limit)
+
+
+def get_post_detail(
+    db: Session,
+    post_id: int,
+    current_account_id: int,
+) -> PostRead:
+    """Retrieve a single post or comment by ID after access verification."""
+    post = require_post_access(db, post_id, current_account_id)
+    return build_post_reads(db, [post], current_account_id)[0]
+
+
+def delete_post_by_id(
+    db: Session,
+    post_id: int,
+    current_account: Account,
+) -> None:
+    """Delete a post or comment if owned by the caller or a site admin."""
+    post = repository.get_post(db, post_id)
+    if post is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Post not found",
+        )
+
+    if post.account_id != current_account.id:
+        role = (
+            repository.get_role(db, current_account.role_id)
+            if current_account.role_id is not None
+            else None
+        )
+        if role is None or role.name != ADMIN_ROLE_NAME:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="You cannot delete another account's post",
+            )
+
+    repository.delete_post(db, post)
+
+
+def get_post_attachment_path(db: Session, post_id: int) -> Path:
+    """Return the validated disk path for a post's attachment."""
+    post = repository.get_post(db, post_id)
+    if post is None or post.attachment is None or post.attachment.deleted:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Attachment not found",
+        )
+
+    path = Path(post.attachment.path)
+    if not path.is_file():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Attachment not found",
+        )
+
+    return path
 
 
 def require_post_access(
@@ -191,6 +346,7 @@ def create_comment(
         liked_by_me=False,
         bookmarked_by_me=False,
         society_id=new_comment.society_id,
+        society_name=parent.society_name,
         parent_id=new_comment.parent_id,
     )
 

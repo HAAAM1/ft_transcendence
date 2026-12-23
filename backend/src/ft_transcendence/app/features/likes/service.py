@@ -1,15 +1,19 @@
 from fastapi import HTTPException, status
-from sqlmodel import Session
+from sqlmodel import Session, select
 
+from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.likes import repository
+from ft_transcendence.app.features.likes.model import PostLike
 from ft_transcendence.app.features.likes.schema import PostLikeStatus
 from ft_transcendence.app.features.posts.model import Post
-from ft_transcendence.app.features.posts.repository import visible_posts
-from ft_transcendence.app.features.posts.schema import PaginatedPosts
-from ft_transcendence.app.features.posts.service import paginate_posts, require_post_access
-from ft_transcendence.app.features.likes.model import PostLike
 from ft_transcendence.app.features.notifications.service import notify
 from ft_transcendence.app.features.profiles.model import Profile
+from ft_transcendence.app.features.posts.schema import PaginatedPosts
+from ft_transcendence.app.features.posts.service import (
+    filter_visible_posts,
+    paginate_posts,
+    require_post_access,
+)
 
 
 def like_post(db: Session, post_id: int, account_id: int) -> PostLikeStatus:
@@ -52,9 +56,15 @@ def get_liked_posts(
     cursor: str | None,
     limit: int,
 ) -> PaginatedPosts:
-    statement = (
-        visible_posts(current_account_id)
+    if db.get(Account, account_id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Account not found",
+        )
+    statement = filter_visible_posts(
+        select(Post)
         .join(PostLike, PostLike.post_id == Post.id)
-        .where(PostLike.account_id == account_id)
+        .where(PostLike.account_id == account_id),
+        current_account_id,
     )
     return paginate_posts(db, statement, current_account_id, cursor, limit)

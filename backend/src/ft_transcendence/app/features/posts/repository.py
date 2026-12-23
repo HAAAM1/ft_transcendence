@@ -1,6 +1,7 @@
-from sqlalchemy import func, or_
+from sqlalchemy import func
 from sqlmodel import Session, select
 
+from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.authorization.model import Role
 from ft_transcendence.app.features.bookmarks.model import Bookmark
 from ft_transcendence.app.features.likes.model import PostLike
@@ -9,16 +10,8 @@ from ft_transcendence.app.features.profiles.model import Profile
 from ft_transcendence.app.features.societies.model import Society, SocietyMember
 
 
-def visible_posts(viewer_id: int):
-    public_societies = select(Society.id).where(Society.is_public.is_(True))
-    memberships = select(SocietyMember.society_id).where(SocietyMember.account_id == viewer_id)
-    return select(Post).where(
-        or_(
-            Post.society_id.is_(None),
-            Post.society_id.in_(public_societies),
-            Post.society_id.in_(memberships),
-        )
-    )
+def get_account(db: Session, account_id: int) -> Account | None:
+    return db.get(Account, account_id)
 
 
 def get_post(db: Session, post_id: int) -> Post | None:
@@ -62,12 +55,32 @@ def get_society_member(
     ).first()
 
 
+def list_account_posts_statement(account_id: int):
+    return select(Post).where(
+        Post.account_id == account_id,
+        Post.society_id.is_(None),
+        Post.parent_id.is_(None),
+    )
+
+
+def search_public_posts_statement(query: str):
+    # Escape SQL LIKE wildcards (\, %, _) so characters like "%" match literally.
+    escaped_q = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return select(Post).where(
+        Post.society_id.is_(None),
+        Post.parent_id.is_(None),
+        Post.content.ilike(f"%{escaped_q}%", escape="\\"),
+    )
+
+
 def get_post_page(db: Session, statement, limit: int) -> tuple[list[Post], bool]:
     rows = db.exec(statement.limit(limit + 1)).all()
     return rows[:limit], len(rows) > limit
 
 
 def get_profiles_by_account_id(db: Session, account_ids: set[int]) -> dict[int, Profile]:
+    if not account_ids:
+        return {}
     profiles = db.exec(
         select(Profile).where(Profile.account_id.in_(account_ids))
     ).all()
@@ -75,6 +88,8 @@ def get_profiles_by_account_id(db: Session, account_ids: set[int]) -> dict[int, 
 
 
 def get_like_counts(db: Session, post_ids: list[int]) -> dict[int, int]:
+    if not post_ids:
+        return {}
     return dict(
         db.exec(
             select(PostLike.post_id, func.count(PostLike.id))
@@ -85,6 +100,8 @@ def get_like_counts(db: Session, post_ids: list[int]) -> dict[int, int]:
 
 
 def get_comment_counts(db: Session, post_ids: list[int]) -> dict[int, int]:
+    if not post_ids:
+        return {}
     return dict(
         db.exec(
             select(Post.parent_id, func.count(Post.id))
@@ -95,6 +112,8 @@ def get_comment_counts(db: Session, post_ids: list[int]) -> dict[int, int]:
 
 
 def get_liked_post_ids(db: Session, post_ids: list[int], account_id: int) -> set[int]:
+    if not post_ids:
+        return set()
     return set(
         db.exec(
             select(PostLike.post_id).where(
@@ -106,6 +125,8 @@ def get_liked_post_ids(db: Session, post_ids: list[int], account_id: int) -> set
 
 
 def get_bookmarked_post_ids(db: Session, post_ids: list[int], account_id: int) -> set[int]:
+    if not post_ids:
+        return set()
     return set(
         db.exec(
             select(Bookmark.post_id).where(

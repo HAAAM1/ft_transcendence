@@ -6,11 +6,11 @@ from ft_transcendence.app.common.pagination import (
     decode_ranked_cursor,
     encode_ranked_cursor,
 )
-from ft_transcendence.app.features.feed import repository
-from ft_transcendence.app.features.posts.service import build_post_reads, paginate_posts
-from ft_transcendence.app.features.posts.schema import PaginatedPosts
-from ft_transcendence.app.features.posts.model import Post
 from ft_transcendence.app.common.utils import time_now
+from ft_transcendence.app.features.feed import repository
+from ft_transcendence.app.features.posts.model import Post
+from ft_transcendence.app.features.posts.schema import PaginatedPosts
+from ft_transcendence.app.features.posts.service import build_post_reads, paginate_posts
 
 
 def get_friends_posts(
