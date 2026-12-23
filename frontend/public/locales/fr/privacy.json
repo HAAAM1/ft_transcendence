@@ -24,9 +24,9 @@
         "detail": "Nous conservons vos mentions J’aime et vos signets pour que vous puissiez retrouver les publications. Les auteurs peuvent recevoir une notification lorsque vous aimez ou commentez leur contenu. Les mentions J’aime et les commentaires récents influencent les tendances. Retirer un signet enlève la publication de votre liste sans supprimer l’original."
     },
     "messages": {
-        "title": "Messages privés et vocaux",
+        "title": "Messages privés",
         "text": "Nous enregistrons les participants à chaque conversation ainsi que l’auteur, la date et le contenu de chaque message. Les deux participants peuvent ainsi consulter leur historique sur plusieurs appareils. Les notifications permettent au destinataire de repérer les conversations contenant des messages non lus.",
-        "detail": "Pour enregistrer un message vocal, vous devez autoriser l’accès au micro dans votre navigateur. Vous pouvez réécouter ou supprimer l’enregistrement avant de l’envoyer. Le site transfère le fichier au serveur lors de l’envoi et vérifie que la personne qui souhaite l’écouter participe à la conversation. Le destinataire peut toutefois conserver ou partager une copie ailleurs."
+        "detail": "Le destinataire peut conserver ou partager une copie de vos messages en dehors d’Echos."
     },
     "sessions": {
         "title": "Appareils et sessions",
@@ -55,7 +55,7 @@
     },
     "choices": {
         "title": "Gestion de vos informations",
-        "text": "Dans les paramètres, vous pouvez consulter et corriger votre nom, votre biographie et votre adresse e-mail, remplacer votre photo et changer votre mot de passe. Vous pouvez aussi gérer vos appareils connectés et vos clés API. Les autorisations du navigateur déterminent si le site peut accéder au micro.",
+        "text": "Dans les paramètres, vous pouvez consulter et corriger votre nom, votre biographie et votre adresse e-mail, remplacer votre photo et changer votre mot de passe. Vous pouvez aussi gérer vos appareils connectés et vos clés API.",
         "detail": "Pour fermer un compte personnel, ouvrez les paramètres et choisissez « Supprimer votre compte ». Lisez l’avertissement et confirmez avec votre mot de passe. Cette opération est définitive. Pensez à sauvegarder au préalable les informations que vous souhaitez conserver."
     },
     "contact": {

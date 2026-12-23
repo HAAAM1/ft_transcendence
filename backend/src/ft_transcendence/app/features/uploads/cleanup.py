@@ -17,7 +17,7 @@ def cleanup_uploads() -> None:
     with get_session() as db:
         files = db.exec(select(UploadedFile).where(or_(UploadedFile.deleted, orphaned)))
         for file in files:
-            # Avatars store a filename. Posts and audio already include "uploads/".
+            # Avatars store a filename. Post images already include "uploads/".
             path = UPLOADS / file.path.removeprefix("uploads/")
             try:
                 path.unlink(missing_ok=True)

@@ -40,7 +40,7 @@ function Explore() {
             ) : (
                 <>
                     <PostList query={posts} errorMessage={t("error")} />
-                    {posts.isSuccess && posts.data.length === 0 && (
+                    {posts.isSuccess && posts.data?.length === 0 && (
                         <p role="status" className="p-6 text-center text-ink-gray dark:text-ink-slate">{t("no_posts")}</p>
                     )}
                 </>
@@ -60,7 +60,7 @@ function ProfileResults({ search }: { search: string }) {
 
     return (
         <>
-            {profiles.isSuccess && profiles.data.length === 0 && (
+            {profiles.isSuccess && profiles.data?.length === 0 && (
                 <p role="status" className="p-6 text-center text-ink-gray dark:text-ink-slate">{t("no_profiles")}</p>
             )}
             <ul className="divide-y divide-rule-light dark:divide-rule-dim">

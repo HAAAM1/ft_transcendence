@@ -15,8 +15,8 @@ function SettingsMenu() {
     const sessions = useActiveSessions();
     const language = languages.find(lang => lang.code === i18n.language)?.label;
     const sections = [
-        { icon: Avatar, title: t("update_profile"), subtitle: data.profile.display_name, path: "profile" },
-        { icon: EnvelopeSimple, title: t("email"), subtitle: data.email, path: "email" },
+        { icon: Avatar, title: t("update_profile"), subtitle: data?.profile?.display_name, path: "profile" },
+        { icon: EnvelopeSimple, title: t("email"), subtitle: data?.email, path: "email" },
         { icon: Key, title: t("password"), subtitle: t("change_password"), path: "password" },
         { icon: Globe, title: t("languages"), subtitle: language, path: "language" },
         { icon: Laptop, title: t("active_sessions"), subtitle: `${sessions.data?.length ?? 0} ${t("devices_count")}`, path: "sessions" },

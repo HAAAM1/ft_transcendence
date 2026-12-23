@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useUploadProgress } from "./useUploadProgress";
 import { api } from "../api";
 import {
   queryOptions,
@@ -72,7 +73,7 @@ export function useRecordProfileVisit(profileId: number, viewerId: number | unde
 export function useUpdateProfile()
 {
   const queryClient = useQueryClient();
-  const { showErrorToast, showSuccessToast } = useCustomToast();
+  const { showSuccessToast } = useCustomToast();
   const navigate = useNavigate();
   return useMutation({
     mutationFn: (data: ProfileUpdate) =>
@@ -83,6 +84,7 @@ export function useUpdateProfile()
         throw new NoCurrentAccountError();
       }
       return ProfilesService.updateProfile({
+        throwOnError: true,
         body: {
           ...data,
         },
@@ -111,7 +113,6 @@ export function useUpdateProfile()
         navigate("/login");
         return;
       }
-      showErrorToast();
     },
   });
 }
@@ -123,6 +124,7 @@ export function useGetProfiles(q: string, limit: number = 100)
     queryFn: async ({ pageParam }) =>
     {
       const { data } = await ProfilesService.searchProfiles({
+        throwOnError: true,
         query: {
           q,
           limit,
@@ -140,11 +142,11 @@ export function useGetProfiles(q: string, limit: number = 100)
 export function useUpdateAvatar()
 {
   const { data: account } = useCurrentAccount();
-  const { showErrorToast, showSuccessToast } = useCustomToast();
+  const { showSuccessToast } = useCustomToast();
   const queryClient = useQueryClient();
-  const [progress, setProgress] = useState(0);
+  const { progress, onUploadProgress, resetProgress } = useUploadProgress();
   const mutation = useMutation({
-    onMutate: () => setProgress(0),
+    onMutate: resetProgress,
     mutationFn: async ({
       data,
       signal,
@@ -158,18 +160,9 @@ export function useUpdateAvatar()
         throw new NoCurrentAccountError();
       }
 
-      const form = new FormData();
-      form.append("avatar", data.avatar);
-
-      const result = await api.put<ProfileRead>(`/accounts/${account.id}/profiles/avatar`, form, {
+      const result = await api.putForm<ProfileRead>(`/accounts/${account.id}/profiles/avatar`, data, {
         signal,
-        onUploadProgress: ({ loaded, total }) =>
-        {
-          if (total)
-          {
-            setProgress(Math.floor(loaded * 100 / total));
-          }
-        },
+        onUploadProgress,
       });
       return result.data;
     },
@@ -186,7 +179,6 @@ export function useUpdateAvatar()
       void queryClient.invalidateQueries({ queryKey: profileQuery(profile.account_id).queryKey });
       showSuccessToast();
     },
-    onError: () => showErrorToast(),
   });
 
   const uploadProgress = mutation.isPending ? progress : null;

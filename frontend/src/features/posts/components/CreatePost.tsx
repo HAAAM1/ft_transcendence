@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { PlusIcon as Plus, XIcon as X } from "@phosphor-icons/react";
 import CharCounter from "../../../components/ui/CharCounter";
 import { useCreatePost } from "../../../hooks/posts";
-import { ACCEPTED_TYPES, MAX_FILE_SIZE } from "../postImage";
+import { imageFiles, POST_TYPES, uploadError } from "../../../uploads";
 import { POST_MAX_CHARS, textLength } from "../../../textLimits";
 
 interface CreatePostProps {
@@ -16,22 +16,12 @@ interface CreatePostProps {
 }
 
 function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
-    const { t } = useTranslation("create_post");
-    const { mutate: createPost, isPending, uploadProgress } = useCreatePost();
+    const { t } = useTranslation(["create_post", "uploads"]);
+    const { mutate: createPost, isPending, uploadProgress, error, reset: clearError } = useCreatePost();
 
     const schema = z
         .object({
-            document: z
-                .instanceof(FileList)
-                .optional()
-                .refine(
-                    (files) => !files || files.length === 0 || ACCEPTED_TYPES.includes(files[0]?.type),
-                    t("file_type_err")
-                )
-                .refine(
-                    (files) => !files || files.length === 0 || files[0]?.size <= MAX_FILE_SIZE,
-                    t("file_size_err")
-                ),
+            document: imageFiles(t).optional(),
             text: z
                 .string().trim()
                 .refine(value => textLength(value) <= POST_MAX_CHARS, t("content_max_len_err", { max: POST_MAX_CHARS }))
@@ -60,6 +50,7 @@ function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
     const hasFile = Boolean(watchedFiles && watchedFiles.length > 0);
     const selectedFile = watchedFiles?.[0];
 
+    const fileError = errors.document?.message;
     const previewRef = useRef<HTMLImageElement>(null);
 
     useEffect(() => {
@@ -68,14 +59,15 @@ function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
         const url = URL.createObjectURL(selectedFile);
         image.src = url;
         return () => URL.revokeObjectURL(url);
-    }, [selectedFile]);
+    }, [selectedFile, fileError]);
 
     const handleRemove = () => {
+        clearError();
         resetField('document');
     };
 
     const onSubmit = (data: z.infer<typeof schema>) => {
-        createPost({ content: data.text, file: data.document?.[0] },
+        createPost({ content: data.text || undefined, file: data.document?.[0] },
             {
                 onSuccess: ({ data: post }) => onCreated(post.id),
             }
@@ -90,24 +82,24 @@ function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
                     <button onClick={onClosePopUp} className="self-end pill p-3">
                         <X size={18} weight="bold" />
                     </button>
-                    <form onSubmit={handleSubmit(onSubmit)}>
+                    <form onSubmit={handleSubmit(onSubmit)} onChange={() => { if (error) clearError(); }}>
                         <div className="pt-2">
                             <textarea
-                                {...register("text")} aria-invalid={!!errors.text} placeholder={t("placeholder")} className="field-sizing-content \
+                                {...register("text")} readOnly={isPending} aria-invalid={!!errors.text} placeholder={t("placeholder")} className="field-sizing-content \
                         resize-none max-h-60 w-full focus:outline-none placeholder-ink-gray placeholder:text-lg dark:placeholder-ink-slate" ></textarea>
                             {errors.text && <p role="alert" className="err-msg">{errors.text.message}</p>}
                             <CharCounter len={textLength(textValue)} max_chars={POST_MAX_CHARS} isSubtle={false} />
                         </div>
                         {selectedFile && (
                             <div className="relative mx-auto mt-3 w-fit max-w-full">
-                                {ACCEPTED_TYPES.includes(selectedFile.type) && selectedFile.size <= MAX_FILE_SIZE ? (
+                                {!fileError ? (
                                     <img
                                         ref={previewRef}
                                         alt={selectedFile.name}
                                         className="max-h-[35dvh] max-w-full rounded-xl"
                                     />
                                 ) : (
-                                    <p className="err-msg flex min-h-12 items-center pe-12">{errors.document?.message}</p>
+                                    <p role="alert" className="err-msg flex min-h-12 items-center pe-12">{fileError}</p>
                                 )}
                                 <button
                                     type="button"
@@ -120,6 +112,7 @@ function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
                                 </button>
                             </div>
                         )}
+                        {error && <p role="alert" className="err-msg">{t(uploadError(error, "publish_error"))}</p>}
                         {uploadProgress !== null && (
                             <UploadProgress
                                 progress={uploadProgress}
@@ -131,7 +124,7 @@ function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
                                 <label htmlFor="document" className="btn-outline flex items-center" >
                                     <Plus size={15} weight="bold" className="me-1" />
                                     <span>{t("add_media")}</span>
-                                    <input type="file" id="document" disabled={isPending} accept={ACCEPTED_TYPES.join(",")} {...register("document")} className="sr-only" />
+                                    <input type="file" id="document" disabled={isPending} accept={POST_TYPES.join(",")} {...register("document")} className="sr-only" />
                                 </label>
                             </div>
                             <button type="submit" disabled={!isValid || (textValue.length === 0 && !hasFile) || isPending} className="btn py-2 disabled:opacity-50">{t("post_action")}</button>

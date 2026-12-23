@@ -1,11 +1,10 @@
 {
+    "publish_error": "Couldn’t publish your post. Try again.",
     "placeholder": "What's happening ?",
     "content_max_len_err": "Use {{max}} characters or fewer.",
     "add_media": "Add Media",
     "remove_media": "Remove image",
-    "file_type_err": "Only .jpg, .png, and .gif files are allowed.",
-    "file_size_err": "Max file size is 5MB.",
-    "file_criteria": "JPG, PNG, or GIF, up to 5 MB.",
+    "file_criteria": "JPG, PNG, WebP, or GIF, up to 10 MiB.",
     "uploading": "Uploading image",
     "publishing": "Publishing post…",
     "post_action": "Post"

@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { type BodySendAudioMessage, type MessageCreate, MessagesService } from "../client";
+import { type MessageCreate, MessagesService } from "../client";
 import { NoCurrentAccountError, useCurrentAccount } from "./accounts";
 import useCustomToast from "./useCustomToast";
 
@@ -38,19 +38,16 @@ export function useSendMessage()
 {
   const { data: account } = useCurrentAccount();
   const queryClient = useQueryClient();
-  const { showErrorToast } = useCustomToast();
 
   return useMutation({
-    mutationFn: async (message: MessageCreate | BodySendAudioMessage) =>
+    mutationFn: async (message: MessageCreate) =>
     {
       if (!account)
       {
         throw new NoCurrentAccountError();
       }
 
-      const { data } = "audio" in message
-        ? await MessagesService.sendAudioMessage({ body: message, throwOnError: true })
-        : await MessagesService.sendMessage({ body: message, throwOnError: true });
+      const { data } = await MessagesService.sendMessage({ body: message, throwOnError: true });
       return data;
     },
     onSuccess: (message, draft) =>
@@ -63,7 +60,6 @@ export function useSendMessage()
         queryKey: ["conversations", message.sender_id],
       });
     },
-    onError: () => showErrorToast(),
   });
 }
 

@@ -1,4 +1,6 @@
 {
+    "save_error": "Impossible d’enregistrer le profil. Réessayez.",
+    "save": "Enregistrer le profil",
     "title": "Modifier le profil",
     "edit_avatar": "Modifier la photo de profil",
     "name": "Nom",

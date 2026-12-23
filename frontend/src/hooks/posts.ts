@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useUploadProgress } from "./useUploadProgress";
 import { api } from "../api";
 import {
   useInfiniteQuery,
@@ -13,7 +13,6 @@ import {
   PostsService,
 } from "../client";
 import useCustomToast from "./useCustomToast";
-import { useTranslation } from "react-i18next";
 import { NoCurrentAccountError, useCurrentAccount } from "./accounts";
 import { useNavigate } from "react-router";
 import { queryClient } from "../queryClient";
@@ -30,14 +29,13 @@ function getNextSearchOffset(page: PostSearchResult)
 
 export function useCreatePost()
 {
-  const { showErrorToast, showSuccessToast } = useCustomToast();
+  const { showSuccessToast } = useCustomToast();
   const { data: account } = useCurrentAccount();
-  const { t } = useTranslation();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const [progress, setProgress] = useState(0);
+  const { progress, onUploadProgress, resetProgress } = useUploadProgress();
   const mutation = useMutation({
-    onMutate: () => setProgress(0),
+    onMutate: resetProgress,
     mutationFn: async (post: PostCreate) =>
     {
       if (!account)
@@ -45,36 +43,15 @@ export function useCreatePost()
         throw new NoCurrentAccountError();
       }
 
-      const form = new FormData();
-      if (post.content)
-      {
-        form.append("content", post.content);
-      }
-      if (post.file)
-      {
-        form.append("file", post.file);
-      }
-
-      const response: { data: PostRead } = await api.post(`/accounts/${account.id}/posts`, form, {
-        onUploadProgress: ({ loaded, total }) =>
-        {
-          if (total)
-          {
-            setProgress(Math.floor(loaded * 100 / total));
-          }
-        },
-      });
-      return response;
+      return api.postForm<PostRead>(`/accounts/${account.id}/posts`, post, { onUploadProgress });
     },
 
     onError: (error) =>
     {
       if (error instanceof NoCurrentAccountError)
       {
-        navigate("/login")
-        return ;
+        navigate("/login");
       }
-      showErrorToast(t(error?.message ?? ""));
     },
 
     onSuccess: () =>
@@ -124,6 +101,7 @@ export function useGetProfilePosts(account_id: number, enabled = true)
     queryFn: async ({ pageParam, signal }) =>
     {
       const { data } = await PostsService.getPosts({
+        throwOnError: true,
         signal,
         path: {
           account_id,
@@ -156,6 +134,7 @@ export function useSearchPost(term: string)
     queryFn: async ({ pageParam, signal }) =>
     {
       const { data } = await PostsService.searchPosts({
+        throwOnError: true,
         signal,
         query: { q: term, offset: pageParam },
       });
@@ -181,6 +160,7 @@ export function useGetTrending(enabled = true)
     queryFn: async ({ pageParam, signal }) =>
     {
       const { data } = await FeedService.getTrendingPosts({
+        throwOnError: true,
         query: { cursor: pageParam },
         signal
       });
@@ -205,6 +185,7 @@ export function useGetFriendsPosts(enabled = true)
     queryFn: async ({ pageParam, signal }) =>
     {
       const { data } = await FeedService.getFriendsPosts({
+        throwOnError: true,
         query: { cursor: pageParam },
         signal
       });
@@ -226,6 +207,7 @@ export function useGetPost(post_id : number)
     queryFn: async ({ signal }) =>
     {
       const { data } = await PostsService.getPost({
+        throwOnError: true,
         signal,
         path: { post_id }
       });

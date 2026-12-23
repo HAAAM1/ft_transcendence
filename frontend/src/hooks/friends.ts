@@ -24,6 +24,7 @@ export function useGetFriends(enabled = true)
     queryFn: async ({ pageParam, signal }) =>
     {
       const { data } = await FriendshipsService.getFriendships({
+        throwOnError: true,
         query: { cursor: pageParam },
         signal,
       });
@@ -82,6 +83,7 @@ export function useRemoveFriend(profile: ProfileRead)
 
     onSuccess: () =>
     {
+      if (account?.id == null) return;
       queryClient.invalidateQueries({ queryKey: ["friends", account.id] });
       queryClient.invalidateQueries({ queryKey: ["searchFriendRequests", account.id, "accepted"] });
       queryClient.invalidateQueries({ queryKey: postKeys.friends });
@@ -106,6 +108,7 @@ export function useGetSentFriendRequests()
     queryFn: async ({ pageParam, signal }) =>
     {
       const { data } = await FriendshipsService.getSentFriendRequests({
+        throwOnError: true,
         query: { cursor: pageParam },
         signal,
       });
@@ -129,6 +132,7 @@ export function useGetReceivedFriendRequests()
     queryFn: async ({ pageParam, signal }) =>
     {
       const { data } = await FriendshipsService.getReceivedRequests({
+        throwOnError: true,
         query: { cursor: pageParam },
         signal,
       });
@@ -158,6 +162,7 @@ export function useSearchFriendRequests(
     queryFn: async ({ pageParam, signal }) =>
     {
       const { data } = await FriendshipsService.searchFriendRequests({
+        throwOnError: true,
         query: { display_name: term || undefined, status, sort, direction, cursor: pageParam },
         signal,
       });

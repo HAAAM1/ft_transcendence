@@ -3,7 +3,7 @@ import defaultProfile from "../../assets/default_profile.png";
 import { client } from "../../client/client.gen";
 
 interface AvatarProps {
-  src?: string;
+  src?: string | null;
   size?: number;
   online?: boolean | null;
 }

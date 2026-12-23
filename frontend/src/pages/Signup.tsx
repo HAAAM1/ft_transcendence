@@ -1,3 +1,4 @@
+import { NAME_MAX_CHARS, PASSWORD_MIN_CHARS, textLength } from "../textLimits";
 import { errorDetail } from "../api";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -22,18 +23,17 @@ function SignUp()
     displayName: z
       .string().trim()
       .min(1, t("name_required_err"))
-      .max(50, t("name_max_len_err")),
+      .refine(value => textLength(value) <= NAME_MAX_CHARS, t("name_max_len_err")),
     email: z
       .string().trim().toLowerCase()
       .min(1, t("email_required_err"))
+      .max(255, t("email_invalid_err"))
       .check(z.email({ error: t("email_invalid_err") })),
     password: z
       .string()
       .min(1, t("password_required_err"))
-      .min(12, t("password_min_len_err"))
-      .refine((val) => val.trim().length > 0, {
-        error: t("password_spaces_only_err"),
-      }),
+      .refine(value => Array.from(value).length >= PASSWORD_MIN_CHARS, t("password_min_len_err"))
+      .refine(value => Array.from(value).length <= 128, t("password_max_len_err")),
   })
   const {
     register,
@@ -45,9 +45,10 @@ function SignUp()
   })
   const { mutate: createAccount, isPending } = useCreateAccount(error =>
   {
-    if (errorDetail(error) === "Email already registered")
+    const detail = errorDetail(error);
+    if (detail === "Email already registered" || detail === "Invalid email")
     {
-      setError("email", { message: t("email_taken") }, { shouldFocus: true });
+      setError("email", { message: t(detail === "Invalid email" ? "email_invalid_err" : "email_taken") }, { shouldFocus: true });
       return;
     }
     setError("root", { message: t("signup_error") });
@@ -114,7 +115,7 @@ function SignUp()
               <label htmlFor="password" className="mb-2 block text-sm font-semibold">{t("password")}</label>
               <div className="relative">
                 <input className={inputStyle + " pe-12"} {...register("password")} type={showPassword ? "text" : "password"}
-                  id="password" maxLength={128} autoComplete="new-password" placeholder={t("password_hint")} />
+                  id="password" autoComplete="new-password" placeholder={t("password_hint")} />
                 <button type="button" className="absolute inset-y-0 end-0 cursor-pointer px-4 text-ink-gray dark:text-ink-slate hover:text-primary"
                   aria-label={t(showPassword ? "hide_password" : "show_password")} onClick={() => setShowPassword(!showPassword)}>
                   <PasswordIcon size={21} />

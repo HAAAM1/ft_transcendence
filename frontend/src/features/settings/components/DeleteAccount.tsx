@@ -1,3 +1,4 @@
+import { errorDetail } from "../../../api";
 import { useState } from "react";
 import TopHeader from "../../../components/layout/TopHeader";
 import { useTranslation } from "react-i18next";
@@ -34,7 +35,7 @@ function DeleteAccount() {
 
         deleteAccount({ account_id: account.id, password: data.password }, {
             onError: (error) => {
-                if (error && typeof error === "object" && "detail" in error && error.detail === "Incorrect password") {
+                if (errorDetail(error) === "Incorrect password") {
                     resetMutation();
                     setError("password", { message: t("incorrect_password") });
                 }
@@ -59,7 +60,7 @@ function DeleteAccount() {
                             <h2 className="h3 mb-3">{t("confirm_title")}</h2>
                             <label htmlFor="delete-password" className="label">{t("password")}</label>
                             <input dir="auto" className="input" {...register("password")} type="password" id="delete-password" readOnly={isPending} autoFocus />
-                            <p role="alert" className="form-err-msg">{errors.password?.message || (isError && t("delete_error"))}</p>
+                            <p role="alert" className="err-msg">{errors.password?.message || (isError && t("delete_error"))}</p>
                             <div className="flex justify-end items-center gap-2 mt-2 border-inherit">
                                 <button type="button" className="pill flex-1 sm:flex-none border-2 border-inherit font-bold" disabled={isPending} onClick={cancel}>{t("cancel")}</button>
                                 <button type="submit" className={`flex-1 sm:flex-none ${deleteStyle}`} disabled={!account || !isValid || isPending}>

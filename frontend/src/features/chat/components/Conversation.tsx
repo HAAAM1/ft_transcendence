@@ -30,7 +30,7 @@ function Conversation()
   {
     content = <NewConversation key={recipient} recipient={recipient} />;
   }
-  else if (!validId || chat.isError)
+  else if (!validId || chat.isError || (!chat.isPending && !chat.data?.profile))
   {
     content = <p className="m-auto" role="alert">{t("error")}</p>;
   }
@@ -58,7 +58,7 @@ function NewConversation({ recipient }: { recipient: number })
   {
     return <p role="status" className="m-auto">{t("loading")}</p>;
   }
-  if (profile.isError)
+  if (profile.isError || !profile.data?.data)
   {
     return <p role="alert" className="m-auto">{t("error")}</p>;
   }

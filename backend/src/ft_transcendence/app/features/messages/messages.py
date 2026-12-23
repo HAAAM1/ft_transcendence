@@ -1,7 +1,6 @@
 from datetime import UTC
 
-from fastapi import APIRouter, Form, HTTPException, Query, UploadFile, status
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, HTTPException, Query, status
 from sqlalchemy import and_, or_, tuple_
 from sqlmodel import select
 
@@ -19,7 +18,6 @@ from ft_transcendence.app.features.messages.schema import (
 from ft_transcendence.app.features.messages.service import (
     send_message as send_message_service,
 )
-from ft_transcendence.app.features.uploads.service import AUDIO_DIR
 
 # Direct message router — no conversation_id required.
 # Creates the conversation automatically on first message.
@@ -39,42 +37,6 @@ def send_message(
     The conversation's updated_at timestamp is refreshed.
     """
     return send_message_service(db, current_account.id, message)
-
-
-@direct_router.post("/audio", response_model=MessageRead, status_code=201)
-def send_audio_message(
-    current_account: CurrentAccountDep,
-    db: SessionDep,
-    audio: UploadFile,
-    recipient_id: int = Form(),
-) -> Message:
-    message = MessageCreate(recipient_id=recipient_id, content="Voice message")
-    return send_message_service(db, current_account.id, message, audio)
-
-
-@direct_router.get("/{message_id}/audio", response_class=FileResponse)
-def get_message_audio(
-    message_id: int, current_account: CurrentAccountDep, db: SessionDep
-) -> FileResponse:
-    message = db.exec(
-        select(Message).join(Conversation).where(
-            Message.id == message_id,
-            or_(
-                Conversation.user1_id == current_account.id,
-                Conversation.user2_id == current_account.id,
-            ),
-        )
-    ).first()
-    if not message or not message.audio:
-        raise HTTPException(404, "Audio not found")
-    path = AUDIO_DIR / message.audio.filename
-    if not path.is_file():
-        raise HTTPException(404, "Audio not found")
-    return FileResponse(
-        path,
-        media_type=f"audio/{path.suffix[1:]}",
-        headers={"Cache-Control": "private, no-store"},
-    )
 
 
 @direct_router.delete("/{message_id}", status_code=204)

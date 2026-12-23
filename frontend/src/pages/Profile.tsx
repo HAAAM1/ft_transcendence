@@ -63,7 +63,7 @@ function ProfileContent({ profile: initialProfile }: { profile: ProfileRead }) {
                     <div className="min-w-0">
                         <h2 className="h2 truncate">{profile.display_name}</h2>
                         {tab === 0 && posts.isSuccess && !posts.hasNextPage && (
-                            <span className="h6 text-ink-gray dark:text-ink-slate">{t("posts", { count: posts.data.length })}</span>
+                            <span className="h6 text-ink-gray dark:text-ink-slate">{t("posts", { count: posts.data?.length })}</span>
                         )}
                     </div>
                 </header>
@@ -108,7 +108,7 @@ function ProfileContent({ profile: initialProfile }: { profile: ProfileRead }) {
                         </Link>
                     </section>
                 ) : activity && <section aria-label={t(tabs[tab])}>
-                    {activity.isSuccess && activity.data.length === 0 && (
+                    {activity.isSuccess && activity.data?.length === 0 && (
                         <p className="p-6 text-center text-ink-gray dark:text-ink-slate">{t(`empty_${tabs[tab]}`)}</p>
                     )}
                     <PostList query={activity} errorMessage={t("activity_error")} />

@@ -1,3 +1,4 @@
+import { PASSWORD_MIN_CHARS } from "../../../textLimits";
 import { errorDetail } from "../../../api";
 import TopHeader from "../../../components/layout/TopHeader";
 import { useTranslation } from "react-i18next";
@@ -16,10 +17,12 @@ function UpdateEmail() {
             password: z
                 .string()
                 .min(1, t("password_required_err"))
-                .min(12, t("signup:password_min_len_err")),
+                .refine(value => Array.from(value).length >= PASSWORD_MIN_CHARS, t("signup:password_min_len_err"))
+                .refine(value => Array.from(value).length <= 128, t("signup:password_max_len_err")),
             email: z
                 .string().trim().toLowerCase()
                 .min(1, t("email_required_err"))
+                .max(255, t("email_invalid_err"))
                 .check(z.email({ error: t("email_invalid_err") }))
                 .refine(
                     (newEmail) => newEmail !== currentEmail.toLowerCase(),
@@ -43,8 +46,8 @@ function UpdateEmail() {
 
     const { mutate: updateEmail, isPending } = useUpdateEmail(error => {
         const detail = errorDetail(error);
-        if (detail === "Email already registered") {
-            setError("email", { message: t("signup:email_taken") }, { shouldFocus: true });
+        if (detail === "Email already registered" || detail === "Invalid email") {
+            setError("email", { message: t(detail === "Invalid email" ? "email_invalid_err" : "signup:email_taken") }, { shouldFocus: true });
             return;
         }
         if (detail === "password") {
@@ -68,10 +71,10 @@ function UpdateEmail() {
 
                         <label htmlFor="email" className="label">{t("email")}</label>
                         <input readOnly={isPending} dir="auto" className="input" {...register("email")} type="text" id="email" autoFocus />
-                        <p role="alert" className="form-err-msg">{errors.email?.message}</p>
+                        <p role="alert" className="err-msg">{errors.email?.message}</p>
                         <label htmlFor="password" className="label">{t("password")}</label>
-                        <input readOnly={isPending} dir="auto" className="input" {...register("password")} type="password" maxLength={128} id="password" />
-                        <p role="alert" className="form-err-msg">{errors.password?.message}</p>
+                        <input readOnly={isPending} dir="auto" className="input" {...register("password")} type="password" id="password" />
+                        <p role="alert" className="err-msg">{errors.password?.message}</p>
                         {errors.root && <p role="alert" className="err-msg">{errors.root.message}</p>}
                         <button disabled={!isEmailDirty || !isValid || isPending} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("save_email")}</button>
                     </form>

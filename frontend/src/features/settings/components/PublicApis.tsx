@@ -1,3 +1,4 @@
+import { NAME_MAX_CHARS, textLength } from "../../../textLimits";
 import { errorDetail } from "../../../api";
 import { useState, type FormEvent } from "react";
 import { ArrowSquareOutIcon, CheckCircleIcon, CopyIcon, KeyIcon, PlusIcon } from "@phosphor-icons/react";
@@ -12,6 +13,7 @@ export default function PublicApis() {
     const createKey = useCreateApiKey();
     const revokeKey = useRevokeApiKey();
     const [name, setName] = useState("");
+    const nameTooLong = textLength(name) > NAME_MAX_CHARS;
     const detail = errorDetail(createKey.error);
     let createError = t("action_error");
     if (detail === "API key name already exists") createError = t("key_name_taken");
@@ -20,7 +22,7 @@ export default function PublicApis() {
 
     function create(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        if (!name.trim() || createKey.isPending) return;
+        if (!name.trim() || nameTooLong || createKey.isPending) return;
         createKey.mutate({ name: name.trim() }, { onSuccess: () => setName("") });
     }
 
@@ -79,14 +81,15 @@ export default function PublicApis() {
                                         if (createKey.isError) createKey.reset();
                                         setName(event.target.value);
                                     }}
-                                    required maxLength={50} autoComplete="off" placeholder={t("key_example")}
+                                    required aria-invalid={nameTooLong} autoComplete="off" placeholder={t("key_example")}
                                     className="min-w-0 flex-1 rounded-xl border border-rule-light bg-light-bg px-3 py-2.5 outline-none placeholder:text-ink-gray focus:border-primary focus:ring-2 focus:ring-primary/25 dark:border-rule-dim dark:bg-dark-bg dark:placeholder:text-ink-slate" />
-                                <button type="submit" disabled={!name.trim() || createKey.isPending}
+                                <button type="submit" disabled={!name.trim() || nameTooLong || createKey.isPending}
                                     className="btn flex shrink-0 items-center justify-center gap-2 py-2 disabled:cursor-not-allowed disabled:opacity-60">
                                     <PlusIcon size={18} weight="bold" />
                                     {createKey.isPending ? t("loading") : t("create_key")}
                                 </button>
                             </div>
+                            {nameTooLong && <p role="alert" className="err-msg">{t("key_too_long")}</p>}
                             {createKey.isError && <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">{createError}</p>}
                         </form>
                     )}
@@ -105,7 +108,7 @@ export default function PublicApis() {
                 <section>
                     <h3 className="h4 flex items-center gap-2">
                         {t("active_keys")}
-                        {keys.data && <span className="rounded-full bg-card-light px-2 py-0.5 text-sm text-ink-gray dark:bg-card-dim dark:text-ink-slate">{keys.data.length}</span>}
+                        {keys.data && <span className="rounded-full bg-card-light px-2 py-0.5 text-sm text-ink-gray dark:bg-card-dim dark:text-ink-slate">{keys.data?.length}</span>}
                     </h3>
                     {keys.isLoading && <p role="status" className="mt-4">{t("loading")}</p>}
                     {keys.isError && <p role="alert" className="mt-4">{t("load_error")}</p>}

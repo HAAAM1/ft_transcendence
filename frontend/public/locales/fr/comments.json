@@ -1,5 +1,6 @@
 {
-  "image_preview_only": "Aperçu uniquement. Les images ne sont pas encore envoyées.",
+  "sending": "Envoi de la réponse…",
+  "reply_error": "Impossible d’envoyer la réponse. Réessayez.",
   "post": "Publication",
   "postError": "Impossible de charger cette publication.",
   "placeholder": "Écrivez votre réponse",

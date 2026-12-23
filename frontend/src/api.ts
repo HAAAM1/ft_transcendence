@@ -8,8 +8,21 @@ export const api = axios.create({
 
 export function errorDetail(error: unknown)
 {
-  if (error && typeof error === "object" && "detail" in error && typeof error.detail === "string")
+  if (axios.isAxiosError(error))
+  {
+    error = error.response?.data;
+  }
+  if (!error || typeof error !== "object" || !("detail" in error))
+  {
+    return;
+  }
+  if (typeof error.detail === "string")
   {
     return error.detail;
+  }
+  // FastAPI returns field validation errors as a list.
+  if (Array.isArray(error.detail) && error.detail.some(issue => issue?.loc?.at(-1) === "email"))
+  {
+    return "Invalid email";
   }
 }

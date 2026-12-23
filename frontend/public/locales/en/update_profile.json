@@ -1,4 +1,6 @@
 {
+    "save_error": "Couldn’t save your profile. Try again.",
+    "save": "Save profile",
     "title": "Update profile",
     "edit_avatar": "Edit Avatar",
     "name": "Name",

@@ -1,10 +1,13 @@
 from datetime import datetime
+from typing import Annotated
 
-from pydantic import EmailStr
+from pydantic import EmailStr, StringConstraints, ValidationInfo, field_validator
 from sqlmodel import Field, SQLModel
 
-from ft_transcendence.app.features.profiles.schema import ProfileCreate, ProfileRead
 from ft_transcendence.app.features.authorization.schema import RoleRead
+from ft_transcendence.app.features.profiles.schema import ProfileCreate, ProfileRead
+
+Password = Annotated[str, StringConstraints(min_length=8, max_length=128)]
 
 
 class AccountBase(SQLModel):
@@ -12,7 +15,7 @@ class AccountBase(SQLModel):
 
 
 class AccountCreate(AccountBase, ProfileCreate):
-    password: str = Field(min_length=12, max_length=128)
+    password: Password
 
 
 class AccountRead(AccountBase):
@@ -28,7 +31,7 @@ class AccountDelete(SQLModel):
 
 class AccountUpdate(SQLModel):
     email: EmailStr = Field(max_length=255)
-    password: str = Field(min_length=12, max_length=128)
+    password: Password
 
 
 class PaginatedAccounts(SQLModel):
@@ -37,5 +40,12 @@ class PaginatedAccounts(SQLModel):
 
 
 class PasswordChange(SQLModel):
-    old_password: str
-    new_password: str = Field(min_length=12, max_length=128)
+    old_password: str = Field(min_length=1)
+    new_password: Password
+
+    @field_validator("new_password")
+    @classmethod
+    def different_password(cls, value: str, info: ValidationInfo) -> str:
+        if value == info.data.get("old_password"):
+            raise ValueError("New password must differ from the current password")
+        return value

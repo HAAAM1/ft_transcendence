@@ -1,3 +1,4 @@
+import { PASSWORD_MIN_CHARS } from "../../../textLimits";
 import { errorDetail } from "../../../api";
 import TopHeader from "../../../components/layout/TopHeader";
 import { useTranslation } from "react-i18next";
@@ -7,7 +8,7 @@ import { z } from "zod";
 import { useUpdatePassword } from "../../../hooks/accounts";
 
 function UpdatePassword() {
-    const { t } = useTranslation(["update_password", "settings"])
+    const { t } = useTranslation(["update_password", "settings", "signup"])
     const schema = z
         .object({
             currentPassword: z
@@ -16,10 +17,8 @@ function UpdatePassword() {
             newPassword: z
                 .string()
                 .min(1, t("password_required_err"))
-                .min(12, t("password_min_len_err"))
-                .refine((val) => val.trim().length > 0, {
-                    error: t("password_spaces_only_err"),
-                }),
+                .refine(value => Array.from(value).length >= PASSWORD_MIN_CHARS, t("password_min_len_err"))
+                .refine(value => Array.from(value).length <= 128, t("signup:password_max_len_err")),
             confirmPassword: z
                 .string()
         })
@@ -70,14 +69,14 @@ function UpdatePassword() {
                 <div className="p-5">
                     <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)}>
                         <label htmlFor="current-password" className="label">{t("current_password")}</label>
-                        <input dir="auto" className="input" {...register("currentPassword")} type="password" maxLength={128} id="current-password" readOnly={isPending} autoFocus />
-                        <p role="alert" className="form-err-msg">{errors.currentPassword?.message}</p>
+                        <input dir="auto" className="input" {...register("currentPassword")} type="password" id="current-password" readOnly={isPending} autoFocus />
+                        <p role="alert" className="err-msg">{errors.currentPassword?.message}</p>
                         <label htmlFor="new-password" className="label">{t("new_password")}</label>
-                        <input dir="auto" className="input" {...register("newPassword")} type="password" maxLength={128} id="new-password" readOnly={isPending} />
-                        <p role="alert" className="form-err-msg">{errors.newPassword?.message}</p>
+                        <input dir="auto" className="input" {...register("newPassword")} type="password" id="new-password" readOnly={isPending} />
+                        <p role="alert" className="err-msg">{errors.newPassword?.message}</p>
                         <label htmlFor="confirm-password" className="label">{t("confirm_password")}</label>
-                        <input dir="auto" className="input" {...register("confirmPassword")} type="password" maxLength={128} id="confirm-password" readOnly={isPending} />
-                        <p role="alert" className="form-err-msg">{errors.confirmPassword?.message}</p>
+                        <input dir="auto" className="input" {...register("confirmPassword")} type="password" id="confirm-password" readOnly={isPending} />
+                        <p role="alert" className="err-msg">{errors.confirmPassword?.message}</p>
                         {errors.root && <p role="alert" className="err-msg">{errors.root.message}</p>}
                         <button disabled={!isValid || isPending} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("save_password")}</button>
                     </form>

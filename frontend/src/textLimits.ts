@@ -1,3 +1,5 @@
+export const PASSWORD_MIN_CHARS = 8;
+export const NAME_MAX_CHARS = 50;
 export const BIO_MAX_CHARS = 150;
 export const POST_MAX_CHARS = 255;
 

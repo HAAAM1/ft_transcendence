@@ -5,7 +5,7 @@ import { useActiveSessions, useCurrentSession, useRevokeSession } from "../../..
 export default function ActiveSessions() {
     const { t } = useTranslation("settings");
     const sessions = useActiveSessions();
-    const current = useCurrentSession();
+    const currentId = useCurrentSession().data?.id;
     const revoke = useRevokeSession();
 
     return (
@@ -18,9 +18,9 @@ export default function ActiveSessions() {
                             <h3 className="h3 break-words">{session.user_agent || t("unknown_device")}</h3>
                             <p className="text-sm text-ink-gray dark:text-ink-slate">{session.ip_address || t("unknown_ip")}</p>
                             <p className="text-sm text-ink-gray dark:text-ink-slate">{t("signed_in", { date: new Date(session.created_at).toLocaleString() })}</p>
-                            {session.id === current.data?.id && <span className="text-sm text-primary">{t("current_session")}</span>}
+                            {session.id === currentId && <span className="text-sm text-primary">{t("current_session")}</span>}
                         </div>
-                        {current.isSuccess && session.id !== current.data.id && <button className="btn py-1 shrink-0" disabled={revoke.isPending} onClick={() => revoke.mutate(session.id)}>{t("revoke")}</button>}
+                        {currentId != null && session.id !== currentId && <button className="btn py-1 shrink-0" disabled={revoke.isPending} onClick={() => revoke.mutate(session.id)}>{t("revoke")}</button>}
                     </div>
                 </article>
             ))}

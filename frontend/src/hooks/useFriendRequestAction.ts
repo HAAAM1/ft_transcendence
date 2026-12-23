@@ -31,7 +31,8 @@ export default function useFriendRequestAction(friendshipId: number, profile: Pr
 
     onSuccess: (_, action) =>
     {
-      const accountId = account.id;
+      const accountId = account?.id;
+      if (accountId == null) return;
       queryClient.invalidateQueries({ queryKey: ["notifications", accountId] });
       const requests = sent ? "sentFriendRequests" : "receivedFriendRequests";
       queryClient.invalidateQueries({ queryKey: [requests, accountId] });

@@ -3,6 +3,7 @@ from datetime import datetime
 from sqlalchemy import Text
 from sqlmodel import Field, SQLModel
 
+from ft_transcendence.app.common.types import TrimmedStr
 from ft_transcendence.app.features.profiles.schema import ProfileRead
 
 
@@ -25,6 +26,7 @@ class MessageBase(SQLModel):
 
 
 class MessageCreate(MessageBase):
+    content: TrimmedStr = Field(min_length=1)
     recipient_id: int
 
 
@@ -33,7 +35,6 @@ class MessageRead(MessageBase):
     conversation_id: int
     sender_id: int
     created_at: datetime
-    audio_url: str | None
 
 
 class PaginatedMessages(SQLModel):

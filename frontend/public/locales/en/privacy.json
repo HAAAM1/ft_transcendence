@@ -24,9 +24,9 @@
         "detail": "We save likes and bookmarks so you can find posts again. Authors may receive notifications when you like or comment on their posts. Recent likes and comments help determine which posts appear in the trending feed. Removing a bookmark takes the post out of your saved list and leaves the original post in place."
     },
     "messages": {
-        "title": "Direct and voice messages",
+        "title": "Direct messages",
         "text": "We store the participants in each conversation, the sender, the time and the content of each message. This lets both participants retrieve their history on different devices. We use message notifications to show the recipient which conversations have unread messages.",
-        "detail": "Recording requires microphone permission in your browser. You can listen to a recording or discard it before sending. The site uploads the audio when you send it and checks that a person requesting playback belongs to the conversation. A recipient can still save or share a copy outside the service."
+        "detail": "Recipients can save or share a copy of your messages outside Echos."
     },
     "sessions": {
         "title": "Device and session records",
@@ -55,7 +55,7 @@
     },
     "choices": {
         "title": "Managing your information",
-        "text": "In Settings, you can review and correct your display name, biography and email address, replace your profile picture and change your password. You can also manage signed-in devices and API keys. Your browser’s site permissions control whether the website can use your microphone.",
+        "text": "In Settings, you can review and correct your display name, biography and email address, replace your profile picture and change your password. You can also manage signed-in devices and API keys.",
         "detail": "To close a personal account, open Settings and choose Delete your account. Review the warning and confirm with your password. This action is permanent. Save any information you want to keep before confirming."
     },
     "contact": {

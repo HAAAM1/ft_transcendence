@@ -1,3 +1,5 @@
+import { api } from "../api";
+import { useUploadProgress } from "./useUploadProgress";
 import {
   useInfiniteQuery,
   useMutation,
@@ -5,7 +7,7 @@ import {
 } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
-import { CommentsService, PostsService, type PaginatedPosts, type PostCreate } from "../client";
+import { CommentsService, PostsService, type PaginatedPosts, type PostCreate, type PostRead } from "../client";
 import { NoCurrentAccountError, useCurrentAccount } from "./accounts";
 import { commentKeys, postKeys } from "./keys";
 import { queryClient } from "../queryClient";
@@ -46,6 +48,7 @@ export function useGetComments(post_id: number)
     queryFn: async ({ pageParam, signal }) =>
     {
       const { data } = await CommentsService.getComments({
+        throwOnError: true,
         path: { post_id },
         query: { cursor: pageParam },
         signal,
@@ -64,6 +67,7 @@ export function useGetComment(post_id: number, comment_id: number)
     queryFn: async ({ signal }) =>
     {
       const { data } = await CommentsService.getComment({
+        throwOnError: true,
         path: { post_id, comment_id },
         signal,
       });
@@ -94,24 +98,36 @@ function useCommentFeedback()
 export function useCreateComment(post_id: number)
 {
   const { data: account } = useCurrentAccount();
-  const { onError, showSuccessToast } = useCommentFeedback();
+  const { showSuccessToast } = useCustomToast();
+  const { progress, onUploadProgress, resetProgress } = useUploadProgress();
+  const navigate = useNavigate();
 
-  return useMutation({
+  const mutation = useMutation({
+    onMutate: resetProgress,
     mutationFn: (comment: PostCreate) =>
     {
       if (!account)
       {
         throw new NoCurrentAccountError();
       }
-      return CommentsService.createComment({ path: { post_id }, body: comment, throwOnError: true });
+      return api.postForm<PostRead>(`/posts/${post_id}/comments`, comment, { onUploadProgress });
     },
-    onError,
+    onError: error =>
+    {
+      if (error instanceof NoCurrentAccountError)
+      {
+        navigate("/login");
+      }
+    },
     onSuccess: () =>
     {
       refreshPostsAndComments();
       showSuccessToast();
     },
   });
+
+  const uploadProgress = mutation.isPending && mutation.variables.file ? progress : null;
+  return { ...mutation, uploadProgress };
 }
 
 export function useDeleteComment(post_id: number)

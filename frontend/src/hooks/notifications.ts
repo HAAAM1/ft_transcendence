@@ -70,7 +70,11 @@ export function useMarkRead()
     {
       await NotificationsService.markRead({ path: { notification_id: id }, throwOnError: true });
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ["notifications", account.id] }),
+    onSettled: () =>
+    {
+      if (account?.id == null) return;
+      return queryClient.invalidateQueries({ queryKey: ["notifications", account.id] });
+    },
     onError: () => showErrorToast(),
   });
 }

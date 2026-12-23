@@ -27,13 +27,8 @@ engine = create_engine(url, echo=True)
 
 def create_tables():
     from ft_transcendence.app.features import registry  # noqa: F401
-    from ft_transcendence.app.features.uploads.model import QUEUE_DELETED_AUDIO
 
     SQLModel.metadata.create_all(engine)
-    if engine.dialect.name == "postgresql":
-        with engine.begin() as connection:
-            for statement in QUEUE_DELETED_AUDIO:
-                connection.exec_driver_sql(statement)
 
 
 @contextmanager

@@ -105,20 +105,6 @@ export type AccountUpdate = {
 };
 
 /**
- * Body_send_audio_message
- */
-export type BodySendAudioMessage = {
-    /**
-     * Audio
-     */
-    audio: Blob | File;
-    /**
-     * Recipient Id
-     */
-    recipient_id: number;
-};
-
-/**
  * Body_update_avatar
  */
 export type BodyUpdateAvatar = {
@@ -268,10 +254,6 @@ export type MessageRead = {
      * Created At
      */
     created_at: string;
-    /**
-     * Audio Url
-     */
-    audio_url: string | null;
 };
 
 /**
@@ -3799,59 +3781,6 @@ export type SendMessageResponses = {
 };
 
 export type SendMessageResponse = SendMessageResponses[keyof SendMessageResponses];
-
-export type SendAudioMessageData = {
-    body: BodySendAudioMessage;
-    path?: never;
-    query?: never;
-    url: '/messages/audio';
-};
-
-export type SendAudioMessageErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type SendAudioMessageError = SendAudioMessageErrors[keyof SendAudioMessageErrors];
-
-export type SendAudioMessageResponses = {
-    /**
-     * Successful Response
-     */
-    201: MessageRead;
-};
-
-export type SendAudioMessageResponse = SendAudioMessageResponses[keyof SendAudioMessageResponses];
-
-export type GetMessageAudioData = {
-    body?: never;
-    path: {
-        /**
-         * Message Id
-         */
-        message_id: number;
-    };
-    query?: never;
-    url: '/messages/{message_id}/audio';
-};
-
-export type GetMessageAudioErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type GetMessageAudioError = GetMessageAudioErrors[keyof GetMessageAudioErrors];
-
-export type GetMessageAudioResponses = {
-    /**
-     * Successful Response
-     */
-    200: unknown;
-};
 
 export type DeleteMessageData = {
     body?: never;

@@ -1,0 +1,9 @@
+{
+    "select_image": "Choisissez une image.",
+    "avatar_types": "Choisissez une image fixe JPG, PNG ou WebP.",
+    "post_types": "Choisissez une image JPG, PNG, WebP ou GIF.",
+    "too_large": "Choisissez un fichier de 10 Mio maximum.",
+    "invalid_image": "Impossible de lire cette image. Choisissez-en une autre.",
+    "pixels": "Réduisez l’image à 16 mégapixels maximum.",
+    "animation": "Animation trop volumineuse. Réduisez le nombre d’images ou leur taille."
+}

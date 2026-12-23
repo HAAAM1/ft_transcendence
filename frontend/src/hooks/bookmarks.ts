@@ -53,6 +53,7 @@ export function useGetBookmarkedPosts()
     queryFn: async ({ pageParam, signal }) =>
     {
       const { data } = await BookmarksService.getBookmarkedPosts({
+        throwOnError: true,
         query: { cursor: pageParam },
         signal,
       });
@@ -80,6 +81,7 @@ export function useBookmarkPost()
     onError,
     onSuccess: (_, postId) =>
     {
+      if (account?.id == null) return;
       updatePostBookmark(postId, true);
       queryClient.invalidateQueries({ queryKey: postKeys.bookmarks(account.id), refetchType: "none" });
       showSuccessToast();
@@ -104,6 +106,7 @@ export function useUnbookmarkPost()
     onError,
     onSuccess: (_, postId) =>
     {
+      if (account?.id == null) return;
       updatePostBookmark(postId, false);
       queryClient.invalidateQueries({ queryKey: postKeys.bookmarks(account.id) });
       showSuccessToast();

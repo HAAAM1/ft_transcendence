@@ -1,4 +1,5 @@
 {
+    "key_too_long": "Le nom de la clé ne peut pas dépasser 50 caractères.",
     "key_limit": "Vous avez 10 clés actives. Révoquez-en une avant d’en créer une autre.",
     "key_name_taken": "Ce nom de clé est déjà utilisé. Choisissez un autre nom.",
     "title": "Paramètres",

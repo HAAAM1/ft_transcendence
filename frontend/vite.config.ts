@@ -13,9 +13,6 @@ export default defineConfig({
       },
     },
   },
-  optimizeDeps: {
-    include: ['react-voice-visualizer'],
-  },
   plugins: [
     tailwindcss(),
     reactRouter()

@@ -54,7 +54,7 @@ export function useCurrentAccount()
 export function useDeleteAccount()
 {
   const queryClient = useQueryClient();
-  const { showSuccessToast, showErrorToast } = useCustomToast();
+  const { showSuccessToast } = useCustomToast();
   const { data: account } = useCurrentAccount();
   const navigate = useNavigate();
 
@@ -85,7 +85,7 @@ export function useDeleteAccount()
       }
 
       showSuccessToast();
-      if (account.id != _variables.account_id)
+      if (id != _variables.account_id)
       {
         queryClient.invalidateQueries({ queryKey: accountKeys.all });
         return ;
@@ -94,8 +94,6 @@ export function useDeleteAccount()
       queryClient.clear();
       navigate("/login", { replace: true });
     },
-
-    onError: () => showErrorToast(),
   });
 }
 

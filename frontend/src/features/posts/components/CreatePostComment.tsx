@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ImageIcon, XIcon } from "@phosphor-icons/react";
-import { ACCEPTED_TYPES, MAX_FILE_SIZE } from "../postImage";
+import { imageFiles, POST_TYPES, uploadError } from "../../../uploads";
+import UploadProgress from "../../../components/ui/UploadProgress";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -20,16 +21,14 @@ interface CreatePostCommentProps {
 
 function CreatePostComment({ postId, autoFocus = false }: CreatePostCommentProps)
 {
-  const { t } = useTranslation(["comments", "create_post"]);
-  const { mutate, isPending } = useCreateComment(postId);
+  const { t } = useTranslation(["comments", "create_post", "uploads"]);
+  const { mutate, isPending, uploadProgress, error: sendError, reset: clearError } = useCreateComment(postId);
   const { data } = useCurrentAccount();
   const myProfilePath = useMyProfilePath();
 
   const schema = z.object({
     text: z.string().trim().refine(value => textLength(value) <= POST_MAX_CHARS, t("create_post:content_max_len_err", { max: POST_MAX_CHARS })),
-    document: z.instanceof(FileList).optional()
-      .refine(files => !files?.length || ACCEPTED_TYPES.includes(files[0].type), t("create_post:file_type_err"))
-      .refine(files => !files?.length || files[0].size <= MAX_FILE_SIZE, t("create_post:file_size_err")),
+    document: imageFiles(t).optional(),
   }).refine(data => data.text.length > 0 || !!data.document?.length);
 
   const {
@@ -73,9 +72,9 @@ function CreatePostComment({ postId, autoFocus = false }: CreatePostCommentProps
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex gap-3 border-b border-inherit p-3">
+    <form onChange={() => { if (sendError) clearError(); }} onSubmit={handleSubmit(onSubmit)} className="flex gap-3 border-b border-inherit p-3">
       <Link to={myProfilePath} className="shrink-0">
-        <Avatar src={data?.profile.avatar_url} />
+        <Avatar src={data?.profile?.avatar_url} />
       </Link>
       <div className="min-w-0 flex-1 space-y-2">
         <textarea
@@ -96,19 +95,24 @@ function CreatePostComment({ postId, autoFocus = false }: CreatePostCommentProps
               type="button"
               aria-label={t("create_post:remove_media")}
               disabled={isPending}
-              onClick={() => resetField("document")}
+              onClick={() => { clearError(); resetField("document"); }}
               className="absolute inset-e-2 top-2 grid size-8 cursor-pointer place-items-center rounded-full bg-black/70 text-white hover:bg-black/90"
             >
               <XIcon size={16} weight="bold" />
             </button>
           </div>
         )}
+        {sendError && <p role="alert" className="err-msg">{t(uploadError(sendError, "reply_error"))}</p>}
+        {uploadProgress !== null && (
+          <UploadProgress progress={uploadProgress}
+            label={uploadProgress === 100 ? t("sending") : t("create_post:uploading")} />
+        )}
         <div className="flex flex-wrap items-center gap-2">
           <label className="pill me-auto p-2 text-primary focus-within:ring-2" title={t("create_post:file_criteria")}>
             <ImageIcon size={22} />
             <input
               type="file"
-              accept={ACCEPTED_TYPES.join(",")}
+              accept={POST_TYPES.join(",")}
               aria-label={t("create_post:add_media")}
               className="sr-only"
               disabled={isPending}

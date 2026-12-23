@@ -19,8 +19,10 @@ export default function LogIn()
   const schema = z.object({
     email: z.string().trim().toLowerCase()
       .min(1, t("email_required_err"))
+      .max(255, t("signup:email_invalid_err"))
       .check(z.email({ error: t("signup:email_invalid_err") })),
-    password: z.string().min(1, t("password_required_err")),
+    password: z.string().min(1, t("password_required_err"))
+      .refine(value => Array.from(value).length <= 128, t("signup:password_max_len_err")),
   });
   const {
     register,

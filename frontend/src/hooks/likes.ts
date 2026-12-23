@@ -60,6 +60,7 @@ export function useLikePost()
     onError,
     onSuccess: ({ data }, postId) =>
     {
+      if (account?.id == null) return;
       updatePostLike(postId, true, data.like_count);
       queryClient.invalidateQueries({ queryKey: postKeys.likedBy(account.id), refetchType: "none" });
       showSuccessToast();
@@ -84,6 +85,7 @@ export function useUnlikePost()
     onError,
     onSuccess: (_, postId) =>
     {
+      if (account?.id == null) return;
       updatePostLike(postId, false);
       queryClient.invalidateQueries({ queryKey: postKeys.likedBy(account.id) });
       showSuccessToast();
