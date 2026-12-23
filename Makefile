@@ -4,8 +4,6 @@ LOAD_ENV = set -a && . ./.env && set +a
 
 all: build
 
-.env:
-	cp .env.example .env
 
 up: .env
 	docker compose up -d
