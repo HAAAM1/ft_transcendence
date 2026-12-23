@@ -127,8 +127,8 @@ make fclean    # Stop containers and remove volumes
 |---|---|---|---|
 | **Aymane Akherraz** (`aakherra`) | `Aymane Akherraz` | Developer *(update PO/PM/Tech Lead)* | Frontend architecture and UI components, posts/comments/likes/bookmarks views, profile/avatar/settings forms, responsive/mobile layout, RTL & i18n UI integration. |
 | **Hicham Ouardi** (`houardi`) | `Hicham Ouardi` | Developer *(update PO/PM/Tech Lead)* | Real-time SSE (`EventHub`) presence & live event streaming, notification endpoints, Docker Compose & Caddy HTTPS reverse-proxy setup. |
-| **Mohamed Nasih** (`<login_mohamed>`) | `Mohamed Nasih` / `Xnash` | Developer *(update PO/PM/Tech Lead)* | Accounts, profiles, auth/sessions, i18n translations (AR/EN/FR) & legal pages, frontend API hooks/OpenAPI client integration, API tests. |
-| **Anas Librini** (`anlibrin`) | `anas` / `0xlibrini` | Developer *(update PO/PM/Tech Lead)* | Direct messaging & conversations, friendships & searchable/sortable requests, RBAC permissions, FastAPI lifespan startup, account & profile security hardening. |
+| **Mohamed Nasih** (`<login_mohamed>`) | `Mohamed Nasih` / `Xnash` | Developer *(update PO/PM/Tech Lead)* | Accounts, profiles, i18n translations (AR/EN/FR) & legal pages, frontend API hooks/OpenAPI client integration, API tests. |
+| **Anas Librini** (`anlibrin`) | `anas` / `0xlibrini` | Developer *(update PO/PM/Tech Lead)* | Auth sessions & remote session revocation, direct messaging & conversations, friendships & searchable/sortable requests, RBAC permissions, FastAPI lifespan startup, account & profile security hardening. |
 | **Achraf Hoummada** (`ahoummad`) | `Yontorio` / `GreyMatter` | Developer *(update PO/PM/Tech Lead)* | Public API (`/api/v1`), API keys, Secret Societies system, unified posts/comments refactor, trending feed scoring, cursor pagination & DB indexes, integration test suite. |
 
 ---
@@ -259,9 +259,10 @@ erDiagram
 | **A11y & i18n** | Right-to-left (RTL) language support | Minor | 1 | Arabic (`ar`) dynamically sets `dir="rtl"` and mirrors layouts using Tailwind logical CSS properties. | Aymane Akherraz, Mohamed Nasih |
 | **A11y & i18n** | Support for additional browsers | Minor | 1 | Compatible across **Google Chrome**, **Mozilla Firefox**, **Microsoft Edge**, and **Apple Safari** using standard ES2022, `EventSource`, Popover API, and Tailwind CSS v4 layouts with documented browser limitations below. | Aymane Akherraz, Mohamed Nasih |
 | **User Management** | Standard user management and authentication | Major | 2 | Signup, login, session cookies, profile editing, avatar upload with default fallback, friend connections, online status, and profile pages. | Mohamed Nasih, Anas Librini, Aymane Akherraz |
-| **Modules of choice** | Custom Module: Time-Windowed Trending Feed Algorithm | Minor | 1 | `GET /feed/trending` ranks public top-level posts by 48-hour engagement (`likes + bookmarks + 2 × distinct_commenters`) using a recursive CTE for arbitrarily nested replies and deterministic `(score, created_at, id, window_start)` keyset cursors (see justification below). | Achraf Hoummada |
+| **Modules of choice** | Custom Module: Unified Post, Discussion & Ranked Feed System | Major | 2 | Unified self-referential `posts` tree (posts, comments, unlimited nested replies), concurrency-safe likes & bookmarks with optimistic UI sync, Friends feed (`/feed/friends`), and 48-hour recursive-CTE Trending ranking (`/feed/trending`) with ranked keyset cursors (see justification below). | Achraf Hoummada, Aymane Akherraz |
+| **Modules of choice** | Custom Module: Multi-Session Management & Remote Revocation | Minor | 1 | Tracks per-device SHA-256 hashed sessions with IP & parsed browser/OS metadata (`bowser`), highlights the active session, supports remote revocation (`DELETE /sessions/{id}`), and closes revoked SSE streams on heartbeat checks (see justification below). | Anas Librini |
 
-**Total Claimed Points:** **17 points** (5 Major = 10 pts + 7 Minor = 7 pts; exceeds the 14-point minimum).
+**Total Claimed Points:** **19 points** (6 Major = 12 pts + 7 Minor = 7 pts; exceeds the 14-point minimum).
 
 > *Note: Backend RBAC (`ADMIN`/`USER`) and API-only Secret Societies (`/api/v1/societies`) are implemented on the server, so `Advanced permissions system` and `An organization system` are intentionally not claimed as user-facing modules.*
 
@@ -271,14 +272,26 @@ erDiagram
 - **Self-Signed Local TLS:** Caddy uses `tls internal` for local HTTPS (`https://localhost:8443`). On Firefox, Safari, and Edge, the local self-signed certificate warning must be accepted once per browser so `fetch` and `EventSource` (`/api/events`) requests succeed.
 - **Safari Cookie & Hostname Strictness:** Session cookies use `Secure` + `SameSite=Lax`; in Safari, testing over plain HTTP on non-`localhost` LAN IPs is blocked by browser `Secure` cookie rules (use HTTPS with `SITE_ADDRESS` matching the hostname).
 
-### Custom Module Justification: Time-Windowed Trending Feed Algorithm (Minor, 1 pt)
+### Custom Module Justifications
 
-- **Why we chose this module:** A chronological feed alone buries active discussions, while naive "most liked all-time" sorting leaves old posts pinned at the top forever. A dedicated trending ranking endpoint powers the home feed's **"For you"** discovery tab (`GET /feed/trending`).
+#### 1. Unified Post, Discussion & Ranked Feed System (Major, 2 pts)
+
+- **Why we chose this module:** Rather than separate, rigid tables for posts and comments plus a flat chronological timeline, a social platform needs deep nested conversations, reliable reaction states, friend-scoped feeds, and surfaceable trending discussions.
 - **Technical challenges addressed:**
-  - **Arbitrarily nested reply aggregation:** Because comments and replies share the self-referential `posts` table (`parent_id`), we wrote a SQL recursive Common Table Expression (`comment_tree`) that walks recent replies at any depth back to their root top-level post (`parent_id IS NULL`) and counts **distinct commenting accounts** (`COUNT(DISTINCT account_id)`) to prevent reply-spam inflation.
-  - **Stable ranked pagination:** As time advances between page requests, a rolling `now - 48h` cutoff would shift scores mid-scroll and cause duplicates or skipped posts. We snapshot `window_start` inside the base64-encoded ranked cursor and apply a composite keyset tuple filter `(engagement_score, created_at, id) < (score, created_at, post_id)`.
-- **Value added to the project:** Surfaces fresh, high-engagement public posts (`score = likes + bookmarks + 2 × distinct_commenters`, excluding zero-engagement and private Society posts) with deterministic, duplicate-free infinite scrolling.
-- **Why it deserves Minor module status:** It implements a custom multi-table SQL ranking pipeline (recursive CTE + weighted scoring + snapshot-consistent ranked keyset pagination) beyond standard CRUD and simple chronological feeds.
+  - **Self-referential nested tree & recursive CTE ranking:** Top-level posts, comments, and arbitrarily deep replies share a unified self-referential `posts` table (`parent_id`). On `GET /feed/trending`, a SQL recursive Common Table Expression (`comment_tree`) walks recent replies at any depth up to their root top-level post (`parent_id IS NULL`, `society_id IS NULL`) and counts `DISTINCT account_id` commenters to prevent reply-spam inflation.
+  - **Snapshot-consistent ranked keyset pagination:** To prevent shifting scores mid-scroll, `window_start` (`now - 48h`) is frozen inside the base64 ranked cursor alongside `(engagement_score, created_at, id)` using composite tuple comparison and dedicated pagination indexes (`005_add_pagination_indexes.sql`), while `build_post_reads` batches author/like/bookmark lookups to avoid N+1 queries.
+  - **Concurrency safety & cross-cache optimistic UI:** Database unique constraints on `(post_id, account_id)` for likes and bookmarks prevent duplicate reactions under concurrent requests, while TanStack Query optimistic updaters (`likes.ts`, `bookmarks.ts`, `postHelpers.ts`) and SSE `data_changed` events keep feeds, profiles, bookmarks, and post detail views synchronized.
+- **Value added to the project:** Delivers responsive social publishing, unlimited threaded discussions, friend-filtered timelines (`GET /feed/friends`), and high-engagement discovery (`likes + bookmarks + 2 × distinct_commenters`) with duplicate-free infinite scrolling.
+- **Why it deserves Major module status:** Combines schema architecture (self-referential tree + uniqueness constraints + composite indexes), a multi-table recursive CTE ranking engine, snapshot-locked keyset pagination, batched hydration, and full-stack optimistic/SSE cache synchronization.
+
+#### 2. Multi-Session Management & Remote Revocation (Minor, 1 pt)
+
+- **Why we chose this module:** Basic login/logout only manages the current browser tab; users signing in across phones and laptops need visibility and control over all active sessions for account security.
+- **Technical challenges addressed:**
+  - **Device fingerprinting without exposing raw tokens:** Each sign-in stores a SHA-256 token hash alongside client IP and `User-Agent` (capped safely at 512 chars), parsed client-side with `bowser` (`ActiveSessions.tsx`) into readable browser, OS, and device labels while marking the active session (`GET /sessions/current`).
+  - **Owner-scoped remote revocation & live stream termination:** Users can revoke any remote session (`DELETE /sessions/{id}`), immediately invalidating that cookie and prompting `/events` SSE heartbeat checks (`session_active`) to close open real-time streams for the revoked session.
+- **Value added to the project:** Gives users a practical security dashboard to audit signed-in devices and remotely sign out lost or untrusted sessions without affecting their current browser.
+- **Why it deserves Minor module status:** Extends authentication into a full-stack multi-device session audit and remote termination system integrated with SSE stream lifecycle enforcement.
 
 ---
 
@@ -286,8 +299,8 @@ erDiagram
 
 - **Aymane Akherraz (`aakherra`)**: Built core React UI pages and components (home feed, post cards, comment threads, post/comment creation with media preview, likes/bookmarks UI, profile/settings forms, mobile drawer/bottom nav, and RTL/accessibility polish). Challenge: keeping optimistic UI state in sync across nested comments and feeds, solved with targeted TanStack Query cache updaters (`postHelpers.ts`, `likes.ts`, `bookmarks.ts`).
 - **Hicham Ouardi (`houardi`)**: Implemented the SSE `EventHub` and `/events` endpoint for live friend presence (`onlineById`), real-time notifications/chat events, notification management endpoints, and the Caddy + Docker Compose HTTPS setup. Challenge: preventing stale online status across multiple open tabs, solved by tracking per-user subscription sets and verifying session validity on heartbeats.
-- **Mohamed Nasih (`<login_mohamed>`)**: Built accounts, profiles, auth sessions, i18n translations (AR/EN/FR) & legal pages, frontend API hooks/OpenAPI TypeScript client generation, and backend test fixtures. Challenge: coordinating OpenAPI schema changes cleanly with the frontend, solved by generating typed clients via `@hey-api/openapi-ts` and sharing upload validation rules.
-- **Anas Librini (`anlibrin`)**: Implemented direct messaging & conversations, the friendships system (including searchable/sortable request listings and row-level locking on mutations), RBAC permissions, FastAPI lifespan startup, and security fixes (wildcard escaping, password-confirmed deletion). Challenge: preventing duplicate friendships/conversations under concurrent requests, solved with DB constraints (`least`/`greatest` unique index, `user1_id < user2_id`) and `with_for_update()`.
+- **Mohamed Nasih (`<login_mohamed>`)**: Built accounts, profiles, i18n translations (AR/EN/FR) & legal pages, frontend API hooks/OpenAPI TypeScript client generation, and backend test fixtures. Challenge: coordinating OpenAPI schema changes cleanly with the frontend, solved by generating typed clients via `@hey-api/openapi-ts` and sharing upload validation rules.
+- **Anas Librini (`anlibrin`)**: Implemented auth sessions & multi-device remote session revocation, direct messaging & conversations, the friendships system (including searchable/sortable request listings and row-level locking on mutations), RBAC permissions, FastAPI lifespan startup, and security fixes (wildcard escaping, password-confirmed deletion). Challenge: preventing duplicate friendships/conversations under concurrent requests, solved with DB constraints (`least`/`greatest` unique index, `user1_id < user2_id`) and `with_for_update()`.
 - **Achraf Hoummada (`ahoummad`)**: Designed the unified self-referential `posts` table (posts, comments, nested replies), Secret Societies system, `/api/v1` Public API with named SHA-256 API keys and isolated docs, 48-hour trending feed scoring with recursive CTEs, composite cursor-pagination indexes, and integration test coverage. Challenge: paginating posts and ranked feeds deterministically with identical timestamps, solved with keyset tuple cursors (`(created_at, id)` and `(score, created_at, id)`).
 
 ---
