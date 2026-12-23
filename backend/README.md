@@ -44,7 +44,7 @@ For a host-only backend, run `uv run python -m ft_transcendence.app.features.upl
 
 With the local development stack running, run `make seed` from the repository root. It creates 100 standard users, from `demo001@example.com` through `demo100@example.com`, and skips existing addresses on reruns. The command prints login credentials for the first three accounts when it creates them. Each remaining account gets a randomly generated password.
 
-Each demo account authors one public post and has four friends in a fresh seed. The first three demo users are all friends, so their posts appear in each other's Friends feeds. Rerun `make seed` to add missing posts and friendships to a database that already has the demo accounts.
+Each demo account has five public posts and twelve accepted friends, including the other two logins for each of the three featured accounts. This gives each demo user's Following feed 60 posts on a fresh seed. Demo friends also like each post so it appears in Trending. Run `make seed` again to fill in missing demo activity and refresh reactions for the 48-hour Trending window.
 
 ## Run locally
 
