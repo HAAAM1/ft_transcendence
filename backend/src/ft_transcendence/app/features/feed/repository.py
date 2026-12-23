@@ -84,9 +84,9 @@ def get_trending_page(
         .subquery()
     )
     engagement_score = (
-        (func.coalesce(like_counts.c.like_count, 0) * 2)
-        + (func.coalesce(comment_counts.c.comment_count, 0) * 4)
-        + (func.coalesce(bookmark_counts.c.bookmark_count, 0) * 2)
+        (func.coalesce(like_counts.c.like_count, 0))
+        + (func.coalesce(bookmark_counts.c.bookmark_count, 0))
+        + (func.coalesce(comment_counts.c.comment_count, 0) * 2)
     )
     statement = (
         select(Post, engagement_score.label("engagement_score"))
