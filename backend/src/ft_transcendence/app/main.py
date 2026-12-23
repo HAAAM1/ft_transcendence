@@ -114,31 +114,3 @@ app.include_router(events_router)
 app.include_router(notification_router)
 
 
-def create_account():
-    """
-        a demo on how to create an account  
-    """
-    with get_session() as session:
-        profile = Profile(
-            display_name="Johnathan Smithson",
-        )
-        validated_data = AccountCreate(
-            email="john.doe@example.com", 
-            password="supersecretpassword123"
-        )
-
-        user = Account(
-            **validated_data.model_dump(exclude={"password"}),
-            password_hash="hashed_password_string",
-            profile=profile
-        )
-        session.add(user)
-        session.commit()
-        session.refresh(user)
-        print(user)
-
-def main():
-    create_tables()
-
-if __name__ == "__main__":
-    main()

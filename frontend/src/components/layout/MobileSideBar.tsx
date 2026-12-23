@@ -1,3 +1,4 @@
+import LegalLinks from "./LegalLinks";
 import { useMyProfilePath } from "../../hooks/profile";
 import Avatar from "../ui/Avatar";
 import { Link } from "react-router";
@@ -19,7 +20,7 @@ function MobileSideBar({ onCloseSideBar, isSidebarOpen }) {
     ];
 
     return (
-        <div className={`fixed top-0 inset-s-0 z-13 w-[70%] h-screen bg-light-bg dark:bg-dark-bg ${isSidebarOpen ? "translate-x-0" : "-translate-x-full rtl:translate-x-full"} transition-transform duration-300 sm:hidden`}>
+        <div inert={!isSidebarOpen} className={`fixed top-0 inset-s-0 z-13 w-[70%] h-dvh overflow-y-auto bg-light-bg dark:bg-dark-bg ${isSidebarOpen ? "translate-x-0" : "-translate-x-full rtl:translate-x-full"} transition-transform duration-300 sm:hidden`}>
             <div className="p-5">
                 <Avatar size={48} src={data?.profile?.avatar_url} />
                 <h3 className="h2 mt-3">{data?.profile?.display_name}</h3>
@@ -48,6 +49,7 @@ function MobileSideBar({ onCloseSideBar, isSidebarOpen }) {
                     ))}
                 </ul>
             </nav>
+            <div className="p-5"><LegalLinks newTab /></div>
         </div>
     );
 }

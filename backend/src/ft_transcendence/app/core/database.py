@@ -22,7 +22,7 @@ url = URL.create(
     database=get_settings().db_name,
     port=get_settings().db_port,
 )
-engine = create_engine(url, echo=True)
+engine = create_engine(url, hide_parameters=True)
 
 
 def create_tables():

@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <title>Echos</title>
-  <linearGradient id="blue" x2="0" y2="1">
-    <stop stop-color="#1D9BF0"/>
-    <stop offset="1" stop-color="#0865D9"/>
-  </linearGradient>
-  <circle cx="24" cy="24" r="24" fill="url(#blue)"/>
-  <path fill="white" d="M13 10h22v6H20v5h13v6H20v5h15v6H13z"/>
-</svg>

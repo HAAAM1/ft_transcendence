@@ -208,11 +208,29 @@ def update_avatar(
 
 
 @profile_router.get("/avatar", response_class=FileResponse)
-def get_avatar(account_id: int, db: SessionDep) -> FileResponse:
+def get_avatar(
+    account_id: int,
+    db: SessionDep,
+    _: CurrentAccountDep,
+) -> FileResponse:
+    """Stream a user's avatar image. Requires an authenticated session."""
     profile = db.get(Profile, account_id)
     if profile is None or profile.avatar is None or profile.avatar.deleted:
-        raise HTTPException(404, "Avatar not found")
-    return FileResponse(AVATAR_DIR / profile.avatar.path, media_type="image/png")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Avatar not found",
+        )
+    path = AVATAR_DIR / profile.avatar.path
+    if not path.is_file():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Avatar not found",
+        )
+    return FileResponse(
+        path,
+        media_type="image/png",
+        headers={"Cache-Control": "private, no-store"},
+    )
 
 
 search_profile_router = APIRouter(prefix="/profiles", tags=["profiles"])

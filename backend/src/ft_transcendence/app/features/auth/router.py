@@ -53,7 +53,7 @@ def delete_current_session(
     db.delete(auth_session)
     db.commit()
     response.delete_cookie(
-        key="session_id",
+        key=get_settings().session_cookie_name,
         httponly=True,
         secure=True,
         samesite="lax",

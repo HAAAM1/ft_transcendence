@@ -16,7 +16,7 @@
     "sharing": {
         "title": "Publications, commentaires et images",
         "text": "Lorsque vous publiez un message ou un commentaire, nous enregistrons le texte, l’image éventuelle, votre identifiant et la date de publication. Ces informations nous permettent d’afficher votre nom et votre photo à côté de votre contribution et de regrouper les réponses sous la publication d’origine.",
-        "detail": "La recherche et les tendances peuvent rendre vos publications visibles au-delà de votre cercle d’amis. Toute personne disposant du lien direct vers une photo de profil ou une image publiée peut la voir sans se connecter. Avant de partager une photo, vérifiez si elle montre une adresse, un document ou des personnes qui ne souhaitent pas apparaître en ligne."
+        "detail": "La recherche et les tendances peuvent rendre vos publications visibles au-delà de votre cercle d’amis. Vous devez vous connecter pour voir les photos de profil et les images publiées. Seules les pièces jointes des publications auxquelles vous avez accès sont visibles. Avant de partager une photo, vérifiez si elle montre une adresse, un document ou des personnes qui ne souhaitent pas apparaître en ligne."
     },
     "activity": {
         "title": "Relations et activité",

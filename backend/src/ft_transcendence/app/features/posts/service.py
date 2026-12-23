@@ -1,7 +1,7 @@
 from collections.abc import Sequence
 from pathlib import Path
 
-from fastapi import HTTPException, status
+from fastapi import HTTPException, UploadFile, status
 from sqlalchemy import or_
 from sqlmodel import Session, select
 
@@ -109,6 +109,25 @@ def paginate_posts(
     )
 
 
+def save_post_with_attachment(
+    db: Session,
+    post: Post,
+    file: UploadFile | None,
+) -> Post:
+    """Save a post (and optional image), deleting the file if the DB save fails."""
+    path: Path | None = None
+    if file is not None:
+        path = save_post_image(file)
+        post.attachment = UploadedFile(path=str(path))
+    try:
+        return repository.save_post(db, post)
+    except Exception:
+        db.rollback()
+        if path is not None:
+            path.unlink(missing_ok=True)
+        raise
+
+
 def create_account_post(
     db: Session,
     account_id: int,
@@ -129,15 +148,11 @@ def create_account_post(
             detail="Profile not found",
         )
 
-    new_post = Post(
-        account_id=current_account_id,
-        content=payload.content,
+    new_post = save_post_with_attachment(
+        db,
+        Post(account_id=current_account_id, content=payload.content),
+        payload.file,
     )
-    if payload.file is not None:
-        path = save_post_image(payload.file)
-        new_post.attachment = UploadedFile(path=str(path))
-
-    new_post = repository.save_post(db, new_post)
     return PostRead(
         id=new_post.id,
         content=new_post.content,
@@ -237,10 +252,10 @@ def delete_post_by_id(
     repository.delete_post(db, post)
 
 
-def get_post_attachment_path(db: Session, post_id: int) -> Path:
-    """Return the validated disk path for a post's attachment."""
-    post = repository.get_post(db, post_id)
-    if post is None or post.attachment is None or post.attachment.deleted:
+def get_post_attachment_path(db: Session, post_id: int, current_account_id: int) -> Path:
+    """Return the attachment only if the viewer can read the post or comment."""
+    post = require_post_access(db, post_id, current_account_id)
+    if post.attachment is None or post.attachment.deleted:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Attachment not found",
@@ -317,15 +332,16 @@ def create_comment(
             detail="Profile not found",
         )
 
-    comment = Post(
-        account_id=account_id,
-        parent_id=parent.id,
-        society_id=parent.society_id,
-        content=payload.content,
+    new_comment = save_post_with_attachment(
+        db,
+        Post(
+            account_id=account_id,
+            parent_id=parent.id,
+            society_id=parent.society_id,
+            content=payload.content,
+        ),
+        payload.file,
     )
-    if payload.file is not None:
-        comment.attachment = UploadedFile(path=str(save_post_image(payload.file)))
-    new_comment = repository.save_post(db, comment)
     if parent.account_id != account_id:
         notify(
             db, parent.account_id, "comment", profile.display_name,

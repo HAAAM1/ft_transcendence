@@ -12,7 +12,7 @@ import { useCurrentAccount } from "../../../hooks/accounts";
 import { BIO_MAX_CHARS, NAME_MAX_CHARS, textLength } from "../../../textLimits";
 
 function UpdateProfile() {
-    const { t } = useTranslation("update_profile")
+    const { t } = useTranslation(["update_profile", "translation"])
     const { data } = useCurrentAccount();
     const { mutate: updateProfile, isPending, error, reset } = useUpdateProfile();
     const currentName = data?.profile?.display_name ?? "";
@@ -21,11 +21,11 @@ function UpdateProfile() {
     const schema = z
         .object({
             displayName: z
-                .string().trim()
+                .string().trim().refine(value => !value.includes("\0"), t("translation:null_character"))
                 .min(1, t("name_required_err"))
                 .refine(value => textLength(value) <= NAME_MAX_CHARS, t("name_max_len_err")),
             bio: z
-                .string().trim()
+                .string().trim().refine(value => !value.includes("\0"), t("translation:null_character"))
                 .refine(value => textLength(value) <= BIO_MAX_CHARS, t("bio_max_len_err", { max: BIO_MAX_CHARS })),
         })
         .refine(

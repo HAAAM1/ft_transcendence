@@ -17,7 +17,10 @@ from ft_transcendence.app.features.posts.schema import (
     PostCreate,
     PostRead,
 )
-from ft_transcendence.app.features.posts.service import paginate_posts
+from ft_transcendence.app.features.posts.service import (
+    paginate_posts,
+    save_post_with_attachment,
+)
 from ft_transcendence.app.features.societies import repository
 from ft_transcendence.app.features.societies.model import (
     Society,
@@ -35,8 +38,6 @@ from ft_transcendence.app.features.societies.schema import (
     SocietyRead,
     SocietyUpdate,
 )
-from ft_transcendence.app.features.uploads.model import UploadedFile
-from ft_transcendence.app.features.uploads.service import save_post_image
 
 
 def _require_society(db: Session, society_id: int) -> Society:
@@ -496,16 +497,15 @@ def create_society_post(
             detail="Profile not found",
         )
 
-    new_post = Post(
-        account_id=current_account_id,
-        society_id=society_id,
-        content=payload.content,
+    new_post = save_post_with_attachment(
+        db,
+        Post(
+            account_id=current_account_id,
+            society_id=society_id,
+            content=payload.content,
+        ),
+        payload.file,
     )
-    if payload.file is not None:
-        path = save_post_image(payload.file)
-        new_post.attachment = UploadedFile(path=str(path))
-
-    new_post = repository.save_post(db, new_post)
     return PostRead(
         id=new_post.id,
         content=new_post.content,

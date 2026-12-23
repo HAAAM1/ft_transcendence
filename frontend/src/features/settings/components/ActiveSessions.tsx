@@ -1,6 +1,15 @@
+import Bowser from "bowser";
 import TopHeader from "../../../components/layout/TopHeader";
 import { useTranslation } from "react-i18next";
 import { useActiveSessions, useCurrentSession, useRevokeSession } from "../../../hooks/sessions";
+
+function deviceLabel(userAgent: string | null) {
+    if (!userAgent?.trim()) return "";
+
+    const { browser, os, platform } = Bowser.parse(userAgent);
+    const browserName = [browser.name, browser.version?.split(".")[0]].filter(Boolean).join(" ");
+    return [browserName, os.name, platform.model].filter(Boolean).join(" · ");
+}
 
 export default function ActiveSessions() {
     const { t } = useTranslation("settings");
@@ -15,7 +24,7 @@ export default function ActiveSessions() {
                 <article key={session.id} className="p-4 border-b border-inherit">
                     <div className="flex justify-between gap-3 items-start">
                         <div className="min-w-0">
-                            <h3 className="h3 break-words">{session.user_agent || t("unknown_device")}</h3>
+                            <h3 className="h3 break-words">{deviceLabel(session.user_agent) || t("unknown_device")}</h3>
                             <p className="text-sm text-ink-gray dark:text-ink-slate">{session.ip_address || t("unknown_ip")}</p>
                             <p className="text-sm text-ink-gray dark:text-ink-slate">{t("signed_in", { date: new Date(session.created_at).toLocaleString() })}</p>
                             {session.id === currentId && <span className="text-sm text-primary">{t("current_session")}</span>}

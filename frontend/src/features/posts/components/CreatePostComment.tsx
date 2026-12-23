@@ -21,13 +21,13 @@ interface CreatePostCommentProps {
 
 function CreatePostComment({ postId, autoFocus = false }: CreatePostCommentProps)
 {
-  const { t } = useTranslation(["comments", "create_post", "uploads"]);
+  const { t } = useTranslation(["comments", "create_post", "uploads", "translation"]);
   const { mutate, isPending, uploadProgress, error: sendError, reset: clearError } = useCreateComment(postId);
   const { data } = useCurrentAccount();
   const myProfilePath = useMyProfilePath();
 
   const schema = z.object({
-    text: z.string().trim().refine(value => textLength(value) <= POST_MAX_CHARS, t("create_post:content_max_len_err", { max: POST_MAX_CHARS })),
+    text: z.string().trim().refine(value => !value.includes("\0"), t("translation:null_character")).refine(value => textLength(value) <= POST_MAX_CHARS, t("create_post:content_max_len_err", { max: POST_MAX_CHARS })),
     document: imageFiles(t).optional(),
   }).refine(data => data.text.length > 0 || !!data.document?.length);
 

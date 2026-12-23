@@ -16,14 +16,14 @@ interface CreatePostProps {
 }
 
 function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
-    const { t } = useTranslation(["create_post", "uploads"]);
+    const { t } = useTranslation(["create_post", "uploads", "translation"]);
     const { mutate: createPost, isPending, uploadProgress, error, reset: clearError } = useCreatePost();
 
     const schema = z
         .object({
             document: imageFiles(t).optional(),
             text: z
-                .string().trim()
+                .string().trim().refine(value => !value.includes("\0"), t("translation:null_character"))
                 .refine(value => textLength(value) <= POST_MAX_CHARS, t("content_max_len_err", { max: POST_MAX_CHARS }))
         })
         .refine(

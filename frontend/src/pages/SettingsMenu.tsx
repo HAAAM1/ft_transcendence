@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import TopHeader from "../components/layout/TopHeader";
-import { CaretRightIcon as CaretRight, EnvelopeSimpleIcon as EnvelopeSimple, KeyIcon as Key, GlobeIcon as Globe, LaptopIcon as Laptop, ShieldCheckIcon, TrashIcon as Trash } from "@phosphor-icons/react";
+import { CaretRightIcon as CaretRight, EnvelopeSimpleIcon as EnvelopeSimple, KeyIcon as Key, GlobeIcon as Globe, LaptopIcon as Laptop, ShieldCheckIcon, FileTextIcon, TrashIcon as Trash } from "@phosphor-icons/react";
 import { languages } from "../features/settings/components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 import Avatar from "../components/ui/Avatar";
@@ -10,7 +10,7 @@ import { useActiveSessions } from "../hooks/sessions";
 
 
 function SettingsMenu() {
-    const { t } = useTranslation(["settings", "privacy"]);
+    const { t } = useTranslation(["settings", "privacy", "terms"]);
     const {data} = useCurrentAccount();
     const sessions = useActiveSessions();
     const language = languages.find(lang => lang.code === i18n.language)?.label;
@@ -22,6 +22,7 @@ function SettingsMenu() {
         { icon: Laptop, title: t("active_sessions"), subtitle: `${sessions.data?.length ?? 0} ${t("devices_count")}`, path: "sessions" },
         { icon: Key, title: t("api_keys"), subtitle: t("manage_api_keys"), path: "apis" },
         { icon: ShieldCheckIcon, title: t("privacy:title"), subtitle: t("privacy:summary"), path: "/privacy" },
+        { icon: FileTextIcon, title: t("terms:title"), subtitle: t("terms:summary"), path: "/terms" },
         { icon: Trash, title: t("delete_account"), subtitle: t("delete_account_info"), path: "delete" }
     ]
 

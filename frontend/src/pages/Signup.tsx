@@ -1,27 +1,28 @@
+import { EchosBrand } from "../components/ui/Logo";
 import { NAME_MAX_CHARS, PASSWORD_MIN_CHARS, textLength } from "../textLimits";
 import { errorDetail } from "../api";
 import { useState } from "react";
 import { Link } from "react-router";
-import { ArrowRightIcon, EyeIcon, EyeSlashIcon, GlobeIcon } from "@phosphor-icons/react";
-import { languages } from "../features/settings/components/LanguageSwitcher";
+import { ArrowRightIcon, EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
+import LanguageSelect from "../components/ui/LanguageSelect";
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import photo from "../assets/signup.webp";
 import { useCreateAccount } from "../hooks/accounts";
 import { useLogin } from "../hooks/sessions";
 
 function SignUp()
 {
-  const { t, i18n } = useTranslation(["signup", "privacy"]);
+  const { t, i18n } = useTranslation(["signup", "terms", "translation"]);
   const [showPassword, setShowPassword] = useState(false);
   const PasswordIcon = showPassword ? EyeSlashIcon : EyeIcon;
   const login = useLogin();
 
   const schema = z.object({
     displayName: z
-      .string().trim()
+      .string().trim().refine(value => !value.includes("\0"), t("translation:null_character"))
       .min(1, t("name_required_err"))
       .refine(value => textLength(value) <= NAME_MAX_CHARS, t("name_max_len_err")),
     email: z
@@ -34,6 +35,7 @@ function SignUp()
       .min(1, t("password_required_err"))
       .refine(value => Array.from(value).length >= PASSWORD_MIN_CHARS, t("password_min_len_err"))
       .refine(value => Array.from(value).length <= 128, t("password_max_len_err")),
+    acceptedPolicies: z.boolean().refine(accepted => accepted, t("terms:required")),
   })
   const {
     register,
@@ -42,6 +44,7 @@ function SignUp()
     formState: { errors },
   } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
+    defaultValues: { acceptedPolicies: false },
   })
   const { mutate: createAccount, isPending } = useCreateAccount(error =>
   {
@@ -78,24 +81,16 @@ function SignUp()
         <div className="absolute inset-0 -z-20 bg-cover bg-[50%_43%]" style={{ backgroundImage: `url(${photo})` }} />
         <div className="absolute inset-0 -z-10 bg-linear-to-b from-dark-bg/15 via-transparent via-60% to-dark-bg/90" />
         <div className="absolute inset-0 flex flex-col justify-between p-10 xl:p-12">
-          <img src="/logo.svg" alt="Echos" className="size-14" />
+          <EchosBrand large />
           <p className="font-display text-[clamp(2.25rem,3.9vw,3.75rem)] font-extrabold leading-[1.12]">
             {t("headline")}<br />{t("headline_end")}
           </p>
         </div>
       </section>
       <section className="flex flex-col px-6 sm:px-10">
-        <div className="flex items-center justify-between py-5 lg:justify-end">
-          <img src="/logo.svg" alt="Echos" className="size-10 lg:hidden" />
-          <label className="flex items-center gap-2 text-sm font-medium text-ink-gray dark:text-ink-slate">
-            <GlobeIcon size={18} />
-            <select className="cursor-pointer bg-light-bg dark:bg-dark-bg" aria-label={t("privacy:language")} value={i18n.language}
-              onChange={event => i18n.changeLanguage(event.target.value)}>
-              {languages.map(language => (
-                <option key={language.code} value={language.code}>{language.label}</option>
-              ))}
-            </select>
-          </label>
+        <div className="flex items-center justify-between flex-wrap gap-2 py-5 lg:justify-end">
+          <div className="flex lg:hidden"><EchosBrand /></div>
+          <LanguageSelect />
         </div>
         <div className="mx-auto my-auto w-full max-w-[25rem] py-1 lg:py-10">
           <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{t("title")}</h1>
@@ -125,6 +120,21 @@ function SignUp()
             </div>
             {errors.root && <p className="err-msg" role="alert">{errors.root.message}</p>}
             {login.isError && <p className="err-msg" role="alert">{t("login_error")}</p>}
+            <div>
+              <div className="flex items-start gap-2 text-sm leading-6">
+                <input {...register("acceptedPolicies")} id="acceptedPolicies" type="checkbox" required
+                  className="mt-1 size-4 shrink-0 cursor-pointer accent-primary"
+                  aria-invalid={!!errors.acceptedPolicies}
+                  aria-describedby={errors.acceptedPolicies ? "policies-error" : undefined} />
+                <label htmlFor="acceptedPolicies" className="cursor-pointer">
+                  <Trans t={t} i18nKey="terms:signup" components={{
+                    terms: <Link className="link" to="/terms" target="_blank" rel="noopener" />,
+                    privacy: <Link className="link" to="/privacy" target="_blank" rel="noopener" />,
+                  }} />
+                </label>
+              </div>
+              {errors.acceptedPolicies && <p id="policies-error" className="err-msg" role="alert">{errors.acceptedPolicies.message}</p>}
+            </div>
             <button disabled={busy} type="submit"
               className="btn flex w-full items-center justify-center gap-3 py-3 hover:brightness-95 disabled:opacity-60">
               {t(busy ? "creating" : "signup_action")}
@@ -135,9 +145,6 @@ function SignUp()
             {t("have_account")} <Link className="link" to="/login">{t("form_switch_name")}</Link>
           </p>
         </div>
-        <footer className="py-5 text-center text-sm text-ink-gray dark:text-ink-slate">
-          <Link className="underline underline-offset-4" to="/privacy" target="_blank" rel="noopener">{t("privacy:title")}</Link>
-        </footer>
       </section>
     </main>
   );

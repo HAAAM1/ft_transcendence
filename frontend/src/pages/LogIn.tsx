@@ -3,8 +3,6 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { ArrowRightIcon, EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
-import GoogleSignIn from "../features/auth/components/GoogleSignIn";
-import SeparatorLine from "../features/auth/components/SeparatorLine";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -68,8 +66,6 @@ export default function LogIn()
           <ArrowRightIcon size={19} weight="bold" className="rtl:rotate-180" />
         </button>
       </form>
-      <SeparatorLine />
-      <GoogleSignIn />
       <p className="mt-4 lg:mt-6 text-center text-sm text-ink-gray dark:text-ink-slate">
         {t("formswitch.text")} <Link className="link" to="/signup">{t("formswitch.name")}</Link>
       </p>

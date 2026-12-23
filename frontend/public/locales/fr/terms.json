@@ -1,0 +1,48 @@
+{
+    "title": "Conditions d’utilisation",
+    "summary": "Les règles d’utilisation et de partage sur Echos",
+    "updated": "Mise à jour le 23 décembre 2026",
+    "intro": "Ces conditions s’appliquent lorsque vous utilisez Echos pour publier du contenu, discuter avec vos amis ou connecter une application. Lisez-les avant de créer un compte. Si vous les refusez, ne créez pas de compte et n’utilisez pas le service.",
+    "signup": "J’accepte les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy>.",
+    "account": {
+        "title": "Votre compte",
+        "text": "Vous devez pouvoir accepter ces conditions selon les lois de votre lieu de résidence. Si l’autorisation d’un parent ou d’un représentant légal est nécessaire, obtenez-la au préalable.",
+        "detail": "Utilisez une adresse e-mail à laquelle vous avez accès. Gardez votre mot de passe secret. En cas d’intrusion, changez-le, fermez les sessions inconnues et révoquez les clés API compromises dans les paramètres."
+    },
+    "conduct": {
+        "title": "Respect des autres",
+        "text": "Les menaces, le harcèlement, l’usurpation d’identité et la fraude sont interdits. Ne partagez ni contenu illégal, ni images intimes sans consentement, ni informations privées sur autrui sans autorisation.",
+        "detail": "Ces règles valent aussi pour les profils, les commentaires et les messages privés. N’envoyez pas de spam, ne diffusez pas de logiciels malveillants et n’utilisez pas d’outils automatisés pour gonfler les mentions J’aime ou simuler de l’activité."
+    },
+    "content": {
+        "title": "Vos contenus",
+        "text": "Vous conservez vos droits sur vos publications, images et messages. Partagez uniquement ce que vous avez le droit d’utiliser. Vous accordez à Echos une autorisation non exclusive de stocker, de mettre en forme et de transmettre ces contenus pour assurer le service.",
+        "detail": "Des personnes en dehors de votre cercle d’amis peuvent voir vos publications. Vous devez vous connecter pour voir les photos de profil et les images publiées. Seules les pièces jointes des publications auxquelles vous avez accès sont visibles. Supprimer un contenu n’efface pas les copies déjà enregistrées par d’autres personnes."
+    },
+    "api": {
+        "title": "Applications et clés API",
+        "text": "Confiez une clé API uniquement aux applications auxquelles vous faites confiance pour agir en votre nom. Consultez la documentation de l’API avant de connecter une application. Révoquez les clés inutilisées.",
+        "detail": "Les mêmes règles s’appliquent à l’API. Ne contournez pas les contrôles d’accès, ne collectez pas de données privées sans autorisation et ne perturbez pas le service."
+    },
+    "moderation": {
+        "title": "Signalements et restrictions",
+        "text": "Signalez les abus à l’administration du site. Joignez le lien concerné et décrivez les faits. Ne communiquez jamais de mot de passe ni de clé API.",
+        "detail": "Pour traiter une infraction ou protéger les membres, nous pouvons retirer un contenu ou restreindre l’accès à un compte ou à une clé API. Si vous pensez qu’il s’agit d’une erreur, contactez l’administration et expliquez pourquoi vous demandez un réexamen."
+    },
+    "closing": {
+        "title": "Quitter Echos",
+        "text": "Vous pouvez quitter Echos à tout moment. Pour fermer définitivement votre compte, choisissez Supprimer votre compte dans les paramètres. Sauvegardez au préalable tout ce que vous souhaitez conserver.",
+        "detail": "La déconnexion ferme uniquement la session en cours. La politique de confidentialité explique le traitement de vos données après la suppression."
+    },
+    "changes": {
+        "title": "Disponibilité et modifications",
+        "text": "La maintenance ou une panne peut interrompre l’accès à Echos. Conservez une copie de vos contenus importants.",
+        "detail": "Si le service ou ces conditions évoluent, nous publierons les conditions révisées ici et actualiserons la date ci-dessus. Ces conditions ne limitent pas les droits que la loi vous garantit."
+    },
+    "contact": {
+        "title": "Questions",
+        "text": "Pour toute question sur ces conditions ou sur vos contenus, contactez l’administration du site Echos que vous utilisez.",
+        "detail": "Précisez votre nom d’affichage et la page ou la fonctionnalité concernée pour faciliter le traitement de votre demande."
+    },
+    "required": "Acceptez les deux documents pour créer votre compte."
+}

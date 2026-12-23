@@ -100,6 +100,12 @@ def delete_post(
 
 
 @post_router.get("/{post_id}/attachement", response_class=FileResponse)
-def stream_post_attachment(post_id: int, db: SessionDep) -> FileResponse:
-    """Stream the uploaded file attached to a post."""
-    return FileResponse(service.get_post_attachment_path(db, post_id))
+def stream_post_attachment(
+    post_id: int,
+    current_account: CurrentAccountDep,
+    db: SessionDep,
+    _: Annotated[None, Depends(require_permission("posts.read"))],
+) -> FileResponse:
+    """Stream the uploaded file attached to a visible post."""
+    path = service.get_post_attachment_path(db, post_id, current_account.id)
+    return FileResponse(path, headers={"Cache-Control": "private, no-store"})

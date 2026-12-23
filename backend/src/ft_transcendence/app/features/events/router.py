@@ -2,12 +2,13 @@ import asyncio
 from collections.abc import AsyncIterator
 from typing import Annotated
 
-from fastapi import APIRouter, Cookie, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import StreamingResponse
 from sqlmodel import select
 
 from ft_transcendence.app.common.utils import time_now
 from ft_transcendence.app.core.database import get_session
+from ft_transcendence.app.core.dependencies import SessionTokenCookie
 from ft_transcendence.app.core.security import hash_token
 from ft_transcendence.app.features.auth.model import AuthSession
 from ft_transcendence.app.features.events.hub import hub
@@ -18,8 +19,9 @@ RECONNECT_DELAY_MS = 3000
 
 events_router = APIRouter(prefix="/events", tags=["events"])
 
+
 def get_stream_session(
-    session_token: str | None = Cookie(default=None, alias="session_id")
+    session_token: SessionTokenCookie = None,
 ) -> AuthSession:
     if session_token is None:
         raise HTTPException(status_code=401, detail="Not authenticated")

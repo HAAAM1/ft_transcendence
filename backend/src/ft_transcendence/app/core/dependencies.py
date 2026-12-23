@@ -4,20 +4,25 @@ from typing import Annotated
 from fastapi import Cookie, Depends, HTTPException, status
 from sqlmodel import Session, select
 
+from ft_transcendence.app.common.permissions import get_account_permissions
+from ft_transcendence.app.common.utils import time_now
+from ft_transcendence.app.core.config import get_settings
+from ft_transcendence.app.core.database import get_session
+from ft_transcendence.app.core.security import hash_token
 from ft_transcendence.app.features.accounts.model import Account
 from ft_transcendence.app.features.auth.model import AuthSession
-from ft_transcendence.app.common.utils import time_now
-from ft_transcendence.app.common.permissions import get_account_permissions
-from ft_transcendence.app.core.security import hash_token
 
-from ft_transcendence.app.core.database import get_session
+
 def get_db() -> Generator[Session]:
     with get_session() as session:
         yield session
 
 
 SessionDep = Annotated[Session, Depends(get_db)]
-SessionTokenCookie = Annotated[str | None, Cookie(alias="session_id")]
+SessionTokenCookie = Annotated[
+    str | None,
+    Cookie(alias=get_settings().session_cookie_name),
+]
 
 
 def get_current_session(

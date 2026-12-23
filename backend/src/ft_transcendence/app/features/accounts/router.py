@@ -81,16 +81,15 @@ def get_accounts(
 @account_router.get("/{account_id}", response_model=AccountRead)
 def get_account(
     account_id: int,
-    db: SessionDep,
-) -> AccountRead:
-    account = db.get(Account, account_id)
-
-    if account is None:
+    current_account: CurrentAccountDep,
+) -> Account:
+    """Return private account details (including email) only to the account owner."""
+    if current_account.id != account_id:
         raise HTTPException(
-            status_code=404,
-            detail="Account not found",
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You cannot view another account's private details",
         )
-    return account
+    return current_account
 
 
 @account_router.patch("/{account_id}", response_model=AccountRead)
@@ -151,7 +150,11 @@ def delete_account(
             )
 
     if not is_admin:
-        if data is None or not verify_password(data.password, current_account.password_hash):
+        if (
+            data is None
+            or not data.password
+            or not verify_password(data.password, current_account.password_hash)
+        ):
             raise HTTPException(
                 status_code=403,
                 detail="Incorrect password",

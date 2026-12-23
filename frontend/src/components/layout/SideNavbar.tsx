@@ -1,3 +1,4 @@
+import LegalLinks from "./LegalLinks";
 import { useMyProfilePath } from "../../hooks/profile";
 import { NavLink } from "react-router";
 import Logo from '../ui/Logo';
@@ -40,7 +41,7 @@ function SideNavbar({ onOpenPopup, unread, unreadMessages }: SideNavbarProps) {
 				<nav className={`px-2 flex flex-col justify-between w-20 ${!isChat ? "xl:w-65" : ""} transition-[width] duration-250`}>
 					<div className="flex min-h-0 flex-col items-center w-full overflow-y-auto overflow-x-hidden overscroll-contain sidebar-scroll *:shrink-0">
 						<div className={`p-3 mb-3 ${!isChat ? "xl:self-start" : ""}`}>
-							<Logo />
+							<Logo nameClass={isChat ? "hidden" : "hidden xl:inline"} />
 						</div>
 						<ul className={`${!isChat ? "xl:w-full" : ""}`}>
 							{menuItems.map((item, index) => (
@@ -75,6 +76,7 @@ function SideNavbar({ onOpenPopup, unread, unreadMessages }: SideNavbarProps) {
 						</div>
 					</button>
 					<div id="logout-menu" popover="auto" className="logout-menu card p-0 shadow-lg">
+						<div className="p-4 border-b border-inherit"><LegalLinks newTab /></div>
 						<button
 							type="button"
 							popoverTarget="logout-menu"

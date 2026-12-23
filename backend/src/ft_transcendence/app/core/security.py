@@ -42,7 +42,8 @@ def create_session(
         account_id=account_id,
         token_hash=token_hash,
         ip_address=ip_address,
-        user_agent=user_agent,
+        # Truncate to match AuthSession.user_agent (max_length=512).
+        user_agent=user_agent[:512] if user_agent is not None else None,
         created_at=now,
         expires_at=expires_at,
     )

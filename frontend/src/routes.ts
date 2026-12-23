@@ -7,14 +7,10 @@ import {
 
 export default [
     route("/signup", "./pages/Signup.tsx"),
-    route("/privacy", "./pages/Privacy.tsx"),
+    route("/privacy", "./pages/LegalPage.tsx", { id: "privacy" }),
+    route("/terms", "./pages/LegalPage.tsx", { id: "terms" }),
     layout("./layouts/AuthLayout.tsx", [
         route("/login", "./pages/LogIn.tsx"),
-
-    ]),
-    layout("./layouts/LabLayout.tsx", [
-        route("/lab", "./pages/Lab.tsx"),
-
     ]),
     layout("./layouts/AppLayout.tsx", [
         index("./pages/Home.tsx"),

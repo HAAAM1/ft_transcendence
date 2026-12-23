@@ -1,0 +1,48 @@
+{
+    "title": "Terms of Service",
+    "summary": "Rules for using Echos and sharing content",
+    "updated": "Last updated December 23, 2026",
+    "intro": "These terms apply when you use Echos to share posts, message friends or connect an application. Please read them before creating an account. If you disagree, do not create an account or use the service.",
+    "signup": "I agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
+    "account": {
+        "title": "Your account",
+        "text": "Only create an account if you can agree to these terms under the laws where you live. If you need permission from a parent or guardian, get it first.",
+        "detail": "Use an email address you control. Keep your password private. If someone else gets access, change your password, end unfamiliar sessions and revoke exposed API keys in Settings."
+    },
+    "conduct": {
+        "title": "Respecting others",
+        "text": "Do not threaten, harass, impersonate or defraud anyone. Do not share illegal material, intimate images without consent or another person’s private details without permission.",
+        "detail": "These rules also apply to profiles, comments and direct messages. Do not send spam, distribute malware or use automation to manipulate likes or activity."
+    },
+    "content": {
+        "title": "Your content",
+        "text": "You keep the rights you have in your posts, images and messages. Share only material you have permission to use. When you share it, you give Echos non-exclusive permission to store, format and deliver it to run the service.",
+        "detail": "Posts can reach people outside your friends list. You must sign in to view profile pictures and post images. You can only see attachments on posts you can access. Removing content cannot erase copies other people have already saved."
+    },
+    "api": {
+        "title": "Apps and API keys",
+        "text": "Only give an application an API key if you trust it to act on your behalf. Review the API documentation before connecting an app. Revoke keys you no longer use.",
+        "detail": "Follow the same rules when using the API. Do not bypass access controls, collect private data without authorization or disrupt the service."
+    },
+    "moderation": {
+        "title": "Reports and restrictions",
+        "text": "Contact the site administrator to report abuse. Include the relevant link and explain what happened. Never include a password or API key.",
+        "detail": "To address a violation or protect users, we may remove content or restrict access to an account or API key. If you think a decision was mistaken, contact the administrator with details for review."
+    },
+    "closing": {
+        "title": "Leaving Echos",
+        "text": "You can stop using Echos at any time. To permanently close your account, open Settings and choose Delete your account. Save anything you want to keep first.",
+        "detail": "Signing out only ends your current session. The privacy policy explains how we handle your information after deletion."
+    },
+    "changes": {
+        "title": "Availability and changes",
+        "text": "Maintenance and outages can interrupt access to Echos. Keep your own copy of anything important.",
+        "detail": "If features or these terms change, we will publish the revised terms here and update the date above. These terms do not limit rights that the law guarantees you."
+    },
+    "contact": {
+        "title": "Questions",
+        "text": "For questions about these terms or a concern about your content, contact the administrator of the Echos site you use.",
+        "detail": "Include your display name and the page or feature involved so the administrator can identify the issue."
+    },
+    "required": "Accept both policies to create your account."
+}

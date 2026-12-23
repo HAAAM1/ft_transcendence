@@ -1,36 +1,33 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
+import LegalLinks from "../components/layout/LegalLinks";
+import { Link, useMatch } from "react-router";
 import { ArrowUpIcon } from "@phosphor-icons/react";
 import Logo from "../components/ui/Logo";
-import { languages } from "../features/settings/components/LanguageSwitcher";
+import LanguageSelect from "../components/ui/LanguageSelect";
 
-const sections = [
+const privacySections = [
   "account", "sharing", "activity", "messages", "sessions", "cookies",
   "integrations", "security", "storage", "choices", "contact", "changes",
 ];
 
-function Privacy()
+const termsSections = ["account", "conduct", "content", "api", "moderation", "closing", "changes", "contact"];
+
+function LegalPage()
 {
-  const { t, i18n } = useTranslation("privacy");
+  const terms = useMatch("/terms");
+  const sections = terms ? termsSections : privacySections;
+  const { t, i18n } = useTranslation(terms ? ["terms", "privacy"] : ["privacy"]);
 
   return (
     <div id="top" dir={i18n.dir()} lang={i18n.language}
       className="min-h-screen bg-light-bg text-ink-black dark:bg-dark-bg dark:text-ink-white">
       <main className="mx-auto max-w-6xl px-5 sm:px-10">
-        <header className="flex items-center justify-between gap-4 border-b border-rule-light dark:border-rule-dim py-5">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-rule-light dark:border-rule-dim py-5">
           <Logo />
-          <select
-            aria-label={t("language")}
-            className="rounded-full border border-rule-light dark:border-rule-dim px-3 py-2"
-            value={i18n.language}
-            onChange={event => i18n.changeLanguage(event.target.value)}
-          >
-            {languages.map(language => (
-              <option className="bg-light-bg dark:bg-dark-bg" key={language.code} value={language.code}>
-                {language.label}
-              </option>
-            ))}
-          </select>
+          <div className="order-last w-full md:order-none md:w-auto">
+            <LegalLinks />
+          </div>
+          <LanguageSelect />
         </header>
         <div className="py-10 sm:py-14">
           <p className="text-sm font-semibold text-ink-gray dark:text-ink-slate">{t("updated")}</p>
@@ -38,8 +35,8 @@ function Privacy()
           <p className="mt-5 max-w-3xl text-lg leading-8">{t("intro")}</p>
         </div>
         <div className="grid items-start gap-10 lg:grid-cols-[17rem_1fr] lg:gap-16">
-          <nav aria-label={t("contents")} className="lg:sticky lg:top-6 lg:max-h-[90vh] lg:overflow-y-auto">
-            <h2 className="font-bold">{t("contents")}</h2>
+          <nav aria-label={t("privacy:contents")} className="lg:sticky lg:top-6 lg:max-h-[90vh] lg:overflow-y-auto">
+            <h2 className="font-bold">{t("privacy:contents")}</h2>
             <ol className="mt-3 grid sm:grid-cols-2 lg:grid-cols-1">
               {sections.map((section, index) => (
                 <li key={section}>
@@ -66,7 +63,7 @@ function Privacy()
               </section>
             ))}
             <a href="#top" className="inline-flex items-center gap-2 font-semibold hover:underline mb-12">
-              <ArrowUpIcon /> {t("back")}
+              <ArrowUpIcon /> {t("privacy:back")}
             </a>
           </article>
         </div>
@@ -75,4 +72,4 @@ function Privacy()
   );
 }
 
-export default Privacy;
+export default LegalPage;

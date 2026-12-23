@@ -1,3 +1,4 @@
+import MobileNavTrigger from "../components/layout/MobileNavTrigger";
 import { Link, useRevalidator, useRouteLoaderData, useSearchParams, type ClientLoaderFunctionArgs } from "react-router";
 import type { ProfileRead } from "../client";
 import { useRemoveFriend, useSendFriendRequest } from "../hooks/friends";
@@ -13,7 +14,7 @@ import NavMenu from "../components/layout/NavMenu";
 import Avatar from "../components/ui/Avatar";
 import { useTranslation } from "react-i18next";
 import { useLayoutContext } from "../layouts/AppLayout";
-import { ChatCircleIcon as ChatCircle, EyeIcon, UserPlusIcon as UserPlus, UserMinusIcon as UserMinus } from "@phosphor-icons/react";
+import { ChatCircleIcon as ChatCircle, UserPlusIcon as UserPlus, UserMinusIcon as UserMinus } from "@phosphor-icons/react";
 
 export async function clientLoader({ params }: ClientLoaderFunctionArgs) {
     if (!params.id) return null;
@@ -40,13 +41,12 @@ function ProfileContent({ profile: initialProfile }: { profile: ProfileRead }) {
         : `/chat/conversation/new?to=${profile.account_id}`;
     const [params, setParams] = useSearchParams();
     const accountId = useRouteLoaderData<number>("layouts/AppLayout");
-    const isOwnProfile = accountId === profile.account_id;
-    const tabs = isOwnProfile ? ["posts", "comments", "likes", "insights"] : ["posts", "comments", "likes"];
+    const tabs = ["posts", "comments", "likes"];
     const tab = Math.max(0, tabs.indexOf(params.get("tab") ?? "posts"));
     const posts = useGetProfilePosts(profile.account_id, tab === 0);
     const comments = useGetProfileComments(profile.account_id, tab === 1);
     const likes = useGetLikedPosts(profile.account_id, 20, tab === 2);
-    const activity = tab < 3 ? [posts, comments, likes][tab] : null;
+    const activity = [posts, comments, likes][tab];
     const { t } = useTranslation(["profile", "chat"]);
     const { onlineById } = useLayoutContext();
     const online = onlineById[profile.account_id];
@@ -66,6 +66,7 @@ function ProfileContent({ profile: initialProfile }: { profile: ProfileRead }) {
                             <span className="h6 text-ink-gray dark:text-ink-slate">{t("posts", { count: posts.data?.length })}</span>
                         )}
                     </div>
+                  <div className="ms-auto shrink-0 sm:hidden"><MobileNavTrigger /></div>
                 </header>
                 <div className="p-4 flex flex-col text-sm border-inherit" >
                     <div className="flex items-center mb-4 sm:mb-0">
@@ -98,32 +99,14 @@ function ProfileContent({ profile: initialProfile }: { profile: ProfileRead }) {
                     </div>
                 </div>
                 <NavMenu items={tabs.map(name => t(name))} id={tab} onSetId={changeTab} />
-                {tab === 3 && isOwnProfile ? (
-                    <section aria-label={t("insights")} className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4">
-                        <InsightCard label={t("post_likes")} count={profile.post_likes_count ?? 0} />
-                        <InsightCard label={t("post_comments")} count={profile.post_comments_count ?? 0} />
-                        <Link to="/notifications?type=profile_visit" className="rounded-xl border border-rule-light dark:border-rule-dim p-4 hover:bg-light-hover dark:hover:bg-dark-hover">
-                            <div className="flex items-center gap-2 text-ink-gray dark:text-ink-slate"><EyeIcon size={20} />{t("visits")}</div>
-                            <strong className="block mt-2 text-2xl">{profile.visit_count ?? 0}</strong>
-                        </Link>
-                    </section>
-                ) : activity && <section aria-label={t(tabs[tab])}>
+                <section aria-label={t(tabs[tab])}>
                     {activity.isSuccess && activity.data?.length === 0 && (
                         <p className="p-6 text-center text-ink-gray dark:text-ink-slate">{t(`empty_${tabs[tab]}`)}</p>
                     )}
                     <PostList query={activity} errorMessage={t("activity_error")} />
-                </section>}
+                </section>
             </div>
         </>
-    );
-}
-
-function InsightCard({ label, count }: { label: string; count: number }) {
-    return (
-        <div className="rounded-xl border border-rule-light dark:border-rule-dim p-4">
-            <div className="text-ink-gray dark:text-ink-slate">{label}</div>
-            <strong className="block mt-2 text-2xl">{count}</strong>
-        </div>
     );
 }
 

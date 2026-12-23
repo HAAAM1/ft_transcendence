@@ -14,7 +14,8 @@ function Explore() {
     const [params, setParams] = useSearchParams();
     const search = params.get("search")?.trim() ?? "";
     const profiles = params.get("tab") === "profiles";
-    const posts = useSearchPost(profiles ? "" : search);
+    const validSearch = search && !search.includes("\0");
+    const posts = useSearchPost(!profiles && validSearch ? search : "");
 
     function changeTab(index: number) {
         if (profiles === (index === 1)) return;
@@ -35,7 +36,7 @@ function Explore() {
                 </div>
                 <NavMenu items={[t("posts"), t("profiles")]} id={profiles ? 1 : 0} onSetId={changeTab} />
             </header>
-            {search && (profiles ? (
+            {validSearch && (profiles ? (
                 <ProfileResults search={search} />
             ) : (
                 <>

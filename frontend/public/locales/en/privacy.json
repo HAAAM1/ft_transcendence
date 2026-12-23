@@ -16,7 +16,7 @@
     "sharing": {
         "title": "Posts, comments and images",
         "text": "When you publish a post or comment, we store the text, any image you attach, your account identifier and the time of publication. We use these details to display your contribution with your name and profile picture and to group replies under the original post.",
-        "detail": "Posts can reach people outside your friends list through search and trending feeds. Anyone with a direct link to a profile picture or post image can view it without signing in. Before uploading a photo, check for details such as addresses, documents or people who may not expect to appear online."
+        "detail": "Posts can reach people outside your friends list through search and trending feeds. You must sign in to view profile pictures and post images. You can only see attachments on posts you can access. Before uploading a photo, check for details such as addresses, documents or people who may not expect to appear online."
     },
     "activity": {
         "title": "Connections and activity",

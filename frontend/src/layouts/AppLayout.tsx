@@ -1,3 +1,4 @@
+import LegalLinks from "../components/layout/LegalLinks";
 import BottomNavbar from "../components/layout/BottomNavbar"
 import SideNavbar from "../components/layout/SideNavbar"
 import { useLoaderData, useLocation, useNavigate, useOutletContext, useRevalidator } from 'react-router';
@@ -174,6 +175,7 @@ export function ErrorBoundary({error}) {
                         <button className="btn mt-3" disabled={state !== "idle"} onClick={() => revalidate()}>
                             Try again
                         </button>
+                        <LegalLinks />
                     </div>
                 )}
             </section>
