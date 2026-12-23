@@ -27,7 +27,7 @@ function Home()
               <Gear size={25} />
             </Link>
           </div>
-          <NavMenu items={[t('for_you'), t('following')]} id={id} onSetId={setId} />
+          <NavMenu items={[t('trending'), t('following')]} id={id} onSetId={setId} />
         </header>
         <PostList query={posts} />
       </div>

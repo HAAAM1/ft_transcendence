@@ -5,6 +5,6 @@
     "delete_post_error": "Could not delete this post. Please try again.",
     "link_copied": "Post link copied.",
     "copy_failed": "Could not copy the post link.",
-    "for_you" : "For you",
+    "trending" : "Trending",
     "following" : "Following"
 }

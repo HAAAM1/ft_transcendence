@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by aakherra, houardi, <login_mohamed>, anlibrin, ahoummad.*
+*This project has been created as part of the 42 curriculum by aakherra, houardi, mnasih, anlibrin, ahoummad.*
 
 # Echos (`ft_transcendence`)
 
@@ -59,8 +59,6 @@
    | `DB_PORT` | PostgreSQL port | `5432` |
    | `DB_HOST` | Database host (`localhost` for host dev; overridden to `database` in Compose) | `localhost` |
    | `HTTPS_PORT` | Host port mapped to Caddy HTTPS (`443`) | `8443` |
-   | `PR_AVATAR_DEFAULT_URL` | Default avatar URL setting | `default.url` |
-   | `PR_MINIMUM_AGE` | Minimum age setting | `18` |
 
 ### Running with Docker Compose (Single Command)
 
@@ -79,7 +77,6 @@ Once healthy:
 Optional sample data & useful commands:
 
 ```sh
-make seed      # Populate demo users and sample feed/conversations
 make status    # Check running containers
 make logs      # Follow container logs
 make down      # Stop containers
@@ -121,47 +118,44 @@ make fclean    # Stop containers and remove volumes
 
 ## Team Information
 
-> *Note: Update the assigned project-management roles below (`PO`, `PM`, `Tech Lead`) to match your team's official declaration.*
-
-| Team Member | Git Identity | Assigned Role(s) | Responsibilities |
-|---|---|---|---|
-| **Aymane Akherraz** (`aakherra`) | `Aymane Akherraz` | Developer *(update PO/PM/Tech Lead)* | Frontend architecture and UI components, posts/comments/likes/bookmarks views, profile/avatar/settings forms, responsive/mobile layout, RTL & i18n UI integration. |
-| **Hicham Ouardi** (`houardi`) | `Hicham Ouardi` | Developer *(update PO/PM/Tech Lead)* | Real-time SSE (`EventHub`) presence & live event streaming, notification endpoints, Docker Compose & Caddy HTTPS reverse-proxy setup. |
-| **Mohamed Nasih** (`<login_mohamed>`) | `Mohamed Nasih` / `Xnash` | Developer *(update PO/PM/Tech Lead)* | Accounts, profiles, i18n translations (AR/EN/FR) & legal pages, frontend API hooks/OpenAPI client integration, API tests. |
-| **Anas Librini** (`anlibrin`) | `anas` / `0xlibrini` | Developer *(update PO/PM/Tech Lead)* | Auth sessions & remote session revocation, direct messaging & conversations, friendships & searchable/sortable requests, RBAC permissions, FastAPI lifespan startup, account & profile security hardening. |
-| **Achraf Hoummada** (`ahoummad`) | `Yontorio` / `GreyMatter` | Developer *(update PO/PM/Tech Lead)* | Public API (`/api/v1`), API keys, Secret Societies system, unified posts/comments refactor, trending feed scoring, cursor pagination & DB indexes, integration test suite. |
+| 42 Login | Assigned Roles | Responsibilities |
+|---|---|---|
+| `ahoummad` | Product Owner (PO), Developer | Defines feature priorities and acceptance criteria. Develops the public API, societies, posts, and ranked feeds. |
+| `anlibrin` | Project Manager (PM), Developer | Coordinates tasks, tracks milestones, and follows up on blockers. Develops sessions, permissions, friendships, and direct messaging. |
+| `mnasih` | Tech Lead (TL), Developer | Guides technical decisions and frontend–backend integration. Develops accounts, profiles, and background upload cleanup. |
+| `aakherra` | Developer | Builds the feed and profile interfaces, implements responsive and right-to-left layouts, and handles cross-browser compatibility. |
+| `houardi` | Developer | Implements live event streaming, presence, and notifications. Maintains Docker Compose and the Caddy HTTPS configuration. |
 
 ---
 
 ## Project Management
 
-- **Work Organization**: Feature-driven vertical slices across frontend and backend (`accounts`, `profiles`, `posts`, `comments`, `feed`, `friends`, `messages`, `notifications`, `events`, `societies`, `api_keys`, `public_api`), developed on separate feature branches (`backend`, `frontend`, `feat/*`, `test/*`) and merged through integration branches (`integration/front-back`, `integration-full`).
-- **Task Tracking & Code Review**: Managed via GitHub repository branches, pull requests, and merge reviews *(add any GitHub Issues / Trello / Notion links used by the team)*.
-- **Communication**: Regular syncs and coordination via Discord / Slack / in-person campus sessions *(specify exact channels used)*.
+- **Task distribution.** We divided work by feature, with frontend and backend responsibilities listed in the team table above. We developed changes on feature branches and reviewed them through GitHub pull requests.
+- **Meetings.** We met every week to review progress and coordinate upcoming tasks. During some periods, we met daily.
+- **Tools and communication.** We tracked tasks in Trello and used Discord for team discussions and day-to-day coordination.
 
 ---
 
 ## Technical Stack
 
 ### Frontend
-- **React 19 + TypeScript + Vite 8 + React Router 8**: Component-based SPA with typed client loaders, nested layouts, and declarative routing.
-- **Tailwind CSS v4**: Utility-first styling with logical properties (`ms-`, `me-`, `ps-`, `pe-`, `inset-s-`, `inset-e-`) for clean LTR/RTL support and dark/light theming.
-- **TanStack Query v5**: Caching, optimistic updates (likes/bookmarks), infinite cursor pagination, and SSE-driven cache invalidation.
-- **React Hook Form + Zod**: Client-side schema validation mirroring backend constraints.
-- **i18next / react-i18next**: Multi-language support (`en`, `fr`, `ar`) with browser language persistence.
-- **@hey-api/openapi-ts + Axios**: Typed API SDK generated from FastAPI's OpenAPI schema plus upload progress support.
+
+- **React 19, TypeScript, React Router 8, and Vite 8** power the single-page app. Shared React components keep post cards consistent across feeds and profiles. React Router handles navigation, TypeScript checks component and API types, and Vite runs the development server and builds the app.
+- **TanStack Query** manages paginated feeds and optimistic updates so a like or bookmark appears immediately. Server-sent events (SSE) tell the client when to refresh cached data after changes elsewhere.
+- **i18next and Tailwind CSS** support English, French, and Arabic. Tailwind’s logical spacing utilities let the same components follow either left-to-right or right-to-left reading order.
+- **React Hook Form and Zod** validate form input before submission. **@hey-api/openapi-ts** generates the TypeScript client from the backend’s OpenAPI schema, and **Axios** reports upload progress.
 
 ### Backend
-- **Python 3.14 + FastAPI + Uvicorn**: High-performance async-capable API with automatic OpenAPI schema generation and strict Pydantic v2 validation.
-- **SQLModel / SQLAlchemy + psycopg**: Type-safe ORM and relational queries backed by PostgreSQL.
-- **pwdlib (Argon2)**: Memory-hard password hashing and verification.
-- **Pillow**: Server-side image decoding, validation, EXIF/metadata stripping, resizing, and re-encoding.
-- **SlowAPI**: Request rate limiting on the Public API (`60/minute` per API key or IP).
 
-### Database & Infrastructure
-- **PostgreSQL 16**: Chosen for strong relational integrity (foreign keys, cascading deletes, check constraints, functional unique indexes such as `least`/`greatest` on friendships, recursive CTEs for nested comment trees in trending feeds, and composite cursor-pagination indexes).
-- **Caddy 2**: Reverse proxy terminating TLS (HTTPS) for the SPA, `/api/*`, and `/api/v1/*` in a single compose entrypoint.
-- **Docker Compose + `upload-worker`**: Containerized multi-service orchestration with a dedicated background cleanup worker for deleted/orphaned upload files.
+- **Python 3.14, FastAPI, Pydantic, and Uvicorn** serve the API. FastAPI uses Pydantic models for request validation and to generate the OpenAPI contract consumed by the frontend, keeping both sides aligned as endpoints change.
+- **SQLModel, SQLAlchemy, and psycopg** connect Python models to PostgreSQL. Shared model definitions describe tables and relationships, while SQLAlchemy supports the joins and recursive queries used by the feed.
+- **Pillow** validates and re-encodes uploaded images. **pwdlib** hashes passwords with Argon2, and **SlowAPI** enforces request limits on the public API.
+
+### Database and infrastructure
+
+- **PostgreSQL 16** fits the relationships among accounts, posts, replies, and friendships. Foreign keys preserve those relationships, and unique constraints prevent duplicate likes and bookmarks even when requests arrive together. Recursive queries traverse reply trees for feed ranking, and composite indexes support cursor pagination.
+- **Docker Compose** starts the database, API, frontend, and upload worker together. The worker shares the backend’s upload volume so it can clean up files outside the request cycle.
+- **Caddy 2** serves the frontend over HTTPS and proxies API traffic under the same origin, giving the browser one address for both.
 
 ---
 
@@ -184,10 +178,6 @@ erDiagram
         int id PK
         int account_id FK
     }
-    external_identities {
-        int id PK
-        int account_id FK
-    }
     api_keys {
         int id PK
         int account_id FK
@@ -205,7 +195,6 @@ erDiagram
     role |o..o{ accounts : role_id
     accounts ||--o| profiles : account_id
     accounts ||..o{ sessions : account_id
-    accounts ||..o{ external_identities : account_id
     accounts ||..o{ api_keys : account_id
     role ||--o{ role_permission : role_id
     permission ||--o{ role_permission : permission_id
@@ -306,7 +295,6 @@ An uploaded file can belong to one profile or one post, or stay unattached. A da
 | `accounts` | `id` (PK, int), `email` (varchar 255, unique), `password_hash` (varchar 1255), `role_id` (FK -> `role.id`, nullable), `created_at` (timestamp) | Core user credentials and role link. |
 | `profiles` | `account_id` (PK/FK -> `accounts.id` CASCADE), `display_name` (varchar 50), `bio` (varchar 150, nullable) | Public user profile info. |
 | `sessions` | `id` (PK), `account_id` (FK -> `accounts.id` CASCADE), `token_hash` (varchar 128, unique), `ip_address` (varchar 45), `user_agent` (varchar 512), `created_at`, `expires_at` (timestamptz) | Hashed cookie-backed user sessions. |
-| `external_identities` | `id` (PK), `provider` (str), `provider_user_id` (str, unique), `account_id` (FK -> `accounts.id`) | External OAuth identity link table. |
 | `role`, `permission`, `role_permission` | `id`, `name` (unique); join table (`role_id`, `permission_id` composite PK) | RBAC roles (`ADMIN`, `USER`) and granular permissions. |
 | `posts` | `id` (PK), `account_id` (FK -> `accounts.id` CASCADE), `society_id` (FK -> `societies.id` CASCADE, nullable), `parent_id` (FK -> `posts.id` CASCADE, nullable), `content` (text, nullable), `created_at` (timestamptz) | Unified table for top-level posts, society posts, comments, and nested replies. |
 | `post_likes` | `id` (PK), `post_id` (FK -> `posts.id` CASCADE), `account_id` (FK -> `accounts.id` CASCADE), `created_at` (timestamptz) | Unique (`post_id`, `account_id`) post/comment likes. |
@@ -330,15 +318,15 @@ An uploaded file can belong to one profile or one post, or stay unattached. A da
 | **RBAC Permissions (Backend)** | Anas Librini, Achraf Hoummada | Backend `ADMIN` and `USER` roles with seeded permissions checked via FastAPI dependencies (`require_permission`) and admin/owner deletion guards. |
 | **Profiles & Avatars** | Mohamed Nasih, Aymane Akherraz, Anas Librini | Profile viewing with friendship & stats counters, bio/display-name editing, Pillow-sanitized PNG avatar uploads, profile search. |
 | **Unified Posts, Comments & Replies** | Achraf Hoummada, Aymane Akherraz, Mohamed Nasih | Self-referential `posts` table supporting top-level posts, nested comments/replies, and image attachments with access-controlled streaming. |
-| **Likes, Bookmarks & Feeds** | Achraf Hoummada, Aymane Akherraz | Optimistic like/bookmark toggles, Friends feed, and 48-hour engagement-ranked Trending feed using recursive CTE reply counts. |
+| **Likes, Bookmarks & Feeds** | Achraf Hoummada, Aymane Akherraz, Mohamed Nasih | Optimistic like/bookmark toggles, Friends feed, and 48-hour engagement-ranked Trending feed using recursive CTE reply counts. |
 | **Friends System** | Anas Librini, Aymane Akherraz | Friend requests (send, accept, decline, cancel, remove), row-locked mutations, searchable & sortable request/friend lists. |
 | **Direct Messaging** | Anas Librini, Aymane Akherraz | 1-to-1 DM conversations auto-created on first message, newest-first cursor-paginated chat history, message deletion, unread counts, and live cross-device sync. |
 | **Real-Time Presence, C/U/D Notifications & SSE** | Hicham Ouardi, Mohamed Nasih | `EventHub` + `/events` SSE stream pushing friend online/offline status, persistent notifications across all creation/update/deletion actions, and `data_changed` live cache refreshes. |
 | **Secret Societies & Public API** | Achraf Hoummada | `/api/v1/*` endpoints authenticated via `X-API-Key`, rate-limited, documented with dedicated Swagger UI/ReDoc, and supporting public/private societies. |
-| **Background Upload Cleanup** | Achraf Hoummada, Mohamed Nasih | `upload-worker` service polling every 60s to remove deleted/orphaned upload files from disk. |
+| **Background Upload Cleanup** | Mohamed Nasih | `upload-worker` service polling every 60s to remove deleted/orphaned upload files from disk. |
 | **i18n (EN/FR/AR) & RTL Support** | Mohamed Nasih, Aymane Akherraz | Full translation namespaces for English, French, and Arabic with mirrored RTL layouts. |
-| **Cross-Browser Compatibility** | Aymane Akherraz, Mohamed Nasih | Tested and styled with standard web APIs (`EventSource`, Popover API, Tailwind CSS logical properties) for Google Chrome, Mozilla Firefox, Microsoft Edge, and Apple Safari. |
-| **HTTPS Deployment** | Hicham Ouardi, Achraf Hoummada | Docker Compose orchestration with Caddy reverse proxy serving the frontend and backend over HTTPS. |
+| **Cross-Browser Compatibility** | Aymane Akherraz | Tested and styled with standard web APIs (`EventSource`, Popover API, Tailwind CSS logical properties) for Google Chrome, Mozilla Firefox, Microsoft Edge, and Apple Safari. |
+| **HTTPS Deployment** | Hicham Ouardi | Docker Compose orchestration with Caddy reverse proxy serving the frontend and backend over HTTPS. |
 
 ---
 
@@ -355,7 +343,7 @@ An uploaded file can belong to one profile or one post, or stay unattached. A da
 | **Web** | File upload and management system | Minor | 1 | Avatar and post/comment image uploads (`PNG`, `JPEG`, `WEBP`, `GIF`) with client + server validation, Pillow sanitization, upload progress bars, previews, auth/access-controlled streaming, deletion, and `upload-worker` cleanup. | Mohamed Nasih, Aymane Akherraz, Achraf Hoummada |
 | **A11y & i18n** | Support for multiple languages (3+ languages) | Minor | 1 | **English (`en`)**, **French (`fr`)**, and **Arabic (`ar`)** via `i18next` with `LanguageSelect` switcher. | Mohamed Nasih, Aymane Akherraz |
 | **A11y & i18n** | Right-to-left (RTL) language support | Minor | 1 | Arabic (`ar`) dynamically sets `dir="rtl"` and mirrors layouts using Tailwind logical CSS properties. | Aymane Akherraz, Mohamed Nasih |
-| **A11y & i18n** | Support for additional browsers | Minor | 1 | Compatible across **Google Chrome**, **Mozilla Firefox**, **Microsoft Edge**, and **Apple Safari** using standard ES2022, `EventSource`, Popover API, and Tailwind CSS v4 layouts with documented browser limitations below. | Aymane Akherraz, Mohamed Nasih |
+| **A11y & i18n** | Support for additional browsers | Minor | 1 | Compatible across **Google Chrome**, **Mozilla Firefox**, **Microsoft Edge**, and **Apple Safari** using standard ES2022, `EventSource`, Popover API, and Tailwind CSS v4 layouts with documented browser limitations below. | Aymane Akherraz |
 | **User Management** | Standard user management and authentication | Major | 2 | Signup, login, session cookies, profile editing, avatar upload with default fallback, friend connections, online status, and profile pages. | Mohamed Nasih, Anas Librini, Aymane Akherraz |
 | **Modules of choice** | Custom Module: Unified Post, Discussion & Ranked Feed System | Major | 2 | Unified self-referential `posts` tree (posts, comments, unlimited nested replies), concurrency-safe likes & bookmarks with optimistic UI sync, Friends feed (`/feed/friends`), and 48-hour recursive-CTE Trending ranking (`/feed/trending`) with ranked keyset cursors (see justification below). | Achraf Hoummada, Aymane Akherraz |
 | **Modules of choice** | Custom Module: Multi-Session Management & Remote Revocation | Minor | 1 | Tracks per-device SHA-256 hashed sessions with IP & parsed browser/OS metadata (`bowser`), highlights the active session, supports remote revocation (`DELETE /sessions/{id}`), and closes revoked SSE streams on heartbeat checks (see justification below). | Anas Librini |
@@ -372,24 +360,19 @@ An uploaded file can belong to one profile or one post, or stay unattached. A da
 
 ### Custom Module Justifications
 
-#### 1. Unified Post, Discussion & Ranked Feed System (Major, 2 pts)
+#### Unified Post, Discussion & Ranked Feed System (Major, 2 points)
 
-- **Why we chose this module:** Rather than separate, rigid tables for posts and comments plus a flat chronological timeline, a social platform needs deep nested conversations, reliable reaction states, friend-scoped feeds, and surfaceable trending discussions.
-- **Technical challenges addressed:**
-  - **Self-referential nested tree & recursive CTE ranking:** Top-level posts, comments, and arbitrarily deep replies share a unified self-referential `posts` table (`parent_id`). On `GET /feed/trending`, a SQL recursive Common Table Expression (`comment_tree`) walks recent replies at any depth up to their root top-level post (`parent_id IS NULL`, `society_id IS NULL`) and counts `DISTINCT account_id` commenters to prevent reply-spam inflation.
-  - **Snapshot-consistent ranked keyset pagination:** To prevent shifting scores mid-scroll, `window_start` (`now - 48h`) is frozen inside the base64 ranked cursor alongside `(engagement_score, created_at, id)` using composite tuple comparison and dedicated pagination indexes (`005_add_pagination_indexes.sql`), while `build_post_reads` batches author/like/bookmark lookups to avoid N+1 queries.
-  - **Concurrency safety & cross-cache optimistic UI:** Database unique constraints on `(post_id, account_id)` for likes and bookmarks prevent duplicate reactions under concurrent requests, while TanStack Query optimistic updaters (`likes.ts`, `bookmarks.ts`, `postHelpers.ts`) and SSE `data_changed` events keep feeds, profiles, bookmarks, and post detail views synchronized.
-- **Value added to the project:** Delivers responsive social publishing, unlimited threaded discussions, friend-filtered timelines (`GET /feed/friends`), and high-engagement discovery (`likes + bookmarks + 2 × distinct_commenters`) with duplicate-free infinite scrolling.
-- **Why it deserves Major module status:** Combines schema architecture (self-referential tree + uniqueness constraints + composite indexes), a multi-table recursive CTE ranking engine, snapshot-locked keyset pagination, batched hydration, and full-stack optimistic/SSE cache synchronization.
+- **Why did we choose it?** Discussion is central to Echos. A reply several levels deep can revive an older post. We wanted readers to find that conversation from Home and open the thread with its context intact.
+- **What technical challenges does it address?** Posts and replies share a table linked by `parent_id`. A recursive SQL query traces recent replies back to the original post and counts each commenter once per discussion. Trending scores each public thread as `likes + bookmarks + 2 × distinct commenters`. Pagination starts with a 48-hour lookback and carries its start time, the last score, the post timestamp, and the ID into the next request. The timestamp and ID break ties. New activity can still change a thread’s score between requests. [Ranking query](backend/src/ft_transcendence/app/features/feed/repository.py) · [Feed pagination](backend/src/ft_transcendence/app/features/feed/service.py)
+- **How does it add value?** Following lets readers catch up with friends. Trending helps them discover active public discussions, including older threads with recent replies. Ten replies from one person contribute the same commenter weight as one reply, so participation from several people carries more weight.
+- **Why does it merit Major status (2 points)?** The module connects three substantial pieces of work. The database represents nested conversations and enforces one like and one bookmark per account per post. The API ranks and paginates entire discussions using activity across several tables. The frontend updates reactions immediately and reconciles them across views, so a reader can interact with the same post from a feed or its detail page. [Like updates](frontend/src/hooks/likes.ts) · [Bookmark updates](frontend/src/hooks/bookmarks.ts)
 
-#### 2. Multi-Session Management & Remote Revocation (Minor, 1 pt)
+#### Multi-Session Management & Remote Revocation (Minor, 1 point)
 
-- **Why we chose this module:** Basic login/logout only manages the current browser tab; users signing in across phones and laptops need visibility and control over all active sessions for account security.
-- **Technical challenges addressed:**
-  - **Device fingerprinting without exposing raw tokens:** Each sign-in stores a SHA-256 token hash alongside client IP and `User-Agent` (capped safely at 512 chars), parsed client-side with `bowser` (`ActiveSessions.tsx`) into readable browser, OS, and device labels while marking the active session (`GET /sessions/current`).
-  - **Owner-scoped remote revocation & live stream termination:** Users can revoke any remote session (`DELETE /sessions/{id}`), immediately invalidating that cookie and prompting `/events` SSE heartbeat checks (`session_active`) to close open real-time streams for the revoked session.
-- **Value added to the project:** Gives users a practical security dashboard to audit signed-in devices and remotely sign out lost or untrusted sessions without affecting their current browser.
-- **Why it deserves Minor module status:** Extends authentication into a full-stack multi-device session audit and remote termination system integrated with SSE stream lifecycle enforcement.
+- **Why did we choose it?** Members may use Echos on a campus computer and a personal phone. Someone who leaves the campus computer signed in needs a way to end that session from the phone.
+- **What technical challenges does it address?** The settings page identifies the current session and uses each session’s user-agent string to display browser and device information. The API checks that the session belongs to the requesting account before deleting it. An already-open event stream periodically rechecks its own session and closes when it detects revocation. [Session settings](frontend/src/features/settings/components/ActiveSessions.tsx) · [Revocation endpoint](backend/src/ft_transcendence/app/features/auth/router.py) · [Event stream check](backend/src/ft_transcendence/app/features/events/router.py)
+- **How does it add value?** A member can review signed-in browsers, identify the session left on a shared computer, and sign it out while continuing to use their phone.
+- **Why does it merit Minor status (1 point)?** It extends the existing login system with one focused capability. Selective sign-out requires the settings UI, account-scoped database operation, and live connection checks to agree on which session to end.
 
 ---
 
@@ -397,7 +380,7 @@ An uploaded file can belong to one profile or one post, or stay unattached. A da
 
 - **Aymane Akherraz (`aakherra`)**: Built core React UI pages and components (home feed, post cards, comment threads, post/comment creation with media preview, likes/bookmarks UI, profile/settings forms, mobile drawer/bottom nav, and RTL/accessibility polish). Challenge: keeping optimistic UI state in sync across nested comments and feeds, solved with targeted TanStack Query cache updaters (`postHelpers.ts`, `likes.ts`, `bookmarks.ts`).
 - **Hicham Ouardi (`houardi`)**: Implemented the SSE `EventHub` and `/events` endpoint for live friend presence (`onlineById`), real-time notifications/chat events, notification management endpoints, and the Caddy + Docker Compose HTTPS setup. Challenge: preventing stale online status across multiple open tabs, solved by tracking per-user subscription sets and verifying session validity on heartbeats.
-- **Mohamed Nasih (`<login_mohamed>`)**: Built accounts, profiles, i18n translations (AR/EN/FR) & legal pages, frontend API hooks/OpenAPI TypeScript client generation, and backend test fixtures. Challenge: coordinating OpenAPI schema changes cleanly with the frontend, solved by generating typed clients via `@hey-api/openapi-ts` and sharing upload validation rules.
+- **Mohamed Nasih (`mnasih`)**: Built accounts, profiles, i18n translations (AR/EN/FR) & legal pages, frontend API hooks/OpenAPI TypeScript client generation, and backend test fixtures. Challenge: coordinating OpenAPI schema changes cleanly with the frontend, solved by generating typed clients via `@hey-api/openapi-ts` and sharing upload validation rules.
 - **Anas Librini (`anlibrin`)**: Implemented auth sessions & multi-device remote session revocation, direct messaging & conversations, the friendships system (including searchable/sortable request listings and row-level locking on mutations), RBAC permissions, FastAPI lifespan startup, and security fixes (wildcard escaping, password-confirmed deletion). Challenge: preventing duplicate friendships/conversations under concurrent requests, solved with DB constraints (`least`/`greatest` unique index, `user1_id < user2_id`) and `with_for_update()`.
 - **Achraf Hoummada (`ahoummad`)**: Designed the unified self-referential `posts` table (posts, comments, nested replies), Secret Societies system, `/api/v1` Public API with named SHA-256 API keys and isolated docs, 48-hour trending feed scoring with recursive CTEs, composite cursor-pagination indexes, and integration test coverage. Challenge: paginating posts and ranked feeds deterministically with identical timestamps, solved with keyset tuple cursors (`(created_at, id)` and `(score, created_at, id)`).
 

@@ -5,6 +5,6 @@
     "delete_post_error": "Impossible de supprimer cette publication. Réessayez.",
     "link_copied": "Lien de la publication copié.",
     "copy_failed": "Impossible de copier le lien de la publication.",
-    "for_you": "Pour vous",
+    "trending": "Tendances",
     "following": "Abonnements"
 }
