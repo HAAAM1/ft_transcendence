@@ -92,7 +92,7 @@ make fclean    # Stop containers and remove volumes
    docker compose up -d database
    ```
 
-2. Run the backend (from the repo root, or see [backend/README.md](backend/README.md)):
+2. Run the backend from the repository root:
 
    ```sh
    cp backend/.env.example backend/.env
@@ -401,4 +401,4 @@ An uploaded file can belong to one profile or one post, or stay unattached. A da
 
 ### Use of AI
 AI coding assistants were used during development to assist with:
-- Drafting boilerplate schemas, i18n translation keys (AR/EN/FR), and documentation (`backend/README.md`, `README.md`).
+- Drafting boilerplate schemas, i18n translation keys (AR/EN/FR), and documentation (`README.md`).
