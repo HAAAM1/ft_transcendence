@@ -42,7 +42,9 @@ For a host-only backend, run `uv run python -m ft_transcendence.app.features.upl
 
 ## Sample data
 
-With the Compose stack running, run `make seed` from the repository root. It adds four demo users and sample activity for `admin@admin.com`. Existing passwords and roles stay unchanged. New accounts get the standard user role, and the command prints their generated passwords once. Rerunning it fills in missing sample data without duplicating existing entries.
+With the local development stack running, run `make seed` from the repository root. It creates 100 standard users, from `demo001@example.com` through `demo100@example.com`, and skips existing addresses on reruns. The command prints login credentials for the first three accounts when it creates them. Each remaining account gets a randomly generated password.
+
+Each demo account authors one public post and has four friends in a fresh seed. The first three demo users are all friends, so their posts appear in each other's Friends feeds. Rerun `make seed` to add missing posts and friendships to a database that already has the demo accounts.
 
 ## Run locally
 
