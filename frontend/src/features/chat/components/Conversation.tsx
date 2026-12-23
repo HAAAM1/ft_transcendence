@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Navigate, useMatch, useRouteLoaderData, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import type { ProfileRead } from "../../../client";
@@ -6,7 +6,6 @@ import { useGetConversation } from "../../../hooks/conversations";
 import { useGetMessages } from "../../../hooks/messages";
 import { useMarkChatRead } from "../../../hooks/notifications";
 import { useGetProfile } from "../../../hooks/profile";
-import VoicePlayer from "./VoicePlayer";
 import ChatHeader from "./ChatHeader";
 import Message from "./Message";
 import MessageInput from "./MessageInput";
@@ -76,13 +75,14 @@ function Thread({ profile, conversationId }: { profile: ProfileRead; conversatio
 {
   const { t } = useTranslation("chat");
   const messages = useGetMessages(conversationId);
-  const markChatRead = useMarkChatRead();
-  const [clips, setClips] = useState<Blob[]>([]);
-  useEffect(() => {
-    if (conversationId && messages.data) {
-      markChatRead.mutate(conversationId);
+  const { mutate: markChatRead } = useMarkChatRead();
+  useEffect(() =>
+  {
+    if (conversationId && messages.data)
+    {
+      markChatRead(conversationId);
     }
-  }, [conversationId, messages.data, markChatRead.mutate]);
+  }, [conversationId, messages.data, markChatRead]);
   return (
     <>
       <ChatHeader profile={profile} />
@@ -99,15 +99,9 @@ function Thread({ profile, conversationId }: { profile: ProfileRead; conversatio
           {messages.data?.map(message => (
             <Message key={message.id} message={message} mine={message.sender_id !== profile.account_id} />
           ))}
-          {clips.map((clip, index) => (
-            <div key={index} className="self-end my-2 w-80 max-w-[85%] sm:max-w-[55%] min-w-0">
-              <VoicePlayer clip={clip} />
-            </div>
-          ))}
         </div>
       </div>
-      <MessageInput recipientId={profile.account_id} conversationId={conversationId}
-        onAdd={clip => setClips(previous => [...previous, clip])} />
+      <MessageInput recipientId={profile.account_id} conversationId={conversationId} />
     </>
   );
 }

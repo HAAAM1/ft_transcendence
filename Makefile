@@ -1,6 +1,6 @@
 LOAD_ENV = set -a && . ./.env && set +a
 
-.PHONY: all up build down status logs clean fclean re db-shell dev test check-fastapi install-hooks
+.PHONY: all up build down status logs clean fclean re db-shell seed dev test check-fastapi install-hooks
 
 all: build
 
@@ -32,6 +32,9 @@ re: clean build
 
 db-shell:
 	docker compose exec database sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
+
+seed:
+	docker compose exec -T backend python - < backend/seed.py
 
 # ---- Local backend workflow (host) ----
 # Run `make down` first: the container backend also uses port 8000

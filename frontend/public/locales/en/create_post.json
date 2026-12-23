@@ -1,5 +1,6 @@
 {
     "placeholder": "What's happening ?",
+    "content_max_len_err": "Use {{max}} characters or fewer.",
     "add_media": "Add Media",
     "remove_media": "Remove image",
     "file_type_err": "Only .jpg, .png, and .gif files are allowed.",

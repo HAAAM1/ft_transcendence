@@ -5,6 +5,6 @@
     "bio": "Bio",
     "name_required_err": "Name can't be blank",
     "name_max_len_err" : "Name is too long (max is 50 characters).",
-    "bio_max_len_err" : "bio is too long (max is 160 characters).",
+    "bio_max_len_err" : "Use {{max}} characters or fewer.",
     "no_changes_err": "Make at least one change to save"
 }

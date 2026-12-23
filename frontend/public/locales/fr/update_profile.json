@@ -5,6 +5,6 @@
     "bio": "Bio",
     "name_required_err": "Le nom ne peut pas être vide.",
     "name_max_len_err": "Le nom ne peut pas dépasser 50 caractères.",
-    "bio_max_len_err": "La bio ne peut pas dépasser 160 caractères.",
+    "bio_max_len_err": "Utilisez au maximum {{max}} caractères.",
     "no_changes_err": "Effectuez au moins une modification pour enregistrer."
 }

@@ -1,5 +1,6 @@
 {
     "placeholder": "Quoi de neuf ?",
+    "content_max_len_err": "Utilisez au maximum {{max}} caractères.",
     "add_media": "Ajouter un média",
     "remove_media": "Supprimer l’image",
     "file_type_err": "Seuls les fichiers .jpg, .png et .gif sont autorisés.",

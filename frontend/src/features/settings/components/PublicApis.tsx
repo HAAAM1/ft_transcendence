@@ -1,5 +1,6 @@
+import { errorDetail } from "../../../api";
 import { useState, type FormEvent } from "react";
-import { CheckCircleIcon, CopyIcon, KeyIcon, PlusIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, CheckCircleIcon, CopyIcon, KeyIcon, PlusIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import TopHeader from "../../../components/layout/TopHeader";
@@ -11,6 +12,10 @@ export default function PublicApis() {
     const createKey = useCreateApiKey();
     const revokeKey = useRevokeApiKey();
     const [name, setName] = useState("");
+    const detail = errorDetail(createKey.error);
+    let createError = t("action_error");
+    if (detail === "API key name already exists") createError = t("key_name_taken");
+    if (detail?.startsWith("Maximum number of API keys")) createError = t("key_limit");
     const created = createKey.data?.data;
 
     function create(event: FormEvent<HTMLFormElement>) {
@@ -69,7 +74,11 @@ export default function PublicApis() {
                         <form className="mt-5" onSubmit={create}>
                             <label htmlFor="key-name" className="h6">{t("api_key_name")}</label>
                             <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-                                <input id="key-name" value={name} onChange={event => setName(event.target.value)}
+                                <input id="key-name" value={name} readOnly={createKey.isPending}
+                                    onChange={event => {
+                                        if (createKey.isError) createKey.reset();
+                                        setName(event.target.value);
+                                    }}
                                     required maxLength={50} autoComplete="off" placeholder={t("key_example")}
                                     className="min-w-0 flex-1 rounded-xl border border-rule-light bg-light-bg px-3 py-2.5 outline-none placeholder:text-ink-gray focus:border-primary focus:ring-2 focus:ring-primary/25 dark:border-rule-dim dark:bg-dark-bg dark:placeholder:text-ink-slate" />
                                 <button type="submit" disabled={!name.trim() || createKey.isPending}
@@ -78,9 +87,19 @@ export default function PublicApis() {
                                     {createKey.isPending ? t("loading") : t("create_key")}
                                 </button>
                             </div>
-                            {createKey.isError && <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">{t("action_error")}</p>}
+                            {createKey.isError && <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">{createError}</p>}
                         </form>
                     )}
+                    <p className="mt-5 text-sm text-ink-gray dark:text-ink-slate">{t("api_docs_intro")}</p>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                        <span className="font-medium">{t("api_docs")}</span>
+                        <a className="link inline-flex items-center gap-1" href="/api/v1/docs" target="_blank" rel="noopener noreferrer">
+                            Swagger UI <ArrowSquareOutIcon size={16} aria-hidden="true" />
+                        </a>
+                        <a className="link inline-flex items-center gap-1" href="/api/v1/redoc" target="_blank" rel="noopener noreferrer">
+                            ReDoc <ArrowSquareOutIcon size={16} aria-hidden="true" />
+                        </a>
+                    </div>
                 </section>
 
                 <section>

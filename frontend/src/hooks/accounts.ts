@@ -18,7 +18,7 @@ export class NoCurrentAccountError extends Error
   }
 }
 
-export function useCreateAccount()
+export function useCreateAccount(onError?: (error: unknown) => void)
 {
   const { showSuccessToast, showErrorToast } = useCustomToast();
 
@@ -33,7 +33,7 @@ export function useCreateAccount()
     {
       showSuccessToast();
     },
-    onError: () => showErrorToast(),
+    onError: onError ?? (() => showErrorToast()),
   });
 }
 
@@ -99,9 +99,9 @@ export function useDeleteAccount()
   });
 }
 
-export function useUpdateEmail()
+export function useUpdateEmail(onError: (error: unknown) => void)
 {
-  const { showSuccessToast, showErrorToast } = useCustomToast();
+  const { showSuccessToast } = useCustomToast();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { data: currentAccount } = useCurrentAccount();
@@ -135,14 +135,14 @@ export function useUpdateEmail()
         navigate("/login");
         return;
       }
-      showErrorToast();
+      onError(error);
     },
   });
 }
 
-export function useUpdatePassword()
+export function useUpdatePassword(onError: (error: unknown) => void)
 {
-  const { showSuccessToast, showErrorToast } = useCustomToast();
+  const { showSuccessToast } = useCustomToast();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
@@ -175,7 +175,7 @@ export function useUpdatePassword()
         return;
       }
 
-      showErrorToast();
+      onError(error);
     },
   });
 }

@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Self
 
 from fastapi import UploadFile
-from pydantic import model_validator
+from pydantic import field_validator, model_validator
 from sqlalchemy import Text
 from sqlmodel import Field, SQLModel
 
@@ -20,6 +20,14 @@ class PostBase(SQLModel):
 
 class PostCreate(PostBase):
     file: UploadFile | None = None
+
+    @field_validator("content", mode="before")
+    @classmethod
+    def normalize_line_breaks(cls, value: object) -> object:
+        # Browsers encode textarea line breaks as CRLF in multipart requests.
+        if isinstance(value, str):
+            return value.replace("\r\n", "\n").replace("\r", "\n")
+        return value
 
     @model_validator(mode="after")
     def require_content_or_file(self) -> Self:

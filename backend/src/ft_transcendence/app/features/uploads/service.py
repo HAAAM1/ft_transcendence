@@ -7,6 +7,8 @@ from PIL import Image, ImageOps, ImageSequence
 
 AVATAR_DIR = Path("uploads")
 POST_IMAGE_DIR = AVATAR_DIR / "posts"
+AUDIO_DIR = AVATAR_DIR / "audio"
+AUDIO_TYPES = {"audio/webm": "webm", "audio/ogg": "ogg", "audio/mp4": "mp4"}
 AVATAR_FORMATS = ("PNG", "JPEG", "WEBP")
 POST_FORMATS = (*AVATAR_FORMATS, "GIF")
 PLAYBACK_FIELDS = ("duration", "loop", "default_image")
@@ -109,3 +111,25 @@ def save_avatar(file_avatar: UploadFile) -> Path:
 def save_post_image(upload: UploadFile) -> Path:
     fmt, frames = _read_image(upload, avatar=False)
     return _save(POST_IMAGE_DIR, fmt, frames)
+
+
+def save_audio(upload: UploadFile) -> Path:
+    media_type = (upload.content_type or "").split(";")[0].strip().lower()
+    extension = AUDIO_TYPES.get(media_type)
+    if not extension:
+        raise HTTPException(415, "Use WebM, Ogg or MP4 audio")
+
+    data = upload.file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "Audio exceeds 10 MiB")
+    if not (
+        (extension == "webm" and data.startswith(b"\x1a\x45\xdf\xa3"))
+        or (extension == "ogg" and data.startswith(b"OggS"))
+        or (extension == "mp4" and data[4:8] == b"ftyp")
+    ):
+        raise HTTPException(400, "Invalid audio file")
+
+    AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+    path = AUDIO_DIR / f"{uuid7().hex}.{extension}"
+    path.write_bytes(data)
+    return path

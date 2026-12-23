@@ -1,4 +1,6 @@
 {
+    "key_limit": "You have 10 active keys. Revoke one before creating another.",
+    "key_name_taken": "That key name is already in use. Choose another name.",
     "title": "Settings",
     "update_profile": "Update profile",
     "email": "Email",
@@ -9,7 +11,11 @@
     "active_sessions": "Active sessions",
     "devices_count": "devices signed in",
     "manage_api_keys": "Create and revoke keys for the public API",
+    "api_docs_intro": "Learn how to use your Echos API key to publish regular posts and manage Secret Societies.",
+    "api_docs": "API documentation",
     "api_keys": "API keys",
+    "delete_account": "Delete your account",
+    "delete_account_info": "Find out how to delete your account",
     "api_key_info": "Give your key a name so you can recognize it later. Keep it private.",
     "api_key_name": "Key name",
     "create_key": "Create key",

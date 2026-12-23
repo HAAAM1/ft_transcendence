@@ -29,4 +29,4 @@ class Profile(ProfileBase, table=True):
     def avatar_url(self) -> str | None:
         if self.avatar is None or self.avatar.deleted:
             return None
-        return f"/accounts/{self.account_id}/profiles/avatar"
+        return f"/accounts/{self.account_id}/profiles/avatar?v={self.avatar.path}"

@@ -1,17 +1,23 @@
-from fastapi import HTTPException, status
+from fastapi import HTTPException, UploadFile, status
 from sqlmodel import Session
 
 from ft_transcendence.app.common.utils import time_now
 from ft_transcendence.app.features.events.hub import hub
 from ft_transcendence.app.features.messages import repository
-from ft_transcendence.app.features.messages.model import Conversation
-from ft_transcendence.app.features.messages.model import Message
+from ft_transcendence.app.features.messages.model import (
+    Conversation,
+    Message,
+    MessageAudio,
+)
 from ft_transcendence.app.features.messages.schema import MessageCreate
 from ft_transcendence.app.features.notifications.service import notify
 from ft_transcendence.app.features.profiles.model import Profile
+from ft_transcendence.app.features.uploads.service import save_audio
 
 
-def send_message(db: Session, sender_id: int, payload: MessageCreate) -> Message:
+def send_message(
+    db: Session, sender_id: int, payload: MessageCreate, audio: UploadFile | None = None
+) -> Message:
     recipient = repository.get_account(db, payload.recipient_id)
     if recipient is None:
         raise HTTPException(
@@ -36,6 +42,8 @@ def send_message(db: Session, sender_id: int, payload: MessageCreate) -> Message
         sender_id=sender_id,
         content=payload.content,
     )
+    if audio is not None:
+        message.audio = MessageAudio(filename=save_audio(audio).name)
     conversation.updated_at = time_now()
     saved = repository.save_message(db, message)
     sender_profile = db.get(Profile, sender_id)

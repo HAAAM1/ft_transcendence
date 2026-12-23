@@ -6,7 +6,6 @@
     "discard": "Annuler",
     "waiting": "Accès au micro…",
     "error": "Vérifiez l’accès au micro ou essayez un autre navigateur.",
-    "local": "Mode local. Aucun envoi ni sauvegarde.",
     "send": "Envoyer le message vocal",
     "play": "Lire le message vocal",
     "pause": "Mettre le message vocal en pause",

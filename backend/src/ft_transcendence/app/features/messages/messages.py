@@ -1,17 +1,25 @@
 from datetime import UTC
-from fastapi import APIRouter, Depends, Query, HTTPException, status
-from sqlmodel import Session, select, delete
+
+from fastapi import APIRouter, Form, HTTPException, Query, UploadFile, status
+from fastapi.responses import FileResponse
 from sqlalchemy import and_, or_, tuple_
+from sqlmodel import select
 
-
-from ft_transcendence.app.core.dependencies import get_db , CurrentAccountDep
-from ft_transcendence.app.features.accounts.model import Account
-from ft_transcendence.app.features.messages.model import Conversation
 from ft_transcendence.app.common.pagination import decode_cursor, encode_cursor
-from ft_transcendence.app.features.messages.model import Message
-from ft_transcendence.app.features.messages.schema import MessageCreate, MessageRead, PaginatedMessages
-from ft_transcendence.app.core.dependencies import get_current_account
-from ft_transcendence.app.features.messages.service import send_message as send_message_service
+from ft_transcendence.app.core.dependencies import (
+    CurrentAccountDep,
+    SessionDep,
+)
+from ft_transcendence.app.features.messages.model import Conversation, Message
+from ft_transcendence.app.features.messages.schema import (
+    MessageCreate,
+    MessageRead,
+    PaginatedMessages,
+)
+from ft_transcendence.app.features.messages.service import (
+    send_message as send_message_service,
+)
+from ft_transcendence.app.features.uploads.service import AUDIO_DIR
 
 # Direct message router — no conversation_id required.
 # Creates the conversation automatically on first message.
@@ -21,8 +29,8 @@ direct_router = APIRouter(prefix="/messages", tags=["messages"])
 @direct_router.post("", response_model=MessageRead, status_code=201)
 def send_message(
     message: MessageCreate,
-    current_account: Account = Depends(get_current_account),
-    db: Session = Depends(get_db),
+    current_account: CurrentAccountDep,
+    db: SessionDep,
 ) -> MessageRead:
     """Send a direct message to a user.
 
@@ -33,27 +41,58 @@ def send_message(
     return send_message_service(db, current_account.id, message)
 
 
+@direct_router.post("/audio", response_model=MessageRead, status_code=201)
+def send_audio_message(
+    current_account: CurrentAccountDep,
+    db: SessionDep,
+    audio: UploadFile,
+    recipient_id: int = Form(),
+) -> Message:
+    message = MessageCreate(recipient_id=recipient_id, content="Voice message")
+    return send_message_service(db, current_account.id, message, audio)
+
+
+@direct_router.get("/{message_id}/audio", response_class=FileResponse)
+def get_message_audio(
+    message_id: int, current_account: CurrentAccountDep, db: SessionDep
+) -> FileResponse:
+    message = db.exec(
+        select(Message).join(Conversation).where(
+            Message.id == message_id,
+            or_(
+                Conversation.user1_id == current_account.id,
+                Conversation.user2_id == current_account.id,
+            ),
+        )
+    ).first()
+    if not message or not message.audio:
+        raise HTTPException(404, "Audio not found")
+    path = AUDIO_DIR / message.audio.filename
+    if not path.is_file():
+        raise HTTPException(404, "Audio not found")
+    return FileResponse(
+        path,
+        media_type=f"audio/{path.suffix[1:]}",
+        headers={"Cache-Control": "private, no-store"},
+    )
+
 
 @direct_router.delete("/{message_id}", status_code=204)
 def delete_message(
     message_id: int,
-    current_account : CurrentAccountDep,
-    db : Session = Depends(get_db)
+    current_account: CurrentAccountDep,
+    db: SessionDep,
 ) -> None:
     """Delete a message sent by the authenticated account."""
 
-    statement = delete(Message).where(
-        Message.id == message_id,
-        Message.sender_id == current_account.id
-    )
-
-    result = db.exec(statement)
-    if result.rowcount == 0:
+    message = db.get(Message, message_id)
+    if not message or message.sender_id != current_account.id:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Message not found"
         )
 
+    db.delete(message)
     db.commit()
 
 
@@ -66,11 +105,11 @@ message_router = APIRouter(
 @message_router.get("", response_model=PaginatedMessages)
 def get_messages(
     conversation_id: int,
+    current_account: CurrentAccountDep,
+    db: SessionDep,
     cursor: str | None = None,
     newest_first: bool = False,
     limit: int = Query(default=50, ge=1, le=100),
-    current_account: Account = Depends(get_current_account),
-    db: Session = Depends(get_db),
 ) -> PaginatedMessages:
     """Retrieve message history for a conversation after cursor."""
 

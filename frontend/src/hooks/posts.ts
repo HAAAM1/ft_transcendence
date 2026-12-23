@@ -18,11 +18,9 @@ import { NoCurrentAccountError, useCurrentAccount } from "./accounts";
 import { useNavigate } from "react-router";
 import { queryClient } from "../queryClient";
 import { commentKeys, postKeys } from "./keys";
-// Reuse the functions that join pages and reload posts.
 import { getNextPostCursor, refreshPostsAndComments, selectPosts, usePostFeedback } from "./postHelpers";
 
 export { usePostBookmark, useBookmarkPost, useGetBookmarkedPosts, useUnbookmarkPost } from "./bookmarks";
-// Let the heart button import usePostLike from this file.
 export { usePostLike, useLikePost, useUnlikePost, useGetLikedPosts } from "./likes";
 
 function getNextSearchOffset(page: PostSearchResult)
@@ -40,7 +38,6 @@ export function useCreatePost()
   const [progress, setProgress] = useState(0);
   const mutation = useMutation({
     onMutate: () => setProgress(0),
-    // Wait for the upload to finish.
     mutationFn: async (post: PostCreate) =>
     {
       if (!account)
@@ -58,7 +55,6 @@ export function useCreatePost()
         form.append("file", post.file);
       }
 
-      // Send the form. The server puts the new post in response.data.
       const response: { data: PostRead } = await api.post(`/accounts/${account.id}/posts`, form, {
         onUploadProgress: ({ loaded, total }) =>
         {
@@ -68,7 +64,6 @@ export function useCreatePost()
           }
         },
       });
-      // Return the response so the form can read the new post's ID.
       return response;
     },
 
@@ -84,9 +79,7 @@ export function useCreatePost()
 
     onSuccess: () =>
     {
-      // Reload open feeds, including Trending and Following.
       queryClient.invalidateQueries({ queryKey: postKeys.all });
-      // Show the success message now, while the feeds reload.
       showSuccessToast();
     }
   });
@@ -114,7 +107,6 @@ export function useDeletePost()
     {
       queryClient.removeQueries({ queryKey: postKeys.detail(post_id) });
       queryClient.removeQueries({ queryKey: commentKeys.byPost(post_id) });
-      // Reload posts and comments after deleting the post.
       refreshPostsAndComments();
       showSuccessToast();
     },

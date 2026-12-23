@@ -1,0 +1,71 @@
+{
+    "title": "Politique de confidentialité",
+    "summary": "Comment nous utilisons vos données et quels sont vos choix",
+    "updated": "Mise à jour le 23 décembre 2026",
+    "language": "Langue",
+    "intro": "Cette politique explique quelles informations nous recueillons lorsque vous utilisez ce site, à quoi elles servent et qui peut les consulter. Elle précise aussi ce que deviennent vos données lorsque vous vous déconnectez, retirez un contenu ou supprimez votre compte.",
+    "contents": "Sommaire",
+    "back": "Retour en haut de page",
+    "settings": "Ouvrir les paramètres du compte",
+    "google": "Règles de confidentialité de Google",
+    "account": {
+        "title": "Compte et profil",
+        "text": "Lors de votre inscription, vous indiquez une adresse e-mail, un nom à afficher et un mot de passe. Nous attribuons un identifiant unique à votre compte et enregistrons sa date de création. À la connexion, nous retrouvons votre compte grâce à votre adresse e-mail et vérifions votre mot de passe à l’aide de son empreinte enregistrée.",
+        "detail": "Votre nom apparaît dans les résultats de recherche, les conversations et les notifications. Vous pouvez ajouter une biographie et une photo de profil. Les autres membres peuvent retrouver votre profil. Choisissez donc un nom et une photo que vous souhaitez partager. Si vous utilisez votre adresse e-mail comme nom, elle sera visible par les autres."
+    },
+    "sharing": {
+        "title": "Publications, commentaires et images",
+        "text": "Lorsque vous publiez un message ou un commentaire, nous enregistrons le texte, l’image éventuelle, votre identifiant et la date de publication. Ces informations nous permettent d’afficher votre nom et votre photo à côté de votre contribution et de regrouper les réponses sous la publication d’origine.",
+        "detail": "La recherche et les tendances peuvent rendre vos publications visibles au-delà de votre cercle d’amis. Toute personne disposant du lien direct vers une photo de profil ou une image publiée peut la voir sans se connecter. Avant de partager une photo, vérifiez si elle montre une adresse, un document ou des personnes qui ne souhaitent pas apparaître en ligne."
+    },
+    "activity": {
+        "title": "Relations et activité",
+        "text": "Nous enregistrons les demandes d’amitié et leur acceptation. Ces liens nous permettent de composer votre fil d’amis et de leur indiquer quand vous êtes en ligne. Lorsque vous consultez un profil, son propriétaire peut recevoir une notification indiquant votre nom.",
+        "detail": "Nous conservons vos mentions J’aime et vos signets pour que vous puissiez retrouver les publications. Les auteurs peuvent recevoir une notification lorsque vous aimez ou commentez leur contenu. Les mentions J’aime et les commentaires récents influencent les tendances. Retirer un signet enlève la publication de votre liste sans supprimer l’original."
+    },
+    "messages": {
+        "title": "Messages privés et vocaux",
+        "text": "Nous enregistrons les participants à chaque conversation ainsi que l’auteur, la date et le contenu de chaque message. Les deux participants peuvent ainsi consulter leur historique sur plusieurs appareils. Les notifications permettent au destinataire de repérer les conversations contenant des messages non lus.",
+        "detail": "Pour enregistrer un message vocal, vous devez autoriser l’accès au micro dans votre navigateur. Vous pouvez réécouter ou supprimer l’enregistrement avant de l’envoyer. Le site transfère le fichier au serveur lors de l’envoi et vérifie que la personne qui souhaite l’écouter participe à la conversation. Le destinataire peut toutefois conserver ou partager une copie ailleurs."
+    },
+    "sessions": {
+        "title": "Appareils et sessions",
+        "text": "À chaque connexion, nous créons une session associée à votre compte. Nous enregistrons ses dates de début et d’expiration, l’adresse IP visible par le serveur et les informations que votre navigateur transmet sur lui-même. Ces éléments vous aident à reconnaître vos appareils et à repérer une activité inhabituelle.",
+        "detail": "Dans les paramètres, vous pouvez consulter les sessions actives et déconnecter un autre appareil. La déconnexion met fin à la session en cours. Une session expirée ne permet plus d’accéder au compte, même si son enregistrement subsiste dans la base de données."
+    },
+    "cookies": {
+        "title": "Cookies et stockage local",
+        "text": "Un cookie de session nous permet de vous reconnaître lorsque vous changez de page. Votre navigateur le transmet au service avec les requêtes HTTPS. Si vous bloquez ou effacez ce cookie, vous risquez de devoir vous reconnecter.",
+        "detail": "Le stockage local du navigateur mémorise votre langue, même après la déconnexion. Vous pouvez la modifier dans le sélecteur de langue ou effacer cette préférence en supprimant les données du site dans votre navigateur. Cette opération ne supprime pas votre compte."
+    },
+    "integrations": {
+        "title": "Services externes et accès à l’API",
+        "text": "Votre navigateur télécharge la police du site depuis Google Fonts. Google reçoit les informations nécessaires pour fournir cette police, notamment votre adresse IP. Ce transfert peut avoir lieu dès la consultation d’une page publique, avant même votre connexion.",
+        "detail": "Lorsque vous créez une clé API, nous enregistrons son nom, sa date de création, son empreinte et le compte associé. Une application disposant de la clé peut agir en votre nom dans les limites de vos autorisations, notamment pour gérer des publications ou des groupes. La révocation bloque les prochaines utilisations de la clé sans effacer les données déjà copiées par l’application."
+    },
+    "security": {
+        "title": "Protection de votre compte",
+        "text": "Nous vérifions les mots de passe à l’aide de leurs empreintes. Le cookie de session ne circule que sur des connexions sécurisées et les scripts de la page ne peuvent pas le lire directement. Le serveur vérifie les autorisations du compte avant de donner accès aux fonctions protégées. Ces mesures réduisent les risques sans garantir une sécurité absolue.",
+        "detail": "Utilisez un mot de passe unique et gardez vos clés API confidentielles. Si vous remarquez une session inconnue ou une action dont vous n’êtes pas à l’origine, fermez la session, modifiez votre mot de passe et révoquez les clés potentiellement exposées. Sur un appareil partagé, pensez à vous déconnecter."
+    },
+    "storage": {
+        "title": "Conservation et suppression",
+        "text": "Nous conservons les informations de votre compte tant que celui-ci existe. Vos publications, conversations et activités enregistrées restent disponibles entre les visites, sauf en cas de suppression. Vous déconnecter ou désinstaller votre navigateur laisse ces données sur le serveur.",
+        "detail": "La suppression de votre compte retire votre profil et vos publications de la base de données. Certains fichiers, notamment les anciennes photos de profil, peuvent rester sur le serveur après la suppression des enregistrements correspondants. Aucun délai fixe de suppression de ces fichiers n’est précisé. Les copies téléchargées ou partagées par d’autres personnes échappent à notre contrôle."
+    },
+    "choices": {
+        "title": "Gestion de vos informations",
+        "text": "Dans les paramètres, vous pouvez consulter et corriger votre nom, votre biographie et votre adresse e-mail, remplacer votre photo et changer votre mot de passe. Vous pouvez aussi gérer vos appareils connectés et vos clés API. Les autorisations du navigateur déterminent si le site peut accéder au micro.",
+        "detail": "Pour fermer un compte personnel, ouvrez les paramètres et choisissez « Supprimer votre compte ». Lisez l’avertissement et confirmez avec votre mot de passe. Cette opération est définitive. Pensez à sauvegarder au préalable les informations que vous souhaitez conserver."
+    },
+    "contact": {
+        "title": "Questions et demandes",
+        "text": "Contactez l’administrateur du site pour accéder à des informations que vous ne pouvez pas gérer dans les paramètres, les corriger ou les supprimer. Vous pouvez aussi demander comment une donnée est utilisée ou signaler un problème de visibilité.",
+        "detail": "Précisez les informations concernées et l’action souhaitée. Par exemple, si une image reste accessible après la suppression d’une publication, indiquez le lien de l’image. Ne communiquez jamais votre mot de passe, votre cookie de session ou vos clés API dans une demande."
+    },
+    "changes": {
+        "title": "Évolution de cette politique",
+        "text": "Nous pouvons modifier cette politique lorsque les fonctionnalités évoluent, que de nouveaux services apparaissent ou que nos pratiques de traitement des données changent. La date en haut de la page indique la dernière révision.",
+        "detail": "Vous pouvez consulter la version en vigueur depuis les pages de connexion et d’inscription ou depuis les paramètres. Le sélecteur de langue vous permet de la lire en français, en anglais ou en arabe sans vous connecter."
+    }
+}

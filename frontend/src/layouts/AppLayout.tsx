@@ -28,7 +28,7 @@ export async function clientLoader({ request }: ClientLoaderFunctionArgs) {
 
     if (response?.status === 401) {
         queryClient.clear();
-        throw replace("/login");
+        throw replace(new URL(request.url).pathname === "/" ? "/signup" : "/login");
     }
     if (!response?.ok || !data) {
         throw new Error("Could not verify your session.");

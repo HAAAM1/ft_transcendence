@@ -11,8 +11,7 @@ import CharCounter from "../../../components/ui/CharCounter";
 import { useCurrentAccount } from "../../../hooks/accounts";
 import { useCreateComment } from "../../../hooks/comments";
 import { useMyProfilePath } from "../../../hooks/profile";
-
-const MAX_CHARS = 255;
+import { POST_MAX_CHARS, textLength } from "../../../textLimits";
 
 interface CreatePostCommentProps {
   postId: number;
@@ -27,7 +26,7 @@ function CreatePostComment({ postId, autoFocus = false }: CreatePostCommentProps
   const myProfilePath = useMyProfilePath();
 
   const schema = z.object({
-    text: z.string().trim().max(MAX_CHARS),
+    text: z.string().trim().refine(value => textLength(value) <= POST_MAX_CHARS, t("create_post:content_max_len_err", { max: POST_MAX_CHARS })),
     document: z.instanceof(FileList).optional()
       .refine(files => !files?.length || ACCEPTED_TYPES.includes(files[0].type), t("create_post:file_type_err"))
       .refine(files => !files?.length || files[0].size <= MAX_FILE_SIZE, t("create_post:file_size_err")),
@@ -69,7 +68,7 @@ function CreatePostComment({ postId, autoFocus = false }: CreatePostCommentProps
     {
       return;
     }
-    const comment = { content: data.text, file: data.document?.[0] };
+    const comment = { content: data.text || undefined, file: data.document?.[0] };
     mutate(comment, { onSuccess: () => reset() });
   };
 
@@ -85,9 +84,10 @@ function CreatePostComment({ postId, autoFocus = false }: CreatePostCommentProps
           readOnly={isPending}
           aria-label={t("placeholder")}
           placeholder={t("placeholder")}
-          maxLength={MAX_CHARS}
+          aria-invalid={!!errors.text}
           className="field-sizing-content max-h-30 w-full resize-none py-2 text-lg placeholder-ink-gray focus:outline-none dark:placeholder-ink-slate"
         />
+        {errors.text && <p role="alert" className="err-msg">{errors.text.message}</p>}
         {(file || error) && (
           <div className="relative w-fit max-w-full">
             {file && !error && <img ref={preview} alt={file.name} className="max-h-[35dvh] max-w-full rounded-xl" />}
@@ -115,7 +115,7 @@ function CreatePostComment({ postId, autoFocus = false }: CreatePostCommentProps
               {...register("document")}
             />
           </label>
-          <CharCounter len={commentText.length} max_chars={MAX_CHARS} isSubtle={false} />
+          <CharCounter len={textLength(commentText)} max_chars={POST_MAX_CHARS} isSubtle={false} />
           <button type="submit" disabled={!isValid || isPending} className="btn py-2 disabled:opacity-50">{t("reply")}</button>
         </div>
       </div>

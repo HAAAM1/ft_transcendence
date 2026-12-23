@@ -1,0 +1,71 @@
+{
+    "title": "Privacy policy",
+    "summary": "How we use your data and what you can control",
+    "updated": "Last updated December 23, 2026",
+    "language": "Language",
+    "intro": "This policy explains what information we collect when you use this website, how we use it and who can see it. It also explains what happens to your information when you sign out, remove content or delete your account.",
+    "contents": "On this page",
+    "back": "Back to top",
+    "settings": "Open account settings",
+    "google": "Google’s privacy policy",
+    "account": {
+        "title": "Account and profile information",
+        "text": "When you create an account, you provide an email address, a display name and a password. We assign your account a unique identifier and record when you created it. We use your email address to find your account at sign-in and check your password against a stored hash.",
+        "detail": "Your display name identifies you in searches, conversations and notifications. You can add a biography and a profile picture. Other members can find your profile, so choose a name and photo you are comfortable sharing. An email address used as a display name will be visible to others."
+    },
+    "sharing": {
+        "title": "Posts, comments and images",
+        "text": "When you publish a post or comment, we store the text, any image you attach, your account identifier and the time of publication. We use these details to display your contribution with your name and profile picture and to group replies under the original post.",
+        "detail": "Posts can reach people outside your friends list through search and trending feeds. Anyone with a direct link to a profile picture or post image can view it without signing in. Before uploading a photo, check for details such as addresses, documents or people who may not expect to appear online."
+    },
+    "activity": {
+        "title": "Connections and activity",
+        "text": "We record friend requests and whether they have been accepted. We use these connections to build your friends feed and show friends when you are online. Visiting another member’s profile can create a notification that identifies you to that member.",
+        "detail": "We save likes and bookmarks so you can find posts again. Authors may receive notifications when you like or comment on their posts. Recent likes and comments help determine which posts appear in the trending feed. Removing a bookmark takes the post out of your saved list and leaves the original post in place."
+    },
+    "messages": {
+        "title": "Direct and voice messages",
+        "text": "We store the participants in each conversation, the sender, the time and the content of each message. This lets both participants retrieve their history on different devices. We use message notifications to show the recipient which conversations have unread messages.",
+        "detail": "Recording requires microphone permission in your browser. You can listen to a recording or discard it before sending. The site uploads the audio when you send it and checks that a person requesting playback belongs to the conversation. A recipient can still save or share a copy outside the service."
+    },
+    "sessions": {
+        "title": "Device and session records",
+        "text": "When you sign in, we create a session linked to your account. We record its start and expiry times, the IP address available to the server and the browser information sent with the request. These details help you recognize signed-in devices and identify unfamiliar activity.",
+        "detail": "You can review active sessions in Settings and end a session on another device. Signing out ends the current session. A session that has expired can no longer authorize requests, even if a record of it remains in the database."
+    },
+    "cookies": {
+        "title": "Cookies and local storage",
+        "text": "We use a session cookie to recognize you as you move between pages. Your browser sends it with requests to the service over HTTPS. Blocking this cookie or clearing it from your browser may prevent you from staying signed in.",
+        "detail": "We also use local storage to remember your language on this browser. This preference can remain after you sign out. You can change it using the language selector or remove it by clearing the site’s stored data in your browser. Clearing browser data does not delete your account."
+    },
+    "integrations": {
+        "title": "External services and API access",
+        "text": "Your browser requests the site’s typeface from Google Fonts. Google receives information needed to deliver the font, including your IP address. This can happen when you visit a public page, even before you sign in.",
+        "detail": "If you create an API key, we store its name, creation date, a hash of the key and its link to your account. An application with your key can perform permitted actions on your behalf, including managing posts or groups. Revoking the key stops future use of that key. It cannot recall information an application has already saved."
+    },
+    "security": {
+        "title": "Protecting your account",
+        "text": "We use password hashes to verify sign-ins. The session cookie is restricted to secure connections and cannot be read directly by scripts on the page. The server checks account permissions before allowing access to protected features. These measures reduce risk, but no online service can guarantee complete security.",
+        "detail": "Use a unique password and keep API keys confidential. If you notice an unfamiliar session or activity you did not initiate, end the session, change your password and revoke any key that may have been exposed. On a shared device, sign out when you finish."
+    },
+    "storage": {
+        "title": "Retention and deletion",
+        "text": "We keep your account details while your account exists. Posts, conversations and saved activity remain available between visits unless removed. Signing out or uninstalling a browser leaves these records on the server.",
+        "detail": "Deleting your account removes your profile and posts from the database. Uploaded files, including older profile photos, may remain in server storage after the corresponding records are removed. We do not specify a fixed removal period for those files. Copies that other people have downloaded or shared are outside our control."
+    },
+    "choices": {
+        "title": "Managing your information",
+        "text": "In Settings, you can review and correct your display name, biography and email address, replace your profile picture and change your password. You can also manage signed-in devices and API keys. Your browser’s site permissions control whether the website can use your microphone.",
+        "detail": "To close a personal account, open Settings and choose Delete your account. Review the warning and confirm with your password. This action is permanent. Save any information you want to keep before confirming."
+    },
+    "contact": {
+        "title": "Privacy questions and requests",
+        "text": "Contact the administrator of the website you are using if you need help accessing, correcting or deleting information you cannot manage through Settings. You can also ask how a particular piece of information is used or report a concern about who can see it.",
+        "detail": "Describe the information involved and the action you would like taken. For example, if an image is still accessible after you removed a post, include the image link. Keep your password, session cookie and API keys out of the request."
+    },
+    "changes": {
+        "title": "Changes to this policy",
+        "text": "We may update this policy as features change, new services are introduced or the way we handle information changes. The date at the top identifies the most recent revision.",
+        "detail": "You can return to the current version from the sign-in and registration pages or from Settings. The language selector lets you read the policy in English, French or Arabic without signing in."
+    }
+}

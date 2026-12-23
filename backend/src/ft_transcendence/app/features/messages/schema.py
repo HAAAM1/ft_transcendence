@@ -21,7 +21,7 @@ class PaginatedConversations(SQLModel):
 
 
 class MessageBase(SQLModel):
-    content: str = Field(sa_type=Text, min_length=1, max_length=255)
+    content: str = Field(sa_type=Text, min_length=1)
 
 
 class MessageCreate(MessageBase):
@@ -33,6 +33,7 @@ class MessageRead(MessageBase):
     conversation_id: int
     sender_id: int
     created_at: datetime
+    audio_url: str | None
 
 
 class PaginatedMessages(SQLModel):

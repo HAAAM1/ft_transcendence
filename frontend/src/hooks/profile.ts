@@ -173,12 +173,17 @@ export function useUpdateAvatar()
       });
       return result.data;
     },
-    onSuccess: (data) =>
+    onSuccess: (profile) =>
     {
-      queryClient.setQueryData<AccountRead>(["user"], (oldData) =>
+      queryClient.setQueryData<AccountRead>(accountKeys.current, (oldData) =>
       {
-        return { ...oldData, profile: data };
+        if (oldData?.id !== profile.account_id)
+        {
+          return oldData;
+        }
+        return { ...oldData, profile };
       });
+      void queryClient.invalidateQueries({ queryKey: profileQuery(profile.account_id).queryKey });
       showSuccessToast();
     },
     onError: () => showErrorToast(),

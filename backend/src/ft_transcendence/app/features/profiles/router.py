@@ -194,11 +194,11 @@ def update_avatar(
     attachment = profile.avatar
     destination = save_avatar(avatar)
     try:
-        if attachment is None:
-            profile.avatar = UploadedFile(path=destination.name)
-        else:
-            attachment.path = destination.name
-            attachment.deleted = False
+        if attachment is not None:
+            attachment.deleted = True
+            profile.avatar = None
+            db.flush()  # Release the unique profile_id before inserting the new avatar.
+        profile.avatar = UploadedFile(path=destination.name)
         db.commit()
     except Exception:
         db.rollback()

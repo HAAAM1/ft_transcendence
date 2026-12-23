@@ -1,4 +1,5 @@
 {
+    "invalid_credentials": "Adresse e-mail ou mot de passe incorrect.",
     "title": "Bon retour !",
     "formswitch.text": "Vous n’avez pas de compte ?",
     "formswitch.name": "S’inscrire",
@@ -6,5 +7,9 @@
     "email_required_err": "L’adresse e-mail est obligatoire.",
     "password_required_err": "Le mot de passe est obligatoire.",
     "label.password": "Mot de passe",
-    "button.submit": "Se connecter"
+    "button.submit": "Se connecter",
+    "intro": "Connectez-vous pour retrouver vos amis.",
+    "password_hint": "Saisissez votre mot de passe",
+    "logging_in": "Connexion en cours…",
+    "login_error": "Connexion impossible. Vérifiez votre adresse e-mail et votre mot de passe, puis réessayez."
 }

@@ -1,15 +1,15 @@
-import siteLogo from '../../assets/logo.png'
-import { Link } from 'react-router';
-import { useLocation } from 'react-router';
+import { Link, useLocation } from "react-router";
 
-function Logo() {
-    const { pathname } = useLocation();
-    const style = pathname !== "/login" && pathname !== "/signup" ? "w-8 sm:w-10" : "w-15"
-    return (
-        <Link to="/">
-            <img src={siteLogo} alt="logo" className={style} />
-        </Link>
-    );
+function Logo()
+{
+  const { pathname } = useLocation();
+  const size = pathname === "/login" ? "size-15" : "size-8 sm:size-10";
+
+  return (
+    <Link to="/">
+      <img src="/logo.svg" alt="Echos" className={size} />
+    </Link>
+  );
 }
 
 export default Logo;

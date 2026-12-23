@@ -1,5 +1,6 @@
 {
     "placeholder": "ما الجديد؟",
+    "content_max_len_err": "استخدم {{max}} حرفًا كحد أقصى.",
     "add_media": "إضافة وسائط",
     "remove_media": "إزالة الصورة",
     "file_type_err": "يُسمح فقط بملفات ‎.jpg و‎.png و‎.gif.",

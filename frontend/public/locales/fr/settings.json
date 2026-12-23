@@ -1,4 +1,6 @@
 {
+    "key_limit": "Vous avez 10 clés actives. Révoquez-en une avant d’en créer une autre.",
+    "key_name_taken": "Ce nom de clé est déjà utilisé. Choisissez un autre nom.",
     "title": "Paramètres",
     "update_profile": "Modifier le profil",
     "email": "Adresse e-mail",
@@ -9,7 +11,11 @@
     "active_sessions": "Sessions actives",
     "devices_count": "appareils connectés",
     "manage_api_keys": "Créer et révoquer des clés pour l’API publique",
+    "api_docs_intro": "Découvrez comment utiliser votre clé API Echos pour publier sur votre profil et gérer des sociétés secrètes.",
+    "api_docs": "Documentation de l’API",
     "api_keys": "Clés API",
+    "delete_account": "Supprimer votre compte",
+    "delete_account_info": "Découvrez comment supprimer votre compte",
     "api_key_info": "Donnez un nom à votre clé pour la retrouver facilement. Gardez-la privée.",
     "api_key_name": "Nom de la clé",
     "create_key": "Créer une clé",

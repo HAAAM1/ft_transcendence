@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import UploadProgress from "../../../components/ui/UploadProgress";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -7,8 +8,7 @@ import { PlusIcon as Plus, XIcon as X } from "@phosphor-icons/react";
 import CharCounter from "../../../components/ui/CharCounter";
 import { useCreatePost } from "../../../hooks/posts";
 import { ACCEPTED_TYPES, MAX_FILE_SIZE } from "../postImage";
-
-const MAX_CHARS = 280;
+import { POST_MAX_CHARS, textLength } from "../../../textLimits";
 
 interface CreatePostProps {
     onClosePopUp: () => void;
@@ -17,7 +17,7 @@ interface CreatePostProps {
 
 function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
     const { t } = useTranslation("create_post");
-    const { mutate: createPost, isPending } = useCreatePost();
+    const { mutate: createPost, isPending, uploadProgress } = useCreatePost();
 
     const schema = z
         .object({
@@ -34,7 +34,7 @@ function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
                 ),
             text: z
                 .string().trim()
-                .max(MAX_CHARS)
+                .refine(value => textLength(value) <= POST_MAX_CHARS, t("content_max_len_err", { max: POST_MAX_CHARS }))
         })
         .refine(
             (data) => {
@@ -93,9 +93,10 @@ function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
                     <form onSubmit={handleSubmit(onSubmit)}>
                         <div className="pt-2">
                             <textarea
-                                {...register("text")} maxLength={280} placeholder={t("placeholder")} className="field-sizing-content \
+                                {...register("text")} aria-invalid={!!errors.text} placeholder={t("placeholder")} className="field-sizing-content \
                         resize-none max-h-60 w-full focus:outline-none placeholder-ink-gray placeholder:text-lg dark:placeholder-ink-slate" ></textarea>
-                            <CharCounter len={textValue.length} max_chars={MAX_CHARS} isSubtle={false} />
+                            {errors.text && <p role="alert" className="err-msg">{errors.text.message}</p>}
+                            <CharCounter len={textLength(textValue)} max_chars={POST_MAX_CHARS} isSubtle={false} />
                         </div>
                         {selectedFile && (
                             <div className="relative mx-auto mt-3 w-fit max-w-full">
@@ -111,6 +112,7 @@ function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
                                 <button
                                     type="button"
                                     aria-label={t("remove_media")}
+                                    disabled={isPending}
                                     onClick={handleRemove}
                                     className="absolute inset-e-2 top-2 grid size-8 cursor-pointer place-items-center rounded-full bg-black/70 text-white hover:bg-black/90"
                                 >
@@ -118,12 +120,18 @@ function CreatePost({ onClosePopUp, onCreated }: CreatePostProps) {
                                 </button>
                             </div>
                         )}
+                        {uploadProgress !== null && (
+                            <UploadProgress
+                                progress={uploadProgress}
+                                label={uploadProgress === 100 ? t("publishing") : t("uploading")}
+                            />
+                        )}
                         <div className="flex justify-between items-center pt-2 text-sm">
                             <div>
                                 <label htmlFor="document" className="btn-outline flex items-center" >
                                     <Plus size={15} weight="bold" className="me-1" />
                                     <span>{t("add_media")}</span>
-                                    <input type="file" id="document" accept={ACCEPTED_TYPES.join(",")} {...register("document")} className="sr-only" />
+                                    <input type="file" id="document" disabled={isPending} accept={ACCEPTED_TYPES.join(",")} {...register("document")} className="sr-only" />
                                 </label>
                             </div>
                             <button type="submit" disabled={!isValid || (textValue.length === 0 && !hasFile) || isPending} className="btn py-2 disabled:opacity-50">{t("post_action")}</button>

@@ -3,6 +3,8 @@
     "type_file_avatar_error" : "Only .jpg and .png files are allowed.",
     "size_error" : "Max file size is 5MB.",
     "choose_file" : "Choose file",
+    "uploading" : "Uploading avatar",
+    "saving" : "Saving avatar…",
     "cancel" : "Cancel",
     "save" : "Save"
 }

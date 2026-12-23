@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import Avatar from "../../../components/ui/Avatar";
 import TopHeader from "../../../components/layout/TopHeader";
+import UploadProgress from "../../../components/ui/UploadProgress";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -26,7 +27,7 @@ function AvatarPreview({ file }: { file: File }) {
 function EditAvatar() {
     const {t}  = useTranslation("edit_avatar")
     const { data: account } = useCurrentAccount();
-    const { mutate: updateAvatar, isPending } = useUpdateAvatar();
+    const { mutate: updateAvatar, isPending, uploadProgress } = useUpdateAvatar();
     const schema = z
     .object({
         file: z
@@ -80,6 +81,12 @@ function EditAvatar() {
                             {(errors.file && <p className="err-msg mb-0">{errors.file.message}</p>) || <p className="info text-ink-gray dark:text-ink-slate">JPG or PNG, up to 5 MB.</p>}
                         </div>
                     </div>
+                    {uploadProgress !== null && (
+                        <UploadProgress
+                            progress={uploadProgress}
+                            label={uploadProgress === 100 ? t("saving") : t("uploading")}
+                        />
+                    )}
                     <div className="flex items-center justify-end w-full border-inherit">
                         <button type="button" onClick={() => reset()} disabled={isPending} className="flex-1 sm:flex-none pill border-2 border-inherit font-bold me-2">{t("cancel")}</button>
                         <button type="submit" disabled={!file || !isValid || isPending} className="flex-1 sm:flex-none btn py-2 disabled:opacity-50">{t("save")}</button>

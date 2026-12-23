@@ -1,10 +1,15 @@
 {
-    "title" : "Welcome back!",
-    "formswitch.text" : "Don't have an account?",
-    "formswitch.name" : "Sign up",
-    "label.email" : "Email",
-    "email_required_err" : "Email is required",
-    "password_required_err" : "Password is Required",
-    "label.password" : "password",
-    "button.submit" : "Log in"
+    "invalid_credentials": "Incorrect email or password.",
+    "title": "Welcome back!",
+    "formswitch.text": "Don't have an account?",
+    "formswitch.name": "Sign up",
+    "label.email": "Email",
+    "email_required_err": "Email is required",
+    "password_required_err": "Password is required.",
+    "label.password": "Password",
+    "button.submit": "Log in",
+    "intro": "Log in to catch up with your friends.",
+    "password_hint": "Enter your password",
+    "logging_in": "Logging in…",
+    "login_error": "Couldn’t log in. Check your email and password and try again."
 }

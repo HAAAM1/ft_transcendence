@@ -1,57 +1,76 @@
-import { useTranslation } from 'react-i18next';
-import FormHeader from '../features/auth/components/FormHeader';
-import FormSwitch from '../features/auth/components/FormSwitch';
-import GoogleSignIn from '../features/auth/components/GoogleSignIn';
-import SeparatorLine from '../features/auth/components/SeparatorLine';
+import { errorDetail } from "../api";
+import { useState } from "react";
+import { Link } from "react-router";
+import { ArrowRightIcon, EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
+import { useTranslation } from "react-i18next";
+import GoogleSignIn from "../features/auth/components/GoogleSignIn";
+import SeparatorLine from "../features/auth/components/SeparatorLine";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useLogin } from '../hooks/sessions';
+import { useLogin } from "../hooks/sessions";
 
+export default function LogIn()
+{
+  const { t } = useTranslation(["login", "signup"]);
+  const [showPassword, setShowPassword] = useState(false);
+  const PasswordIcon = showPassword ? EyeSlashIcon : EyeIcon;
+  const { mutate: login, isPending, error, reset } = useLogin();
+  const schema = z.object({
+    email: z.string().trim().toLowerCase()
+      .min(1, t("email_required_err"))
+      .check(z.email({ error: t("signup:email_invalid_err") })),
+    password: z.string().min(1, t("password_required_err")),
+  });
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<z.infer<typeof schema>>({
+    resolver: zodResolver(schema),
+    mode: "onChange",
+  });
 
-function LogIn() {
-    const {t} = useTranslation("login");
-    const { mutate: login, isPending, isError, error } = useLogin();
-    const schema = z
-    .object({
-        email: z
-            .string().trim().toLowerCase()
-            .min(1, t("email_required_err")),
-        password: z
-            .string()
-            .min(1, t("password_required_err"))
-    })
+  const inputStyle = "input w-full px-4 py-3 placeholder:text-ink-gray dark:placeholder:text-ink-slate";
 
-     const onSubmit = (data: z.infer<typeof schema>) => {
-        login(data);
-    };
-
-    const {
-        register,
-        handleSubmit,
-        formState: { errors },
-    } = useForm<z.infer<typeof schema>>({
-        resolver: zodResolver(schema),
-        mode: "onChange",
-    });
-
-    return (
-        <div className="w-120 flex flex-col items-center p-10">
-            <FormHeader isError={isError} error={error} text={t("title")} />
-            <FormSwitch text={t("formswitch.text")} link="/signup" name={t("formswitch.name")} />
-            <GoogleSignIn />
-            <SeparatorLine />
-            <form className="flex flex-col w-full" onSubmit={handleSubmit(onSubmit)}>
-                <label htmlFor="email" className="label">{t("label.email")}</label>
-                <input className="input" type="email" {...register("email")} id="email" autoFocus />
-                <p className="form-err-msg">{errors.email?.message}</p>
-                <label htmlFor="password" className="label">{t("label.password")}</label>
-                <input className="input" type="password" {...register("password")} id="password" />
-                <p className="form-err-msg">{errors.password?.message}</p>
-                <button disabled={isPending} className="btn mt-2" type="submit">{t("button.submit")}</button>
-            </form>
+  return (
+    <>
+      <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{t("title")}</h1>
+      <p className="mt-3 leading-6 text-ink-gray dark:text-ink-slate">{t("intro")}</p>
+      <form onChange={() => { if (error) reset(); }} className="mt-6 space-y-4 lg:mt-8 lg:space-y-5" onSubmit={handleSubmit(data => login(data))} noValidate>
+        <div>
+          <label htmlFor="email" className="mb-2 block text-sm font-semibold">{t("label.email")}</label>
+          <input className={inputStyle} {...register("email")} type="email" id="email" autoComplete="email" placeholder="name@example.com" />
+          {errors.email && <p className="err-msg" role="alert">{errors.email.message}</p>}
         </div>
-    );
+        <div>
+          <label htmlFor="password" className="mb-2 block text-sm font-semibold">{t("label.password")}</label>
+          <div className="relative">
+            <input className={inputStyle + " pe-12"} {...register("password")} type={showPassword ? "text" : "password"}
+              id="password" autoComplete="current-password" placeholder={t("password_hint")} />
+            <button type="button" className="absolute inset-y-0 end-0 cursor-pointer px-4 text-ink-gray dark:text-ink-slate hover:text-primary"
+              aria-label={t(showPassword ? "signup:hide_password" : "signup:show_password")} onClick={() => setShowPassword(!showPassword)}>
+              <PasswordIcon size={21} />
+            </button>
+          </div>
+          {errors.password && <p className="err-msg" role="alert">{errors.password.message}</p>}
+        </div>
+        {error && (
+          <p className="err-msg" role="alert">
+            {t(errorDetail(error) === "Invalid email or password" ? "invalid_credentials" : "login_error")}
+          </p>
+        )}
+        <button disabled={isPending} type="submit"
+          className="btn flex w-full items-center justify-center gap-3 py-3 hover:brightness-95 disabled:opacity-60">
+          {t(isPending ? "logging_in" : "button.submit")}
+          <ArrowRightIcon size={19} weight="bold" className="rtl:rotate-180" />
+        </button>
+      </form>
+      <SeparatorLine />
+      <GoogleSignIn />
+      <p className="mt-4 lg:mt-6 text-center text-sm text-ink-gray dark:text-ink-slate">
+        {t("formswitch.text")} <Link className="link" to="/signup">{t("formswitch.name")}</Link>
+      </p>
+    </>
+  );
 }
-
-export default LogIn;

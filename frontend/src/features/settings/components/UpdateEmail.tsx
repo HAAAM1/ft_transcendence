@@ -1,3 +1,4 @@
+import { errorDetail } from "../../../api";
 import TopHeader from "../../../components/layout/TopHeader";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
@@ -6,16 +7,16 @@ import { z } from "zod";
 import { useCurrentAccount, useUpdateEmail } from "../../../hooks/accounts";
 
 function UpdateEmail() {
-    const { t } = useTranslation("update_email")
+    const { t } = useTranslation(["update_email", "settings", "signup"])
     const { data } = useCurrentAccount();
-    const { mutate: updateEmail, isPending } = useUpdateEmail();
 
     const currentEmail = data?.email ?? "";
     const schema = z
         .object({
             password: z
                 .string()
-                .min(1, t("password_required_err")),
+                .min(1, t("password_required_err"))
+                .min(12, t("signup:password_min_len_err")),
             email: z
                 .string().trim().toLowerCase()
                 .min(1, t("email_required_err"))
@@ -29,6 +30,7 @@ function UpdateEmail() {
     const {
         register,
         handleSubmit,
+        setError,
         formState: { errors, dirtyFields, isValid },
     } = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
@@ -37,6 +39,19 @@ function UpdateEmail() {
             password: "",
             email: currentEmail
         },
+    });
+
+    const { mutate: updateEmail, isPending } = useUpdateEmail(error => {
+        const detail = errorDetail(error);
+        if (detail === "Email already registered") {
+            setError("email", { message: t("signup:email_taken") }, { shouldFocus: true });
+            return;
+        }
+        if (detail === "password") {
+            setError("password", { message: t("incorrect_password") }, { shouldFocus: true });
+            return;
+        }
+        setError("root", { message: t("settings:action_error") });
     });
 
     const onSubmit = (data: z.infer<typeof schema>) => {
@@ -53,10 +68,11 @@ function UpdateEmail() {
 
                         <label htmlFor="email" className="label">{t("email")}</label>
                         <input readOnly={isPending} dir="auto" className="input" {...register("email")} type="text" id="email" autoFocus />
-                        <p className="form-err-msg">{errors.email?.message}</p>
+                        <p role="alert" className="form-err-msg">{errors.email?.message}</p>
                         <label htmlFor="password" className="label">{t("password")}</label>
-                        <input readOnly={isPending} dir="auto" className="input" {...register("password")} type="password" id="password" />
-                        <p className="form-err-msg">{errors.password?.message}</p>
+                        <input readOnly={isPending} dir="auto" className="input" {...register("password")} type="password" maxLength={128} id="password" />
+                        <p role="alert" className="form-err-msg">{errors.password?.message}</p>
+                        {errors.root && <p role="alert" className="err-msg">{errors.root.message}</p>}
                         <button disabled={!isEmailDirty || !isValid || isPending} className="btn py-2 w-fit self-end whitespace-nowrap mt-2 disabled:opacity-50" type="submit">{t("save_email")}</button>
                     </form>
                 </div>

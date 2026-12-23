@@ -34,6 +34,16 @@ The feed exposes `GET /feed/friends` and `GET /feed/trending`. Trending gives on
 
 `features/registry.py` imports all ORM models before table creation. The application startup creates SQLModel tables and bootstraps the authorization roles and permissions.
 
+## Upload cleanup
+
+Compose starts `upload-worker` after the backend is healthy. It shares the backend's uploads volume and checks the database every 60 seconds for deleted or detached files. Failed removals stay queued for the next pass. Run `docker compose logs -f upload-worker` to inspect the worker.
+
+For a host-only backend, run `uv run python -m ft_transcendence.app.features.uploads.cleanup` from `backend/` with the same database environment and working directory as the API.
+
+## Sample data
+
+With the Compose stack running, run `make seed` from the repository root. It adds four demo users and sample activity for `admin@admin.com`. Existing passwords and roles stay unchanged. New accounts get the standard user role, and the command prints their generated passwords once. Rerunning it fills in missing sample data without duplicating existing entries.
+
 ## Run locally
 
 Requirements: Python 3.14, `uv`, Docker, and Docker Compose.

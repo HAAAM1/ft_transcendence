@@ -1,2 +1,0 @@
-ALTER TABLE notifications
-    ADD COLUMN IF NOT EXISTS actor_id INTEGER REFERENCES accounts(id) ON DELETE CASCADE;

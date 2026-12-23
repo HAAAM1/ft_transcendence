@@ -77,7 +77,7 @@ def public_api_swagger_ui() -> HTMLResponse:
     """Serve Swagger UI scoped exclusively to the Public API."""
     return get_swagger_ui_html(
         openapi_url="/api/v1/openapi.json",
-        title="ft_transcendence Public API — Swagger UI",
+        title=f"{PUBLIC_API_TITLE} — Swagger UI",
     )
 
 
@@ -86,7 +86,7 @@ def public_api_redoc() -> HTMLResponse:
     """Serve ReDoc scoped exclusively to the Public API."""
     return get_redoc_html(
         openapi_url="/api/v1/openapi.json",
-        title="ft_transcendence Public API — ReDoc",
+        title=f"{PUBLIC_API_TITLE} — ReDoc",
     )
 
 

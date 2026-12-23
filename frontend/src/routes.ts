@@ -6,8 +6,9 @@ import {
 } from "@react-router/dev/routes";
 
 export default [
+    route("/signup", "./pages/Signup.tsx"),
+    route("/privacy", "./pages/Privacy.tsx"),
     layout("./layouts/AuthLayout.tsx", [
-        route("/signup", "./pages/Signup.tsx"),
         route("/login", "./pages/LogIn.tsx"),
 
     ]),

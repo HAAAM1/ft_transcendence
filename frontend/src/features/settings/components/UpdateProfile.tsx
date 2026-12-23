@@ -9,8 +9,8 @@ import { z } from "zod";
 import CharCounter from "../../../components/ui/CharCounter";
 import { useUpdateProfile } from "../../../hooks/profile";
 import { useCurrentAccount } from "../../../hooks/accounts";
+import { BIO_MAX_CHARS, textLength } from "../../../textLimits";
 
-const BIO_MAX_CHARS = 160;
 const NAME_MAX_CHARS = 50;
 
 function UpdateProfile() {
@@ -28,7 +28,7 @@ function UpdateProfile() {
                 .max(NAME_MAX_CHARS, t("name_max_len_err")),
             bio: z
                 .string().trim()
-                .max(BIO_MAX_CHARS, t("bio_max_len_err")),
+                .refine(value => textLength(value) <= BIO_MAX_CHARS, t("bio_max_len_err", { max: BIO_MAX_CHARS })),
         })
         .refine(
             (data) => data.displayName !== currentName || data.bio !== currentBio,
@@ -58,7 +58,7 @@ function UpdateProfile() {
     const onSubmit = (data: z.infer<typeof schema>) => {
         updateProfile({
             ...(data.displayName !== currentName && { display_name: data.displayName }),
-            ...(data.bio !== currentBio && { bio: data.bio }),
+            ...(data.bio !== currentBio && { bio: data.bio || null }),
         });
     };
     return (
@@ -83,10 +83,10 @@ function UpdateProfile() {
                             <CharCounter len={nameValue.length} max_chars={NAME_MAX_CHARS} />
                         </div>
                         <label htmlFor="bio" className="label">{t("bio")}</label>
-                        <textarea readOnly={isPending} id="bio" dir="auto" {...register("bio")} rows={3} maxLength={160} className="input  resize-none"></textarea>
+                        <textarea readOnly={isPending} id="bio" dir="auto" {...register("bio")} rows={3} aria-invalid={!!errors.bio} className="input  resize-none"></textarea>
                         <div className="flex">
-                            <p className="form-err-msg flex-1">{errors.bio?.message}</p>
-                            <CharCounter len={textValue.length} max_chars={BIO_MAX_CHARS} />
+                            <p role="alert" className="form-err-msg flex-1">{errors.bio?.message}</p>
+                            <CharCounter len={textLength(textValue)} max_chars={BIO_MAX_CHARS} />
                         </div>
                         <div className="flex items-center">
                             <p className="form-err-msg flex-1">{errors.root?.message}</p>
