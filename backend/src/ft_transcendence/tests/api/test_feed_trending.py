@@ -51,7 +51,7 @@ def test_trending_feed_includes_bookmarks_nested_replies_and_pagination(
     # p_like: 1 like => score 1
     assert client.post(f"/posts/{p_like}/likes").status_code == status.HTTP_201_CREATED
 
-    # p_bookmark: 1 bookmark => score 3
+    # p_bookmark: 1 bookmark => score 1 (created after p_like, so wins tie-breaker)
     assert client.post(f"/posts/{p_bookmark}/bookmarks").status_code == status.HTTP_201_CREATED
 
     # Create an old (>48h) comment directly in DB on p_nested by owner,
@@ -105,7 +105,7 @@ def test_trending_feed_includes_bookmarks_nested_replies_and_pagination(
         == status.HTTP_201_CREATED
     )
 
-    # Expected order: p_nested (4) > p_bookmark (3) > p_like (1)
+    # Expected order: p_nested (4) > p_bookmark (1, newer) > p_like (1, older)
     # p_no_engagement and soc_post_id must be excluded
     all_res = client.get("/feed/trending", params={"limit": 10})
     assert all_res.status_code == status.HTTP_200_OK
