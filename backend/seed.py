@@ -56,8 +56,8 @@ BEYONDER_POSTS: list[tuple[str, bool, tuple[str, ...] | None]] = [
         "Built Battleworld out of spare realities before breakfast. Thoughts on the architecture?",
         False,
         (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Pillars_of_Creation_(NIRCam_Image).jpg?width=900",
             "https://commons.wikimedia.org/wiki/Special:FilePath/Carina_Nebula.jpg?width=900",
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Pillars_of_Creation_(NIRCam_Image).jpg?width=900",
         ),
     ),
     (
