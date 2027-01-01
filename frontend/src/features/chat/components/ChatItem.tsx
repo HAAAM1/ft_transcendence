@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import useItemEntrance from "../../../hooks/useItemEntrance";
 import type { ConversationRead } from "../../../client";
 import Avatar from "../../../components/ui/Avatar";
-import { useLayoutContext } from "../../../layouts/AppLayout";
+import { useLayoutContext } from "../../../hooks/useLayoutContext";
 import { NavLink } from "react-router";
 
 function ChatItem({ chat, unreadCount }: { chat: ConversationRead; unreadCount: number })

@@ -81,7 +81,10 @@ export function useBookmarkPost()
     onError,
     onSuccess: (_, postId) =>
     {
-      if (account?.id == null) return;
+      if (account?.id == null)
+      {
+        return;
+      }
       updatePostBookmark(postId, true);
       queryClient.invalidateQueries({ queryKey: postKeys.bookmarks(account.id), refetchType: "none" });
       showSuccessToast();
@@ -106,7 +109,10 @@ export function useUnbookmarkPost()
     onError,
     onSuccess: (_, postId) =>
     {
-      if (account?.id == null) return;
+      if (account?.id == null)
+      {
+        return;
+      }
       updatePostBookmark(postId, false);
       queryClient.invalidateQueries({ queryKey: postKeys.bookmarks(account.id) });
       showSuccessToast();

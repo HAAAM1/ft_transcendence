@@ -37,7 +37,13 @@ export default function LogIn()
     <>
       <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{t("title")}</h1>
       <p className="mt-3 leading-6 text-ink-gray dark:text-ink-slate">{t("intro")}</p>
-      <form onChange={() => { if (error) reset(); }} className="mt-6 space-y-4 lg:mt-8 lg:space-y-5" onSubmit={handleSubmit(data => login(data))} noValidate>
+      <form onChange={() =>
+      {
+        if (error)
+        {
+          reset();
+        }
+      }} className="mt-6 space-y-4 lg:mt-8 lg:space-y-5" onSubmit={handleSubmit(data => login(data))} noValidate>
         <div>
           <label htmlFor="email" className="mb-2 block text-sm font-semibold">{t("label.email")}</label>
           <input className={inputStyle} {...register("email")} type="email" id="email" autoComplete="email" placeholder="name@example.com" />
@@ -48,7 +54,7 @@ export default function LogIn()
           <div className="relative">
             <input className={inputStyle + " pe-12"} {...register("password")} type={showPassword ? "text" : "password"}
               id="password" autoComplete="current-password" placeholder={t("password_hint")} />
-            <button type="button" className="absolute inset-y-0 end-0 cursor-pointer px-4 text-ink-gray dark:text-ink-slate hover:text-primary"
+            <button type="button" className="absolute inset-y-0 inset-e-0 cursor-pointer px-4 text-ink-gray dark:text-ink-slate hover:text-primary"
               aria-label={t(showPassword ? "signup:hide_password" : "signup:show_password")} onClick={() => setShowPassword(!showPassword)}>
               <PasswordIcon size={21} />
             </button>

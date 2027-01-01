@@ -20,31 +20,70 @@ interface NotificationItemProps {
   onRead: () => void;
 }
 
-function notificationIcon(type: string)
+function NotificationIcon({ type, read }: { type: string; read: boolean })
 {
-  if (type.endsWith("_deleted")) return TrashIcon;
-  if (type === "like" || type === "like_created") return HeartIcon;
-  if (type === "comment" || type === "comment_created" || type === "message") return ChatCircleIcon;
-  if (type === "bookmark_created") return BookmarkSimpleIcon;
-  if (type === "api_key_created") return KeyIcon;
-  if (type === "session_created" || type === "password_updated") return ShieldCheckIcon;
-  if (type.startsWith("profile_") || type.startsWith("avatar_") || type.startsWith("account_")) {
-    return UserCircleIcon;
+  const props = { size: 24, weight: read ? "regular" as const : "fill" as const, className: "shrink-0 text-primary" };
+  if (type.endsWith("_deleted"))
+  {
+    return <TrashIcon {...props} />;
   }
-  return BellIcon;
+  if (type === "like" || type === "like_created")
+  {
+    return <HeartIcon {...props} />;
+  }
+  if (type === "comment" || type === "comment_created" || type === "message")
+  {
+    return <ChatCircleIcon {...props} />;
+  }
+  if (type === "bookmark_created")
+  {
+    return <BookmarkSimpleIcon {...props} />;
+  }
+  if (type === "api_key_created")
+  {
+    return <KeyIcon {...props} />;
+  }
+  if (type === "session_created" || type === "password_updated")
+  {
+    return <ShieldCheckIcon {...props} />;
+  }
+  if (type.startsWith("profile_") || type.startsWith("avatar_") || type.startsWith("account_"))
+  {
+    return <UserCircleIcon {...props} />;
+  }
+  return <BellIcon {...props} />;
 }
 
 function notificationTarget(item: NotificationRead): string | null
 {
-  if (item.conversation_id) return `/chat/conversation/${item.conversation_id}`;
-  if (item.target_id) return `/post/${item.target_id}`;
-  if (item.type === "api_key_created" || item.type === "api_key_deleted") return "/settings/apis";
-  if (item.type === "session_created" || item.type === "session_deleted") return "/settings/sessions";
-  if (item.type === "account_updated" || item.type === "password_updated") return "/settings";
-  if (item.type === "profile_updated" || item.type === "avatar_updated") {
+  if (item.conversation_id)
+  {
+    return `/chat/conversation/${item.conversation_id}`;
+  }
+  if (item.target_id)
+  {
+    return `/post/${item.target_id}`;
+  }
+  if (item.type === "api_key_created" || item.type === "api_key_deleted")
+  {
+    return "/settings/apis";
+  }
+  if (item.type === "session_created" || item.type === "session_deleted")
+  {
+    return "/settings/sessions";
+  }
+  if (item.type === "account_updated" || item.type === "password_updated")
+  {
+    return "/settings";
+  }
+  if (item.type === "profile_updated" || item.type === "avatar_updated")
+  {
     return item.actor_id ? `/profile/${item.actor_id}` : "/profile";
   }
-  if (item.actor_id && !item.type.endsWith("_deleted")) return `/profile/${item.actor_id}`;
+  if (item.actor_id && !item.type.endsWith("_deleted"))
+  {
+    return `/profile/${item.actor_id}`;
+  }
   return null;
 }
 
@@ -52,7 +91,6 @@ export default function NotificationItem({ item, onRead }: NotificationItemProps
 {
   const { t } = useTranslation("notifications");
   const entrance = useItemEntrance();
-  const Icon = notificationIcon(item.type);
   const message = t(item.type, {
     name: item.title,
     defaultValue: `${item.title} ${item.message}`,
@@ -60,7 +98,7 @@ export default function NotificationItem({ item, onRead }: NotificationItemProps
   const target = notificationTarget(item);
   return (
     <motion.li {...entrance} className="flex items-center gap-3 px-4 py-3 border-b border-inherit">
-      <Icon size={24} weight={item.is_read ? "regular" : "fill"} className="shrink-0 text-primary" />
+      <NotificationIcon type={item.type} read={item.is_read} />
       <div className="min-w-0 flex-1 break-words">
         {target ? (
           <Link to={target} onClick={item.is_read ? undefined : onRead}

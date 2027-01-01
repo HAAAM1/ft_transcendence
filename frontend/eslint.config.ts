@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'build', '.react-router', 'src/client/**/*.gen.ts']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -27,8 +27,17 @@ export default defineConfig([
     },
   },
   {
+    // React Router handles these route exports during Fast Refresh.
+    files: ['src/layouts/AppLayout.tsx', 'src/pages/Profile.tsx'],
+    rules: {
+      'react-refresh/only-export-components': ['error', {
+        allowConstantExport: true,
+        allowExportNames: ['clientLoader', 'shouldRevalidate'],
+      }],
+    },
+  },
+  {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/client/**'],
     rules: {
       curly: ['error', 'all'],
       'brace-style': ['error', 'allman', { allowSingleLine: false }],

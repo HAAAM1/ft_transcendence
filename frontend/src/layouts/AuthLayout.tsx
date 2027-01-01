@@ -14,7 +14,7 @@ export default function AuthLayout()
         <EchosBrand />
         <LanguageSelect />
       </div>
-      <div className="mx-auto my-auto w-full max-w-[25rem] py-1 lg:py-10">
+      <div className="mx-auto my-auto w-full max-w-100 py-1 lg:py-10">
         <Outlet />
       </div>
       <footer className="py-5 text-center text-sm text-ink-gray dark:text-ink-slate">

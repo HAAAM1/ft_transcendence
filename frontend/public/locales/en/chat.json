@@ -10,5 +10,6 @@
     "more": "More conversations",
     "older": "Older messages",
     "send": "Send message",
+    "confirm_delete_message": "Delete this message? This can’t be undone.",
     "delete_message": "Delete message"
 }

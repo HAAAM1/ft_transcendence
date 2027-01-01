@@ -3,6 +3,11 @@ import { initReactI18next } from 'react-i18next';
 import Backend from 'i18next-http-backend';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
+export const languages = [
+  { code: 'en', label: 'English' },
+  { code: 'fr', label: 'Français' },
+  { code: 'ar', label: 'العربية' },
+];
 
 i18n
   .use(Backend) // loads /locales/<language>/translation.json
@@ -10,7 +15,7 @@ i18n
   .use(initReactI18next)
   .init({
     fallbackLng: 'en',
-    ns : [],
+    ns: [],
     load: 'languageOnly',
     detection: {
       order: ['localStorage'],
@@ -23,6 +28,6 @@ i18n
   });
 export function displayName(vi18n, lang:string)
 {
-  return new Intl.DisplayNames([vi18n.language],{type : "language"}).of(lang)
+  return new Intl.DisplayNames([vi18n.language],{ type: "language" }).of(lang)
 }
 export default i18n;

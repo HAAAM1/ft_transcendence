@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import { useLayoutContext } from "../../../layouts/AppLayout";
+import { useLayoutContext } from "../../../hooks/useLayoutContext";
 import type { ProfileRead } from "../../../client";
 import Avatar from "../../../components/ui/Avatar";
 import BackButton from "../../../components/ui/BackButton";

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { ImageIcon, XIcon } from "@phosphor-icons/react";
 import { imageFiles, POST_TYPES, uploadError } from "../../../uploads";
 import UploadProgress from "../../../components/ui/UploadProgress";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
@@ -34,7 +34,7 @@ function CreatePostComment({ postId, autoFocus = false }: CreatePostCommentProps
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     reset,
     resetField,
     formState: { errors, isValid },
@@ -44,10 +44,10 @@ function CreatePostComment({ postId, autoFocus = false }: CreatePostCommentProps
     defaultValues: { text: "" },
   });
 
-  const commentText = watch("text") || "";
+  const commentText = useWatch({ control, name: "text" }) || "";
 
   const error = errors.document?.message;
-  const file = watch("document")?.[0];
+  const file = useWatch({ control, name: "document" })?.[0];
   const preview = useRef<HTMLImageElement>(null);
 
   useEffect(() =>
@@ -72,7 +72,13 @@ function CreatePostComment({ postId, autoFocus = false }: CreatePostCommentProps
   };
 
   return (
-    <form onChange={() => { if (sendError) clearError(); }} onSubmit={handleSubmit(onSubmit)} className="flex gap-3 border-b border-inherit p-3">
+    <form onChange={() =>
+    {
+      if (sendError)
+      {
+        clearError();
+      }
+    }} onSubmit={handleSubmit(onSubmit)} className="flex gap-3 border-b border-inherit p-3">
       <Link to={myProfilePath} className="shrink-0">
         <Avatar src={data?.profile?.avatar_url} />
       </Link>
@@ -95,7 +101,10 @@ function CreatePostComment({ postId, autoFocus = false }: CreatePostCommentProps
               type="button"
               aria-label={t("create_post:remove_media")}
               disabled={isPending}
-              onClick={() => { clearError(); resetField("document"); }}
+              onClick={() =>
+              {
+                clearError(); resetField("document");
+              }}
               className="absolute inset-e-2 top-2 grid size-8 cursor-pointer place-items-center rounded-full bg-black/70 text-white hover:bg-black/90"
             >
               <XIcon size={16} weight="bold" />

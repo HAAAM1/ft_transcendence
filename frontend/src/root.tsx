@@ -62,9 +62,9 @@ if (typeof window !== "undefined")
 import { client } from "./client/client.gen";
 
 client.setConfig({
-	credentials:"include",
-	throwOnError:true
-	
+  credentials: "include",
+  throwOnError: true
+
 })
 
 import { LoadingSpinner } from "./components/ui/LoadingSpinner";
@@ -79,13 +79,13 @@ export default function Root()
   return (
     <StrictMode>
       <IconContext.Provider value={{ "aria-hidden": true }}>
-		<QueryClientProvider client={queryClient}>
-        <LanguageProvider>
+        <QueryClientProvider client={queryClient}>
+          <LanguageProvider>
             <Outlet />
-			<Toaster position="bottom-right" richColors />
-        </LanguageProvider>
+            <Toaster position="bottom-right" richColors />
+          </LanguageProvider>
 		  <ReactQueryDevtools initialIsOpen={false} />
-		</QueryClientProvider>
+        </QueryClientProvider>
       </IconContext.Provider>
     </StrictMode >
   );

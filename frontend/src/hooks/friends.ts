@@ -83,7 +83,10 @@ export function useRemoveFriend(profile: ProfileRead)
 
     onSuccess: () =>
     {
-      if (account?.id == null) return;
+      if (account?.id == null)
+      {
+        return;
+      }
       queryClient.invalidateQueries({ queryKey: ["friends", account.id] });
       queryClient.invalidateQueries({ queryKey: ["searchFriendRequests", account.id, "accepted"] });
       queryClient.invalidateQueries({ queryKey: postKeys.friends });

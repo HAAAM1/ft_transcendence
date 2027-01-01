@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import Avatar from "../../../components/ui/Avatar";
 import { useSearchFriendRequests } from "../../../hooks/friends";
-import { useLayoutContext } from "../../../layouts/AppLayout";
+import { useLayoutContext } from "../../../hooks/useLayoutContext";
 import type { FriendSearchProps } from "../types";
 
 function Friend({ search, sort }: FriendSearchProps)

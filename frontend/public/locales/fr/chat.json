@@ -10,5 +10,6 @@
     "more": "Plus de conversations",
     "older": "Messages précédents",
     "send": "Envoyer le message",
+    "confirm_delete_message": "Supprimer ce message ? Cette action est irréversible.",
     "delete_message": "Supprimer le message"
 }

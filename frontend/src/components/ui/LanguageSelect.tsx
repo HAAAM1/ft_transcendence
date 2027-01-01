@@ -1,6 +1,6 @@
 import { GlobeIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
-import { languages } from "../../features/settings/components/LanguageSwitcher";
+import { languages } from "../../i18n";
 import IconSelect from "./IconSelect";
 
 export default function LanguageSelect()

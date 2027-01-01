@@ -43,27 +43,32 @@ export function useLogout()
   });
 }
 
-export function useActiveSessions() {
+export function useActiveSessions()
+{
   return useQuery({
     queryKey: ["sessions"],
-    queryFn: async () => {
+    queryFn: async () =>
+    {
       const response = await SessionsService.getSessions({ throwOnError: true });
       return response.data.sessions;
     },
   });
 }
 
-export function useCurrentSession() {
+export function useCurrentSession()
+{
   return useQuery({
     queryKey: ["current-session"],
-    queryFn: async () => {
+    queryFn: async () =>
+    {
       const response = await SessionsService.getCurrentSession({ throwOnError: true });
       return response.data;
     },
   });
 }
 
-export function useRevokeSession() {
+export function useRevokeSession()
+{
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (sessionId: number) => SessionsService.deleteSession({

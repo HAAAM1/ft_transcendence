@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Navigate, useMatch, useRouteLoaderData, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import type { ProfileRead } from "../../../client";
@@ -73,7 +73,9 @@ function NewConversation({ recipient }: { recipient: number })
 
 function Thread({ profile, conversationId }: { profile: ProfileRead; conversationId?: number })
 {
-  const { t } = useTranslation("chat");
+  const { t } = useTranslation(["chat", "delete_account"]);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const selectedId = useRef<number | null>(null);
   const messages = useGetMessages(conversationId);
   const deleteMessage = useDeleteMessage(conversationId ?? 0);
   const { mutate: markChatRead } = useMarkChatRead();
@@ -99,14 +101,19 @@ function Thread({ profile, conversationId }: { profile: ProfileRead; conversatio
               {messages.isError ? t("retry") : t("older")}
             </button>
           )}
-          {messages.data?.map(message => {
+          {messages.data?.map(message =>
+          {
             const mine = message.sender_id !== profile.account_id;
             return (
               <Message
                 key={message.id}
                 message={message}
                 mine={mine}
-                onDelete={mine ? () => deleteMessage.mutate(message.id) : undefined}
+                onDelete={mine ? () =>
+                {
+                  selectedId.current = message.id;
+                  dialog.current?.showModal();
+                } : undefined}
                 isDeleting={deleteMessage.isPending && deleteMessage.variables === message.id}
               />
             );
@@ -114,6 +121,45 @@ function Thread({ profile, conversationId }: { profile: ProfileRead; conversatio
         </div>
       </div>
       <MessageInput recipientId={profile.account_id} conversationId={conversationId} />
+      <dialog
+        ref={dialog}
+        aria-labelledby="delete-message-title"
+        aria-describedby="delete-message-warning"
+        className="card m-auto w-[calc(100%-2rem)] max-w-sm p-6 text-ink-black shadow-xl backdrop:bg-overlay dark:text-ink-white"
+        onClose={() =>
+        {
+          selectedId.current = null;
+        }}
+      >
+        <h2 id="delete-message-title" className="h3 mb-2">{t("delete_message")}</h2>
+        <p id="delete-message-warning" className="text-ink-gray dark:text-ink-slate">{t("confirm_delete_message")}</p>
+        <div className="mt-5 flex flex-wrap justify-end gap-2 border-inherit">
+          <button
+            type="button"
+            className="pill flex-1 border-2 border-inherit font-bold sm:flex-none"
+            onClick={() => dialog.current?.close()}
+          >
+            {t("delete_account:cancel")}
+          </button>
+          <button
+            type="button"
+            className="btn flex-1 border-ink-red bg-ink-red py-2 text-ink-white disabled:opacity-50 sm:flex-none"
+            disabled={deleteMessage.isPending}
+            onClick={() =>
+            {
+              const messageId = selectedId.current;
+              if (messageId === null || deleteMessage.isPending)
+              {
+                return;
+              }
+              dialog.current?.close();
+              deleteMessage.mutate(messageId);
+            }}
+          >
+            {t("delete_account:confirm")}
+          </button>
+        </div>
+      </dialog>
     </>
   );
 }
