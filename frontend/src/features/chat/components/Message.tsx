@@ -1,3 +1,5 @@
+import { motion } from "motion/react";
+import useItemEntrance from "../../../hooks/useItemEntrance";
 import { TrashIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 import type { MessageRead } from "../../../client";
@@ -12,18 +14,19 @@ interface MessageProps {
 function Message({ message, mine, onDelete, isDeleting = false }: MessageProps)
 {
   const { t } = useTranslation("chat");
+  const entrance = useItemEntrance();
 
   if (!mine)
   {
     return (
-      <div className="max-w-[75%] sm:max-w-[55%] card border-none my-1 py-2 self-start">
+      <motion.div {...entrance} className="max-w-[75%] sm:max-w-[55%] card border-none my-1 py-2 self-start">
         <p dir="auto" className="whitespace-pre-wrap wrap-anywhere">{message.content}</p>
-      </div>
+      </motion.div>
     );
   }
 
   return (
-    <div className="group flex items-center gap-1.5 self-end max-w-[75%] sm:max-w-[55%] my-1">
+    <motion.div {...entrance} className="group flex items-center gap-1.5 self-end max-w-[75%] sm:max-w-[55%] my-1">
       {onDelete && (
         <button
           type="button"
@@ -39,7 +42,7 @@ function Message({ message, mine, onDelete, isDeleting = false }: MessageProps)
       <div className="min-w-0 card border-none py-2 bg-primary text-ink-white">
         <p dir="auto" className="whitespace-pre-wrap wrap-anywhere">{message.content}</p>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

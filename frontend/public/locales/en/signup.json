@@ -7,6 +7,7 @@
     "email_required_err": "Email is required",
     "email_invalid_err": "Enter a valid email address.",
     "password_required_err": "Password is required.",
+    "password_complexity_err": "Must be 8+ characters with at least one letter, number, and symbol",
     "password_min_len_err": "Password must be at least 8 characters",
     "name": "Display name",
     "email": "Email",

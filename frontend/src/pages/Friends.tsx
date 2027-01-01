@@ -1,5 +1,6 @@
 import Friend from "../features/friends/components/Friend";
-import { MagnifyingGlassIcon } from "@phosphor-icons/react";
+import IconSelect from "../components/ui/IconSelect";
+import { MagnifyingGlassIcon, SortAscendingIcon, SortDescendingIcon } from "@phosphor-icons/react";
 import type { FriendshipSort } from "../client";
 import TopHeader from "../components/layout/TopHeader";
 import FriendRequest from "../features/friends/components/FriendRequest"
@@ -47,11 +48,16 @@ function Friends()
                 aria-label={t("search")} placeholder={t("search")}
                 className="w-full min-w-0 outline-none placeholder-ink-gray dark:placeholder-ink-slate" />
             </label>
-            <select aria-label={t("sort")} value={sort} onChange={(e) => changeSort(e.target.value)}
-              className="pill border border-inherit text-sm bg-light-bg dark:bg-dark-bg">
-              <option value="asc">{t("oldest")}</option>
-              <option value="desc">{t("newest")}</option>
-            </select>
+            <IconSelect
+              icon={sort === "asc" ? SortAscendingIcon : SortDescendingIcon}
+              label={t("sort")}
+              value={sort}
+              onChange={changeSort}
+              options={[
+                { value: "asc", label: t("oldest") },
+                { value: "desc", label: t("newest") },
+              ]}
+            />
           </div>
         </div>
         <ActiveSection search={search} sort={sort} />

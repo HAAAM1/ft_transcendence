@@ -1,5 +1,5 @@
 import { EchosBrand } from "../components/ui/Logo";
-import { NAME_MAX_CHARS, PASSWORD_MIN_CHARS, textLength } from "../textLimits";
+import { NAME_MAX_CHARS, PASSWORD_PATTERN, PASSWORD_MIN_CHARS, textLength } from "../textLimits";
 import { errorDetail } from "../api";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -34,7 +34,8 @@ function SignUp()
       .string()
       .min(1, t("password_required_err"))
       .refine(value => Array.from(value).length >= PASSWORD_MIN_CHARS, t("password_min_len_err"))
-      .refine(value => Array.from(value).length <= 128, t("password_max_len_err")),
+      .refine(value => Array.from(value).length <= 128, t("password_max_len_err"))
+      .regex(PASSWORD_PATTERN, t("password_complexity_err")),
     acceptedPolicies: z.boolean().refine(accepted => accepted, t("terms:required")),
   })
   const {

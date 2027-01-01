@@ -1,3 +1,5 @@
+import { motion } from "motion/react";
+import useItemEntrance from "../../../hooks/useItemEntrance";
 import {
   BellIcon,
   BookmarkSimpleIcon,
@@ -49,6 +51,7 @@ function notificationTarget(item: NotificationRead): string | null
 export default function NotificationItem({ item, onRead }: NotificationItemProps)
 {
   const { t } = useTranslation("notifications");
+  const entrance = useItemEntrance();
   const Icon = notificationIcon(item.type);
   const message = t(item.type, {
     name: item.title,
@@ -56,7 +59,7 @@ export default function NotificationItem({ item, onRead }: NotificationItemProps
   });
   const target = notificationTarget(item);
   return (
-    <li className="flex items-center gap-3 px-4 py-3 border-b border-inherit">
+    <motion.li {...entrance} className="flex items-center gap-3 px-4 py-3 border-b border-inherit">
       <Icon size={24} weight={item.is_read ? "regular" : "fill"} className="shrink-0 text-primary" />
       <div className="min-w-0 flex-1 break-words">
         {target ? (
@@ -72,6 +75,6 @@ export default function NotificationItem({ item, onRead }: NotificationItemProps
           {t("read")}
         </button>
       )}
-    </li>
+    </motion.li>
   );
 }

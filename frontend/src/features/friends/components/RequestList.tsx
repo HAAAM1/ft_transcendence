@@ -1,10 +1,12 @@
+import { motion } from "motion/react";
+import useItemEntrance from "../../../hooks/useItemEntrance";
+import ListSkeleton from "../../../components/ui/ListSkeleton";
 import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import type { UseInfiniteQueryResult } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import type { FriendshipRead, ProfileRead } from "../../../client";
 import Avatar from "../../../components/ui/Avatar";
-import { LoadingSpinner } from "../../../components/ui/LoadingSpinner";
 import useFriendRequestAction from "../../../hooks/useFriendRequestAction";
 
 interface RequestListProps {
@@ -16,6 +18,7 @@ interface RequestListProps {
 export default function RequestList({ query, direction, search }: RequestListProps)
 {
   const { t } = useTranslation("friends");
+  const entrance = useItemEntrance();
   const empty = direction === "sent" ? "sent_empty" : "received_empty";
   const {
     data: requests,
@@ -30,7 +33,7 @@ export default function RequestList({ query, direction, search }: RequestListPro
 
   if (isPending)
   {
-    return <LoadingSpinner />;
+    return <ListSkeleton variant="requests" label={t("loading")} />;
   }
 
   return (
@@ -40,13 +43,13 @@ export default function RequestList({ query, direction, search }: RequestListPro
       )}
       <ul className="flex flex-col gap-2 border-inherit py-4">
         {requests?.map(request => (
-          <li key={request.id} className="flex items-center gap-3 p-3 rounded-xl border border-inherit">
+          <motion.li {...entrance} key={request.id} className="flex items-center gap-3 p-3 rounded-xl border border-inherit">
             <Link to={`/profile/${request.profile.account_id}`} className="flex items-center gap-3 min-w-0 flex-1">
               <Avatar size={48} src={request.profile.avatar_url ?? undefined} />
               <h4 className="h4 min-w-0 truncate">{request.profile.display_name}</h4>
             </Link>
             <RequestActions friendshipId={request.id} profile={request.profile} />
-          </li>
+          </motion.li>
         ))}
       </ul>
       {isError && <p role="alert" className="text-center">{t("request_error")}</p>}

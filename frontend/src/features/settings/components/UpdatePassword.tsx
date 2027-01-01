@@ -1,4 +1,4 @@
-import { PASSWORD_MIN_CHARS } from "../../../textLimits";
+import { PASSWORD_PATTERN, PASSWORD_MIN_CHARS } from "../../../textLimits";
 import { errorDetail } from "../../../api";
 import TopHeader from "../../../components/layout/TopHeader";
 import { useTranslation } from "react-i18next";
@@ -18,7 +18,8 @@ function UpdatePassword() {
                 .string()
                 .min(1, t("password_required_err"))
                 .refine(value => Array.from(value).length >= PASSWORD_MIN_CHARS, t("password_min_len_err"))
-                .refine(value => Array.from(value).length <= 128, t("signup:password_max_len_err")),
+                .refine(value => Array.from(value).length <= 128, t("signup:password_max_len_err"))
+                .regex(PASSWORD_PATTERN, t("signup:password_complexity_err")),
             confirmPassword: z
                 .string()
         })

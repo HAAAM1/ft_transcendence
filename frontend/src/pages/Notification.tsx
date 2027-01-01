@@ -1,3 +1,4 @@
+import ListSkeleton from "../components/ui/ListSkeleton";
 import TopHeader from "../components/layout/TopHeader";
 import NotificationItem from "../features/notifications/components/NotificationItem";
 import { useTranslation } from "react-i18next";
@@ -13,7 +14,7 @@ function Notification()
     <>
       <section tabIndex={0} className="w-full sm:w-150 max-w-full border-x border-rule-light dark:border-rule-dim">
         <TopHeader title={t("title")} />
-        {list.isPending && <p role="status" className="p-4 text-center">{t("loading")}</p>}
+        {list.isPending && <ListSkeleton variant="notifications" label={t("loading")} />}
         {list.data?.length === 0 && <p className="p-4 text-center">{t("empty")}</p>}
         <ul className="border-inherit">
           {list.data?.map(item => (

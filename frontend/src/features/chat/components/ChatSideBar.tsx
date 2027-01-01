@@ -1,3 +1,4 @@
+import ListSkeleton from "../../../components/ui/ListSkeleton";
 import { useGetConversations } from "../../../hooks/conversations";
 import ChatItem from "./ChatItem";
 import { useTranslation } from "react-i18next";
@@ -22,7 +23,7 @@ function ChatSideBar() {
             <ul className="p-2">
                 {chats.data?.map(chat => <ChatItem key={chat.id} chat={chat} unreadCount={unreadByConversation.get(chat.id) ?? 0} />)}
             </ul>
-            {chats.isPending && <p role="status" className="text-center">{t("loading")}</p>}
+            {chats.isPending && <ListSkeleton variant="chats" label={t("loading")} />}
             {chats.data?.length === 0 && <p className="text-center">{t("empty")}</p>}
             {chats.isError && <p role="alert" className="text-center">{t("error")}</p>}
             {(chats.hasNextPage || chats.isError) && (

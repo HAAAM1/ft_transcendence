@@ -61,11 +61,10 @@ function ProfileContent({ profile: initialProfile }: { profile: ProfileRead }) {
                     <BackButton />
                     <div className="min-w-0">
                         <h2 className="h2 truncate">{profile.display_name}</h2>
-                        {tab === 0 && posts.isSuccess && !posts.hasNextPage && (
+                        {posts.isSuccess && !posts.hasNextPage && (
                             <span className="h6 text-ink-gray dark:text-ink-slate">{t("posts", { count: posts.data?.length })}</span>
                         )}
                     </div>
-                  <div className="ms-auto shrink-0 sm:hidden"><MobileNavTrigger /></div>
                 </header>
                 <div className="p-4 flex flex-col text-sm border-inherit" >
                     <div className="flex items-center mb-4 sm:mb-0">
@@ -79,10 +78,10 @@ function ProfileContent({ profile: initialProfile }: { profile: ProfileRead }) {
                     </div>
                     <div className="flex flex-wrap gap-2 justify-end w-full border-inherit">
                         {accountId === profile.account_id ? (
-                            <Link to="/settings/profile" className="flex-1 sm:flex-none flex items-center btn py-1">{t("edit_profile")}</Link>
+                            <Link to="/settings/profile" className="flex items-center btn py-2">{t("edit_profile")}</Link>
                         ) : (
                             <>
-                                <Link to={chatPath} className="flex justify-center items-center pill border-2 border-inherit">
+                                <Link to={chatPath} className="flex justify-center items-center flex-1 sm:flex-none pill border-2 border-inherit">
                                     <ChatCircle size={25} />
                                     <span className="ms-1 font-bold">{t("message")}</span>
                                 </Link>
@@ -146,7 +145,7 @@ function RemoveFriendButton({ profile }: { profile: ProfileRead })
       type="button"
       disabled={isPending}
       onClick={() => mutate()}
-      className="flex items-center flex-1 sm:flex-none btn bg-ink-red border-ink-red me-1 py-2 disabled:opacity-50"
+      className="flex items-center justify-center flex-1 sm:flex-none btn bg-ink-red border-ink-red me-1 py-2 disabled:opacity-50"
     >
       <UserMinus size={25} weight="bold" className="me-1" />
       <span>{t("remove_friend")}</span>

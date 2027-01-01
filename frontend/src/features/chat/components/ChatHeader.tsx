@@ -1,4 +1,3 @@
-import MobileNavTrigger from "../../../components/layout/MobileNavTrigger";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useLayoutContext } from "../../../layouts/AppLayout";
@@ -25,7 +24,6 @@ function ChatHeader({ profile }: { profile: ProfileRead })
           )}
         </div>
       </Link>
-      <div className="ms-auto shrink-0 sm:hidden"><MobileNavTrigger /></div>
     </header>
   );
 }

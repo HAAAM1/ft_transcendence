@@ -1,9 +1,11 @@
 import { CaretRightIcon } from "@phosphor-icons/react";
+import { motion } from "motion/react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import Avatar from "../../../components/ui/Avatar";
 import { useGetFriends } from "../../../hooks/friends";
+import useItemEntrance from "../../../hooks/useItemEntrance";
 
 interface OnlineFriendsProps {
   accountId: number;
@@ -13,7 +15,7 @@ interface OnlineFriendsProps {
 export default function OnlineFriends({ accountId, onlineById }: OnlineFriendsProps)
 {
   const { t } = useTranslation("friend");
-  // The presence snapshot includes the signed-in user as well as their friends.
+  const entrance = useItemEntrance();
   const count = Object.entries(onlineById).filter(([id, status]) => status && Number(id) !== accountId).length;
   const { data, hasNextPage, fetchNextPage, isFetching, isError, refetch } = useGetFriends(count > 0);
   const online = data?.filter(({ profile }) => onlineById[profile.account_id]) ?? [];
@@ -33,15 +35,15 @@ export default function OnlineFriends({ accountId, onlineById }: OnlineFriendsPr
         <h2 className="h4">{t("online_title")}</h2>
         <span className="rounded-full bg-ink-green/10 px-2 text-sm font-semibold text-green-800 dark:text-green-300">{count}</span>
       </header>
-      <ul className="sidebar-scroll overflow-y-auto overscroll-contain px-2">
+      <ul className="overflow-y-auto overscroll-contain px-2">
         {online.map(({ profile }) => (
-          <li key={profile.account_id}>
+          <motion.li key={profile.account_id} {...entrance}>
             <Link to={`/profile/${profile.account_id}`} className="pill rounded-xl flex items-center gap-3 p-2">
               <Avatar size={36} src={profile.avatar_url ?? undefined} online />
               <span className="h5 flex-1 truncate">{profile.display_name}</span>
               <CaretRightIcon size={14} className="rtl:rotate-180 text-ink-gray dark:text-ink-slate" />
             </Link>
-          </li>
+          </motion.li>
         ))}
       </ul>
       {isError && count > 0 ? (

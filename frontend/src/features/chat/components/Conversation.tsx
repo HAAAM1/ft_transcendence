@@ -36,7 +36,7 @@ function Conversation()
   }
   else if (chat.isPending)
   {
-    content = <p className="m-auto" role="status">{t("loading")}</p>;
+    content = <span role="status" className="sr-only">{t("loading")}</span>;
   }
   else
   {
@@ -56,7 +56,7 @@ function NewConversation({ recipient }: { recipient: number })
   const profile = useGetProfile(recipient, 3000);
   if (profile.isPending)
   {
-    return <p role="status" className="m-auto">{t("loading")}</p>;
+    return <span role="status" className="sr-only">{t("loading")}</span>;
   }
   if (profile.isError || !profile.data?.data)
   {
@@ -91,7 +91,7 @@ function Thread({ profile, conversationId }: { profile: ProfileRead; conversatio
       <ChatHeader profile={profile} />
       <div className="flex flex-col-reverse overflow-y-auto flex-1">
         <div className="flex flex-col p-4">
-          {messages.isLoading && <p role="status">{t("loading")}</p>}
+          {messages.isLoading && <span role="status" className="sr-only">{t("loading")}</span>}
           {messages.isError && <p role="alert">{t("error")}</p>}
           {(messages.hasNextPage || messages.isError) && (
             <button className="pill mx-auto" disabled={messages.isFetching}

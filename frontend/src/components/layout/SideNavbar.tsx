@@ -39,7 +39,7 @@ function SideNavbar({ onOpenPopup, unread, unreadMessages }: SideNavbarProps) {
 		<>
 			<div className="sticky top-0 self-start h-dvh hidden sm:flex z-10">
 				<nav className={`px-2 flex flex-col justify-between w-20 ${!isChat ? "xl:w-65" : ""} transition-[width] duration-250`}>
-					<div className="flex min-h-0 flex-col items-center w-full overflow-y-auto overflow-x-hidden overscroll-contain sidebar-scroll *:shrink-0">
+					<div className="flex min-h-0 flex-col items-center w-full overflow-y-auto overflow-x-hidden overscroll-contain *:shrink-0">
 						<div className={`p-3 mb-3 ${!isChat ? "xl:self-start" : ""}`}>
 							<Logo nameClass={isChat ? "hidden" : "hidden xl:inline"} />
 						</div>
